@@ -12,7 +12,8 @@ export function ConversationLayoutDemo() {
 		<div className="@container flex flex-col">
 			<div className="flex items-center justify-between gap-3 border-b px-4 py-2.5">
 				<p className="text-sm text-muted-foreground">
-					Observer drawer is <span className="font-medium text-foreground">{open ? "open" : "closed"}</span>
+					Observer drawer is{" "}
+					<span className="font-medium text-foreground">{open ? "open" : "closed"}</span>
 				</p>
 				<Button size="sm" variant="outline" onClick={() => setOpen((o) => !o)} aria-pressed={open}>
 					<Eye aria-hidden />
@@ -28,14 +29,20 @@ export function ConversationLayoutDemo() {
 				<div className="hidden @4xl:block" aria-hidden />
 				<div className="flex min-w-0 flex-col gap-2 overflow-hidden rounded-md bg-background p-3">
 					<p className="self-end max-w-[70%] rounded-lg bg-muted px-3 py-1.5 text-sm">You ask</p>
-					<p className="max-w-[85%] text-sm text-muted-foreground">The factory replies, then asks one question at a time.</p>
-					<div className="mt-auto rounded-md border px-3 py-2 text-sm text-muted-foreground">Prompt bar</div>
+					<p className="max-w-[85%] text-sm text-muted-foreground">
+						The factory replies, then asks one question at a time.
+					</p>
+					<div className="mt-auto rounded-md border px-3 py-2 text-sm text-muted-foreground">
+						Prompt bar
+					</div>
 				</div>
 				<aside
 					aria-label="Observer"
 					className={cn(
 						"min-w-0 overflow-hidden rounded-md border-l bg-card p-3 text-sm",
-						open ? "block" : "hidden @4xl:flex @4xl:items-start @4xl:justify-end @4xl:border-0 @4xl:bg-transparent @4xl:p-1",
+						open
+							? "block"
+							: "hidden @4xl:flex @4xl:items-start @4xl:justify-end @4xl:border-0 @4xl:bg-transparent @4xl:p-1",
 					)}
 				>
 					{open ? (

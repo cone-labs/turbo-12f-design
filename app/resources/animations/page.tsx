@@ -54,7 +54,7 @@ function AnimatedCounter() {
 					value={count}
 					locales="en-US"
 					format={{ useGrouping: false }}
-					className="text-2xl font-bold"
+					className="text-2xl font-semibold"
 					willChange
 				/>
 			</div>
@@ -83,7 +83,7 @@ function AnimatedIcon() {
 			<button
 				type="button"
 				onClick={handleLike}
-				className="group flex items-center gap-2 transition-colors hover:text-pink-500"
+				className="group flex items-center gap-2 transition-colors hover:text-danger"
 			>
 				<motion.div
 					animate={{
@@ -95,7 +95,7 @@ function AnimatedIcon() {
 					<Heart
 						className={cn(
 							"size-6 transition-colors",
-							isLiked ? "fill-pink-500 text-pink-500" : "text-muted-foreground",
+							isLiked ? "fill-danger text-danger" : "text-muted-foreground",
 						)}
 					/>
 				</motion.div>
@@ -149,7 +149,7 @@ function ProgressIndicator() {
 				</div>
 				<div className="w-full rounded-full h-2 overflow-hidden">
 					<motion.div
-						className="h-full bg-primary rounded-full"
+						className="racing-line h-full rounded-full"
 						initial={{ width: 0 }}
 						animate={{ width: `${progress}%` }}
 						transition={{ duration: 0.5, ease: "easeOut" }}
@@ -177,7 +177,7 @@ function AnimatedCounter() {
         value={count}
         locales="en-US"
         format={{ useGrouping: false }}
-        className="text-2xl font-bold"
+        className="text-2xl font-semibold"
         willChange
       />
       <button onClick={() => setCount(c => c + 1)}>+</button>
@@ -209,7 +209,7 @@ function AnimatedIcon() {
           }}
           transition={{ duration: 0.3 }}
         >
-          <Heart className={isLiked ? "fill-pink-500" : ""} />
+          <Heart className={isLiked ? "fill-danger" : ""} />
         </motion.div>
       </button>
 
@@ -337,7 +337,7 @@ export default function Page() {
 	return (
 		<main className="min-h-[calc(100vh-128px)] flex flex-col flex-1 gap-8 bg-background">
 			<div className="flex flex-col gap-4 p-6 lg:p-12 pb-4">
-				<h1 className="text-32 tracking-tight! truncate">Animations</h1>
+				<h1 className="text-40 font-semibold text-balance">Animations</h1>
 				<p className="text-muted-foreground text-20 font-normal! text-pretty">
 					Animations enhance user experience by providing visual feedback, guiding attention, and
 					creating delightful interactions. This guide provides practical examples and best
@@ -360,7 +360,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-bold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -455,7 +455,7 @@ export default function Page() {
 							className="gap-1"
 							render={
 								<Link href="https://motion.dev/" target="_blank" rel="noopener noreferrer">
-									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-bold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -538,7 +538,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-bold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -610,7 +610,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-bold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"

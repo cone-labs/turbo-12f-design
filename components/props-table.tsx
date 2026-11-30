@@ -80,10 +80,7 @@ const renderPropsTableItem = (item: ComponentPropsGroup) => (
 							<TableCell className="py-4 pl-4 w-[41.666667%]">
 								{prop.name ? (
 									<div className="flex items-center justify-start text-[14px] leading-[1.4] tracking-[-0.01em]">
-										<Badge
-											variant="outline"
-											className="font-mono text-blue-600 dark:text-blue-400 bg-background"
-										>
+										<Badge variant="outline" className="font-mono bg-background">
 											{prop.name}
 										</Badge>
 									</div>

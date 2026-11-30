@@ -28,7 +28,7 @@ const demoComponent = (
 			<TraceCollapsibleTrigger>
 				<TraceLine>
 					<TraceIcon>
-						<CheckIcon className="text-emerald-600 dark:text-emerald-400" />
+						<CheckIcon className="text-success" />
 					</TraceIcon>
 					<TraceTitle>Resolved workspace dependencies</TraceTitle>
 					<TraceDescription>142ms</TraceDescription>
@@ -44,7 +44,7 @@ const demoComponent = (
 			<TraceCollapsibleTrigger>
 				<TraceLine>
 					<TraceIcon>
-						<CheckIcon className="text-emerald-600 dark:text-emerald-400" />
+						<CheckIcon className="text-success" />
 					</TraceIcon>
 					<TraceTitle>Compiled TypeScript modules</TraceTitle>
 					<TraceDescription>680ms</TraceDescription>

@@ -34,7 +34,8 @@ export default function Page() {
 			<div className="flex flex-col gap-4 p-6 lg:p-12 pb-4">
 				<h1 className="text-32 font-semibold">Iconography</h1>
 				<p className="text-muted-foreground text-20 font-normal! text-pretty">
-					Lucide line icons, never emoji. In mock UI templates icons are 1.5px line SVG or absent. An icon supports a word; it does not replace it.
+					Lucide line icons, never emoji. In mock UI templates icons are 1.5px line SVG or absent.
+					An icon supports a word; it does not replace it.
 				</p>
 			</div>
 

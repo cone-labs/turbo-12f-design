@@ -12,17 +12,20 @@ const cues = [
 	{
 		cls: "kerb",
 		meaning: "Needs a person now",
-		detail: "A decision, a sign-off, a question waiting. The striped orchid edge, 3 to 4px, on the left edge of the row.",
+		detail:
+			"A decision, a sign-off, a question waiting. The striped orchid edge, 3 to 4px, on the left edge of the row.",
 	},
 	{
 		cls: "kerb-danger",
 		meaning: "A failed check needs action",
-		detail: "The same stripe in danger red, running faster. Only for a failure someone must act on.",
+		detail:
+			"The same stripe in danger red, running faster. Only for a failure someone must act on.",
 	},
 	{
 		cls: "racing-line",
 		meaning: "The path already driven",
-		detail: "A gradient that ends at the current position. It is progress, and it always ends where you are.",
+		detail:
+			"A gradient that ends at the current position. It is progress, and it always ends where you are.",
 	},
 	{
 		cls: "track-dots",
@@ -50,15 +53,18 @@ export default function Page() {
 				title="One meaning each"
 				description={
 					<>
-						They are Tailwind utilities defined in <Code>app/globals.css</Code>. At most one or two appear on a
-						screen.
+						They are Tailwind utilities defined in <Code>app/globals.css</Code>. At most one or two
+						appear on a screen.
 					</>
 				}
 			>
 				<Specimen>
 					<ul className="divide-y">
 						{cues.map((cue) => (
-							<li key={cue.cls} className="grid gap-x-6 gap-y-3 px-5 py-4 md:grid-cols-[14rem_1fr] md:items-center">
+							<li
+								key={cue.cls}
+								className="grid gap-x-6 gap-y-3 px-5 py-4 md:grid-cols-[14rem_1fr] md:items-center"
+							>
 								<div className="flex flex-col gap-2">
 									<Code>{cue.cls}</Code>
 									{cue.cls === "kerb" || cue.cls === "kerb-danger" ? (
@@ -112,7 +118,9 @@ export default function Page() {
 								<p className="font-medium text-danger">Check failed</p>
 								<p className="text-sm text-muted-foreground">The tests did not pass</p>
 							</div>
-							<Button size="sm" variant="outline">See why</Button>
+							<Button size="sm" variant="outline">
+								See why
+							</Button>
 						</div>
 					</Specimen>
 					<Specimen
@@ -125,12 +133,20 @@ export default function Page() {
 								<span className="track-dots absolute inset-y-1 right-0 left-[62.5%]" />
 								<span className="absolute top-1/2 left-[62.5%] size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-background bg-foreground" />
 							</div>
-							<ol className="grid grid-cols-4" aria-label="Progress: Ask done, Confirm done, Run in progress, Release not started">
+							<ol
+								className="grid grid-cols-4"
+								aria-label="Progress: Ask done, Confirm done, Run in progress, Release not started"
+							>
 								{sectors.map((name, i) => (
 									<li key={name} className="flex flex-col pr-2">
 										<span className="font-medium">{name}</span>
 										<span className="flex items-center gap-1 text-sm text-muted-foreground">
-											{i < 2 && (<><Check className="size-3.5 text-success" aria-hidden />Done</>)}
+											{i < 2 && (
+												<>
+													<Check className="size-3.5 text-success" aria-hidden />
+													Done
+												</>
+											)}
 											{i === 2 && "You are here"}
 											{i === 3 && "Not started"}
 										</span>
@@ -139,7 +155,10 @@ export default function Page() {
 							</ol>
 						</div>
 					</Specimen>
-					<Specimen className="lg:col-span-2" caption="Chequered: a finished release rests on the low-contrast flag.">
+					<Specimen
+						className="lg:col-span-2"
+						caption="Chequered: a finished release rests on the low-contrast flag."
+					>
 						<div className="chequered flex items-center gap-3 px-5 py-5">
 							<Flag className="size-4 shrink-0" aria-hidden />
 							<p className="font-medium">Released</p>
@@ -167,17 +186,34 @@ export default function Page() {
 					]}
 				/>
 				<DoDont>
-					<Verdict kind="do" title="A kerb on the one row that needs a person, with its button right there." />
-					<Verdict kind="dont" title="A kerb as decoration on a heading, or chequered on something still in progress." />
+					<Verdict
+						kind="do"
+						title="A kerb on the one row that needs a person, with its button right there."
+					/>
+					<Verdict
+						kind="dont"
+						title="A kerb as decoration on a heading, or chequered on something still in progress."
+					/>
 				</DoDont>
 			</DocSection>
 
 			<DocSection id="implementation" title="Implementation notes">
 				<FactList
 					rows={[
-						{ term: "Kerb geometry", detail: "Stripes run at the brand slant (-63.435deg). They are drawn in a 12x24px tile that repeats without seams at any size; the loop moves one tile height." },
-						{ term: "Reduced motion", detail: "The global rule stops the kerb from running. The stripe stays." },
-						{ term: "Colour", detail: "Kerb uses --primary, kerb-danger uses --danger, the line uses --primary, the dots use --plum-rule, chequered uses --foreground at 7%. All follow the theme." },
+						{
+							term: "Kerb geometry",
+							detail:
+								"Stripes run at the brand slant (-63.435deg). They are drawn in a 12x24px tile that repeats without seams at any size; the loop moves one tile height.",
+						},
+						{
+							term: "Reduced motion",
+							detail: "The global rule stops the kerb from running. The stripe stays.",
+						},
+						{
+							term: "Colour",
+							detail:
+								"Kerb uses --primary, kerb-danger uses --danger, the line uses --primary, the dots use --plum-rule, chequered uses --foreground at 7%. All follow the theme.",
+						},
 					]}
 				/>
 			</DocSection>

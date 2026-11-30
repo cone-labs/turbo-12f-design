@@ -422,7 +422,7 @@ export function AccessibleModal({ isOpen, onClose, title, children }) {
 
   return createPortal(
     <div
-      className="fixed inset-0 bg-black/50 flex items-center justify-center"
+      className="fixed inset-0 bg-background/80 flex items-center justify-center"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -434,7 +434,7 @@ export function AccessibleModal({ isOpen, onClose, title, children }) {
         onClick={(e) => e.stopPropagation()}
         tabIndex={-1}
       >
-        <h2 id="modal-title" className="text-xl font-bold mb-4">
+        <h2 id="modal-title" className="text-xl font-semibold mb-4">
           {title}
         </h2>
 
@@ -465,21 +465,17 @@ const colorContrastCode: [CodeBlockData, ...CodeBlockData[]] = [
  */
 
 :root {
-  /* Good contrast examples */
-  --primary: 220 13% 13%;        /* Dark blue - passes AA */
-  --primary-foreground: 0 0% 100%; /* White - passes AAA */
-
-  --secondary: 220 13% 91%;      /* Light blue - passes AA */
-  --secondary-foreground: 220 13% 13%; /* Dark blue - passes AAA */
-
-  /* Focus indicators must be visible */
-  --ring: 220 13% 50%;
-  --ring-offset: 0 0% 100%;
+  /* Use the turbo-12f tokens: their contrast is measured (Foundations, Colour).
+   * --foreground on --background        18.1:1 light, 19.6:1 dark
+   * --muted-foreground on --background   7.9:1 light, 11.1:1 dark
+   * --primary on --background            6.7:1 light, 10.6:1 dark
+   */
+  --ring: var(--primary); /* focus indicators must be visible */
 }
 
 /* Ensure focus is always visible */
 :focus-visible {
-  outline: 2px solid hsl(var(--ring));
+  outline: 2px solid var(--ring);
   outline-offset: 2px;
 }
 
@@ -546,7 +542,7 @@ const accessibleDataTableCode: [CodeBlockData, ...CodeBlockData[]] = [
 		code: `export function AccessibleTable({ data }) {
   return (
     <table>
-      <caption className="text-lg font-bold mb-2">
+      <caption className="text-lg font-semibold mb-2">
         Sales Data for Q4 2024
       </caption>
       <thead>
@@ -623,9 +619,7 @@ const reducedMotionCode: [CodeBlockData, ...CodeBlockData[]] = [
 /* High contrast mode support */
 @media (prefers-contrast: high) {
   :root {
-    --primary: 0 0% 0%;
-    --primary-foreground: 0 0% 100%;
-    --border: 0 0% 0%;
+    --border: var(--foreground);
   }
 }`,
 	},
@@ -635,7 +629,7 @@ export default function Page() {
 	return (
 		<main className="min-h-[calc(100vh-128px)] flex flex-col flex-1 gap-8 bg-background">
 			<div className="flex flex-col gap-4 p-6 lg:p-12 pb-4">
-				<h1 className="text-32 tracking-tight! truncate">Accessibility</h1>
+				<h1 className="text-40 font-semibold text-balance">Accessibility</h1>
 				<p className="text-muted-foreground text-20 font-normal! text-pretty">
 					Web accessibility ensures that your application can be used by everyone, including people
 					with disabilities. This guide provides practical examples following WCAG 2.2 standards and
@@ -658,7 +652,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-bold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -733,7 +727,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-bold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -808,7 +802,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-bold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -883,7 +877,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-bold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -958,7 +952,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-bold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -1033,7 +1027,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-bold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -1108,7 +1102,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-bold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -1183,7 +1177,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-bold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -1258,7 +1252,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-bold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -1333,7 +1327,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-bold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -1408,7 +1402,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-bold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -1498,7 +1492,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-bold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -1576,7 +1570,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-bold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"

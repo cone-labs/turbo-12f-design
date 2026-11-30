@@ -3,19 +3,29 @@ import type { Metadata } from "next";
 import { AssetTable } from "@/components/brand-assets";
 import { Code, DocPage, DocSection, FactList, Prose } from "@/components/doc";
 import { ForesightLink as Link } from "@/components/link";
-import { assetGroups, kit, socialCards, wallpapers, type Download as DownloadItem } from "@/lib/brand-assets";
+import {
+	assetGroups,
+	kit,
+	socialCards,
+	wallpapers,
+	type Download as DownloadItem,
+} from "@/lib/brand-assets";
 import { Button } from "@/registry/optics/button";
 
 export const metadata: Metadata = {
 	title: "Brand assets",
-	description: "The turbo-12f symbol, logotype and app icon in SVG and PNG, for dark and light backgrounds.",
+	description:
+		"The turbo-12f symbol, logotype and app icon in SVG and PNG, for dark and light backgrounds.",
 };
 
 function FileList({ items }: { items: DownloadItem[] }) {
 	return (
 		<ul className="grid gap-x-8 sm:grid-cols-2">
 			{items.map((item) => (
-				<li key={item.href} className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b py-3 first:border-t sm:[&:nth-child(2)]:border-t">
+				<li
+					key={item.href}
+					className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b py-3 first:border-t sm:[&:nth-child(2)]:border-t"
+				>
 					<div className="min-w-0 flex-1">
 						<p className="font-medium">{item.name}</p>
 						<p className="text-sm text-muted-foreground text-pretty">{item.note}</p>
@@ -61,11 +71,22 @@ export default function Page() {
 			<DocSection id="naming" title="Naming">
 				<FactList
 					rows={[
-						{ term: <Code>turbo-12f</Code>, detail: "The product. Always lowercase with a hyphen, even at the start of a sentence, in a title and in a button." },
-						{ term: "Cloud Software Factory", detail: "What it is. Capitalised as a descriptor, after the name; in running copy it is \"the factory\"." },
+						{
+							term: <Code>turbo-12f</Code>,
+							detail:
+								"The product. Always lowercase with a hyphen, even at the start of a sentence, in a title and in a button.",
+						},
+						{
+							term: "Cloud Software Factory",
+							detail:
+								'What it is. Capitalised as a descriptor, after the name; in running copy it is "the factory".',
+						},
 						{ term: "turbo-12f design", detail: "This design system." },
 						{ term: <Code>t12</Code>, detail: "The command-line tool. Monospace, lowercase." },
-						{ term: "R1C2 parallel lanes", detail: "The name of the mark. In copy, call it the mark." },
+						{
+							term: "R1C2 parallel lanes",
+							detail: "The name of the mark. In copy, call it the mark.",
+						},
 						{ term: "CONE Orgs", detail: "The organisation behind it." },
 					]}
 				/>
@@ -78,7 +99,12 @@ export default function Page() {
 			</DocSection>
 
 			{assetGroups.map((group) => (
-				<DocSection key={group.id} id={group.id} title={group.title} description={group.description}>
+				<DocSection
+					key={group.id}
+					id={group.id}
+					title={group.title}
+					description={group.description}
+				>
 					<AssetTable group={group} />
 				</DocSection>
 			))}
@@ -91,14 +117,26 @@ export default function Page() {
 				<FileList items={socialCards} />
 			</DocSection>
 
-			<DocSection id="wallpapers" title="Wallpapers" description="Obsidian, plum and orchid for desktop and phone.">
+			<DocSection
+				id="wallpapers"
+				title="Wallpapers"
+				description="Obsidian, plum and orchid for desktop and phone."
+			>
 				<FileList items={wallpapers} />
 			</DocSection>
 
 			<DocSection id="sheet" title="Kit overview">
-				<a href="/brand/turbo-12f-brand-kit-sheet.png" className="block max-w-3xl overflow-hidden rounded-lg border" aria-label="Open the brand kit sheet">
+				<a
+					href="/brand/turbo-12f-brand-kit-sheet.png"
+					className="block max-w-3xl overflow-hidden rounded-lg border"
+					aria-label="Open the brand kit sheet"
+				>
 					{/* eslint-disable-next-line @next/next/no-img-element */}
-					<img src="/brand/turbo-12f-brand-kit-sheet.png" alt="Brand kit sheet: dark and light symbol, horizontal logotypes, app icons and small-size legibility" className="w-full" />
+					<img
+						src="/brand/turbo-12f-brand-kit-sheet.png"
+						alt="Brand kit sheet: dark and light symbol, horizontal logotypes, app icons and small-size legibility"
+						className="w-full"
+					/>
 				</a>
 			</DocSection>
 		</DocPage>

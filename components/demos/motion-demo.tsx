@@ -32,12 +32,17 @@ export function MotionDemo() {
 	return (
 		<div className="flex flex-col gap-5 p-5">
 			<div className="flex flex-wrap items-center gap-3">
-				<Button variant="outline" size="sm" onClick={() => setMoved((m) => !m)} aria-pressed={moved}>
+				<Button
+					variant="outline"
+					size="sm"
+					onClick={() => setMoved((m) => !m)}
+					aria-pressed={moved}
+				>
 					{moved ? "Move back" : "Move across"}
 				</Button>
 				<p className="text-sm text-muted-foreground" aria-live="polite">
-					Your system asks for <span className="font-medium text-foreground">{reduced ? "reduced" : "full"}</span>{" "}
-					motion
+					Your system asks for{" "}
+					<span className="font-medium text-foreground">{reduced ? "reduced" : "full"}</span> motion
 					{reduced ? ": the squares jump instead of sliding." : "."}
 				</p>
 			</div>

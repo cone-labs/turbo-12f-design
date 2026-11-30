@@ -76,7 +76,7 @@ function RadioGroupItem<Value = unknown>({
 			<RadioPrimitive.Indicator
 				data-slot="radio-group-indicator"
 				className={cn(
-					"group-aria-invalid/radio-group-item:text-destructive flex size-4 p-4 items-center justify-center text-white",
+					"group-aria-invalid/radio-group-item:text-destructive flex size-4 p-4 items-center justify-center text-primary-foreground",
 				)}
 			>
 				<CircleIcon className="absolute top-1/2 left-1/2 size-2.5! -translate-x-1/2 -translate-y-1/2 fill-current" />

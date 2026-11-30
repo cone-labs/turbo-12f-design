@@ -60,7 +60,7 @@ function DirectionReadout() {
 					{direction === "rtl" ? "Right-to-left layout" : "Left-to-right layout"}
 				</span>
 			</div>
-			<span className="rounded-md bg-muted px-2 py-0.5 font-mono text-xs uppercase text-muted-foreground">
+			<span className="rounded-md bg-muted px-2 py-0.5 font-mono text-xs text-muted-foreground">
 				{direction}
 			</span>
 		</div>
@@ -113,7 +113,7 @@ function DirectionReadout() {
 					{direction === "rtl" ? "Right-to-left layout" : "Left-to-right layout"}
 				</span>
 			</div>
-			<span className="rounded-md bg-muted px-2 py-0.5 font-mono text-xs uppercase text-muted-foreground">
+			<span className="rounded-md bg-muted px-2 py-0.5 font-mono text-xs text-muted-foreground">
 				{direction}
 			</span>
 		</div>

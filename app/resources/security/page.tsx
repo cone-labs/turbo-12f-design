@@ -526,12 +526,12 @@ export async function GET(request) {
   const { searchParams } = new URL(request.url);
   const email = searchParams.get('email');
 
-  // ❌ BAD: Vulnerable to SQL injection
+  // BAD: Vulnerable to SQL injection
   // const user = await prisma.$queryRawUnsafe(
   //   \`SELECT * FROM users WHERE email = '\${email}'\`
   // );
 
-  // ✅ GOOD: Use Prisma's type-safe queries
+  // GOOD: Use Prisma's type-safe queries
   const user = await prisma.user.findUnique({
     where: { email: email },
     select: {
@@ -545,7 +545,7 @@ export async function GET(request) {
   return NextResponse.json(user);
 }
 
-// ✅ GOOD: Using parameterized queries if needed
+// GOOD: Using parameterized queries if needed
 export async function POST(request) {
   const { name, email } = await request.json();
 
@@ -770,7 +770,7 @@ export default function Page() {
 	return (
 		<main className="min-h-[calc(100vh-128px)] flex flex-col flex-1 gap-8 bg-background">
 			<div className="flex flex-col gap-4 p-6 lg:p-12 pb-4">
-				<h1 className="text-32 tracking-tight! truncate">Security</h1>
+				<h1 className="text-40 font-semibold text-balance">Security</h1>
 				<p className="text-muted-foreground text-20 font-normal! text-pretty">
 					Security is fundamental in modern web applications. This guide provides practical examples
 					and proven patterns to protect your Next.js application deployed on Vercel, based on
@@ -793,7 +793,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-bold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -865,7 +865,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-bold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -937,7 +937,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-bold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -1009,7 +1009,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-bold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -1081,7 +1081,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-bold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -1153,7 +1153,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-bold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -1225,7 +1225,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-bold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -1297,7 +1297,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-bold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -1369,7 +1369,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-bold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -1441,7 +1441,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-bold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -1513,7 +1513,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-bold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -1585,7 +1585,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-bold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -1657,7 +1657,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-bold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"

@@ -138,9 +138,7 @@ const ScrollMask = ({
 		if (!maskColor || maskColor === "from-background") {
 			return null;
 		}
-		const colorName = maskColor.startsWith("from-")
-			? maskColor.slice(5)
-			: maskColor;
+		const colorName = maskColor.startsWith("from-") ? maskColor.slice(5) : maskColor;
 		return `var(--${colorName})`;
 	};
 

@@ -86,7 +86,8 @@ export const assetGroups: AssetGroup[] = [
 	{
 		id: "logotype",
 		title: "Logotype",
-		description: "The symbol with the name set in Geist Sans, outlined to paths so it needs no font.",
+		description:
+			"The symbol with the name set in Geist Sans, outlined to paths so it needs no font.",
 		aspect: "wide",
 		assets: [
 			{
@@ -117,14 +118,17 @@ export const assetGroups: AssetGroup[] = [
 				previewOn: "dark",
 				preview: `${b}turbo-12f-wordmark-orchid-dark.svg`,
 				svg: { href: `${b}turbo-12f-wordmark-orchid-dark.svg`, size: "640 × 160" },
-				png: [{ href: `${b}large/turbo-12f-wordmark-orchid-dark-3840x960.png`, size: "3840 × 960" }],
+				png: [
+					{ href: `${b}large/turbo-12f-wordmark-orchid-dark-3840x960.png`, size: "3840 × 960" },
+				],
 			},
 		],
 	},
 	{
 		id: "icon",
 		title: "App icon",
-		description: "The symbol on a rounded square (radius 112 of 512). For app stores, launchers and avatars.",
+		description:
+			"The symbol on a rounded square (radius 112 of 512). For app stores, launchers and avatars.",
 		aspect: "square",
 		assets: [
 			{
@@ -182,21 +186,84 @@ export interface Download {
 }
 
 export const socialCards: Download[] = [
-	{ name: "Social preview", note: "GitHub and link cards", href: `${b}large/turbo-12f-social-preview-1280x640.png`, size: "1280 × 640" },
-	{ name: "Social preview, 2x", note: "High density", href: `${b}large/turbo-12f-social-preview-2560x1280.png`, size: "2560 × 1280" },
-	{ name: "Social preview, minimal", note: "Symbol only", href: `${b}large/turbo-12f-social-preview-minimal-1280x640.png`, size: "1280 × 640" },
-	{ name: "Social preview, minimal 2x", note: "Symbol only, high density", href: `${b}large/turbo-12f-social-preview-minimal-2560x1280.png`, size: "2560 × 1280" },
+	{
+		name: "Social preview",
+		note: "GitHub and link cards",
+		href: `${b}large/turbo-12f-social-preview-1280x640.png`,
+		size: "1280 × 640",
+	},
+	{
+		name: "Social preview, 2x",
+		note: "High density",
+		href: `${b}large/turbo-12f-social-preview-2560x1280.png`,
+		size: "2560 × 1280",
+	},
+	{
+		name: "Social preview, minimal",
+		note: "Symbol only",
+		href: `${b}large/turbo-12f-social-preview-minimal-1280x640.png`,
+		size: "1280 × 640",
+	},
+	{
+		name: "Social preview, minimal 2x",
+		note: "Symbol only, high density",
+		href: `${b}large/turbo-12f-social-preview-minimal-2560x1280.png`,
+		size: "2560 × 1280",
+	},
 ];
 
 export const wallpapers: Download[] = [
-	{ name: "Obsidian", note: "Desktop, 16:9", href: `${b}wallpapers/turbo-12f-wallpaper-obsidian-4k.png`, size: "3840 × 2160" },
-	{ name: "Lanes", note: "Desktop, 16:9", href: `${b}wallpapers/turbo-12f-wallpaper-lanes-4k.png`, size: "3840 × 2160" },
-	{ name: "Editorial", note: "Desktop, 16:9", href: `${b}wallpapers/turbo-12f-wallpaper-editorial-4k.png`, size: "3840 × 2160" },
-	{ name: "Editorial, accent", note: "Desktop, 16:9", href: `${b}wallpapers/turbo-12f-wallpaper-editorial-accent-4k.png`, size: "3840 × 2160" },
-	{ name: "Editorial, white", note: "Desktop, 16:9, light", href: `${b}wallpapers/turbo-12f-wallpaper-editorial-white-4k.png`, size: "3840 × 2160" },
-	{ name: "Ultrawide", note: "Desktop, 43:18", href: `${b}wallpapers/turbo-12f-wallpaper-ultrawide-3440x1440.png`, size: "3440 × 1440" },
-	{ name: "Mobile", note: "Phone, portrait", href: `${b}wallpapers/turbo-12f-wallpaper-mobile-1290x2796.png`, size: "1290 × 2796" },
-	{ name: "Studio", note: "Sculpted studio render", href: `${b}wallpapers/turbo-12f-wallpaper-studio.png`, size: "1376 × 768" },
+	{
+		name: "Obsidian",
+		note: "Desktop, 16:9",
+		href: `${b}wallpapers/turbo-12f-wallpaper-obsidian-4k.png`,
+		size: "3840 × 2160",
+	},
+	{
+		name: "Lanes",
+		note: "Desktop, 16:9",
+		href: `${b}wallpapers/turbo-12f-wallpaper-lanes-4k.png`,
+		size: "3840 × 2160",
+	},
+	{
+		name: "Editorial",
+		note: "Desktop, 16:9",
+		href: `${b}wallpapers/turbo-12f-wallpaper-editorial-4k.png`,
+		size: "3840 × 2160",
+	},
+	{
+		name: "Editorial, accent",
+		note: "Desktop, 16:9",
+		href: `${b}wallpapers/turbo-12f-wallpaper-editorial-accent-4k.png`,
+		size: "3840 × 2160",
+	},
+	{
+		name: "Editorial, white",
+		note: "Desktop, 16:9, light",
+		href: `${b}wallpapers/turbo-12f-wallpaper-editorial-white-4k.png`,
+		size: "3840 × 2160",
+	},
+	{
+		name: "Ultrawide",
+		note: "Desktop, 43:18",
+		href: `${b}wallpapers/turbo-12f-wallpaper-ultrawide-3440x1440.png`,
+		size: "3440 × 1440",
+	},
+	{
+		name: "Mobile",
+		note: "Phone, portrait",
+		href: `${b}wallpapers/turbo-12f-wallpaper-mobile-1290x2796.png`,
+		size: "1290 × 2796",
+	},
+	{
+		name: "Studio",
+		note: "Sculpted studio render",
+		href: `${b}wallpapers/turbo-12f-wallpaper-studio.png`,
+		size: "1376 × 768",
+	},
 ];
 
-export const kit = { href: `${b}turbo-12f-brand-kit.zip`, note: "All SVG and PNG files above, in two folders" };
+export const kit = {
+	href: `${b}turbo-12f-brand-kit.zip`,
+	note: "All SVG and PNG files above, in two folders",
+};

@@ -133,7 +133,7 @@ function ChatDemo() {
 											<Trace>
 												<TraceLine>
 													<TraceIcon>
-														<CheckIcon className="text-emerald-600 dark:text-emerald-400" />
+														<CheckIcon className="text-success" />
 													</TraceIcon>
 													<TraceTitle>{turn.traceLabel}</TraceTitle>
 													{turn.traceDuration ? (
@@ -278,7 +278,7 @@ function ChatDemo() {
 											<Trace>
 												<TraceLine>
 													<TraceIcon>
-														<CheckIcon className="text-emerald-600 dark:text-emerald-400" />
+														<CheckIcon className="text-success" />
 													</TraceIcon>
 													<TraceTitle>{turn.traceLabel}</TraceTitle>
 													{turn.traceDuration ? (

@@ -96,9 +96,7 @@ function MessageDemo() {
 								tooltip={currentFeedback === "up" ? "Marked helpful" : "Helpful"}
 								label="Thumbs up"
 								aria-pressed={currentFeedback === "up"}
-								className={
-									currentFeedback === "up" ? "text-emerald-600 dark:text-emerald-400" : undefined
-								}
+								className={currentFeedback === "up" ? "text-success" : undefined}
 								onClick={() => handleFeedback("up")}
 							>
 								<ThumbsUpIcon />
@@ -209,7 +207,7 @@ function MessageDemo() {
 								label="Thumbs up"
 								aria-pressed={currentFeedback === "up"}
 								className={
-									currentFeedback === "up" ? "text-emerald-600 dark:text-emerald-400" : undefined
+									currentFeedback === "up" ? "text-success" : undefined
 								}
 								onClick={() => handleFeedback("up")}
 							>

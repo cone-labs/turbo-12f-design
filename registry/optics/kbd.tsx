@@ -74,8 +74,7 @@ function isModifierKey(key: string): boolean {
 const kbdVariants = cva("select-none outline-hidden transition-all duration-150", {
 	variants: {
 		variant: {
-			default:
-				"transform-gpu cursor-pointer rounded-lg border border-neutral-500/50 bg-neutral-300 shadow-[-10px_0px_15px_rgba(255,255,255,1),3px_10px_12.5px_rgba(0,0,0,0.1)] active:shadow-none dark:border-neutral-700 dark:bg-neutral-900 dark:shadow-[-10px_0px_15px_rgba(0,0,0,0.3),3px_10px_12.5px_rgba(255,255,255,0.05)]",
+			default: "cursor-pointer rounded-lg border border-border bg-card",
 			legacy:
 				"bg-muted text-muted-foreground pointer-events-none inline-flex h-5 w-fit min-w-5 items-center justify-center gap-1 rounded-sm px-1 font-sans text-xs font-medium [&_svg:not([class*='size-'])]:size-3 [[data-slot=tooltip-content]_&]:bg-background/20 [[data-slot=tooltip-content]_&]:text-background dark:[[data-slot=tooltip-content]_&]:bg-background/10",
 		},
@@ -86,12 +85,11 @@ const kbdVariants = cva("select-none outline-hidden transition-all duration-150"
 });
 
 const kbdInnerVariants = cva(
-	"flex items-center justify-center size-full transform-gpu rounded-[calc(var(--radius)-1px)] transition-all duration-150",
+	"flex items-center justify-center size-full rounded-[calc(var(--radius)-1px)] transition-colors duration-150",
 	{
 		variants: {
 			variant: {
-				default:
-					"-translate-y-1 z-10 bg-neutral-100 px-3 py-1 text-neutral-500 shadow-[inset_0px_2px_4px_rgba(255,255,255,0.8)] active:translate-y-0 active:shadow-transparent dark:bg-neutral-800 dark:text-neutral-300 dark:shadow-[inset_0px_2px_4px_rgba(255,255,255,0.05)]",
+				default: "bg-muted px-3 py-1 text-muted-foreground active:bg-accent",
 				legacy: "",
 			},
 		},

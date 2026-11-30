@@ -80,7 +80,7 @@ export default function Page() {
 	return (
 		<main className="min-h-[calc(100vh-128px)] flex flex-col flex-1 gap-8 bg-background">
 			<div className="flex flex-col gap-4 p-6 lg:p-12 pb-4">
-				<h1 className="text-32 tracking-tight! truncate">MCP Server Connection</h1>
+				<h1 className="text-40 font-semibold text-balance">MCP Server Connection</h1>
 				<p className="text-muted-foreground text-20 font-normal! text-pretty">
 					The Model Context Protocol (MCP) allows AI agents to interact with the shadcn CLI to
 					browse, search, and install components from the Optics registry. Follow the steps below to
@@ -92,7 +92,7 @@ export default function Page() {
 
 			<div className="flex flex-col items-start justify-start gap-12 p-6 lg:p-12 pt-4">
 				<div className="flex flex-col gap-4 w-full">
-					<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-bold flex items-center gap-3 break-words">
+					<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 break-words">
 						<Badge
 							variant="outline"
 							className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -130,7 +130,7 @@ export default function Page() {
 				</div>
 
 				<div className="flex flex-col gap-4 w-full">
-					<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-bold flex items-center gap-3 break-words">
+					<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 break-words">
 						<Badge
 							variant="outline"
 							className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -235,7 +235,7 @@ export default function Page() {
 				</div>
 
 				<div className="flex flex-col gap-4 w-full">
-					<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-bold flex items-center gap-3 break-words">
+					<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 break-words">
 						<Badge
 							variant="outline"
 							className="tabular-nums aspect-square squircle-none rounded-sm"

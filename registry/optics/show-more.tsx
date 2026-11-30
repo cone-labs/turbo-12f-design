@@ -15,7 +15,7 @@ import { useMemo } from "react";
 import { motion, AnimatePresence } from "motion/react";
 
 const getColorVar = (color?: string): string => {
-	if (!color) return "oklch(var(--background))";
+	if (!color) return "var(--background)";
 	if (color.match(/\(|var\(|hsl\(|oklch\(|rgb\(|rgba\(|#[0-9a-fA-F]/)) {
 		return color;
 	}
@@ -190,7 +190,7 @@ export interface ShowMoreProps {
 export function ShowMore({
 	children = null,
 	moreContent = null,
-	maskColor = "oklch(var(--background))",
+	maskColor = "var(--background)",
 	showSeparator = true,
 }: ShowMoreProps) {
 	const hasMoreContent = moreContent != null;
@@ -198,14 +198,14 @@ export function ShowMore({
 	const defaultColor = useMemo(
 		() =>
 			typeof maskColor === "object" && maskColor !== null
-				? maskColor.default || maskColor.dark || "oklch(var(--background))"
+				? maskColor.default || maskColor.dark || "var(--background)"
 				: maskColor,
 		[maskColor],
 	);
 	const darkColor = useMemo(
 		() =>
 			typeof maskColor === "object" && maskColor !== null
-				? maskColor.dark || maskColor.default || "oklch(var(--background))"
+				? maskColor.dark || maskColor.default || "var(--background)"
 				: maskColor,
 		[maskColor],
 	);

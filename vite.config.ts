@@ -4,7 +4,7 @@ export default defineConfig({
 	fmt: {
 		useTabs: true,
 		singleQuote: false,
-		ignorePatterns: [".next/**", "public/r/**", "registry/optics/dist/**"],
+		ignorePatterns: [".next/**", "public/**", "app/tokens.css", "registry/optics/dist/**"],
 	},
 	lint: {
 		plugins: ["eslint", "typescript", "react", "nextjs"],

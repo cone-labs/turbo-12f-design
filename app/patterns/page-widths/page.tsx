@@ -1,5 +1,14 @@
 import type { Metadata } from "next";
-import { Code, DoDont, DocPage, DocSection, FactList, Prose, Specimen, Verdict } from "@/components/doc";
+import {
+	Code,
+	DoDont,
+	DocPage,
+	DocSection,
+	FactList,
+	Prose,
+	Specimen,
+	Verdict,
+} from "@/components/doc";
 
 export const metadata: Metadata = {
 	title: "Page widths and reading columns",
@@ -54,7 +63,10 @@ export default function Page() {
 									<p className="font-mono text-sm tabular-nums text-muted-foreground">{w.value}</p>
 								</div>
 								<div className="h-3">
-									<div className="h-3 rounded-sm bg-foreground/80" style={{ width: w.width, maxWidth: "100%" }} />
+									<div
+										className="h-3 rounded-sm bg-foreground/80"
+										style={{ width: w.width, maxWidth: "100%" }}
+									/>
 								</div>
 								<p className="text-sm text-muted-foreground max-w-[68ch] text-pretty">{w.use}</p>
 							</li>
@@ -93,14 +105,36 @@ export default function Page() {
 			<DocSection id="rules" title="Rules">
 				<FactList
 					rows={[
-						{ term: "Full width for data", detail: "A table or board is never squeezed into a reading column to look tidy." },
-						{ term: "Columns reflow below 36rem", detail: "One column under 36rem and no horizontal scroll at 390px. Short labels wrap; they are never truncated with an ellipsis." },
-						{ term: "Fill the page with its data", detail: "Shape the grid to the content: four quadrants for a matrix, a time column for a schedule, bars for limits. No empty half-screens." },
-						{ term: "In the factory", detail: <>The page body is <Code>PageBody</Code>; a prose or form page passes <Code>narrow</Code>.</> },
+						{
+							term: "Full width for data",
+							detail: "A table or board is never squeezed into a reading column to look tidy.",
+						},
+						{
+							term: "Columns reflow below 36rem",
+							detail:
+								"One column under 36rem and no horizontal scroll at 390px. Short labels wrap; they are never truncated with an ellipsis.",
+						},
+						{
+							term: "Fill the page with its data",
+							detail:
+								"Shape the grid to the content: four quadrants for a matrix, a time column for a schedule, bars for limits. No empty half-screens.",
+						},
+						{
+							term: "In the factory",
+							detail: (
+								<>
+									The page body is <Code>PageBody</Code>; a prose or form page passes{" "}
+									<Code>narrow</Code>.
+								</>
+							),
+						},
 					]}
 				/>
 				<Prose>
-					<p>This documentation follows its own rule: the frame is 1280px, prose is held to 68ch, and tables use the full column.</p>
+					<p>
+						This documentation follows its own rule: the frame is 1280px, prose is held to 68ch, and
+						tables use the full column.
+					</p>
 				</Prose>
 			</DocSection>
 		</DocPage>

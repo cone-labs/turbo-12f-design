@@ -67,11 +67,7 @@ export default function RootLayout({
 	};
 
 	return (
-		<html
-			lang="en"
-			className="dark"
-			suppressHydrationWarning
-		>
+		<html lang="en" className="dark" suppressHydrationWarning>
 			<body className="font-sans antialiased bg-background grid grid-cols-[1fr_minmax(0,1280px)_1fr] grid-rows-[1fr_auto]">
 				<script
 					type="application/ld+json"

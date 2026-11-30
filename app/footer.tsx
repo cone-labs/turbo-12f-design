@@ -37,8 +37,8 @@ export function Footer() {
 					<div className="flex max-w-sm flex-col gap-2 text-sm text-muted-foreground">
 						<p className="text-foreground font-semibold">{site.name}</p>
 						<p className="text-pretty">
-							The patterns and brand of the {site.product} Cloud Software Factory, built on a fork of
-							Optics.
+							The patterns and brand of the {site.product} Cloud Software Factory, built on a fork
+							of Optics.
 						</p>
 					</div>
 					<nav

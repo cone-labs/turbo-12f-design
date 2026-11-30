@@ -39,11 +39,11 @@ const data: ChartDataPoint[] = [
 const chartConfig = {
 	visitors: {
 		label: "Visitors",
-		color: "var(--chart-1, #2563eb)",
+		color: "var(--chart-2)",
 	},
 	sales: {
 		label: "Sales",
-		color: "var(--chart-2, #16a34a)",
+		color: "var(--chart-3)",
 	},
 } satisfies ChartConfig;
 
@@ -58,7 +58,7 @@ const demoComponent = (
 			<Line
 				type="monotone"
 				dataKey="visitors"
-				stroke="var(--color-visitors, #2563eb)"
+				stroke="var(--color-visitors)"
 				strokeWidth={2.5}
 				dot={false}
 				activeDot={{ r: 5 }}
@@ -66,7 +66,7 @@ const demoComponent = (
 			<Line
 				type="monotone"
 				dataKey="sales"
-				stroke="var(--color-sales, #16a34a)"
+				stroke="var(--color-sales)"
 				strokeWidth={2.5}
 				dot={false}
 				activeDot={{ r: 5 }}
@@ -99,11 +99,11 @@ const data = [
 const chartConfig = {
 	visitors: {
 		label: "Visitors",
-		color: "var(--chart-1, #2563eb)",
+		color: "var(--chart-2)",
 	},
 	sales: {
 		label: "Sales",
-		color: "var(--chart-2, #16a34a)",
+		color: "var(--chart-3)",
 	},
 };`,
 		filename: "chart.tsx",

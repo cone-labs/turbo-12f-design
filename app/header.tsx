@@ -30,6 +30,7 @@ import { CommandDialogComponent } from "./command-dialog";
 import { ListItems } from "./sidebar";
 import { useSidebarWidth } from "./sidebar-width-provider";
 
+// design-check: allow the copied logo is a standalone SVG file, so it carries the exact brand colour
 const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120" width="240" height="120" fill="none"><path fill="#FF96FF" d="${TURBO_MARK_PATH}"/></svg>`;
 
 function isThemeSwitcherValue(value: string): value is ThemeSwitcherValue {
@@ -161,14 +162,15 @@ export function Header({ links }: { links: NavLinkGroup[] }) {
 				</Sheet>
 			) : (
 				<ContextMenu>
-					<ContextMenuTrigger className="col-span-3 border-r hidden lg:block">
+					<ContextMenuTrigger className="col-span-3 border-r hidden lg:block outline-none">
 						<Link
 							ref={desktopWidthRef}
 							href="/"
-							className="w-full flex flex-row items-center justify-center gap-0 p-4"
+							aria-label="turbo-12f design home"
+							className="flex h-full w-full flex-row items-center justify-start gap-2.5 px-6 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
 						>
-							<BrandMark className="h-5 ml-1.5" title={null} />
-							<span className="text-base font-semibold tracking-tight w-full text-center truncate select-none">
+							<BrandMark className="h-5" title={null} />
+							<span className="select-none truncate text-[1.05rem] font-semibold tracking-tight">
 								turbo-12f design
 							</span>
 						</Link>

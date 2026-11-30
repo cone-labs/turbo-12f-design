@@ -156,7 +156,7 @@ function LayoutContent({ config }: { config: ComponentConfigData }) {
 			{headerData && (
 				<div className="flex flex-col gap-4 p-6 lg:p-12 pb-4">
 					<div className="w-full flex items-center justify-between">
-						<h1 className="text-32 tracking-tight! truncate">{headerData.title}</h1>
+						<h1 className="text-40 font-semibold text-balance">{headerData.title}</h1>
 						{headerData.href && (
 							<Button
 								variant="link"

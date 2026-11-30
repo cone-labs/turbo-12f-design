@@ -14,7 +14,12 @@ const views: { id: View; label: string }[] = [
 const checks = [
 	{ name: "Tests", result: "Passed", took: "2m 41s", detail: "212 tests, 0 skipped" },
 	{ name: "Types", result: "Passed", took: "0m 38s", detail: "No errors" },
-	{ name: "Accessibility", result: "Passed", took: "1m 05s", detail: "Contrast AA in dark and light" },
+	{
+		name: "Accessibility",
+		result: "Passed",
+		took: "1m 05s",
+		detail: "Contrast AA in dark and light",
+	},
 ];
 
 /** One screen, two depths. The same facts; Detailed adds the ones only a builder needs. */
@@ -51,7 +56,10 @@ export function SimpleDetailedDemo() {
 				</div>
 				<ul className={cn("flex flex-col divide-y border-y", !detailed && "hidden")}>
 					{checks.map((c) => (
-						<li key={c.name} className="grid gap-x-4 gap-y-0.5 py-2.5 sm:grid-cols-[8rem_5rem_1fr_auto] sm:items-baseline">
+						<li
+							key={c.name}
+							className="grid gap-x-4 gap-y-0.5 py-2.5 sm:grid-cols-[8rem_5rem_1fr_auto] sm:items-baseline"
+						>
 							<span className="font-medium">{c.name}</span>
 							<span className="text-success">{c.result}</span>
 							<span className="text-sm text-muted-foreground">{c.detail}</span>
@@ -65,7 +73,9 @@ export function SimpleDetailedDemo() {
 					</p>
 				)}
 				{detailed && (
-					<p className="font-mono text-sm tabular-nums text-muted-foreground">commit a3f9c1e · lane 2 · 4m 24s</p>
+					<p className="font-mono text-sm tabular-nums text-muted-foreground">
+						commit a3f9c1e · lane 2 · 4m 24s
+					</p>
 				)}
 			</div>
 		</div>

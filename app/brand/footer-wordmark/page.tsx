@@ -47,14 +47,47 @@ export default function Page() {
 			<DocSection id="spec" title="Specification">
 				<FactList
 					rows={[
-						{ term: "Text", detail: <><Code>turbo-12f</Code>, lowercase, as live text so it stays crisp at any size, hidden with <Code>aria-hidden</Code>.</> },
-						{ term: "Typeface", detail: "Geist Sans, semibold (600), the same face as the rest of the system." },
-						{ term: "Tracking and leading", detail: "−0.05em tracking, line height 0.85, no wrapping." },
-						{ term: "Outline", detail: "3px stroke in the plum rule (#543554 in dark, #B88FBC in light), painted under the fill (paint-order: stroke fill) so the letters keep their full shape. The fill is the page background, which makes the letters read as engraved." },
-						{ term: "Mark", detail: "The tight R1C2 mark, outlined with a 1.5px non-scaling stroke in the same plum, never filled. It follows the f at 0.07em, 0.3em high and 0.6em wide, 0.06em down from the top." },
-						{ term: "Size", detail: "21.2cqw: the font size is 21.2% of the container's inline size, so the word and mark span the full width at any screen size." },
-						{ term: "Trim", detail: "A 10px plum bar (--plum-rule) closes the page under the footer." },
-						{ term: "Where", detail: "Marketing, docs and this site. Not in the factory app, where the page ends at its content." },
+						{
+							term: "Text",
+							detail: (
+								<>
+									<Code>turbo-12f</Code>, lowercase, as live text so it stays crisp at any size,
+									hidden with <Code>aria-hidden</Code>.
+								</>
+							),
+						},
+						{
+							term: "Typeface",
+							detail: "Geist Sans, semibold (600), the same face as the rest of the system.",
+						},
+						{
+							term: "Tracking and leading",
+							detail: "−0.05em tracking, line height 0.85, no wrapping.",
+						},
+						{
+							term: "Outline",
+							detail:
+								"3px stroke in the plum rule (#543554 in dark, #B88FBC in light), painted under the fill (paint-order: stroke fill) so the letters keep their full shape. The fill is the page background, which makes the letters read as engraved.",
+						},
+						{
+							term: "Mark",
+							detail:
+								"The tight R1C2 mark, outlined with a 1.5px non-scaling stroke in the same plum, never filled. It follows the f at 0.07em, 0.3em high and 0.6em wide, 0.06em down from the top.",
+						},
+						{
+							term: "Size",
+							detail:
+								"21.2cqw: the font size is 21.2% of the container's inline size, so the word and mark span the full width at any screen size.",
+						},
+						{
+							term: "Trim",
+							detail: "A 10px plum bar (--plum-rule) closes the page under the footer.",
+						},
+						{
+							term: "Where",
+							detail:
+								"Marketing, docs and this site. Not in the factory app, where the page ends at its content.",
+						},
 					]}
 				/>
 			</DocSection>
@@ -63,7 +96,8 @@ export default function Page() {
 				<div className="flex flex-col gap-2">
 					<div className="flex items-center justify-between gap-3">
 						<p className="text-sm text-muted-foreground">
-							From <Code>components/brand-mark.tsx</Code>; <Code>TURBO_MARK_PATH</Code> is exported from the same file.
+							From <Code>components/brand-mark.tsx</Code>; <Code>TURBO_MARK_PATH</Code> is exported
+							from the same file.
 						</p>
 						<CopyChip value={snippet} label="Copy code" mono={false} />
 					</div>

@@ -10,7 +10,11 @@ const panels: Record<string, Panel> = {
 	root: {
 		id: "root",
 		title: "Project",
-		rows: [{ label: "Overview" }, { label: "Conversations", to: "conversations" }, { label: "Settings", to: "settings" }],
+		rows: [
+			{ label: "Overview" },
+			{ label: "Conversations", to: "conversations" },
+			{ label: "Settings", to: "settings" },
+		],
 	},
 	conversations: {
 		id: "conversations",
@@ -38,7 +42,13 @@ const panels: Record<string, Panel> = {
 	},
 };
 
-const depth: Record<string, number> = { root: 0, conversations: 1, settings: 1, conversation: 2, evidence: 3 };
+const depth: Record<string, number> = {
+	root: 0,
+	conversations: 1,
+	settings: 1,
+	conversation: 2,
+	evidence: 3,
+};
 
 /** The sidebar's drill-in: a row with a caret opens its own panel in place of the list; Back returns one step. */
 export function DrillDemo() {
@@ -54,7 +64,10 @@ export function DrillDemo() {
 			<div className="relative overflow-hidden border-b bg-sidebar md:border-b-0 md:border-r">
 				<div
 					className="flex h-full motion-reduce:transition-none transition-transform duration-250 ease-out"
-					style={{ width: `${shown.length * 100}%`, transform: `translateX(-${(level * 100) / shown.length}%)` }}
+					style={{
+						width: `${shown.length * 100}%`,
+						transform: `translateX(-${(level * 100) / shown.length}%)`,
+					}}
 					onTransitionEnd={(e) => {
 						if (e.target === e.currentTarget) setShown(path);
 					}}
@@ -95,15 +108,21 @@ export function DrillDemo() {
 													const next = [...path, row.to];
 													setPath(next);
 													setShown(next);
-												}
-												else setActive(`${panel.id}:${row.label}`);
+												} else setActive(`${panel.id}:${row.label}`);
 											}}
 											className={cn(
 												"relative flex h-9 items-center gap-2.5 rounded-md px-2.5 text-left text-sm outline-none hover:bg-sidebar-accent focus-visible:ring-2 focus-visible:ring-sidebar-ring",
-												here ? "bg-sidebar-accent font-medium" : "text-muted-foreground hover:text-foreground",
+												here
+													? "bg-sidebar-accent font-medium"
+													: "text-muted-foreground hover:text-foreground",
 											)}
 										>
-											{here && <span className="absolute inset-y-2 left-0 w-0.5 rounded-full bg-sidebar-primary" aria-hidden />}
+											{here && (
+												<span
+													className="absolute inset-y-2 left-0 w-0.5 rounded-full bg-sidebar-primary"
+													aria-hidden
+												/>
+											)}
 											<span className="flex-1">{row.label}</span>
 											{row.to && <ChevronRight className="size-3.5 shrink-0" aria-hidden />}
 										</button>
@@ -118,7 +137,8 @@ export function DrillDemo() {
 				<p className="text-sm text-muted-foreground">You are in</p>
 				<p className="text-24 font-semibold">{panels[current].title}</p>
 				<p className="text-sm text-muted-foreground">
-					Depth <span className="font-mono tabular-nums">{depth[current]}</span>. The panel slides toward the right when you go deeper and back when you return.
+					Depth <span className="font-mono tabular-nums">{depth[current]}</span>. The panel slides
+					toward the right when you go deeper and back when you return.
 				</p>
 			</div>
 		</div>

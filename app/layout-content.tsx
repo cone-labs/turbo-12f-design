@@ -63,7 +63,7 @@ export const links: NavLinkGroup[] = [
 		items: [
 			{ name: "SEO & Metadata", href: "/resources/seo-metadata" },
 			{ name: "Performance", href: "/resources/performance" },
-			{ name: "Accessibility", href: "/resources/accesibility" },
+			{ name: "Accessibility", href: "/resources/accessibility" },
 			{ name: "Animations", href: "/resources/animations" },
 			{ name: "Security", href: "/resources/security" },
 		],

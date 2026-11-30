@@ -47,7 +47,7 @@ function Slider({
 				>
 					<SliderPrimitive.Indicator
 						data-slot="slider-range"
-						className="bg-primary absolute select-none data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full"
+						className="racing-line absolute select-none data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full"
 					/>
 				</SliderPrimitive.Track>
 				{Array.from({ length: _values.length }, (_, index) => (
@@ -55,7 +55,7 @@ function Slider({
 						data-slot="slider-thumb"
 						key={index}
 						className={cn(
-							"border-primary ring-ring/30 size-4 border bg-white shadow-sm hover:ring-4 focus-visible:ring-4 focus-visible:outline-hidden block shrink-0 select-none disabled:pointer-events-none disabled:opacity-50",
+							"border-primary ring-ring/30 size-4 border bg-background shadow-xs hover:ring-4 focus-visible:ring-4 focus-visible:outline-hidden block shrink-0 select-none disabled:pointer-events-none disabled:opacity-50",
 							buttonVariants({
 								variant: "raised",
 								size: "icon-xs",

@@ -15,7 +15,7 @@ function Preview({ asset, wide }: { asset: BrandAsset; wide: boolean }) {
 			className={cn(
 				"flex items-center justify-center rounded-lg border",
 				wide ? "h-24 w-full sm:w-64" : "h-24 w-24",
-				asset.previewOn === "dark" ? "bg-[#0c0c0c]" : "bg-white",
+				asset.previewOn === "dark" ? "dark bg-background" : "bg-white",
 			)}
 		>
 			{/* eslint-disable-next-line @next/next/no-img-element */}

@@ -181,7 +181,7 @@ function FileTreeFolder({
 							type="button"
 							variant="ghost"
 							size="sm"
-							className="h-7 w-full justify-start gap-1.5 px-2 font-normal text-foreground aria-expanded:bg-transparent aria-expanded:ring-0 aria-expanded:hover:bg-neutral-200 focus-visible:aria-expanded:ring-[2px] focus-visible:aria-expanded:ring-ring/30 dark:aria-expanded:hover:bg-accent"
+							className="h-7 w-full justify-start gap-1.5 px-2 font-normal text-foreground aria-expanded:bg-transparent aria-expanded:ring-0 aria-expanded:hover:bg-accent focus-visible:aria-expanded:ring-[2px] focus-visible:aria-expanded:ring-ring/30 dark:aria-expanded:hover:bg-accent"
 						/>
 					}
 				>

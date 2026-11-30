@@ -43,8 +43,18 @@ const groups: { title: string; description: string; rows: Row[] }[] = [
 		title: "Text",
 		description: "Two shades carry the hierarchy. Weight and size do the rest.",
 		rows: [
-			{ key: "foreground", css: "--foreground", role: "Headings, labels, values", against: "background" },
-			{ key: "mutedForeground", css: "--muted-foreground", role: "Body prose, descriptions, metadata", against: "background" },
+			{
+				key: "foreground",
+				css: "--foreground",
+				role: "Headings, labels, values",
+				against: "background",
+			},
+			{
+				key: "mutedForeground",
+				css: "--muted-foreground",
+				role: "Body prose, descriptions, metadata",
+				against: "background",
+			},
 		],
 	},
 	{
@@ -53,15 +63,29 @@ const groups: { title: string; description: string; rows: Row[] }[] = [
 		rows: [
 			{ key: "border", css: "--border", role: "1px hairline frames and row separators" },
 			{ key: "input", css: "--input", role: "Form control borders" },
-			{ key: "plumRule", css: "--plum-rule", role: "Dashed page divider, 10px footer trim, scrollbars" },
+			{
+				key: "plumRule",
+				css: "--plum-rule",
+				role: "Dashed page divider, 10px footer trim, scrollbars",
+			},
 		],
 	},
 	{
 		title: "Orchid",
 		description: "The brand colour. Rare on purpose.",
 		rows: [
-			{ key: "primary", css: "--primary", role: "The one main button, links, active indicator, the mark", against: "background" },
-			{ key: "primaryForeground", css: "--primary-foreground", role: "Ink on orchid fills", against: "primary" },
+			{
+				key: "primary",
+				css: "--primary",
+				role: "The one main button, links, active indicator, the mark",
+				against: "background",
+			},
+			{
+				key: "primaryForeground",
+				css: "--primary-foreground",
+				role: "Ink on orchid fills",
+				against: "primary",
+			},
 			{ key: "accent", css: "--accent", role: "Hover and selection tint" },
 		],
 	},
@@ -69,10 +93,30 @@ const groups: { title: string; description: string; rows: Row[] }[] = [
 		title: "Status",
 		description: "Colour plus icon plus word, never colour alone.",
 		rows: [
-			{ key: "info", css: "--info", role: "Running, inspecting, network boundary", against: "background" },
-			{ key: "success", css: "--success", role: "Checks passed, verified merges", against: "background" },
-			{ key: "warning", css: "--warning", role: "Paused, needs a decision, waiting to retry", against: "background" },
-			{ key: "danger", css: "--danger", role: "Blocked checks, failures, destructive actions", against: "background" },
+			{
+				key: "info",
+				css: "--info",
+				role: "Running, inspecting, network boundary",
+				against: "background",
+			},
+			{
+				key: "success",
+				css: "--success",
+				role: "Checks passed, verified merges",
+				against: "background",
+			},
+			{
+				key: "warning",
+				css: "--warning",
+				role: "Paused, needs a decision, waiting to retry",
+				against: "background",
+			},
+			{
+				key: "danger",
+				css: "--danger",
+				role: "Blocked checks, failures, destructive actions",
+				against: "background",
+			},
 		],
 	},
 ];
@@ -99,7 +143,8 @@ function Ratio({ mode, row }: { mode: Mode; row: Row }) {
 	const ratio = contrast(fg, bg);
 	return (
 		<span className="font-mono tabular-nums">
-			{ratio.toFixed(1)}:1 <span className="font-sans text-muted-foreground">{ratio >= 4.5 ? "AA" : "fails AA"}</span>
+			{ratio.toFixed(1)}:1{" "}
+			<span className="font-sans text-muted-foreground">{ratio >= 4.5 ? "AA" : "fails AA"}</span>
 		</span>
 	);
 }
@@ -112,8 +157,16 @@ const statuses = [
 ] as const;
 
 const downloads = [
-	{ name: "tokens.css", note: "Tailwind v4 / shadcn variables, light and dark", href: "/tokens/tokens.css" },
-	{ name: "tokens.json", note: "W3C design tokens, the single source", href: "/tokens/tokens.json" },
+	{
+		name: "tokens.css",
+		note: "Tailwind v4 / shadcn variables, light and dark",
+		href: "/tokens/tokens.css",
+	},
+	{
+		name: "tokens.json",
+		note: "W3C design tokens, the single source",
+		href: "/tokens/tokens.json",
+	},
 	{ name: "tokens.ts", note: "Typed palette for TypeScript", href: "/tokens/tokens.ts" },
 	{ name: "tokens.go", note: "TrueColor and ANSI 256 for the CLI", href: "/tokens/tokens.go" },
 ];
@@ -162,14 +215,20 @@ export default function Page() {
 							<li>The R1C2 brand mark.</li>
 						</ol>
 						<p className="text-muted-foreground">
-							Nothing else is orchid: not icons, headings, charts' first series by default, badges or
-							decoration.
+							Nothing else is orchid: not icons, headings, charts' first series by default, badges
+							or decoration.
 						</p>
 					</Prose>
 				</div>
 				<DoDont>
-					<Verdict kind="do" title="One orchid button per screen; every other action is outline or ghost." />
-					<Verdict kind="dont" title="Orchid headings, orchid icons, orchid badges or an orchid card background." />
+					<Verdict
+						kind="do"
+						title="One orchid button per screen; every other action is outline or ghost."
+					/>
+					<Verdict
+						kind="dont"
+						title="Orchid headings, orchid icons, orchid badges or an orchid card background."
+					/>
 				</DoDont>
 			</DocSection>
 
@@ -178,8 +237,8 @@ export default function Page() {
 				title="Tokens"
 				description={
 					<>
-						Both polarities side by side. Use the CSS variable, never the hex, in components. Click a value to
-						copy it.
+						Both polarities side by side. Use the CSS variable, never the hex, in components. Click
+						a value to copy it.
 					</>
 				}
 			>
@@ -201,11 +260,21 @@ export default function Page() {
 									</colgroup>
 									<thead>
 										<tr className="border-y text-left text-muted-foreground">
-											<th scope="col" className="py-2 pr-4 font-medium">Token</th>
-											<th scope="col" className="py-2 pr-4 font-medium">Dark (default)</th>
-											<th scope="col" className="py-2 pr-4 font-medium">Light</th>
-											<th scope="col" className="py-2 pr-4 font-medium">Contrast dark / light</th>
-											<th scope="col" className="py-2 font-medium">Role</th>
+											<th scope="col" className="py-2 pr-4 font-medium">
+												Token
+											</th>
+											<th scope="col" className="py-2 pr-4 font-medium">
+												Dark (default)
+											</th>
+											<th scope="col" className="py-2 pr-4 font-medium">
+												Light
+											</th>
+											<th scope="col" className="py-2 pr-4 font-medium">
+												Contrast dark / light
+											</th>
+											<th scope="col" className="py-2 font-medium">
+												Role
+											</th>
 										</tr>
 									</thead>
 									<tbody className="divide-y border-b align-middle">
@@ -214,8 +283,12 @@ export default function Page() {
 												<td className="py-3 pr-4">
 													<CopyChip value={`var(${row.css})`} label={row.css} />
 												</td>
-												<td className="py-3 pr-4"><Swatch mode="dark" token={row.key} /></td>
-												<td className="py-3 pr-4"><Swatch mode="light" token={row.key} /></td>
+												<td className="py-3 pr-4">
+													<Swatch mode="dark" token={row.key} />
+												</td>
+												<td className="py-3 pr-4">
+													<Swatch mode="light" token={row.key} />
+												</td>
 												<td className="py-3 pr-4 whitespace-nowrap">
 													<Ratio mode="dark" row={row} /> / <Ratio mode="light" row={row} />
 												</td>
@@ -241,14 +314,19 @@ export default function Page() {
 							<li key={name} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-5 py-3">
 								<Icon className={cn("size-4 shrink-0", className)} aria-hidden />
 								<span className={cn("font-medium", className)}>{word}</span>
-								<span className="ml-auto"><CopyChip value={`var(--${name})`} label={`--${name}`} /></span>
+								<span className="ml-auto">
+									<CopyChip value={`var(--${name})`} label={`--${name}`} />
+								</span>
 							</li>
 						))}
 					</ul>
 				</Specimen>
 				<DoDont>
 					<Verdict kind="do" title="Say it in words next to the colour: failed, passed, paused." />
-					<Verdict kind="dont" title="A bare red or green dot that someone with colour-blindness cannot read." />
+					<Verdict
+						kind="dont"
+						title="A bare red or green dot that someone with colour-blindness cannot read."
+					/>
 				</DoDont>
 			</DocSection>
 
@@ -261,7 +339,11 @@ export default function Page() {
 					<div className="flex flex-col gap-3 p-5">
 						{[1, 2, 3, 4, 5].map((n) => (
 							<div key={n} className="flex items-center gap-3">
-								<CopyChip value={`var(--chart-${n})`} label={`--chart-${n}`} className="w-28 shrink-0" />
+								<CopyChip
+									value={`var(--chart-${n})`}
+									label={`--chart-${n}`}
+									className="w-28 shrink-0"
+								/>
 								<div className="h-3 flex-1 rounded-full bg-muted">
 									<div
 										className="h-3 rounded-full"
@@ -274,9 +356,9 @@ export default function Page() {
 				</Specimen>
 				<Prose>
 					<p>
-						Diagram surfaces use the <Code>--diagram-*</Code> tokens (surface, grid, node, zone, edge and a
-						status pair each for primary, info, success, warning and error). They live in the same file, so a
-						flow canvas follows the theme with no extra work.
+						Diagram surfaces use the <Code>--diagram-*</Code> tokens (surface, grid, node, zone,
+						edge and a status pair each for primary, info, success, warning and error). They live in
+						the same file, so a flow canvas follows the theme with no extra work.
 					</p>
 				</Prose>
 			</DocSection>
@@ -309,10 +391,10 @@ export default function Page() {
 				</ul>
 				<Prose>
 					<p>
-						In a Tailwind v4 project, import <Code>tokens.css</Code> after <Code>@import "tailwindcss"</Code>{" "}
-						and map the variables with <Code>@theme inline</Code>, as this site does in{" "}
-						<Code>app/globals.css</Code>. Dark is the default: put <Code>class="dark"</Code> on{" "}
-						<Code>html</Code>.
+						In a Tailwind v4 project, import <Code>tokens.css</Code> after{" "}
+						<Code>@import "tailwindcss"</Code> and map the variables with <Code>@theme inline</Code>
+						, as this site does in <Code>app/globals.css</Code>. Dark is the default: put{" "}
+						<Code>class="dark"</Code> on <Code>html</Code>.
 					</p>
 				</Prose>
 			</DocSection>

@@ -1,4 +1,5 @@
 "use client";
+import { Rocket, ThumbsUp } from "lucide-react";
 import type { ManualFile } from "@/components/installation-guide";
 import { Bubble, BubbleContent, BubbleGroup, BubbleReactions } from "@/registry/optics/bubble";
 import generatedProps from "@/registry/optics/dist/bubble.json";
@@ -23,7 +24,7 @@ const demoComponent = (
 				Yes! Just finished looking through them. Everything looks super clean.
 			</BubbleContent>
 			<BubbleReactions align="end">
-				<span>👍</span>
+				<ThumbsUp className="size-3.5" aria-label="Thumbs up" />
 				<span className="text-xs text-muted-foreground">2</span>
 			</BubbleReactions>
 		</Bubble>
@@ -35,7 +36,7 @@ const demoComponent = (
 		<Bubble align="end" variant="tinted" className="mb-3">
 			<BubbleContent>Pulled and verified. Ready to ship whenever you are!</BubbleContent>
 			<BubbleReactions align="start">
-				<span>🚀</span>
+				<Rocket className="size-3.5" aria-label="Rocket" />
 				<span className="text-xs text-muted-foreground">1</span>
 			</BubbleReactions>
 		</Bubble>

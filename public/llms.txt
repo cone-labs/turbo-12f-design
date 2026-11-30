@@ -32,7 +32,7 @@
 
 - [SEO & Metadata](/resources/seo-metadata)
 - [Performance](/resources/performance)
-- [Accessibility](/resources/accesibility)
+- [Accessibility](/resources/accessibility)
 - [Animations](/resources/animations)
 - [Security](/resources/security)
 

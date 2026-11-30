@@ -86,7 +86,9 @@ export function Specimen({
 			<div className={cn("rounded-lg border bg-card overflow-hidden min-w-0", bodyClassName)}>
 				{children}
 			</div>
-			{caption && <figcaption className="text-sm text-muted-foreground text-pretty">{caption}</figcaption>}
+			{caption && (
+				<figcaption className="text-sm text-muted-foreground text-pretty">{caption}</figcaption>
+			)}
 		</figure>
 	);
 }

@@ -52,8 +52,8 @@ export default function Home() {
 				<div className="flex flex-col gap-3">
 					<h1 className="text-48 font-semibold text-balance">{site.name}</h1>
 					<p className="text-muted-foreground text-20 max-w-[60ch] text-pretty">
-						The patterns and brand of the {site.product} Cloud Software Factory: obsidian, plum and electric
-						orchid, Geist type, and a few racing cues that each mean one thing.
+						The patterns and brand of the {site.product} Cloud Software Factory: obsidian, plum and
+						electric orchid, Geist type, and a few racing cues that each mean one thing.
 					</p>
 				</div>
 				<div className="flex flex-wrap items-center gap-3">
@@ -81,7 +81,10 @@ export default function Home() {
 				<DocSection id="contents" title="What is here">
 					<ul className="flex flex-col divide-y border-y">
 						{sections.map((section) => (
-							<li key={section.title} className="grid gap-x-8 gap-y-3 py-5 md:grid-cols-[12rem_minmax(0,1fr)_auto]">
+							<li
+								key={section.title}
+								className="grid gap-x-8 gap-y-3 py-5 md:grid-cols-[12rem_minmax(0,1fr)_auto]"
+							>
 								<h2 className="font-semibold">{section.title}</h2>
 								<p className="text-muted-foreground text-pretty max-w-[68ch]">{section.body}</p>
 								<ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm md:flex-col md:items-end">
@@ -101,14 +104,31 @@ export default function Home() {
 				<DocSection id="rules" title="Five rules that run through everything">
 					<ol className="flex flex-col divide-y border-y">
 						{[
-							["Orchid is rare.", "The one main button, links, the active indicator and the mark. Nothing else."],
-							["Hairlines, not boxes.", "Hierarchy comes from size, weight and shade before any border."],
-							["Action next to information.", "Every status has the button that resolves it beside it, or is plainly informational."],
+							[
+								"Orchid is rare.",
+								"The one main button, links, the active indicator and the mark. Nothing else.",
+							],
+							[
+								"Hairlines, not boxes.",
+								"Hierarchy comes from size, weight and shade before any border.",
+							],
+							[
+								"Action next to information.",
+								"Every status has the button that resolves it beside it, or is plainly informational.",
+							],
 							["Urgent first.", "What needs a person is on top, then in progress, then done."],
-							["No serif, no capitals, no fake data.", "Geist Sans and Mono, sentence case, only the words and numbers that exist."],
+							[
+								"No serif, no capitals, no fake data.",
+								"Geist Sans and Mono, sentence case, only the words and numbers that exist.",
+							],
 						].map(([title, body], i) => (
-							<li key={title} className="grid gap-x-6 gap-y-1 py-3.5 sm:grid-cols-[2rem_minmax(0,18rem)_1fr]">
-								<span className="font-mono text-sm tabular-nums text-muted-foreground">{i + 1}</span>
+							<li
+								key={title}
+								className="grid gap-x-6 gap-y-1 py-3.5 sm:grid-cols-[2rem_minmax(0,18rem)_1fr]"
+							>
+								<span className="font-mono text-sm tabular-nums text-muted-foreground">
+									{i + 1}
+								</span>
 								<span className="font-medium">{title}</span>
 								<span className="text-muted-foreground text-pretty">{body}</span>
 							</li>
@@ -119,11 +139,17 @@ export default function Home() {
 				<DocSection id="origin" title="Built on Optics">
 					<p className="max-w-[68ch] text-muted-foreground text-pretty">
 						This is a fork of{" "}
-						<Link href={site.upstream} className="text-primary underline underline-offset-3" target="_blank" rel="noopener noreferrer">
+						<Link
+							href={site.upstream}
+							className="text-primary underline underline-offset-3"
+							target="_blank"
+							rel="noopener noreferrer"
+						>
 							Optics
 						</Link>{" "}
-						by Agustín Mayol, MIT licensed, with its components restyled for turbo-12f. The theme lives in{" "}
-						<Code>app/tokens.css</Code>, which is a copy of the product's single token file.
+						by Agustín Mayol, MIT licensed, with its components restyled for turbo-12f. The theme
+						lives in <Code>app/tokens.css</Code>, which is a copy of the product's single token
+						file.
 					</p>
 				</DocSection>
 			</div>

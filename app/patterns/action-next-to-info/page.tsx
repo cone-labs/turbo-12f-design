@@ -5,7 +5,8 @@ import { Button } from "@/registry/optics/button";
 
 export const metadata: Metadata = {
 	title: "Action next to info",
-	description: "Every status, warning or number has the action that resolves it beside it, or is plainly informational.",
+	description:
+		"Every status, warning or number has the action that resolves it beside it, or is plainly informational.",
 };
 
 export default function Page() {
@@ -27,13 +28,20 @@ export default function Page() {
 								<AlertTriangle className="size-4 shrink-0 text-warning" aria-hidden />
 								<div className="min-w-0 flex-1">
 									<p className="font-medium text-warning">Connection expired</p>
-									<p className="text-sm text-muted-foreground">Runs cannot start until you reconnect.</p>
+									<p className="text-sm text-muted-foreground">
+										Runs cannot start until you reconnect.
+									</p>
 								</div>
-								<Button size="sm" variant="outline">Reconnect</Button>
+								<Button size="sm" variant="outline">
+									Reconnect
+								</Button>
 							</div>
 						</Specimen>
 					</Verdict>
-					<Verdict kind="dont" title="A warning in one corner and the fix in a settings page three clicks away.">
+					<Verdict
+						kind="dont"
+						title="A warning in one corner and the fix in a settings page three clicks away."
+					>
 						<Specimen>
 							<div className="flex flex-wrap items-center gap-3 px-4 py-3">
 								<AlertTriangle className="size-4 shrink-0 text-warning" aria-hidden />
@@ -50,7 +58,10 @@ export default function Page() {
 						<Specimen>
 							<div className="flex items-center gap-3 px-4 py-3">
 								<CheckCircle2 className="size-4 shrink-0 text-success" aria-hidden />
-								<p className="text-sm"><span className="font-medium">All checks passed.</span> <span className="text-muted-foreground">Nothing to do.</span></p>
+								<p className="text-sm">
+									<span className="font-medium">All checks passed.</span>{" "}
+									<span className="text-muted-foreground">Nothing to do.</span>
+								</p>
 							</div>
 						</Specimen>
 					</Verdict>
@@ -59,7 +70,9 @@ export default function Page() {
 							<div className="flex flex-wrap items-center gap-3 px-4 py-3">
 								<CheckCircle2 className="size-4 shrink-0 text-success" aria-hidden />
 								<p className="flex-1 text-sm font-medium">All checks passed.</p>
-								<Button size="sm" variant="outline">View</Button>
+								<Button size="sm" variant="outline">
+									View
+								</Button>
 							</div>
 						</Specimen>
 					</Verdict>
@@ -69,10 +82,24 @@ export default function Page() {
 			<DocSection id="rules" title="Rules">
 				<FactList
 					rows={[
-						{ term: "Buttons say what happens", detail: "\"Reconnect\", \"Review and sign off\", \"See why\". Not \"Submit\", \"OK\" or \"Go\"." },
-						{ term: "One main action", detail: "One orchid button per screen. The others are outline or ghost, and sit beside their own fact." },
-						{ term: "Numbers earn a next step", detail: "A count of things waiting links to those things. A total that nothing can change is just text." },
-						{ term: "Say it twice, in different ways", detail: "Colour, icon and word together. The word carries the meaning." },
+						{
+							term: "Buttons say what happens",
+							detail: '"Reconnect", "Review and sign off", "See why". Not "Submit", "OK" or "Go".',
+						},
+						{
+							term: "One main action",
+							detail:
+								"One orchid button per screen. The others are outline or ghost, and sit beside their own fact.",
+						},
+						{
+							term: "Numbers earn a next step",
+							detail:
+								"A count of things waiting links to those things. A total that nothing can change is just text.",
+						},
+						{
+							term: "Say it twice, in different ways",
+							detail: "Colour, icon and word together. The word carries the meaning.",
+						},
 					]}
 				/>
 			</DocSection>

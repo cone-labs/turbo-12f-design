@@ -98,7 +98,7 @@ export default function Page() {
 									<div
 										className={
 											message.sender === "You"
-												? "max-w-[80%] self-end rounded-xl bg-primary px-3 py-2 text-sm text-primary-foreground"
+												? "max-w-[80%] self-end rounded-xl bg-muted px-3 py-2 text-sm text-foreground"
 												: "max-w-[80%] self-start rounded-xl bg-muted px-3 py-2 text-sm text-foreground"
 										}
 									>

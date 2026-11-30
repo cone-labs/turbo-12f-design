@@ -6,12 +6,12 @@ It is a fork of [Optics](https://github.com/huyhuyhuy8s/optics) (itself by [Agus
 
 ## What is in it
 
-| Section | Where | What |
-| :-- | :-- | :-- |
-| Foundations | `/foundations/*` | Colour (with contrast ratios and token downloads), typography, spacing and radius, motion and reduced motion, the racing cues with their single meanings, iconography |
-| Patterns | `/patterns/*` | Page widths and reading columns, Simple and Detailed, action next to information, urgent first, empty states, sidebar drill-in and back, conversation layout, mock UI template rules |
-| Brand | `/brand`, `/brand/usage`, `/brand/footer-wordmark` | The R1C2 mark, logotype and app icon as SVG and PNG for dark and light backgrounds, naming, safety area, usage and misuse, the footer wordmark spec |
-| Components | `/components/*`, `/ai-elements/*` | The Optics component docs, themed |
+| Section     | Where                                              | What                                                                                                                                                                                 |
+| :---------- | :------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Foundations | `/foundations/*`                                   | Colour (with contrast ratios and token downloads), typography, spacing and radius, motion and reduced motion, the racing cues with their single meanings, iconography                |
+| Patterns    | `/patterns/*`                                      | Page widths and reading columns, Simple and Detailed, action next to information, urgent first, empty states, sidebar drill-in and back, conversation layout, mock UI template rules |
+| Brand       | `/brand`, `/brand/usage`, `/brand/footer-wordmark` | The R1C2 mark, logotype and app icon as SVG and PNG for dark and light backgrounds, naming, safety area, usage and misuse, the footer wordmark spec                                  |
+| Components  | `/components/*`, `/ai-elements/*`                  | The Optics component docs, themed                                                                                                                                                    |
 
 The visual language is **Obsidian + Plum + Electric Orchid**, dark by default with a light mode. Orchid is only for the one main button, links, the active indicator and the mark. Type is Geist Sans and Geist Mono (the `geist` package) with Noto Sans as a script fallback and Symbols Nerd Font Mono for Nerd Font icons. There is no serif face anywhere.
 

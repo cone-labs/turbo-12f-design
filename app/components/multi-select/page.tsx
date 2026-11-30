@@ -28,22 +28,22 @@ const demoComponent = (
 		<SelectContent className="w-full">
 			<SelectGroup>
 				<SelectLabel>Status</SelectLabel>
-				<SelectItem value="ready" color="bg-teal-400">
+				<SelectItem value="ready" color="bg-success">
 					Ready
 				</SelectItem>
-				<SelectItem value="error" color="bg-red-500">
+				<SelectItem value="error" color="bg-danger">
 					Error
 				</SelectItem>
-				<SelectItem value="building" color="bg-amber-400">
+				<SelectItem value="building" color="bg-warning">
 					Building
 				</SelectItem>
-				<SelectItem value="queued" color="bg-gray-200">
+				<SelectItem value="queued" color="bg-muted">
 					Queued
 				</SelectItem>
-				<SelectItem value="provisioning" color="bg-gray-200">
+				<SelectItem value="provisioning" color="bg-muted">
 					Provisioning
 				</SelectItem>
-				<SelectItem value="canceled" color="bg-gray-200">
+				<SelectItem value="canceled" color="bg-muted">
 					Canceled
 				</SelectItem>
 			</SelectGroup>

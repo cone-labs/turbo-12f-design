@@ -13,12 +13,9 @@ const buttonVariants = cva(
 					"bg-primary border-primary text-primary-foreground hover:brightness-110 active:brightness-95 shadow-xs",
 				secondary:
 					"bg-secondary border-border text-secondary-foreground hover:brightness-110 dark:hover:brightness-125 shadow-xs",
-				decorations:
-					"shadow-xs hover:bg-muted bg-background border-border text-foreground",
-				selected:
-					"bg-foreground border-foreground text-background hover:bg-foreground/90",
-				muted:
-					"bg-muted hover:bg-accent duration-200 text-foreground",
+				decorations: "shadow-xs hover:bg-muted bg-background border-border text-foreground",
+				selected: "bg-foreground border-foreground text-background hover:bg-foreground/90",
+				muted: "bg-muted hover:bg-accent duration-200 text-foreground",
 				outline:
 					"border-border dark:bg-input/20 dark:bg-input/30 hover:brightness-[0.97] hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground",
 				ghost:

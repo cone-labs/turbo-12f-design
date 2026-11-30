@@ -108,7 +108,7 @@ function StackTraceDemo() {
 									onSelectFrame={() => setActiveFrameIndex(index)}
 									className={cn(
 										"rounded-sm px-1.5 py-0.5 transition-colors",
-										activeFrameIndex === index && "bg-primary/10 text-foreground font-medium",
+										activeFrameIndex === index && "bg-accent text-foreground font-medium",
 									)}
 								/>
 							))}
@@ -117,9 +117,9 @@ function StackTraceDemo() {
 				</StackTraceContent>
 			</StackTrace>
 
-			<div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border bg-background px-3 py-2 font-mono text-xs text-muted-foreground">
+			<div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border bg-background px-3 py-2 text-xs text-muted-foreground">
 				<span>Selected frame</span>
-				<span className="text-foreground">
+				<span className="font-mono text-foreground">
 					{activeFrame.functionName} ({activeFrame.filePath}:{activeFrame.lineNumber}:
 					{activeFrame.columnNumber})
 				</span>
@@ -227,7 +227,7 @@ function StackTraceDemo() {
 									onSelectFrame={() => setActiveFrameIndex(index)}
 									className={cn(
 										"rounded-sm px-1.5 py-0.5 transition-colors",
-										activeFrameIndex === index && "bg-primary/10 text-foreground font-medium",
+										activeFrameIndex === index && "bg-accent text-foreground font-medium",
 									)}
 								/>
 							))}
@@ -236,9 +236,9 @@ function StackTraceDemo() {
 				</StackTraceContent>
 			</StackTrace>
 
-			<div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border bg-background px-3 py-2 font-mono text-xs text-muted-foreground">
+			<div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border bg-background px-3 py-2 text-xs text-muted-foreground">
 				<span>Selected frame</span>
-				<span className="text-foreground">
+				<span className="font-mono text-foreground">
 					{activeFrame.functionName} ({activeFrame.filePath}:{activeFrame.lineNumber}:
 					{activeFrame.columnNumber})
 				</span>

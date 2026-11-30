@@ -32,8 +32,8 @@ const demoComponent = (
 		<AlertDialogContent>
 			<AlertDialogHeader>
 				<AlertDialogIcon>
-					<div className="p-2 rounded-full squircle-none flex items-center justify-center shadow-md bg-emerald-500/20">
-						<Info className="text-emerald-600" />
+					<div className="p-2 rounded-full squircle-none flex items-center justify-center shadow-md bg-success/20">
+						<Info className="text-success" />
 					</div>
 					<AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
 				</AlertDialogIcon>

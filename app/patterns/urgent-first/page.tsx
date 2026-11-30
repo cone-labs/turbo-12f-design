@@ -44,7 +44,10 @@ export default function Page() {
 						</Group>
 						<Group title="In progress">
 							<li className="flex items-center gap-3 py-3.5 pl-7 pr-5">
-								<Loader className="size-4 shrink-0 text-info motion-safe:animate-spin" aria-hidden />
+								<Loader
+									className="size-4 shrink-0 text-info motion-safe:animate-spin"
+									aria-hidden
+								/>
 								<div className="min-w-0 flex-1">
 									<p className="font-medium">Build</p>
 									<p className="text-sm text-muted-foreground">Running</p>
@@ -67,15 +70,32 @@ export default function Page() {
 			<DocSection id="rules" title="Rules">
 				<FactList
 					rows={[
-						{ term: "Order", detail: "Needs a person, then failures, then in progress, then done and history." },
-						{ term: "Stable inside a band", detail: "Within a band, newest or most overdue first, and the same way every time." },
-						{ term: "The kerb marks the top only", detail: "One kerb per row that needs a person. A page with five kerbs has no urgent row." },
-						{ term: "Empty top band is good news", detail: "When nothing needs a person, say so in one line instead of showing an empty list." },
+						{
+							term: "Order",
+							detail: "Needs a person, then failures, then in progress, then done and history.",
+						},
+						{
+							term: "Stable inside a band",
+							detail: "Within a band, newest or most overdue first, and the same way every time.",
+						},
+						{
+							term: "The kerb marks the top only",
+							detail:
+								"One kerb per row that needs a person. A page with five kerbs has no urgent row.",
+						},
+						{
+							term: "Empty top band is good news",
+							detail:
+								"When nothing needs a person, say so in one line instead of showing an empty list.",
+						},
 					]}
 				/>
 				<DoDont>
 					<Verdict kind="do" title="The decision someone must make is the first row they see." />
-					<Verdict kind="dont" title="A chronological feed where the one blocked item is on page two." />
+					<Verdict
+						kind="dont"
+						title="A chronological feed where the one blocked item is on page two."
+					/>
 				</DoDont>
 			</DocSection>
 		</DocPage>

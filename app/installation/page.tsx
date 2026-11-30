@@ -15,11 +15,11 @@ export default function Page() {
 	return (
 		<main className="min-h-[calc(100vh-128px)] flex flex-col flex-1 gap-8 bg-background">
 			<div className="flex flex-col gap-4 p-6 lg:p-12 pb-4">
-				<h1 className="text-32 tracking-tight! truncate">Installation</h1>
+				<h1 className="text-40 font-semibold text-balance">Installation</h1>
 				<p className="text-muted-foreground text-20 font-normal! text-pretty">
-					The components are Optics components built with Base UI and Tailwind CSS, restyled with the turbo-12f tokens. They
-					follow the shadcn/ui philosophy: components are not installed as dependencies,
-					but copied directly into your project so you have full control over them.
+					The components are Optics components built with Base UI and Tailwind CSS, restyled with
+					the turbo-12f tokens. They follow the shadcn/ui philosophy: components are not installed
+					as dependencies, but copied directly into your project so you have full control over them.
 				</p>
 			</div>
 
@@ -27,7 +27,7 @@ export default function Page() {
 
 			<div className="flex flex-col items-start justify-start gap-12 p-6 lg:p-12 pt-4">
 				<div className="flex flex-col gap-4 w-full">
-					<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-bold flex items-center gap-3 break-words">
+					<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 break-words">
 						<Badge
 							variant="outline"
 							className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -49,7 +49,7 @@ export default function Page() {
 				</div>
 
 				<div className="flex flex-col gap-4 w-full">
-					<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-bold flex items-center gap-3 break-words">
+					<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 break-words">
 						<Badge
 							variant="outline"
 							className="tabular-nums aspect-square squircle-none rounded-sm"

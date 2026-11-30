@@ -200,7 +200,7 @@ export default function Page() {
 	return (
 		<main className="min-h-[calc(100vh-128px)] flex flex-col flex-1 gap-8 bg-background">
 			<div className="flex flex-col gap-4 p-6 lg:p-12 pb-4">
-				<h1 className="text-32 tracking-tight! truncate">Cursor Rules</h1>
+				<h1 className="text-40 font-semibold text-balance">Cursor Rules</h1>
 				<p className="text-muted-foreground text-20 font-normal! text-pretty">
 					Install Cursor rules to enhance your development workflow with Optics guidelines.
 				</p>

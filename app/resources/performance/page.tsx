@@ -333,11 +333,11 @@ async function Stats() {
 export default function Loading() {
   return (
     <div className="animate-pulse">
-      <div className="h-8 bg-gray-200 rounded w-1/4 mb-4"></div>
+      <div className="h-8 bg-muted rounded w-1/4 mb-4"></div>
       <div className="space-y-4">
-        <div className="h-4 bg-gray-200 rounded"></div>
-        <div className="h-4 bg-gray-200 rounded w-5/6"></div>
-        <div className="h-4 bg-gray-200 rounded w-4/6"></div>
+        <div className="h-4 bg-muted rounded"></div>
+        <div className="h-4 bg-muted rounded w-5/6"></div>
+        <div className="h-4 bg-muted rounded w-4/6"></div>
       </div>
     </div>
   );
@@ -500,7 +500,7 @@ export default function Page() {
 	return (
 		<main className="min-h-[calc(100vh-128px)] flex flex-col flex-1 gap-8 bg-background">
 			<div className="flex flex-col gap-4 p-6 lg:p-12 pb-4">
-				<h1 className="text-32 tracking-tight! truncate">Performance</h1>
+				<h1 className="text-40 font-semibold text-balance">Performance</h1>
 				<p className="text-muted-foreground text-20 font-normal! text-pretty">
 					Next.js 16 introduces significant performance improvements with React Compiler, better
 					Server Components support, and new caching strategies. This guide covers best practices to
@@ -516,14 +516,14 @@ export default function Page() {
 						<Button
 							nativeButton={false}
 							variant="link"
-							className="gap-1"
+							className="gap-1 h-auto whitespace-normal text-left"
 							render={
 								<Link
 									href="https://nextjs.org/docs/app/getting-started/server-and-client-components"
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-bold flex items-center gap-3 pb-4">
+									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -595,14 +595,14 @@ export default function Page() {
 						<Button
 							nativeButton={false}
 							variant="link"
-							className="gap-1"
+							className="gap-1 h-auto whitespace-normal text-left"
 							render={
 								<Link
 									href="https://nextjs.org/docs/app/getting-started/server-and-client-components"
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-bold flex items-center gap-3 pb-4">
+									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -671,14 +671,14 @@ export default function Page() {
 						<Button
 							nativeButton={false}
 							variant="link"
-							className="gap-1"
+							className="gap-1 h-auto whitespace-normal text-left"
 							render={
 								<Link
 									href="https://nextjs.org/docs/app/guides/lazy-loading"
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-bold flex items-center gap-3 pb-4">
+									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -746,14 +746,14 @@ export default function Page() {
 						<Button
 							nativeButton={false}
 							variant="link"
-							className="gap-1"
+							className="gap-1 h-auto whitespace-normal text-left"
 							render={
 								<Link
 									href="https://react.dev/learn/react-compiler"
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-bold flex items-center gap-3 pb-4">
+									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -841,14 +841,14 @@ export default function Page() {
 						<Button
 							nativeButton={false}
 							variant="link"
-							className="gap-1"
+							className="gap-1 h-auto whitespace-normal text-left"
 							render={
 								<Link
 									href="https://nextjs.org/docs/app/guides/caching"
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-bold flex items-center gap-3 pb-4">
+									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -928,14 +928,14 @@ export default function Page() {
 						<Button
 							nativeButton={false}
 							variant="link"
-							className="gap-1"
+							className="gap-1 h-auto whitespace-normal text-left"
 							render={
 								<Link
 									href="https://nextjs.org/docs/app/getting-started/caching-and-revalidating"
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-bold flex items-center gap-3 pb-4">
+									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -1003,14 +1003,14 @@ export default function Page() {
 						<Button
 							nativeButton={false}
 							variant="link"
-							className="gap-1"
+							className="gap-1 h-auto whitespace-normal text-left"
 							render={
 								<Link
 									href="https://nextjs.org/docs/app/getting-started/loading-ui-and-streaming"
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-bold flex items-center gap-3 pb-4">
+									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -1098,14 +1098,14 @@ export default function Page() {
 						<Button
 							nativeButton={false}
 							variant="link"
-							className="gap-1"
+							className="gap-1 h-auto whitespace-normal text-left"
 							render={
 								<Link
 									href="https://nextjs.org/docs/app/getting-started/images"
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-bold flex items-center gap-3 pb-4">
+									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -1173,14 +1173,14 @@ export default function Page() {
 						<Button
 							nativeButton={false}
 							variant="link"
-							className="gap-1"
+							className="gap-1 h-auto whitespace-normal text-left"
 							render={
 								<Link
 									href="https://nextjs.org/docs/app/guides/production-checklist#bundle-analysis"
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-bold flex items-center gap-3 pb-4">
+									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -1260,14 +1260,14 @@ export default function Page() {
 						<Button
 							nativeButton={false}
 							variant="link"
-							className="gap-1"
+							className="gap-1 h-auto whitespace-normal text-left"
 							render={
 								<Link
 									href="https://nextjs.org/docs/app/getting-started/cache-components"
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-bold flex items-center gap-3 pb-4">
+									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"

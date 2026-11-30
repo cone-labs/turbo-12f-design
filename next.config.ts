@@ -46,6 +46,11 @@ const nextConfig: NextConfig = {
 	},
 	async redirects() {
 		return [
+			{
+				source: "/resources/accesibility",
+				destination: "/resources/accessibility",
+				permanent: true,
+			},
 			{ source: "/core/colors", destination: "/foundations/colour", permanent: true },
 			{ source: "/core/typography", destination: "/foundations/typography", permanent: true },
 			{ source: "/core/materials", destination: "/foundations/spacing", permanent: true },

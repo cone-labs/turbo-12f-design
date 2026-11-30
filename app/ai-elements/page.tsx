@@ -122,7 +122,7 @@ export default function Page() {
 	return (
 		<div className="flex flex-col flex-1 gap-8 bg-background">
 			<div className="flex flex-col gap-4 p-6 lg:p-12 pb-4">
-				<h1 className="text-32 tracking-tight! truncate">AI Elements</h1>
+				<h1 className="text-40 font-semibold text-balance">AI Elements</h1>
 				<p className="text-muted-foreground text-20 font-normal! text-pretty">
 					Patterns for agentic interfaces built from Optics and Base UI components. Copy-ready
 					blocks for traces, threads, approvals, and tool outputs.

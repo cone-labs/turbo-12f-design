@@ -33,7 +33,7 @@ function AlertDialogOverlay({ className = "", ...props }: AlertDialogOverlayProp
 			render={
 				<div
 					className={cn(
-						"fixed inset-0 z-50 bg-black/32 backdrop-blur-sm transition-all duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0",
+						"fixed inset-0 z-50 bg-(--color-fd-overlay) backdrop-blur-sm transition-all duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0",
 						className,
 					)}
 				/>
