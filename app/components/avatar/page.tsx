@@ -25,7 +25,7 @@ const demoComponent = (
 	<div className="flex flex-col gap-6">
 		<div className="flex items-center gap-4">
 			<Avatar title="Optics">
-				<AvatarImage src="/images/logo.svg" alt="optics" />
+				<AvatarImage src="/brand/turbo-12f-icon-dark.svg" alt="turbo-12f" />
 				<AvatarFallback>OP</AvatarFallback>
 			</Avatar>
 
@@ -57,7 +57,7 @@ const demoComponent = (
 					<AvatarFallback>CLC</AvatarFallback>
 				</Avatar>
 				<Avatar title="Optics">
-					<AvatarImage src="/images/logo.svg" alt="Optics" />
+					<AvatarImage src="/brand/turbo-12f-icon-dark.svg" alt="turbo-12f" />
 					<AvatarFallback>OP</AvatarFallback>
 					<AvatarBadge aria-label="Do not disturb" />
 				</Avatar>

@@ -1,55 +1,29 @@
 import { VercelToolbar } from "@vercel/toolbar/next";
-import type { Metadata } from "next";
-import { Geist_Mono, Instrument_Serif, Roboto_Flex } from "next/font/google";
+import type { Metadata, Viewport } from "next";
 import { ViewTransition } from "react";
 import "./globals.css";
 import { Toaster } from "@/registry/optics/sonner";
+import { site } from "@/lib/site";
 import { Header } from "./header";
 import { LayoutContent, links } from "./layout-content";
 import { SidebarWidthProvider } from "./sidebar-width-provider";
 import { ThemeProvider } from "./theme-provider";
 
-const robotoFlex = Roboto_Flex({
-	variable: "--font-roboto-flex",
-	subsets: ["latin"],
-	display: "swap",
-});
-
-const geistMono = Geist_Mono({
-	variable: "--font-geist-mono",
-	subsets: ["latin"],
-});
-
-const instrumentSerif = Instrument_Serif({
-	subsets: ["latin"],
-	weight: ["400"],
-	style: ["normal", "italic"],
-	variable: "--font-instrument-serif",
-	display: "swap",
-});
-
 export const metadata: Metadata = {
-	title: process.env.NEXT_PUBLIC_TITLE,
-	description: process.env.NEXT_PUBLIC_DESCRIPTION,
+	title: { default: site.name, template: `%s · ${site.name}` },
+	description: site.description,
 	keywords: [
-		"AgusMayol Optics",
+		"turbo-12f",
 		"design system",
-		"component library",
+		"Cloud Software Factory",
+		"design tokens",
 		"React components",
-		"ui components",
-		"shadcn ui",
-		"UI/UX",
-		"Installation",
-		"Colors",
-		"Iconography",
-		"Materials",
-		"Typography",
-		"SEO & Metadata",
+		"Base UI",
+		"shadcn registry",
+		"brand kit",
 	],
-	applicationName: process.env.NEXT_PUBLIC_APPLICATION_NAME,
-	metadataBase: new URL(
-		`https://www.${process.env.NEXT_PUBLIC_DOMAIN || "optics.agusmayol.com.ar"}`,
-	),
+	applicationName: site.name,
+	metadataBase: new URL(site.url),
 	alternates: {
 		canonical: "/",
 		languages: {
@@ -57,18 +31,25 @@ export const metadata: Metadata = {
 		},
 	},
 	openGraph: {
-		title: process.env.NEXT_PUBLIC_APPLICATION_NAME,
-		description: process.env.NEXT_PUBLIC_DESCRIPTION,
-		url: `https://www.${process.env.NEXT_PUBLIC_DOMAIN || "optics.agusmayol.com.ar"}`,
-		siteName: process.env.NEXT_PUBLIC_APPLICATION_NAME,
+		title: site.name,
+		description: site.description,
+		url: site.url,
+		siteName: site.name,
 	},
 	appleWebApp: {
-		title: process.env.NEXT_PUBLIC_APPLICATION_NAME,
+		title: site.name,
 	},
 	icons: {
-		icon: "/favicon.ico",
+		icon: [{ url: "/icon.svg", type: "image/svg+xml" }, { url: "/favicon.ico" }],
 		apple: "/apple-icon.png",
 	},
+};
+
+export const viewport: Viewport = {
+	themeColor: [
+		{ media: "(prefers-color-scheme: dark)", color: "#0c0c0c" },
+		{ media: "(prefers-color-scheme: light)", color: "#faf8fa" },
+	],
 };
 
 export default function RootLayout({
@@ -77,19 +58,18 @@ export default function RootLayout({
 	children: React.ReactNode;
 }>) {
 	const shouldInjectToolbar = Boolean(process.env.VERCEL);
-	const domain = process.env.NEXT_PUBLIC_DOMAIN || "optics.agusmayol.com.ar";
 	const jsonLd = {
 		"@context": "https://schema.org",
 		"@type": "WebSite",
-		name: process.env.NEXT_PUBLIC_APPLICATION_NAME,
-		url: `https://www.${domain}`,
-		description: process.env.NEXT_PUBLIC_DESCRIPTION,
+		name: site.name,
+		url: site.url,
+		description: site.description,
 	};
 
 	return (
 		<html
 			lang="en"
-			className={`${robotoFlex.variable} ${geistMono.variable} ${instrumentSerif.variable}`}
+			className="dark"
 			suppressHydrationWarning
 		>
 			<body className="font-sans antialiased bg-background grid grid-cols-[1fr_minmax(0,1280px)_1fr] grid-rows-[1fr_auto]">
@@ -101,8 +81,8 @@ export default function RootLayout({
 				/>
 				<ThemeProvider
 					attribute="class"
-					defaultTheme="system"
-					enableSystem
+					defaultTheme="dark"
+					enableSystem={false}
 					disableTransitionOnChange
 				>
 					<ViewTransition>

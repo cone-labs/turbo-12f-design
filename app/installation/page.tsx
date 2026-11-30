@@ -17,8 +17,8 @@ export default function Page() {
 			<div className="flex flex-col gap-4 p-6 lg:p-12 pb-4">
 				<h1 className="text-32 tracking-tight! truncate">Installation</h1>
 				<p className="text-muted-foreground text-20 font-normal! text-pretty">
-					Optics is a collection of re-usable components built with Base UI and Tailwind CSS. It
-					follows the same philosophy as shadcn/ui - components are not installed as dependencies,
+					The components are Optics components built with Base UI and Tailwind CSS, restyled with the turbo-12f tokens. They
+					follow the shadcn/ui philosophy: components are not installed as dependencies,
 					but copied directly into your project so you have full control over them.
 				</p>
 			</div>

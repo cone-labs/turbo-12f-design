@@ -209,14 +209,14 @@ const darkModeClassNames = cn(
 );
 
 const lineHighlightClassNames = cn(
-	"[&_.line.highlighted]:bg-blue-50",
-	"[&_.line.highlighted]:after:bg-blue-500",
+	"[&_.line.highlighted]:bg-info/10",
+	"[&_.line.highlighted]:after:bg-info/100",
 	"[&_.line.highlighted]:after:absolute",
 	"[&_.line.highlighted]:after:left-0",
 	"[&_.line.highlighted]:after:top-0",
 	"[&_.line.highlighted]:after:bottom-0",
 	"[&_.line.highlighted]:after:w-0.5",
-	"dark:[&_.line.highlighted]:!bg-blue-500/10",
+	"dark:[&_.line.highlighted]:!bg-info/100/10",
 );
 
 const lineDiffClassNames = cn(
@@ -239,8 +239,8 @@ const lineFocusedClassNames = cn(
 );
 
 const wordHighlightClassNames = cn(
-	"[&_.highlighted-word]:bg-blue-50",
-	"dark:[&_.highlighted-word]:!bg-blue-500/10",
+	"[&_.highlighted-word]:bg-info/10",
+	"dark:[&_.highlighted-word]:!bg-info/100/10",
 );
 
 const codeBlockClassName = cn(

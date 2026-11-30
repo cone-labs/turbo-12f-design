@@ -1,5 +1,6 @@
 "use client";
 
+import { site } from "@/lib/site";
 import { Badge } from "@/registry/optics/badge";
 import {
 	CodeBlock,
@@ -15,7 +16,7 @@ import {
 import { Separator } from "@/registry/optics/separator";
 import { Tabs, TabsContent, TabsContents, TabsList, TabsTrigger } from "@/registry/optics/tabs";
 
-const domain = process.env.NEXT_PUBLIC_DOMAIN;
+const domain = new URL(site.url).host;
 
 const componentsJsonCode: [CodeBlockData, ...CodeBlockData[]] = [
 	{

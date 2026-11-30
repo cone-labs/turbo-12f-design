@@ -1,45 +1,49 @@
-# Optics
+# turbo-12f design
 
-A modern component library and documentation site built with Next.js, React, and Tailwind CSS.
+The design system of **turbo-12f**, the Cloud Software Factory: colour, type, spacing, motion, the racing cues, the page patterns, the brand kit and a Base UI component library.
 
-## Overview
+It is a fork of [Optics](https://github.com/huyhuyhuy8s/optics) (itself by [Agustín Mayol](https://github.com/agusmayol/optics)), kept under its MIT license (see `LICENSE`). The Optics components are restyled with turbo-12f's tokens; the documentation sections are new.
 
-Optics provides a comprehensive collection of reusable UI components, hooks, and utilities for building React applications. The library is built on top of Base UI primitives and follows modern design patterns.
+## What is in it
 
-## Features
+| Section | Where | What |
+| :-- | :-- | :-- |
+| Foundations | `/foundations/*` | Colour (with contrast ratios and token downloads), typography, spacing and radius, motion and reduced motion, the racing cues with their single meanings, iconography |
+| Patterns | `/patterns/*` | Page widths and reading columns, Simple and Detailed, action next to information, urgent first, empty states, sidebar drill-in and back, conversation layout, mock UI template rules |
+| Brand | `/brand`, `/brand/usage`, `/brand/footer-wordmark` | The R1C2 mark, logotype and app icon as SVG and PNG for dark and light backgrounds, naming, safety area, usage and misuse, the footer wordmark spec |
+| Components | `/components/*`, `/ai-elements/*` | The Optics component docs, themed |
 
-- 60+ customizable UI components
-- Built with Tailwind CSS v4
-- Fully accessible components based on Base UI
-- TypeScript support
-- Dark mode support
-- Component registry compatible with shadcn CLI
+The visual language is **Obsidian + Plum + Electric Orchid**, dark by default with a light mode. Orchid is only for the one main button, links, the active indicator and the mark. Type is Geist Sans and Geist Mono (the `geist` package) with Noto Sans as a script fallback and Symbols Nerd Font Mono for Nerd Font icons. There is no serif face anywhere.
 
-## Getting Started
+## Tokens
 
-### Installation
+`app/tokens.css` is a copy of the product's single token file (`design/tokens/tokens.css` in the turbo-12f repository). `public/tokens/` carries `tokens.css`, `tokens.json`, `tokens.ts` and `tokens.go` for download. Change a colour in the product's `tokens.json` and regenerate; do not edit colours in this site's own stylesheet. `app/globals.css` maps the variables into Tailwind v4 and defines the racing utilities (`kerb`, `kerb-danger`, `racing-line`, `track-dots`, `chequered`).
+
+## Brand files
+
+`public/brand/` holds the production kit (SVG, PNG, 2048px marks, 3840px logotypes, social cards, wallpapers) and `turbo-12f-brand-kit.zip`. They are copies of `assets/brand/final/` and `assets/brand/wallpapers/` in the product repository. The favicon, app icon and OG image are made from the same mark.
+
+## Develop
 
 ```bash
 bun install
+bun dev          # http://localhost:3000, use `bun --bun next dev -p 8816` for another port
+bun run check-types
+bun run build
 ```
 
-### Development
+`dev`, `build` and `check-types` first run `bun run generate`, which copies the component sources into `registry/optics/dist` and extracts the props tables. Both outputs are git-ignored.
 
-```bash
-bun dev
-```
+Set `NEXT_PUBLIC_SITE_URL` to the deployed origin; it feeds the metadata, the sitemap and the registry URLs shown in the install snippets.
 
-### Build
+## Using the components
 
-```bash
-bun build
-```
+The registry is still named `optics`, so the shadcn CLI install paths do not change: `npx shadcn@latest add @optics/button` with the `@optics` registry pointing at this site's `/r/{name}.json` (see `components.json`).
 
-## Tech Stack
+## Tech stack
 
-- Next.js 16
-- React 19
-- Tailwind CSS v4
-- Base UI
-- TypeScript
-- Bun
+Next.js 16, React 19, Tailwind CSS v4, Base UI, TypeScript, Bun and Vite+.
+
+## License
+
+MIT. Copyright (c) 2025 Agustín Mayol for Optics; the turbo-12f design additions are released under the same license.

@@ -134,15 +134,13 @@ const ScrollMask = ({
 	className = "",
 	...props
 }: ScrollMaskProps) => {
-	// Extract color name from maskColor (e.g., "from-sidebar" -> "sidebar", "sidebar" -> "sidebar")
 	const getColorVar = () => {
 		if (!maskColor || maskColor === "from-background") {
-			return null; // Use default Tailwind classes
+			return null;
 		}
 		const colorName = maskColor.startsWith("from-")
-			? maskColor.slice(5) // Remove "from-" prefix
+			? maskColor.slice(5)
 			: maskColor;
-		// Map color name to CSS variable
 		return `var(--${colorName})`;
 	};
 
