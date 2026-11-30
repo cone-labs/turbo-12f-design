@@ -63,11 +63,14 @@ export type AccordionItemProps = Omit<
 
 function PrimitiveAccordionItem(props: React.ComponentProps<typeof BaseAccordion.Item>) {
 	const { value } = useAccordion();
-	const [isOpen, setIsOpen] = React.useState(value?.includes(props.value) ?? false);
-
-	React.useEffect(() => {
-		setIsOpen(value?.includes(props.value) ?? false);
-	}, [value, props.value]);
+	const open = value?.includes(props.value) ?? false;
+	const [isOpen, setIsOpen] = React.useState(open);
+	// Follow the accordion's value: reset while rendering when it (or this item) changes, not in an effect.
+	const [synced, setSynced] = React.useState({ value, item: props.value });
+	if (synced.value !== value || synced.item !== props.value) {
+		setSynced({ value, item: props.value });
+		setIsOpen(open);
+	}
 
 	return (
 		<AccordionItemProvider value={{ isOpen, setIsOpen }}>

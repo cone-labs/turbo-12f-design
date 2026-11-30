@@ -21,18 +21,90 @@ export type TimezoneProps = Omit<
 	render?: React.ComponentProps<typeof TooltipTrigger>["render"] | null;
 };
 
+const subscribeNever = () => () => {};
+
+interface TimeDescription {
+	user: string;
+	utc: string;
+	relative: string;
+}
+
+/** The user-zone time, the UTC time and the relative time ("2 minutes ago") of `timestamp`, as of `now`. */
+function describeTime(
+	timestamp: number | string | Date,
+	now: number,
+	userFormatter: Intl.DateTimeFormat | null,
+	utcFormatter: Intl.DateTimeFormat,
+): TimeDescription {
+	if (!timestamp || !userFormatter) return { user: "", utc: "", relative: "" };
+
+	let date: Date;
+	if (typeof timestamp === "string") {
+		date = new Date(timestamp);
+	} else if (typeof timestamp === "number") {
+		date = new Date(timestamp < 1e12 ? timestamp * 1000 : timestamp);
+	} else {
+		date = new Date(timestamp);
+	}
+
+	if (isNaN(date.getTime())) {
+		return { user: "Invalid date", utc: "Invalid date", relative: "Invalid date" };
+	}
+
+	const diffInMs = date.getTime() - now;
+	const absDiffInMs = Math.abs(diffInMs);
+	const direction = diffInMs < 0 ? "ago" : "in";
+
+	let relative: string;
+
+	if (absDiffInMs < ONE_HOUR) {
+		const minutes = Math.floor(absDiffInMs / ONE_MINUTE);
+		const seconds = Math.floor((absDiffInMs % ONE_MINUTE) / ONE_SECOND);
+
+		if (seconds > 0 && minutes > 0) {
+			const minutesStr = ms(minutes * ONE_MINUTE, { long: true });
+			const secondsStr = ms(seconds * ONE_SECOND, { long: true });
+			relative = `${minutesStr} ${secondsStr} ${direction}`;
+		} else if (minutes > 0) {
+			relative = `${ms(minutes * ONE_MINUTE, { long: true })} ${direction}`;
+		} else {
+			relative = `${ms(absDiffInMs, { long: true })} ${direction}`;
+		}
+	} else if (absDiffInMs < ONE_DAY) {
+		const hours = Math.floor(absDiffInMs / ONE_HOUR);
+		const minutes = Math.floor((absDiffInMs % ONE_HOUR) / ONE_MINUTE);
+
+		if (minutes > 0) {
+			const hoursStr = ms(hours * ONE_HOUR, { long: true });
+			const minutesStr = ms(minutes * ONE_MINUTE, { long: true });
+			relative = `${hoursStr} ${minutesStr} ${direction}`;
+		} else {
+			relative = `${ms(hours * ONE_HOUR, { long: true })} ${direction}`;
+		}
+	} else {
+		relative = `${ms(absDiffInMs, { long: true })} ${direction}`;
+	}
+
+	return { user: userFormatter.format(date), utc: utcFormatter.format(date), relative };
+}
+
 function Timezone({
-	timestamp = Date.now(),
+	timestamp,
 	render = null,
 	className = "",
 	side = "top",
 	sideOffset = 4,
 	...props
 }: TimezoneProps) {
-	const [userTimezone, setUserTimezone] = React.useState<string | null>(null);
-	const [formattedUserTime, setFormattedUserTime] = React.useState("");
-	const [formattedUtcTime, setFormattedUtcTime] = React.useState("");
-	const [relativeTime, setRelativeTime] = React.useState("");
+	// The browser's time zone: unknown on the server and during hydration, known afterwards.
+	const userTimezone = React.useSyncExternalStore(
+		subscribeNever,
+		() => Intl.DateTimeFormat().resolvedOptions().timeZone,
+		() => null,
+	);
+	// "Now" only moves while the tooltip is open; it is refreshed when it opens and every second after.
+	const [now, setNow] = React.useState(() => Date.now());
+	const [fallbackTimestamp] = React.useState(() => Date.now());
 	const [isOpen, setIsOpen] = React.useState(false);
 	const [copiedButton, setCopiedButton] = React.useState<CopiedButtonType | null>(null);
 	const [isExiting, setIsExiting] = React.useState(false);
@@ -71,93 +143,22 @@ function Timezone({
 		[userTimezone],
 	);
 
-	React.useEffect(() => {
-		if (typeof window !== "undefined") {
-			const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-			setUserTimezone(timeZone);
-		}
-	}, []);
-
-	const updateTimeValues = React.useCallback(() => {
-		if (!timestamp || !userTimezone || !userFormatter) return;
-
-		let date: Date;
-		if (typeof timestamp === "string") {
-			date = new Date(timestamp);
-		} else if (typeof timestamp === "number") {
-			date = new Date(timestamp < 1e12 ? timestamp * 1000 : timestamp);
-		} else {
-			date = new Date(timestamp);
-		}
-
-		if (isNaN(date.getTime())) {
-			setFormattedUserTime("Invalid date");
-			setFormattedUtcTime("Invalid date");
-			setRelativeTime("Invalid date");
-			return;
-		}
-
-		setFormattedUtcTime(utcFormatter.format(date));
-		setFormattedUserTime(userFormatter.format(date));
-
-		const now = new Date();
-		const diffInMs = date.getTime() - now.getTime();
-		const absDiffInMs = Math.abs(diffInMs);
-		const isPast = diffInMs < 0;
-		const direction = isPast ? "ago" : "in";
-
-		let relative: string;
-
-		if (absDiffInMs < ONE_HOUR) {
-			const minutes = Math.floor(absDiffInMs / ONE_MINUTE);
-			const remainingMs = absDiffInMs % ONE_MINUTE;
-			const seconds = Math.floor(remainingMs / ONE_SECOND);
-
-			if (seconds > 0 && minutes > 0) {
-				const minutesStr = ms(minutes * ONE_MINUTE, { long: true });
-				const secondsStr = ms(seconds * ONE_SECOND, { long: true });
-				relative = `${minutesStr} ${secondsStr} ${direction}`;
-			} else if (minutes > 0) {
-				relative = `${ms(minutes * ONE_MINUTE, { long: true })} ${direction}`;
-			} else {
-				relative = `${ms(absDiffInMs, { long: true })} ${direction}`;
-			}
-		} else if (absDiffInMs < ONE_DAY) {
-			const hours = Math.floor(absDiffInMs / ONE_HOUR);
-			const remainingMs = absDiffInMs % ONE_HOUR;
-			const minutes = Math.floor(remainingMs / ONE_MINUTE);
-
-			if (minutes > 0) {
-				const hoursStr = ms(hours * ONE_HOUR, { long: true });
-				const minutesStr = ms(minutes * ONE_MINUTE, { long: true });
-				relative = `${hoursStr} ${minutesStr} ${direction}`;
-			} else {
-				relative = `${ms(hours * ONE_HOUR, { long: true })} ${direction}`;
-			}
-		} else {
-			relative = `${ms(absDiffInMs, { long: true })} ${direction}`;
-		}
-
-		setRelativeTime(relative);
-	}, [timestamp, userTimezone, userFormatter, utcFormatter]);
-
-	React.useEffect(() => {
-		updateTimeValues();
-	}, [updateTimeValues]);
+	const {
+		user: formattedUserTime,
+		utc: formattedUtcTime,
+		relative: relativeTime,
+	} = describeTime(timestamp ?? fallbackTimestamp, now, userFormatter, utcFormatter);
 
 	React.useEffect(() => {
 		if (!isOpen) return;
+		const interval = setInterval(() => setNow(Date.now()), ONE_SECOND);
+		return () => clearInterval(interval);
+	}, [isOpen]);
 
-		updateTimeValues();
-
-		const interval = setInterval(() => {
-			updateTimeValues();
-		}, 1000);
-
-		return () => {
-			clearInterval(interval);
-		};
-	}, [isOpen, updateTimeValues]);
+	const handleOpenChange = (open: boolean) => {
+		if (open) setNow(Date.now());
+		setIsOpen(open);
+	};
 
 	const clearCopyTimers = React.useCallback(() => {
 		if (exitTimeoutRef.current) {
@@ -202,7 +203,7 @@ function Timezone({
 	}, [clearCopyTimers]);
 
 	return (
-		<Tooltip open={isOpen} onOpenChange={setIsOpen}>
+		<Tooltip open={isOpen} onOpenChange={handleOpenChange}>
 			<TooltipTrigger render={render ?? undefined} />
 			<TooltipContent
 				className={cn("w-full max-w-none min-w-sm h-full hover:bg-background", className, "p-1")}

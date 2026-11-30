@@ -87,11 +87,16 @@ function Carousel({
 
 	React.useEffect(() => {
 		if (!api || !setApi) return;
+		// Hands the parent the Embla instance once the external carousel exists; Embla is the system being synced.
+		// eslint-disable-next-line react-hooks/set-state-in-effect
 		setApi(api);
 	}, [api, setApi]);
 
 	React.useEffect(() => {
 		if (!api) return;
+		// Reads Embla's current scroll state once the instance exists, then follows its events; Embla is the
+		// external system being synced.
+		// eslint-disable-next-line react-hooks/set-state-in-effect
 		onSelect(api);
 		api.on("reInit", onSelect);
 		api.on("select", onSelect);

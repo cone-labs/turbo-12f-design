@@ -21,9 +21,12 @@ export function useControlledState<T, Rest extends unknown[] = unknown[]>(
 		value !== undefined ? value : defaultValue,
 	);
 
-	React.useEffect(() => {
+	// Follow the controlled value: adjust state while rendering rather than in an effect.
+	const [previousValue, setPreviousValue] = React.useState(value);
+	if (value !== previousValue) {
+		setPreviousValue(value);
 		if (value !== undefined) setInternalState(value);
-	}, [value]);
+	}
 
 	const setState = React.useCallback(
 		(next: T, ...args: Rest) => {

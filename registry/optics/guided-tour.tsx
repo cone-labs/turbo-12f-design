@@ -29,6 +29,15 @@ const GuidedTourContext = React.createContext<GuidedTourContextValue>({
 	setTotalSteps: () => {},
 });
 
+/** Points a function or object ref at `node`. */
+function assignRef<T>(ref: React.Ref<T> | undefined, node: T | null) {
+	if (typeof ref === "function") {
+		ref(node);
+	} else if (ref && typeof ref === "object" && "current" in ref) {
+		(ref as React.RefObject<T | null>).current = node;
+	}
+}
+
 function GuidedTourProvider({ children = null }: { children?: React.ReactNode }) {
 	const [activeTour, setActiveTour] = React.useState<string | null>(null);
 	const [currentStep, setCurrentStep] = React.useState(0);
@@ -222,16 +231,8 @@ const GuidedTourStep = React.forwardRef<HTMLElement, GuidedTourStepProps>(
 		const clonedElement = React.cloneElement(children, {
 			ref: (node: HTMLElement | null) => {
 				elementRef.current = node;
-				if (typeof childRef === "function") {
-					childRef(node);
-				} else if (childRef && typeof childRef === "object" && "current" in childRef) {
-					childRef.current = node;
-				}
-				if (typeof ref === "function") {
-					ref(node);
-				} else if (ref) {
-					ref.current = node;
-				}
+				assignRef(childRef, node);
+				assignRef(ref, node);
 			},
 			"data-tour": tourId,
 			"data-step": step,
@@ -409,6 +410,9 @@ function GuidedTourPopover({
 	const [open, setOpen] = React.useState(false);
 	const [currentElement, setCurrentElement] = React.useState<Element | null>(null);
 
+	// The step's element only exists in the DOM after commit, so it is looked up here; the DOM is the external
+	// system being synced.
+	/* eslint-disable react-hooks/set-state-in-effect */
 	React.useEffect(() => {
 		if (activeTour) {
 			const element = document.querySelector(
@@ -433,6 +437,7 @@ function GuidedTourPopover({
 			setCurrentElement(null);
 		}
 	}, [activeTour, currentStep]);
+	/* eslint-enable react-hooks/set-state-in-effect */
 
 	const handleNext = () => {
 		if (currentStep < totalSteps - 1) {

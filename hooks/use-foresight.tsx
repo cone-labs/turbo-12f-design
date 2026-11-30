@@ -1,23 +1,36 @@
 import {
 	ForesightManager,
+	type ForesightCallback,
 	type ForesightRegisterOptionsWithoutElement,
-	type ForesightRegisterResult,
 } from "js.foresight";
-import { useEffect, useRef } from "react";
+import { useEffect, useEffectEvent } from "react";
 
-export default function useForesight<T extends HTMLElement = HTMLElement>(
-	options: ForesightRegisterOptionsWithoutElement,
+type ForesightOptions = Omit<ForesightRegisterOptionsWithoutElement, "callback">;
+
+/**
+ * Registers `element` with ForesightJS while it is mounted and unregisters it afterwards. The element is passed
+ * in (from a callback ref held in state) so nothing reads or writes a ref during render.
+ */
+export default function useForesight<T extends HTMLElement>(
+	element: T | null,
+	callback: ForesightCallback,
+	{ hitSlop, name, meta, reactivateAfter, unregisterOnCallback }: ForesightOptions = {},
 ) {
-	const elementRef = useRef<T>(null);
-	const registerResults = useRef<ForesightRegisterResult | null>(null);
+	const onPredicted = useEffectEvent(callback);
+
 	useEffect(() => {
-		if (!elementRef.current) return;
+		if (!element) return;
 
-		registerResults.current = ForesightManager.instance.register({
-			element: elementRef.current,
-			...options,
+		ForesightManager.instance.register({
+			element,
+			callback: (info) => onPredicted(info),
+			hitSlop,
+			name,
+			meta,
+			reactivateAfter,
+			unregisterOnCallback,
 		});
-	}, [options]);
 
-	return { elementRef, registerResults };
+		return () => ForesightManager.instance.unregister(element);
+	}, [element, hitSlop, name, meta, reactivateAfter, unregisterOnCallback]);
 }

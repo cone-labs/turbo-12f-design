@@ -2,14 +2,11 @@
 
 import { useTheme } from "next-themes";
 import React from "react";
+import { useHydrated } from "@/hooks/use-hydrated";
 
 function useActiveTheme(): string | null {
 	const { resolvedTheme } = useTheme();
-	const [mounted, setMounted] = React.useState(false);
-
-	React.useEffect(() => {
-		setMounted(true);
-	}, []);
+	const mounted = useHydrated();
 
 	return React.useMemo(() => {
 		if (!mounted) return null;

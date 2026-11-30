@@ -4,7 +4,7 @@ import type { ForesightRegisterOptions } from "js.foresight";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type * as React from "react";
-import { useCallback } from "react";
+import { useCallback, useState } from "react";
 import useForesight from "@/hooks/use-foresight";
 
 interface ForesightLinkProps
@@ -26,27 +26,26 @@ export function ForesightLink({
 	...props
 }: ForesightLinkProps) {
 	const router = useRouter();
+	const [element, setElement] = useState<HTMLAnchorElement | null>(null);
 
-	const { elementRef } = useForesight<HTMLAnchorElement>({
-		callback: () => {
-			router.prefetch(props.href.toString());
-		},
+	useForesight(element, () => router.prefetch(props.href.toString()), {
 		hitSlop,
 		name,
 		meta,
 		reactivateAfter,
+		unregisterOnCallback,
 	});
 
 	const mergedRef = useCallback(
 		(node: HTMLAnchorElement | null) => {
-			(elementRef as { current: HTMLAnchorElement | null }).current = node;
+			setElement(node);
 			if (typeof forwardedRef === "function") {
 				forwardedRef(node);
 			} else if (forwardedRef) {
 				(forwardedRef as { current: HTMLAnchorElement | null }).current = node;
 			}
 		},
-		[forwardedRef, elementRef],
+		[forwardedRef],
 	);
 
 	return (

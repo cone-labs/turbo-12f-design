@@ -40,11 +40,16 @@ function DataTable<TData, TValue>({
 	getCoreRowModel: customGetCoreRowModel,
 	...props
 }: DataTableProps<TData, TValue>) {
+	// useReactTable returns a mutable table object that React Compiler must not memoise, so this component opts out.
+	"use no memo";
+
 	const [sorting, setSorting] = React.useState<SortingState>([]);
 	const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>([]);
 	const [columnVisibility, setColumnVisibility] = React.useState<VisibilityState>({});
 	const [rowSelection, setRowSelection] = React.useState<RowSelectionState>({});
 
+	// The incompatible-library warning is exactly what "use no memo" above answers; there is no code change left.
+	// eslint-disable-next-line react-hooks/incompatible-library
 	const table = useReactTable({
 		data,
 		columns,

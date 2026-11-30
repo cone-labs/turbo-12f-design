@@ -9,12 +9,12 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
       - name: Design rules
         run: bun run check:design
       - name: Lint and format
-        run: bunx vp check
+        run: bunx vp check --deny-warnings
       - name: Types
         run: bun run check-types

@@ -54,6 +54,18 @@ function mergeProps<T extends HTMLElement>(
 	return merged;
 }
 
+const motionComponents = new Map<React.ElementType, React.ElementType>();
+
+/** One `motion.create` wrapper per element type, made once instead of during render. */
+function getMotionComponent(type: React.ElementType): React.ElementType {
+	let component = motionComponents.get(type);
+	if (!component) {
+		component = motion.create(type);
+		motionComponents.set(type, component);
+	}
+	return component;
+}
+
 function Slot<T extends HTMLElement = HTMLElement>({ children, ref, ...props }: SlotProps<T>) {
 	const isValidChild = React.isValidElement(children);
 	const childType = isValidChild ? children.type : "div";
@@ -63,13 +75,9 @@ function Slot<T extends HTMLElement = HTMLElement>({ children, ref, ...props }: 
 		childType !== null &&
 		isMotionComponent(childType as React.ComponentType);
 
-	const Base = React.useMemo(
-		() =>
-			isAlreadyMotion
-				? (childType as React.ElementType)
-				: motion.create(childType as React.ElementType),
-		[isAlreadyMotion, childType],
-	);
+	const Base = isAlreadyMotion
+		? (childType as React.ElementType)
+		: getMotionComponent(childType as React.ElementType);
 
 	if (!isValidChild) return null;
 
@@ -77,7 +85,7 @@ function Slot<T extends HTMLElement = HTMLElement>({ children, ref, ...props }: 
 	const { ref: childRef, ...childProps } = childElement.props;
 	const mergedProps = mergeProps(childProps, props);
 
-	return <Base {...mergedProps} ref={mergeRefs(childRef, ref)} />;
+	return React.createElement(Base, { ...mergedProps, ref: mergeRefs(childRef, ref) });
 }
 
 export { Slot };

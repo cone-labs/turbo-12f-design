@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useHydrated } from "@/hooks/use-hydrated";
 import { getCookie, setCookie } from "@/lib/cookies";
 
 export interface PackageManagerCommand {
@@ -29,48 +30,52 @@ function generateCommands(componentName: string): PackageManagerCommand[] {
 	];
 }
 
+const subscribeNever = () => () => {};
+
+/** A cookie as an external value: `null` on the server and during hydration, the cookie's value afterwards. */
+function useCookie(name: string): string | null {
+	return useSyncExternalStore(
+		subscribeNever,
+		() => getCookie(name),
+		() => null,
+	);
+}
+
 export function useCookiePreferences(
 	componentName: string,
 	_installDeps: PackageManagerCommand[] = [],
 ) {
 	const commands = useMemo(() => generateCommands(componentName), [componentName]);
+	const mounted = useHydrated();
 
-	const [mounted, setMounted] = useState(false);
-	const [value, setValue] = useState(commands[0]?.label || "");
-	const [installationTab, setInstallationTab] = useState("tab1");
+	const savedPackageManager = useCookie("preferred-package-manager");
+	const savedInstallationTab = useCookie("preferred-installation-tab");
+	const [chosenPackageManager, setValue] = useState<string | null>(null);
+	const [chosenTab, setInstallationTab] = useState<string | null>(null);
 
+	const value =
+		chosenPackageManager ??
+		(savedPackageManager && commands.some((c) => c.label === savedPackageManager)
+			? savedPackageManager
+			: commands[0]?.label || "");
+	const installationTab =
+		chosenTab ??
+		(savedInstallationTab === "tab1" || savedInstallationTab === "tab2"
+			? savedInstallationTab
+			: "tab1");
+
+	// Persist the choice (and the defaults, once) to the cookies after hydration.
 	useEffect(() => {
-		setMounted(true);
-		const savedPackageManager = getCookie("preferred-package-manager");
-		if (savedPackageManager && commands.find((c) => c.label === savedPackageManager)) {
-			setValue(savedPackageManager);
-		} else {
-			setCookie("preferred-package-manager", commands[0]?.label || "");
-		}
-
-		const savedInstallationTab = getCookie("preferred-installation-tab");
-		if (savedInstallationTab === "tab1" || savedInstallationTab === "tab2") {
-			setInstallationTab(savedInstallationTab);
-		} else {
-			setCookie("preferred-installation-tab", "tab1");
-		}
-	}, [commands]);
-
-	useEffect(() => {
-		if (mounted) {
-			setCookie("preferred-package-manager", value);
-		}
+		if (mounted) setCookie("preferred-package-manager", value);
 	}, [value, mounted]);
 
-	const handleTabChange = useCallback(
-		(newTab: string) => {
-			setInstallationTab(newTab);
-			if (mounted) {
-				setCookie("preferred-installation-tab", newTab);
-			}
-		},
-		[mounted],
-	);
+	useEffect(() => {
+		if (mounted) setCookie("preferred-installation-tab", installationTab);
+	}, [installationTab, mounted]);
+
+	const handleTabChange = useCallback((newTab: string) => {
+		setInstallationTab(newTab);
+	}, []);
 
 	return {
 		mounted,

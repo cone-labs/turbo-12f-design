@@ -306,19 +306,12 @@ interface PromiseToastProps {
 /** Promise toast component that handles promise state */
 function PromiseToast(props: PromiseToastProps) {
 	const { id, toastId, loading, success, error, button } = props;
-	const [state, setState] = React.useState<PromiseStatus>("loading");
-	const [result, setResult] = React.useState<unknown>(null);
-	const [isTransitioning, setIsTransitioning] = React.useState(false);
+	// Start from the state the promise has already reached, if any; later changes arrive as events below.
+	const [initial] = React.useState(() => promiseStates.get(toastId));
+	const [state, setState] = React.useState<PromiseStatus>(initial?.state ?? "loading");
+	const [result, setResult] = React.useState<unknown>(initial?.result ?? null);
+	const [isTransitioning, setIsTransitioning] = React.useState(initial?.isTransitioning ?? false);
 	const [isBouncing, setIsBouncing] = React.useState(false);
-
-	React.useEffect(() => {
-		const globalState = promiseStates.get(toastId);
-		if (globalState) {
-			setState(globalState.state);
-			setResult(globalState.result);
-			setIsTransitioning(globalState.isTransitioning);
-		}
-	}, [toastId]);
 
 	React.useEffect(() => {
 		const handleBounce = (event: Event) => {

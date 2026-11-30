@@ -144,10 +144,13 @@ function Highlight<T extends string = string>({ ref, ...props }: HighlightProps<
 		setBoundsState((prev) => (prev === null ? prev : null));
 	}, []);
 
-	React.useEffect(() => {
+	// Follow `value` / `defaultValue`: adjust state while rendering when they change, not in an effect.
+	const [syncedProps, setSyncedProps] = React.useState({ value, defaultValue });
+	if (syncedProps.value !== value || syncedProps.defaultValue !== defaultValue) {
+		setSyncedProps({ value, defaultValue });
 		if (value !== undefined) setActiveValue(value);
 		else if (defaultValue !== undefined) setActiveValue(defaultValue);
-	}, [value, defaultValue]);
+	}
 
 	const id = React.useId();
 

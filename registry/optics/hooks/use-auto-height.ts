@@ -57,16 +57,16 @@ export function useAutoHeight<T extends HTMLElement = HTMLDivElement>(
 		return total;
 	}, [options.includeParentBox, options.includeSelfBox]);
 
+	// Re-subscribe when the caller's dependencies change. The observer reports the first size as soon as it
+	// observes, so the state is only ever set from the observer callback, never synchronously in the effect.
+	const depsKey = JSON.stringify(deps);
+	const { includeParentBox } = options;
+
 	React.useLayoutEffect(() => {
 		const el = ref.current;
 		if (!el) return;
 
-		setHeight(measure());
-
-		if (roRef.current) {
-			roRef.current.disconnect();
-			roRef.current = null;
-		}
+		roRef.current?.disconnect();
 
 		const ro = new ResizeObserver(() => {
 			const next = measure();
@@ -74,7 +74,7 @@ export function useAutoHeight<T extends HTMLElement = HTMLDivElement>(
 		});
 
 		ro.observe(el);
-		if (options.includeParentBox && el.parentElement) {
+		if (includeParentBox && el.parentElement) {
 			ro.observe(el.parentElement);
 		}
 
@@ -84,15 +84,7 @@ export function useAutoHeight<T extends HTMLElement = HTMLDivElement>(
 			ro.disconnect();
 			roRef.current = null;
 		};
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, deps);
-
-	React.useLayoutEffect(() => {
-		if (height === 0) {
-			const next = measure();
-			if (next !== 0) setHeight(next);
-		}
-	}, [height, measure]);
+	}, [measure, includeParentBox, depsKey]);
 
 	return {
 		ref,

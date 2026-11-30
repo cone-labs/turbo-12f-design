@@ -3,6 +3,8 @@ import { useTheme } from "next-themes";
 import * as React from "react";
 import { ThemeAnimationType, useModeAnimation } from "react-theme-switch-animation";
 import type { ManualFile } from "@/components/installation-guide";
+import { useHydrated } from "@/hooks/use-hydrated";
+import { useStoredThemeSwitch } from "@/hooks/use-stored-theme";
 import type { ComponentPropsGroup } from "@/components/props-table";
 import componentCode from "@/registry/optics/dist/theme-switcher.tsx.txt";
 import { ThemeSwitcher, type ThemeSwitcherValue } from "@/registry/optics/theme-switcher";
@@ -43,13 +45,9 @@ const propsData: ComponentPropsGroup[] = [
 	},
 ];
 
-function isThemeSwitcherValue(value: string): value is ThemeSwitcherValue {
-	return value === "system" || value === "light" || value === "dark";
-}
-
 function ThemeSwitcherDemo() {
-	const [mounted, setMounted] = React.useState(false);
-	const [themeSwitch, setThemeSwitch] = React.useState<ThemeSwitcherValue>("system");
+	const mounted = useHydrated();
+	const [themeSwitch, setThemeSwitch] = useStoredThemeSwitch("system");
 	const { theme, setTheme, resolvedTheme, systemTheme } = useTheme();
 
 	const checkTheme = () => {
@@ -90,14 +88,6 @@ function ThemeSwitcherDemo() {
 			notifyThemeChange();
 		}, 200);
 	};
-
-	React.useEffect(() => {
-		if (!mounted) {
-			const storedTheme = localStorage.getItem("theme2") || "system";
-			setThemeSwitch(isThemeSwitcherValue(storedTheme) ? storedTheme : "system");
-			setMounted(true);
-		}
-	}, [mounted]);
 
 	React.useEffect(() => {
 		if (mounted && themeSwitch === "system") {

@@ -8,6 +8,8 @@ import type { NavLinkGroup } from "@/app/layout-content";
 import { BrandMark, TURBO_MARK_PATH } from "@/components/brand-mark";
 import { ForesightLink as Link } from "@/components/link";
 import { useAutoWidth } from "@/hooks/use-auto-width";
+import { useHydrated } from "@/hooks/use-hydrated";
+import { useStoredThemeSwitch } from "@/hooks/use-stored-theme";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Button } from "@/registry/optics/button";
 import {
@@ -33,12 +35,8 @@ import { useSidebarWidth } from "./sidebar-width-provider";
 // design-check: allow the copied logo is a standalone SVG file, so it carries the exact brand colour
 const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120" width="240" height="120" fill="none"><path fill="#FF96FF" d="${TURBO_MARK_PATH}"/></svg>`;
 
-function isThemeSwitcherValue(value: string): value is ThemeSwitcherValue {
-	return value === "system" || value === "light" || value === "dark";
-}
-
 export function Header({ links }: { links: NavLinkGroup[] }) {
-	const [themeSwitch, setThemeSwitch] = React.useState<ThemeSwitcherValue>("dark");
+	const [themeSwitch, setThemeSwitch] = useStoredThemeSwitch("dark");
 	const { theme, setTheme, resolvedTheme, systemTheme } = useTheme();
 	const checkTheme = () => {
 		let currentTheme = resolvedTheme;
@@ -54,7 +52,7 @@ export function Header({ links }: { links: NavLinkGroup[] }) {
 		isDarkMode: isCurrentlyDark,
 		onDarkModeChange: () => {},
 	});
-	const [mounted, setMounted] = React.useState(false);
+	const mounted = useHydrated();
 	const [sheetOpen, setSheetOpen] = React.useState(false);
 	const isMobile = useIsMobile();
 	const { setSidebarWidth } = useSidebarWidth();
@@ -89,14 +87,6 @@ export function Header({ links }: { links: NavLinkGroup[] }) {
 			notifyThemeChange();
 		}, 200);
 	};
-
-	React.useEffect(() => {
-		if (!mounted) {
-			const storedTheme = localStorage.getItem("theme2") || "dark";
-			setThemeSwitch(isThemeSwitcherValue(storedTheme) ? storedTheme : "dark");
-			setMounted(true);
-		}
-	}, [mounted]);
 
 	React.useEffect(() => {
 		if (mounted && themeSwitch === "system") {

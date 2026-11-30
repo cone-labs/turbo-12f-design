@@ -28,11 +28,12 @@ function Checkbox({
 }: CheckboxProps) {
 	const [isChecked, setIsChecked] = React.useState(checked ?? defaultChecked ?? false);
 
-	React.useEffect(() => {
-		if (checked !== undefined) {
-			setIsChecked(checked);
-		}
-	}, [checked]);
+	// Follow the controlled value: adjust state while rendering rather than in an effect.
+	const [previousChecked, setPreviousChecked] = React.useState(checked);
+	if (checked !== previousChecked) {
+		setPreviousChecked(checked);
+		if (checked !== undefined) setIsChecked(checked);
+	}
 
 	const handleCheckedChange = (
 		newChecked: boolean,

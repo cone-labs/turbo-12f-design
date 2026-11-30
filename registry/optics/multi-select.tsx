@@ -94,16 +94,19 @@ function Select<Value = unknown, Multiple extends boolean | undefined = false>({
 		[onOpenChange],
 	);
 
+	// Every registered item has an entry in `values`, so its size is the item count.
+	const itemCount = Object.keys(values).length;
+
 	const contextValue = React.useMemo(
 		() => ({
 			values,
 			setValue,
 			registerItem,
-			itemCount: registeredItemsRef.current.size,
+			itemCount,
 			colors,
 			registerColor,
 		}),
-		[values, setValue, registerItem, colors, registerColor],
+		[values, setValue, registerItem, itemCount, colors, registerColor],
 	);
 
 	return (

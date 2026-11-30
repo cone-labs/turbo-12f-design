@@ -126,8 +126,9 @@ export default function Page() {
 			</DocSection>
 
 			<DocSection id="sheet" title="Kit overview">
-				<a
+				<Link
 					href="/brand/turbo-12f-brand-kit-sheet.png"
+					target="_blank"
 					className="block max-w-3xl overflow-hidden rounded-lg border"
 					aria-label="Open the brand kit sheet"
 				>
@@ -137,7 +138,7 @@ export default function Page() {
 						alt="Brand kit sheet: dark and light symbol, horizontal logotypes, app icons and small-size legibility"
 						className="w-full"
 					/>
-				</a>
+				</Link>
 			</DocSection>
 		</DocPage>
 	);
