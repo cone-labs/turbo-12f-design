@@ -26,12 +26,12 @@ const statusMeta: Record<FileTreeStatus, { code: string; label: string; classNam
 	added: {
 		code: "A",
 		label: "Added",
-		className: "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400",
+		className: "border-success/30 bg-success/10 text-success",
 	},
 	modified: {
 		code: "M",
 		label: "Modified",
-		className: "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-400",
+		className: "border-warning/30 bg-warning/10 text-warning",
 	},
 	deleted: {
 		code: "D",

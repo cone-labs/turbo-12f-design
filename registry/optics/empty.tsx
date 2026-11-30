@@ -71,7 +71,7 @@ function EmptyDescription({ className = "", ...props }: React.ComponentProps<"di
 		<div
 			data-slot="empty-description"
 			className={cn(
-				"text-xs/relaxed text-muted-foreground [&>a:hover]:text-primary [&>a]:underline [&>a]:underline-offset-4",
+				"text-sm/relaxed text-muted-foreground [&>a:hover]:text-primary [&>a]:underline [&>a]:underline-offset-4",
 				className,
 			)}
 			{...props}
@@ -84,7 +84,7 @@ function EmptyContent({ className = "", ...props }: React.ComponentProps<"div">)
 		<div
 			data-slot="empty-content"
 			className={cn(
-				"gap-2 text-xs/relaxed flex w-full max-w-sm min-w-0 flex-col items-center text-balance",
+				"gap-2 text-sm/relaxed flex w-full max-w-sm min-w-0 flex-col items-center text-balance",
 				className,
 			)}
 			{...props}

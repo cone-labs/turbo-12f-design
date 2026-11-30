@@ -1,10 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { MetadataRoute } from "next";
+import { site } from "@/lib/site";
 
-const baseUrl = process.env.NEXT_PUBLIC_DOMAIN
-	? `https://www.${process.env.NEXT_PUBLIC_DOMAIN}`
-	: "https://www.optics.agusmayol.com.ar";
+const baseUrl = site.url;
 
 const EXCLUDED_PATHS: string[] = [];
 

@@ -26,7 +26,7 @@ const demoComponent = (
 		<Message align="start">
 			<MessageAvatar>
 				<Avatar className="ring-0">
-					<AvatarImage src="/images/logo.svg" alt="Optics" />
+					<AvatarImage src="/brand/turbo-12f-icon-dark.svg" alt="turbo-12f" />
 					<AvatarFallback>OP</AvatarFallback>
 				</Avatar>
 			</MessageAvatar>

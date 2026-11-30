@@ -1,0 +1,321 @@
+import { AlertTriangle, CheckCircle2, Download, Info, OctagonAlert } from "lucide-react";
+import type { Metadata } from "next";
+import { CopyChip } from "@/components/copy-chip";
+import { Code, DoDont, DocPage, DocSection, Prose, Specimen, Verdict } from "@/components/doc";
+import { ForesightLink as Link } from "@/components/link";
+import { contrast, isHex } from "@/lib/contrast";
+import { cn } from "@/lib/utils";
+import { Badge } from "@/registry/optics/badge";
+import { Button } from "@/registry/optics/button";
+import tokens from "@/public/tokens/tokens.json";
+
+export const metadata: Metadata = {
+	title: "Colour",
+	description: "Obsidian, plum and electric orchid: the turbo-12f palette in dark and light.",
+};
+
+type Mode = keyof typeof tokens.color;
+type TokenKey = keyof typeof tokens.color.dark;
+
+const value = (mode: Mode, key: TokenKey): string => tokens.color[mode][key].$value;
+
+interface Row {
+	key: TokenKey;
+	css: string;
+	role: string;
+	/** Text tokens report contrast against the page background. */
+	against?: TokenKey;
+}
+
+const groups: { title: string; description: string; rows: Row[] }[] = [
+	{
+		title: "Surfaces",
+		description: "Plum-tinted neutrals. Each step up is one level of elevation.",
+		rows: [
+			{ key: "background", css: "--background", role: "Page canvas" },
+			{ key: "card", css: "--card", role: "Panels, sidebar, code blocks" },
+			{ key: "popover", css: "--popover", role: "Menus, dialogs, overlays" },
+			{ key: "muted", css: "--muted", role: "Inset wells, inline code chips" },
+			{ key: "secondary", css: "--secondary", role: "Secondary controls" },
+		],
+	},
+	{
+		title: "Text",
+		description: "Two shades carry the hierarchy. Weight and size do the rest.",
+		rows: [
+			{ key: "foreground", css: "--foreground", role: "Headings, labels, values", against: "background" },
+			{ key: "mutedForeground", css: "--muted-foreground", role: "Body prose, descriptions, metadata", against: "background" },
+		],
+	},
+	{
+		title: "Lines",
+		description: "One hairline weight. The plum rule is the signature divider.",
+		rows: [
+			{ key: "border", css: "--border", role: "1px hairline frames and row separators" },
+			{ key: "input", css: "--input", role: "Form control borders" },
+			{ key: "plumRule", css: "--plum-rule", role: "Dashed page divider, 10px footer trim, scrollbars" },
+		],
+	},
+	{
+		title: "Orchid",
+		description: "The brand colour. Rare on purpose.",
+		rows: [
+			{ key: "primary", css: "--primary", role: "The one main button, links, active indicator, the mark", against: "background" },
+			{ key: "primaryForeground", css: "--primary-foreground", role: "Ink on orchid fills", against: "primary" },
+			{ key: "accent", css: "--accent", role: "Hover and selection tint" },
+		],
+	},
+	{
+		title: "Status",
+		description: "Colour plus icon plus word, never colour alone.",
+		rows: [
+			{ key: "info", css: "--info", role: "Running, inspecting, network boundary", against: "background" },
+			{ key: "success", css: "--success", role: "Checks passed, verified merges", against: "background" },
+			{ key: "warning", css: "--warning", role: "Paused, needs a decision, waiting to retry", against: "background" },
+			{ key: "danger", css: "--danger", role: "Blocked checks, failures, destructive actions", against: "background" },
+		],
+	},
+];
+
+function Swatch({ mode, token }: { mode: Mode; token: TokenKey }) {
+	const hex = value(mode, token);
+	return (
+		<div className="flex items-center gap-2 min-w-0">
+			<span
+				className="size-8 shrink-0 rounded-md border"
+				style={{ backgroundColor: hex }}
+				aria-hidden
+			/>
+			<CopyChip value={hex} label={hex} />
+		</div>
+	);
+}
+
+function Ratio({ mode, row }: { mode: Mode; row: Row }) {
+	if (!row.against) return <span className="text-muted-foreground">-</span>;
+	const fg = value(mode, row.key);
+	const bg = value(mode, row.against);
+	if (!isHex(fg) || !isHex(bg)) return <span className="text-muted-foreground">-</span>;
+	const ratio = contrast(fg, bg);
+	return (
+		<span className="font-mono tabular-nums">
+			{ratio.toFixed(1)}:1 <span className="font-sans text-muted-foreground">{ratio >= 4.5 ? "AA" : "fails AA"}</span>
+		</span>
+	);
+}
+
+const statuses = [
+	{ name: "info", Icon: Info, word: "Running", className: "text-info" },
+	{ name: "success", Icon: CheckCircle2, word: "Checks passed", className: "text-success" },
+	{ name: "warning", Icon: AlertTriangle, word: "Needs a decision", className: "text-warning" },
+	{ name: "danger", Icon: OctagonAlert, word: "Check failed", className: "text-danger" },
+] as const;
+
+const downloads = [
+	{ name: "tokens.css", note: "Tailwind v4 / shadcn variables, light and dark", href: "/tokens/tokens.css" },
+	{ name: "tokens.json", note: "W3C design tokens, the single source", href: "/tokens/tokens.json" },
+	{ name: "tokens.ts", note: "Typed palette for TypeScript", href: "/tokens/tokens.ts" },
+	{ name: "tokens.go", note: "TrueColor and ANSI 256 for the CLI", href: "/tokens/tokens.go" },
+];
+
+export default function Page() {
+	return (
+		<DocPage
+			title="Colour"
+			description="Obsidian, plum and electric orchid. Dark is the default, light uses the same plum-tinted neutrals with a deeper orchid so contrast never drops below AA."
+			eyebrow="Foundations"
+		>
+			<DocSection
+				id="orchid"
+				title="Orchid is for four things"
+				description="Everything around it stays neutral obsidian and plum, so a person's eye goes to what they can act on."
+			>
+				<div className="grid gap-8 md:grid-cols-[1fr_1fr]">
+					<Specimen caption="The primary button, a link and the active nav item are orchid. The badge, the hairlines and the card are not.">
+						<div className="flex flex-col gap-4 p-6">
+							<div className="flex flex-wrap items-center gap-3">
+								<Button>Confirm and run</Button>
+								<Button variant="outline">Not now</Button>
+								<Badge variant="outline">Draft</Badge>
+							</div>
+							<p className="text-sm text-muted-foreground">
+								Read the{" "}
+								<a href="#orchid" className="text-primary underline underline-offset-3">
+									plan
+								</a>{" "}
+								before you confirm.
+							</p>
+							<nav aria-label="Example" className="flex gap-5 border-b text-sm">
+								<span className="border-b-2 border-primary pb-2 font-medium">Overview</span>
+								<span className="pb-2 text-muted-foreground">Evidence</span>
+								<span className="pb-2 text-muted-foreground">Settings</span>
+							</nav>
+						</div>
+					</Specimen>
+					<Prose>
+						<ol>
+							<li>
+								The <strong>one</strong> main button on a screen (<Code>--primary</Code>).
+							</li>
+							<li>Links.</li>
+							<li>The active indicator: nav underline, the 2px edge of the active sidebar row.</li>
+							<li>The R1C2 brand mark.</li>
+						</ol>
+						<p className="text-muted-foreground">
+							Nothing else is orchid: not icons, headings, charts' first series by default, badges or
+							decoration.
+						</p>
+					</Prose>
+				</div>
+				<DoDont>
+					<Verdict kind="do" title="One orchid button per screen; every other action is outline or ghost." />
+					<Verdict kind="dont" title="Orchid headings, orchid icons, orchid badges or an orchid card background." />
+				</DoDont>
+			</DocSection>
+
+			<DocSection
+				id="tokens"
+				title="Tokens"
+				description={
+					<>
+						Both polarities side by side. Use the CSS variable, never the hex, in components. Click a value to
+						copy it.
+					</>
+				}
+			>
+				<div className="flex flex-col gap-10">
+					{groups.map((group) => (
+						<div key={group.title} className="flex flex-col gap-3 min-w-0">
+							<div>
+								<h3 className="font-semibold">{group.title}</h3>
+								<p className="text-sm text-muted-foreground">{group.description}</p>
+							</div>
+							<div className="relative overflow-x-auto">
+								<table className="w-full min-w-[72rem] table-fixed text-sm">
+									<colgroup>
+										<col className="w-[13rem]" />
+										<col className="w-[15rem]" />
+										<col className="w-[15rem]" />
+										<col className="w-[11rem]" />
+										<col />
+									</colgroup>
+									<thead>
+										<tr className="border-y text-left text-muted-foreground">
+											<th scope="col" className="py-2 pr-4 font-medium">Token</th>
+											<th scope="col" className="py-2 pr-4 font-medium">Dark (default)</th>
+											<th scope="col" className="py-2 pr-4 font-medium">Light</th>
+											<th scope="col" className="py-2 pr-4 font-medium">Contrast dark / light</th>
+											<th scope="col" className="py-2 font-medium">Role</th>
+										</tr>
+									</thead>
+									<tbody className="divide-y border-b align-middle">
+										{group.rows.map((row) => (
+											<tr key={row.key}>
+												<td className="py-3 pr-4">
+													<CopyChip value={`var(${row.css})`} label={row.css} />
+												</td>
+												<td className="py-3 pr-4"><Swatch mode="dark" token={row.key} /></td>
+												<td className="py-3 pr-4"><Swatch mode="light" token={row.key} /></td>
+												<td className="py-3 pr-4 whitespace-nowrap">
+													<Ratio mode="dark" row={row} /> / <Ratio mode="light" row={row} />
+												</td>
+												<td className="py-3 text-muted-foreground text-pretty">{row.role}</td>
+											</tr>
+										))}
+									</tbody>
+								</table>
+							</div>
+						</div>
+					))}
+				</div>
+			</DocSection>
+
+			<DocSection
+				id="status"
+				title="Status colours"
+				description="Four states, each with an icon and a word. The word carries the meaning; the colour is a second cue."
+			>
+				<Specimen>
+					<ul className="divide-y">
+						{statuses.map(({ name, Icon, word, className }) => (
+							<li key={name} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-5 py-3">
+								<Icon className={cn("size-4 shrink-0", className)} aria-hidden />
+								<span className={cn("font-medium", className)}>{word}</span>
+								<span className="ml-auto"><CopyChip value={`var(--${name})`} label={`--${name}`} /></span>
+							</li>
+						))}
+					</ul>
+				</Specimen>
+				<DoDont>
+					<Verdict kind="do" title="Say it in words next to the colour: failed, passed, paused." />
+					<Verdict kind="dont" title="A bare red or green dot that someone with colour-blindness cannot read." />
+				</DoDont>
+			</DocSection>
+
+			<DocSection
+				id="charts"
+				title="Charts and diagrams"
+				description="Five chart colours in a fixed order. Orchid leads only where the series is the product's own number."
+			>
+				<Specimen>
+					<div className="flex flex-col gap-3 p-5">
+						{[1, 2, 3, 4, 5].map((n) => (
+							<div key={n} className="flex items-center gap-3">
+								<CopyChip value={`var(--chart-${n})`} label={`--chart-${n}`} className="w-28 shrink-0" />
+								<div className="h-3 flex-1 rounded-full bg-muted">
+									<div
+										className="h-3 rounded-full"
+										style={{ width: `${100 - n * 14}%`, backgroundColor: `var(--chart-${n})` }}
+									/>
+								</div>
+							</div>
+						))}
+					</div>
+				</Specimen>
+				<Prose>
+					<p>
+						Diagram surfaces use the <Code>--diagram-*</Code> tokens (surface, grid, node, zone, edge and a
+						status pair each for primary, info, success, warning and error). They live in the same file, so a
+						flow canvas follows the theme with no extra work.
+					</p>
+				</Prose>
+			</DocSection>
+
+			<DocSection
+				id="download"
+				title="Download the tokens"
+				description="One file defines the palette. Change a colour in tokens.json, then regenerate the others; never in a surface's own stylesheet."
+			>
+				<ul className="flex flex-col divide-y border-y">
+					{downloads.map((file) => (
+						<li key={file.name} className="flex flex-wrap items-center gap-x-4 gap-y-2 py-3">
+							<div className="min-w-0 flex-1">
+								<p className="font-mono text-sm font-medium">{file.name}</p>
+								<p className="text-sm text-muted-foreground text-pretty">{file.note}</p>
+							</div>
+							<Button
+								variant="outline"
+								size="sm"
+								nativeButton={false}
+								render={
+									<Link href={file.href} download>
+										<Download aria-hidden />
+										Download {file.name}
+									</Link>
+								}
+							/>
+						</li>
+					))}
+				</ul>
+				<Prose>
+					<p>
+						In a Tailwind v4 project, import <Code>tokens.css</Code> after <Code>@import "tailwindcss"</Code>{" "}
+						and map the variables with <Code>@theme inline</Code>, as this site does in{" "}
+						<Code>app/globals.css</Code>. Dark is the default: put <Code>class="dark"</Code> on{" "}
+						<Code>html</Code>.
+					</p>
+				</Prose>
+			</DocSection>
+		</DocPage>
+	);
+}

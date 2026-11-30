@@ -38,28 +38,28 @@ interface ToastTypeConfig {
 const TOAST_TYPES: Record<ToastType, ToastTypeConfig> = {
 	success: {
 		icon: Check,
-		bgColor: "bg-emerald-500/20",
-		iconColor: "text-emerald-600",
+		bgColor: "bg-success/20",
+		iconColor: "text-success",
 	},
 	info: {
 		icon: Info,
-		bgColor: "bg-blue-500/20",
-		iconColor: "text-blue-600",
+		bgColor: "bg-info/20",
+		iconColor: "text-info",
 	},
 	warning: {
 		icon: AlertTriangle,
-		bgColor: "bg-yellow-500/20",
-		iconColor: "text-yellow-600",
+		bgColor: "bg-warning/20",
+		iconColor: "text-warning",
 	},
 	error: {
 		icon: AlertCircle,
-		bgColor: "bg-red-500/20",
-		iconColor: "text-red-600",
+		bgColor: "bg-danger/20",
+		iconColor: "text-danger",
 	},
 	promise: {
 		icon: Loader2,
 		bgColor: "",
-		iconColor: "text-zinc-600",
+		iconColor: "text-muted-foreground",
 		useSpinner: true,
 	},
 };

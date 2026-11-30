@@ -20,96 +20,57 @@ export interface NavLinkGroup {
 
 export const links: NavLinkGroup[] = [
 	{
-		name: "Core",
+		name: "Start",
 		items: [
-			{
-				name: "Introduction",
-				href: "/",
-			},
-			{
-				name: "Installation",
-				href: "/installation",
-			},
-			{
-				name: "Typography",
-				href: "/core/typography",
-			},
-			{
-				name: "Iconography",
-				href: "/core/iconography",
-			},
-			{
-				name: "Materials",
-				href: "/core/materials",
-			},
-			{
-				name: "Colors",
-				href: "/core/colors",
-			},
+			{ name: "Introduction", href: "/" },
+			{ name: "Installation", href: "/installation" },
+		],
+	},
+	{
+		name: "Foundations",
+		items: [
+			{ name: "Colour", href: "/foundations/colour" },
+			{ name: "Typography", href: "/foundations/typography" },
+			{ name: "Spacing and radius", href: "/foundations/spacing" },
+			{ name: "Motion", href: "/foundations/motion" },
+			{ name: "Racing cues", href: "/foundations/racing" },
+			{ name: "Iconography", href: "/foundations/iconography" },
+		],
+	},
+	{
+		name: "Patterns",
+		items: [
+			{ name: "Page widths", href: "/patterns/page-widths" },
+			{ name: "Simple and Detailed", href: "/patterns/simple-detailed" },
+			{ name: "Action next to info", href: "/patterns/action-next-to-info" },
+			{ name: "Urgent first", href: "/patterns/urgent-first" },
+			{ name: "Empty states", href: "/patterns/empty-states" },
+			{ name: "Sidebar drill-in", href: "/patterns/sidebar-drill-in" },
+			{ name: "Conversation layout", href: "/patterns/conversation-layout" },
+			{ name: "Mock UI templates", href: "/patterns/mock-ui-templates" },
+		],
+	},
+	{
+		name: "Brand",
+		items: [
+			{ name: "Assets", href: "/brand" },
+			{ name: "Naming and usage", href: "/brand/usage" },
+			{ name: "Footer wordmark", href: "/brand/footer-wordmark" },
 		],
 	},
 	{
 		name: "Resources",
 		items: [
-			{
-				name: "Web Interface Guidelines",
-				href: "https://vercel.com/design/guidelines",
-			},
-			{
-				name: "SEO & Metadata",
-				href: "/resources/seo-metadata",
-			},
-			{
-				name: "Performance",
-				href: "/resources/performance",
-			},
-			{
-				name: "Accesibility",
-				href: "/resources/accesibility",
-			},
-			{
-				name: "Animations",
-				href: "/resources/animations",
-			},
-			{
-				name: "Security",
-				href: "/resources/security",
-			},
+			{ name: "SEO & Metadata", href: "/resources/seo-metadata" },
+			{ name: "Performance", href: "/resources/performance" },
+			{ name: "Accessibility", href: "/resources/accesibility" },
+			{ name: "Animations", href: "/resources/animations" },
+			{ name: "Security", href: "/resources/security" },
 		],
 	},
 	{
 		name: "Collections",
-		items: [
-			{
-				name: "Cursor Rules & MCPs",
-				href: "/collections/cursor-rules",
-			},
-			{
-				name: "Next.js Configuration",
-				href: "/collections/nextjs-configuration",
-				disabled: true,
-			},
-			{
-				name: "Biome Configuration",
-				href: "/collections/biome",
-				disabled: true,
-			},
-			{
-				name: "Tailwind Variables",
-				href: "/resources/tailwind-variables",
-				disabled: true,
-			},
-			{
-				name: "Gitignore File",
-				href: "/collections/gitignore",
-				disabled: true,
-			},
-			{
-				name: "Hooks",
-				href: "/collections/hooks",
-				disabled: true,
-			},
-		],
+		items: [{ name: "Cursor Rules & MCPs", href: "/collections/cursor-rules" }],
 	},
 	{
 		name: "AI Elements",
@@ -519,7 +480,7 @@ export const links: NavLinkGroup[] = [
 			},
 			{
 				name: "llms.txt",
-				href: "https://optics.agusmayol.com.ar/llms.txt",
+				href: "/llms.txt",
 			},
 		],
 	},

@@ -145,7 +145,7 @@ function SelectTrigger({
 			.filter(([, checked]) => checked)
 			.map(([value]) => ({
 				value,
-				color: colors[value] || "bg-gray-200",
+				color: colors[value] || "bg-muted",
 			}));
 	}, [values, colors]);
 
@@ -350,7 +350,7 @@ function SelectItem({
 				<div className="flex items-center gap-2 min-w-0 flex-1 overflow-hidden">
 					<Badge
 						className={cn(
-							"rounded-full squircle-none aspect-square size-3 p-0 bg-gray-200 border border-background shrink-0",
+							"rounded-full squircle-none aspect-square size-3 p-0 bg-muted border border-background shrink-0",
 							color,
 						)}
 					/>

@@ -65,9 +65,9 @@ export type ConfirmationTitleProps = Omit<React.ComponentProps<typeof TraceLine>
 function renderStateIcon(state: ConfirmationState) {
 	switch (state) {
 		case "approval-requested":
-			return <ShieldAlertIcon className="text-amber-600 dark:text-amber-400" />;
+			return <ShieldAlertIcon className="text-warning" />;
 		case "approved":
-			return <CheckCircle2Icon className="text-emerald-600 dark:text-emerald-400" />;
+			return <CheckCircle2Icon className="text-success" />;
 		case "rejected":
 			return <XCircleIcon />;
 	}

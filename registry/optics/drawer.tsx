@@ -70,7 +70,7 @@ function DrawerContent({
 				)}
 				{...props}
 			>
-				<DrawerHandle className="group-data-[vaul-drawer-direction=bottom]/drawer-content:block hidden shrink-0" />
+				<DrawerHandle className="group-data-[vaul-drawer-direction=bottom]/drawer-content:block hidden shrink-0 [[data-vaul-drawer-direction=left]_&]:hidden! [[data-vaul-drawer-direction=right]_&]:hidden!" />
 				{children}
 			</DrawerPrimitive.Content>
 		</DrawerPortal>

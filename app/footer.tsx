@@ -1,57 +1,93 @@
-"use client";
-import { Dithering } from "@paper-design/shaders-react";
-import { ArrowUpRight } from "lucide-react";
-import Image from "next/image";
 import { ForesightLink as Link } from "@/components/link";
-import { useIsLight } from "@/hooks/use-get-theme";
-import { Button } from "@/registry/optics/button";
+import { FooterWordmark } from "@/components/brand-mark";
+import { site } from "@/lib/site";
+
+const columns = [
+	{
+		title: "Foundations",
+		links: [
+			{ name: "Colour", href: "/foundations/colour" },
+			{ name: "Typography", href: "/foundations/typography" },
+			{ name: "Racing cues", href: "/foundations/racing" },
+		],
+	},
+	{
+		title: "Patterns",
+		links: [
+			{ name: "Page widths", href: "/patterns/page-widths" },
+			{ name: "Simple and Detailed", href: "/patterns/simple-detailed" },
+			{ name: "Mock UI templates", href: "/patterns/mock-ui-templates" },
+		],
+	},
+	{
+		title: "Brand",
+		links: [
+			{ name: "Assets", href: "/brand" },
+			{ name: "Footer wordmark", href: "/brand/footer-wordmark" },
+			{ name: "Design tokens", href: "/foundations/colour#download" },
+		],
+	},
+];
 
 export function Footer() {
-	const isLight = useIsLight();
-
 	return (
-		<footer className="col-span-full border-t w-full flex flex-col items-end justify-end text-end p-4 bg-background relative z-20">
-			<p className="flex items-center gap-1.5 text-xs text-muted-foreground">
-				Made from
-				<Image src="/images/AR.png" alt="Argentina" width={16} height={16} />
-				by{" "}
-				<Button
-					variant="link"
-					nativeButton={false}
-					className="text-xs text-muted-foreground hover:text-primary transition-colors mr-2"
-					render={
-						<Link href="https://agusmayol.com.ar" target="_blank" rel="noopener noreferrer">
-							AgusMayol
-							<ArrowUpRight size={16} className="-ml-1" />
-						</Link>
-					}
-				/>
-				The source code is available on{" "}
-				<Button
-					variant="link"
-					nativeButton={false}
-					className="text-xs text-muted-foreground hover:text-primary transition-colors"
-					render={
+		<footer className="col-span-full border-t w-full bg-background relative z-20">
+			<div className="flex flex-col gap-12 px-6 pt-12 pb-16 lg:px-12">
+				<div className="flex flex-col justify-between gap-10 md:flex-row">
+					<div className="flex max-w-sm flex-col gap-2 text-sm text-muted-foreground">
+						<p className="text-foreground font-semibold">{site.name}</p>
+						<p className="text-pretty">
+							The patterns and brand of the {site.product} Cloud Software Factory, built on a fork of
+							Optics.
+						</p>
+					</div>
+					<nav
+						aria-label="Footer"
+						className="grid grid-cols-2 gap-x-10 gap-y-8 sm:grid-cols-3 sm:gap-x-16"
+					>
+						{columns.map((column) => (
+							<div key={column.title} className="flex flex-col gap-3">
+								<p className="text-sm font-semibold">{column.title}</p>
+								<ul className="flex flex-col gap-1.5 text-sm text-muted-foreground">
+									{column.links.map((link) => (
+										<li key={link.href}>
+											<Link href={link.href} className="hover:text-foreground transition-colors">
+												{link.name}
+											</Link>
+										</li>
+									))}
+								</ul>
+							</div>
+						))}
+					</nav>
+				</div>
+
+				<FooterWordmark />
+
+				<div className="grid items-end gap-4 border-t pt-6 text-sm text-muted-foreground sm:grid-cols-[1fr_auto]">
+					<p className="text-pretty">
+						Fork of{" "}
 						<Link
-							href="https://github.com/agusmayol/optics"
+							href={site.upstream}
 							target="_blank"
 							rel="noopener noreferrer"
+							className="text-primary underline underline-offset-3"
 						>
-							GitHub
-							<ArrowUpRight size={16} className="-ml-1" />
-						</Link>
-					}
-				/>
-			</p>
-			<Dithering
-				colorBack={isLight ? "#ffffff" : "#0a0a0a"}
-				colorFront="#6cace4"
-				shape="warp"
-				type="4x4"
-				size={2}
-				speed={0.08}
-				className="w-full h-full absolute top-0 left-0 opacity-20 -z-10"
-			/>
+							Optics
+						</Link>{" "}
+						by Agustín Mayol, MIT licensed. {site.organization}.
+					</p>
+					<Link
+						href={site.repo}
+						target="_blank"
+						rel="noopener noreferrer"
+						className="text-primary underline underline-offset-3"
+					>
+						GitHub
+					</Link>
+				</div>
+			</div>
+			<div className="h-2.5 w-full bg-plum-rule" aria-hidden="true" />
 		</footer>
 	);
 }

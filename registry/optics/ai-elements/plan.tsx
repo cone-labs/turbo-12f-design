@@ -210,7 +210,7 @@ function getStepTraceStatus(
 function getStepDefaultIcon(status: PlanStepStatus): React.ReactNode {
 	switch (status) {
 		case "completed":
-			return <CircleCheckIcon className="text-emerald-600 dark:text-emerald-400" />;
+			return <CircleCheckIcon className="text-success" />;
 		case "in-progress":
 			return <CircleDotIcon className="text-foreground" />;
 		case "pending":
