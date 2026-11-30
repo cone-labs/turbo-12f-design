@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover";
-import { Popover, PopoverTrigger, PopoverContent } from "@/registry/optics/popover";
+import { Popover, PopoverTrigger, PopoverContent, PopoverTitle } from "@/registry/optics/popover";
 import { cn } from "@/registry/optics/lib/utils";
 import { Button } from "@/registry/optics/button";
 import { X } from "lucide-react";
@@ -36,6 +36,12 @@ function assignRef<T>(ref: React.Ref<T> | undefined, node: T | null) {
 	} else if (ref && typeof ref === "object" && "current" in ref) {
 		(ref as React.RefObject<T | null>).current = node;
 	}
+}
+
+/** Scrolls a tour target into view, honoring the user's reduced-motion preference. */
+function scrollStepIntoView(element: Element) {
+	const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+	element.scrollIntoView({ behavior: reduceMotion ? "instant" : "smooth", block: "center" });
 }
 
 function GuidedTourProvider({ children = null }: { children?: React.ReactNode }) {
@@ -136,14 +142,6 @@ function GuidedTourTrigger({
 			setTotalSteps(sortedSteps.length);
 			setCurrentStep(0);
 			setActiveTour(tourId);
-
-			// Scroll to the first element
-			setTimeout(() => {
-				sortedSteps[0]?.scrollIntoView({
-					behavior: "smooth",
-					block: "center",
-				});
-			}, 100);
 		}
 	};
 
@@ -170,48 +168,43 @@ interface GuidedTourStepProps extends Omit<
 	step?: number;
 	children?: React.ReactElement | null;
 	className?: string;
+	/** Heading that names the step's dialog for assistive technology. */
+	heading?: React.ReactNode;
 	content?: React.ReactNode;
 }
 
 const GuidedTourStep = React.forwardRef<HTMLElement, GuidedTourStepProps>(
-	({ tourId = "", step = 0, children = null, className = "", content = null, ...props }, ref) => {
+	(
+		{
+			tourId = "",
+			step = 0,
+			children = null,
+			className = "",
+			heading = null,
+			content = null,
+			...props
+		},
+		ref,
+	) => {
 		const { activeTour, currentStep, setActiveTour, setCurrentStep } = useGuidedTour();
 		const isActive = activeTour === tourId && currentStep === step - 1;
 		const elementRef = React.useRef<HTMLElement | null>(null);
-		const [open, setOpen] = React.useState(false);
 
 		React.useEffect(() => {
 			if (isActive && elementRef.current) {
-				setOpen(true);
-				// Scroll to the active element
-				setTimeout(() => {
-					elementRef.current?.scrollIntoView({
-						behavior: "smooth",
-						block: "center",
-					});
-				}, 100);
-			} else {
-				setOpen(false);
+				scrollStepIntoView(elementRef.current);
 			}
 		}, [isActive]);
 
-		const handleOpenChange = (newOpen: boolean) => {
-			setOpen(newOpen);
-			// If the popover is closed by user interaction (click outside), deactivate the tour
-			if (!newOpen && isActive && activeTour === tourId) {
-				// Capture current values to check after timeout
-				const currentTourId = activeTour;
-				const currentStepValue = currentStep;
-				// Use a small timeout to allow step transitions to complete
-				// If we're transitioning to another step, the tour will remain active
-				setTimeout(() => {
-					// Only deactivate if the tour is still active and we're still on this step
-					// This means the user closed the popover manually, not by navigating
-					if (activeTour === currentTourId && currentStep === currentStepValue) {
-						setActiveTour(null);
-						setCurrentStep(0);
-					}
-				}, 100);
+		// Tour steps persist like `popover="manual"`: outside presses, focus moving away, and trigger
+		// presses keep the step open. Only Escape (or the Skip/Close controls) ends the tour.
+		const handleOpenChange = (
+			nextOpen: boolean,
+			eventDetails: PopoverPrimitive.Root.ChangeEventDetails,
+		) => {
+			if (!nextOpen && eventDetails.reason === "escape-key") {
+				setActiveTour(null);
+				setCurrentStep(0);
 			}
 		};
 
@@ -247,16 +240,22 @@ const GuidedTourStep = React.forwardRef<HTMLElement, GuidedTourStepProps>(
 		}
 
 		return (
-			<Popover open={open} onOpenChange={(nextOpen: boolean) => handleOpenChange(nextOpen)}>
+			<Popover open onOpenChange={handleOpenChange}>
 				<PopoverTrigger nativeButton={isNativeButton} render={clonedElement} />
-				<GuidedTourStepContent>{content}</GuidedTourStepContent>
+				<GuidedTourStepContent heading={heading}>{content}</GuidedTourStepContent>
 			</Popover>
 		);
 	},
 );
 GuidedTourStep.displayName = "GuidedTourStep";
 
-function GuidedTourStepContent({ children }: { children?: React.ReactNode }) {
+function GuidedTourStepContent({
+	heading = null,
+	children = null,
+}: {
+	heading?: React.ReactNode;
+	children?: React.ReactNode;
+}) {
 	const { currentStep, setCurrentStep, setActiveTour, totalSteps } = useGuidedTour();
 
 	const handleNext = () => {
@@ -288,6 +287,7 @@ function GuidedTourStepContent({ children }: { children?: React.ReactNode }) {
 
 	return (
 		<GuidedTourContent
+			heading={heading}
 			onSkip={handleSkip}
 			onNext={handleNext}
 			onBack={handleBack}
@@ -302,13 +302,14 @@ function GuidedTourStepContent({ children }: { children?: React.ReactNode }) {
 
 type GuidedTourContentProps = Omit<
 	React.ComponentProps<typeof PopoverPrimitive.Popup>,
-	"className"
+	"className" | "title"
 > &
 	Pick<
 		React.ComponentProps<typeof PopoverPrimitive.Positioner>,
 		"align" | "alignOffset" | "side" | "sideOffset"
 	> & {
 		className?: string;
+		heading?: React.ReactNode;
 		positionerClassName?: string;
 		onSkip?: () => void;
 		onNext?: () => void;
@@ -320,6 +321,7 @@ type GuidedTourContentProps = Omit<
 
 function GuidedTourContent({
 	children = null,
+	heading = null,
 	className = "",
 	onSkip = undefined,
 	onNext = undefined,
@@ -343,7 +345,7 @@ function GuidedTourContent({
 			sideOffset={sideOffset}
 			positionerClassName="z-[102]"
 			className={cn(
-				"w-80 rounded-lg border bg-popover p-4 text-popover-foreground shadow-md outline-hidden data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95",
+				"w-80 rounded-lg border bg-popover p-4 text-popover-foreground shadow-md outline-hidden data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 motion-reduce:animate-none",
 				className,
 			)}
 			data-slot="guided-tour-content"
@@ -351,7 +353,12 @@ function GuidedTourContent({
 		>
 			<div className="flex flex-col gap-4">
 				<div className="flex items-start justify-between gap-2">
-					<div className="flex-1">{children}</div>
+					<div className="flex-1">
+						{heading && (
+							<PopoverTitle className="mb-2 text-base font-semibold">{heading}</PopoverTitle>
+						)}
+						{children}
+					</div>
 					{onSkip && (
 						<PopoverPrimitive.Close
 							render={
@@ -421,13 +428,7 @@ function GuidedTourPopover({
 			if (element) {
 				setCurrentElement(element);
 				setOpen(true);
-				// Scroll to the element
-				setTimeout(() => {
-					element.scrollIntoView({
-						behavior: "smooth",
-						block: "center",
-					});
-				}, 100);
+				scrollStepIntoView(element);
 			} else {
 				setOpen(false);
 				setCurrentElement(null);

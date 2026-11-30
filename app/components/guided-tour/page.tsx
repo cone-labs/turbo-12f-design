@@ -40,13 +40,11 @@ const demoComponent = (
 					<GuidedTourStep
 						tourId="demo-tour"
 						step={1}
+						heading="Welcome to the Tour"
 						content={
-							<div>
-								<h3 className="font-semibold mb-2 text-base">Welcome to the Tour</h3>
-								<p className="text-sm text-muted-foreground">
-									This is the first step. Here you can see how the guided tour component works.
-								</p>
-							</div>
+							<p className="text-sm text-muted-foreground">
+								This is the first step. Here you can see how the guided tour component works.
+							</p>
 						}
 					>
 						<div className="p-4 border rounded-lg bg-background space-y-2">
@@ -58,13 +56,11 @@ const demoComponent = (
 					<GuidedTourStep
 						tourId="demo-tour"
 						step={2}
+						heading="Second Step"
 						content={
-							<div>
-								<h3 className="font-semibold mb-2 text-base">Second Step</h3>
-								<p className="text-sm text-muted-foreground">
-									This is the second element of the tour. You can continue navigating between steps.
-								</p>
-							</div>
+							<p className="text-sm text-muted-foreground">
+								This is the second element of the tour. You can continue navigating between steps.
+							</p>
 						}
 					>
 						<div className="p-4 border rounded-lg bg-background space-y-2">
@@ -76,13 +72,11 @@ const demoComponent = (
 					<GuidedTourStep
 						tourId="demo-tour"
 						step={3}
+						heading="Last Step"
 						content={
-							<div>
-								<h3 className="font-semibold mb-2 text-base">Last Step</h3>
-								<p className="text-sm text-muted-foreground">
-									This is the last step of the tour. Press "Finish" to complete the tour.
-								</p>
-							</div>
+							<p className="text-sm text-muted-foreground">
+								This is the last step of the tour. Press "Finish" to complete the tour.
+							</p>
 						}
 					>
 						<div className="p-4 border rounded-lg bg-background space-y-2">

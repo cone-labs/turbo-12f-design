@@ -145,7 +145,7 @@ function DialogBackdrop({
 				<div
 					key="dialog-backdrop"
 					className={cn(
-						"fixed inset-0 bg-(--color-fd-overlay) backdrop-blur-sm z-50 transition-all duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0 supports-[-webkit-touch-callout:none]:absolute",
+						"fixed inset-0 bg-(--color-fd-overlay) backdrop-blur-sm z-50 overflow-hidden overscroll-contain transition-all duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none supports-[-webkit-touch-callout:none]:absolute",
 						className,
 					)}
 				/>
@@ -198,7 +198,7 @@ function DialogPopup({
 		<DialogPortal>
 			{modal && <DialogBackdrop />}
 			<div className="fixed inset-0 z-50">
-				<div className="flex h-dvh flex-col items-center justify-center overflow-hidden sm:overflow-y-auto sm:p-4">
+				<div className="flex h-dvh flex-col items-center justify-center overflow-hidden overscroll-contain sm:overflow-y-auto sm:p-4">
 					<DialogPrimitive.Popup
 						data-slot="dialog-popup"
 						render={
@@ -207,9 +207,10 @@ function DialogPopup({
 								className={cn(
 									"relative row-start-2 grid w-full min-w-0 gap-4 border bg-muted p-2 shadow-lg duration-200",
 									"max-w-[calc(100%-2rem)] rounded-3xl sm:max-w-lg",
-									"max-sm:overflow-y-auto max-sm:border-none",
+									"max-sm:overflow-y-auto max-sm:overscroll-contain max-sm:border-none",
 									cssTransitionConfig,
 									cssAnimationConfig,
+									"motion-reduce:transition-none",
 									className,
 								)}
 							>
@@ -275,9 +276,11 @@ function DialogTitle({
 }: Omit<React.ComponentProps<typeof DialogPrimitive.Title>, "className"> & {
 	className?: string;
 }) {
+	const { modal } = useDialog();
 	return (
 		<DialogPrimitive.Title
 			data-slot="dialog-title"
+			render={modal ? <h1 /> : undefined}
 			className={cn("text-lg leading-none font-semibold", className)}
 			{...props}
 		/>
