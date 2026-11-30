@@ -3,7 +3,7 @@ export const site = {
 	product: "turbo-12f",
 	description:
 		"The design system of turbo-12f, the Cloud Software Factory: colour, type, racing cues, patterns, brand kit and a Base UI component library.",
-	url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://turbo-12f-design.vercel.app",
+	url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://design.cone-orgs.ggff.net",
 	repo: "https://github.com/cone-labs/turbo-12f-design",
 	upstream: "https://github.com/huyhuyhuy8s/optics",
 	organization: "CONE Orgs",
