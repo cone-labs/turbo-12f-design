@@ -36,7 +36,7 @@ import { useSidebarWidth } from "./sidebar-width-provider";
 const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120" width="240" height="120" fill="none"><path fill="#FF96FF" d="${TURBO_MARK_PATH}"/></svg>`;
 
 export function Header({ links }: { links: NavLinkGroup[] }) {
-	const [themeSwitch, setThemeSwitch] = useStoredThemeSwitch("dark");
+	const [themeSwitch, setThemeSwitch] = useStoredThemeSwitch("system");
 	const { theme, setTheme, resolvedTheme, systemTheme } = useTheme();
 	const checkTheme = () => {
 		let currentTheme = resolvedTheme;
@@ -188,22 +188,29 @@ export function Header({ links }: { links: NavLinkGroup[] }) {
 				<CommandDialogComponent className="hidden lg:block" links={links} />
 
 				<div className="w-full h-full flex items-center justify-end gap-1.5">
-					<Button variant="ghost" size="icon" animation="none">
-						<Link
-							href="https://github.com/cone-labs/turbo-12f-design"
-							target="_blank"
-							rel="noopener noreferrer"
-						>
-							<Image
-								src="/images/GitHub_Invertocat_Dark.svg"
-								alt="GitHub logo"
-								className="size-4.5"
-								width={100}
-								height={100}
-								unoptimized
-							/>
-						</Link>
-					</Button>
+					<Button
+						variant="ghost"
+						size="icon"
+						animation="none"
+						nativeButton={false}
+						render={
+							<Link
+								href="https://github.com/cone-labs/turbo-12f-design"
+								target="_blank"
+								rel="noopener noreferrer"
+								aria-label="turbo-12f design on GitHub"
+							>
+								<Image
+									src="/images/GitHub_Invertocat_Dark.svg"
+									alt=""
+									className="size-4.5"
+									width={100}
+									height={100}
+									unoptimized
+								/>
+							</Link>
+						}
+					/>
 
 					<ThemeSwitcher
 						ref={(node) => {

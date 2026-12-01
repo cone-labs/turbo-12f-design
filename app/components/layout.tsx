@@ -219,7 +219,7 @@ function LayoutContent({ config }: { config: ComponentConfigData }) {
 													<CodeBlockItem key={item.filename} value={item.filename}>
 														<CodeBlockContent
 															language={item.language}
-															className="bg-sidebar text-[13px]"
+															className="bg-sidebar text-[0.8125rem]"
 														>
 															{item.code}
 														</CodeBlockContent>

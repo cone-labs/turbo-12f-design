@@ -130,7 +130,7 @@ export function ListItems({ links, scrollHeight, isMobile, onLinkClick }: ListIt
 											{item.disabled && (
 												<Badge
 													variant="outline"
-													className="squircle-none !text-[10px] group-hover:bg-muted group-hover:border-muted-foreground/25 transition-none!"
+													className="squircle-none !text-[0.625rem] group-hover:bg-muted group-hover:border-muted-foreground/25 transition-none!"
 												>
 													Soon
 												</Badge>

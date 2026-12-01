@@ -793,7 +793,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -838,7 +838,7 @@ export default function Page() {
 													<CodeBlockItem key={item.filename} value={item.filename}>
 														<CodeBlockContent
 															language={item.language}
-															className="bg-sidebar text-[13px]"
+															className="bg-sidebar text-[0.8125rem]"
 														>
 															{item.code}
 														</CodeBlockContent>
@@ -865,7 +865,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -910,7 +910,7 @@ export default function Page() {
 													<CodeBlockItem key={item.filename} value={item.filename}>
 														<CodeBlockContent
 															language={item.language}
-															className="bg-sidebar text-[13px]"
+															className="bg-sidebar text-[0.8125rem]"
 														>
 															{item.code}
 														</CodeBlockContent>
@@ -937,7 +937,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -982,7 +982,7 @@ export default function Page() {
 													<CodeBlockItem key={item.filename} value={item.filename}>
 														<CodeBlockContent
 															language={item.language}
-															className="bg-sidebar text-[13px]"
+															className="bg-sidebar text-[0.8125rem]"
 														>
 															{item.code}
 														</CodeBlockContent>
@@ -1009,7 +1009,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -1054,7 +1054,7 @@ export default function Page() {
 													<CodeBlockItem key={item.filename} value={item.filename}>
 														<CodeBlockContent
 															language={item.language}
-															className="bg-sidebar text-[13px]"
+															className="bg-sidebar text-[0.8125rem]"
 														>
 															{item.code}
 														</CodeBlockContent>
@@ -1081,7 +1081,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -1126,7 +1126,7 @@ export default function Page() {
 													<CodeBlockItem key={item.filename} value={item.filename}>
 														<CodeBlockContent
 															language={item.language}
-															className="bg-sidebar text-[13px]"
+															className="bg-sidebar text-[0.8125rem]"
 														>
 															{item.code}
 														</CodeBlockContent>
@@ -1153,7 +1153,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -1198,7 +1198,7 @@ export default function Page() {
 													<CodeBlockItem key={item.filename} value={item.filename}>
 														<CodeBlockContent
 															language={item.language}
-															className="bg-sidebar text-[13px]"
+															className="bg-sidebar text-[0.8125rem]"
 														>
 															{item.code}
 														</CodeBlockContent>
@@ -1225,7 +1225,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -1270,7 +1270,7 @@ export default function Page() {
 													<CodeBlockItem key={item.filename} value={item.filename}>
 														<CodeBlockContent
 															language={item.language}
-															className="bg-sidebar text-[13px]"
+															className="bg-sidebar text-[0.8125rem]"
 														>
 															{item.code}
 														</CodeBlockContent>
@@ -1297,7 +1297,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -1342,7 +1342,7 @@ export default function Page() {
 													<CodeBlockItem key={item.filename} value={item.filename}>
 														<CodeBlockContent
 															language={item.language}
-															className="bg-sidebar text-[13px]"
+															className="bg-sidebar text-[0.8125rem]"
 														>
 															{item.code}
 														</CodeBlockContent>
@@ -1369,7 +1369,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -1414,7 +1414,7 @@ export default function Page() {
 													<CodeBlockItem key={item.filename} value={item.filename}>
 														<CodeBlockContent
 															language={item.language}
-															className="bg-sidebar text-[13px]"
+															className="bg-sidebar text-[0.8125rem]"
 														>
 															{item.code}
 														</CodeBlockContent>
@@ -1441,7 +1441,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -1486,7 +1486,7 @@ export default function Page() {
 													<CodeBlockItem key={item.filename} value={item.filename}>
 														<CodeBlockContent
 															language={item.language}
-															className="bg-sidebar text-[13px]"
+															className="bg-sidebar text-[0.8125rem]"
 														>
 															{item.code}
 														</CodeBlockContent>
@@ -1513,7 +1513,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -1558,7 +1558,7 @@ export default function Page() {
 													<CodeBlockItem key={item.filename} value={item.filename}>
 														<CodeBlockContent
 															language={item.language}
-															className="bg-sidebar text-[13px]"
+															className="bg-sidebar text-[0.8125rem]"
 														>
 															{item.code}
 														</CodeBlockContent>
@@ -1585,7 +1585,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -1630,7 +1630,7 @@ export default function Page() {
 													<CodeBlockItem key={item.filename} value={item.filename}>
 														<CodeBlockContent
 															language={item.language}
-															className="bg-sidebar text-[13px]"
+															className="bg-sidebar text-[0.8125rem]"
 														>
 															{item.code}
 														</CodeBlockContent>
@@ -1657,7 +1657,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -1703,7 +1703,7 @@ export default function Page() {
 													<CodeBlockItem key={item.filename} value={item.filename}>
 														<CodeBlockContent
 															language={item.language}
-															className="bg-sidebar text-[13px]"
+															className="bg-sidebar text-[0.8125rem]"
 														>
 															{item.code}
 														</CodeBlockContent>

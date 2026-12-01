@@ -27,7 +27,7 @@ export default function Page() {
 
 			<div className="flex flex-col items-start justify-start gap-12 p-6 lg:p-12 pt-4">
 				<div className="flex flex-col gap-4 w-full">
-					<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 break-words">
+					<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 break-words">
 						<Badge
 							variant="outline"
 							className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -49,7 +49,7 @@ export default function Page() {
 				</div>
 
 				<div className="flex flex-col gap-4 w-full">
-					<h2 className="text-xl lg:text-[24px] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 break-words">
+					<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 break-words">
 						<Badge
 							variant="outline"
 							className="tabular-nums aspect-square squircle-none rounded-sm"

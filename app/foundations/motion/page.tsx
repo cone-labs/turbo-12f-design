@@ -45,17 +45,20 @@ export default function Page() {
 			<DocSection
 				id="reduced-motion"
 				title="Reduced motion"
-				description="When the system asks for reduced motion, every animation and transition drops to a single frame."
+				description="When the system asks for reduced motion, spatial and looping motion is not applied at all."
 			>
 				<FactList
 					rows={[
 						{
-							term: "Global rule",
+							term: "Opt in",
 							detail: (
 								<>
-									In <Code>app/globals.css</Code>, <Code>prefers-reduced-motion: reduce</Code> sets
-									animation and transition durations to 0.01ms and iterations to 1, and turns off
-									smooth scrolling. Nothing needs to opt in.
+									Looping and spatial animations (<Code>kerb</Code>, <Code>animate-marquee</Code>,{" "}
+									<Code>animate-zoom-subtle</Code>, the skeleton pulse) are declared inside{" "}
+									<Code>prefers-reduced-motion: no-preference</Code>, so reduced motion starts from
+									the still state. Entering and leaving elements keep their fade but lose the slide
+									and zoom, and smooth scrolling is turned off. There is no global duration
+									override.
 								</>
 							),
 						},

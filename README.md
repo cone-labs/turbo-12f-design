@@ -13,7 +13,7 @@ It is a fork of [Optics](https://github.com/huyhuyhuy8s/optics) (itself by [Agus
 | Brand       | `/brand`, `/brand/usage`, `/brand/footer-wordmark` | The R1C2 mark, logotype and app icon as SVG and PNG for dark and light backgrounds, naming, safety area, usage and misuse, the footer wordmark spec                                  |
 | Components  | `/components/*`, `/ai-elements/*`                  | The Optics component docs, themed                                                                                                                                                    |
 
-The visual language is **Obsidian + Plum + Electric Orchid**, dark by default with a light mode. Orchid is only for the one main button, links, the active indicator and the mark. Type is Geist Sans and Geist Mono (the `geist` package) with Noto Sans as a script fallback and Symbols Nerd Font Mono for Nerd Font icons. There is no serif face anywhere.
+The visual language is **Obsidian + Plum + Electric Orchid**, with a dark and a light mode that follow the system setting until the person picks one. Orchid is only for the one main button, links, the active indicator and the mark. Type is Geist Sans and Geist Mono (the `geist` package) with Noto Sans as a script fallback and Symbols Nerd Font Mono for Nerd Font icons. There is no serif face anywhere.
 
 ## Tokens
 

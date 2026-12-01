@@ -124,7 +124,7 @@ export function InstallationGuide({
 										key={command.label}
 										value={command.label}
 										className="w-full flex items-center justify-between gap-8 py-2 pr-2"
-										textClassName="text-[13px]"
+										textClassName="text-[0.8125rem]"
 									>
 										{command.code}
 										{command.label === value && <SnippetCopyButton value={command.code} />}
@@ -137,7 +137,7 @@ export function InstallationGuide({
 					<TabsContent value="tab2" className="w-full pt-4 flex flex-col gap-12 min-w-0">
 						{installDeps.length > 0 && (
 							<div className="w-full flex flex-col gap-2">
-								<p className="text-[16px] leading-[1.3] tracking-[-0.01em] font-semibold">
+								<p className="text-[1rem] leading-[1.3] tracking-[-0.01em] font-semibold">
 									Install the following dependencies:
 								</p>
 
@@ -165,7 +165,7 @@ export function InstallationGuide({
 												key={command.label}
 												value={command.label}
 												className="w-full flex items-center justify-between gap-8 py-2 pr-2"
-												textClassName="text-[13px]"
+												textClassName="text-[0.8125rem]"
 											>
 												{command.code}
 												{command.label === value && <SnippetCopyButton value={command.code} />}
@@ -178,7 +178,7 @@ export function InstallationGuide({
 
 						{manualFiles.length > 0 && (
 							<div className="w-full flex flex-col gap-8">
-								<p className="text-[16px] leading-[1.3] tracking-[-0.01em] font-semibold">
+								<p className="text-[1rem] leading-[1.3] tracking-[-0.01em] font-semibold">
 									Copy and paste the following code into your project:
 								</p>
 
@@ -225,7 +225,7 @@ export function InstallationGuide({
 															<CodeBlockItem key={item.filename} value={item.filename}>
 																<CodeBlockContent
 																	language={language}
-																	className="bg-sidebar text-[13px]"
+																	className="bg-sidebar text-[0.8125rem]"
 																>
 																	{item.code}
 																</CodeBlockContent>
@@ -261,7 +261,7 @@ export function InstallationGuide({
 						)}
 
 						{manualFiles.length > 0 && showUpdateImportPaths && (
-							<p className="text-[16px] leading-[1.3] tracking-[-0.01em] font-semibold">
+							<p className="text-[1rem] leading-[1.3] tracking-[-0.01em] font-semibold">
 								Update the import paths to match your project setup.
 							</p>
 						)}

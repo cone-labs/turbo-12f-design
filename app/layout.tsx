@@ -43,9 +43,13 @@ export const metadata: Metadata = {
 		icon: [{ url: "/icon.svg", type: "image/svg+xml" }, { url: "/favicon.ico" }],
 		apple: "/apple-icon.png",
 	},
+	other: {
+		"text-scale": "scale",
+	},
 };
 
 export const viewport: Viewport = {
+	colorScheme: "light dark",
 	themeColor: [
 		{ media: "(prefers-color-scheme: dark)", color: "#0c0c0c" },
 		{ media: "(prefers-color-scheme: light)", color: "#faf8fa" },
@@ -67,7 +71,7 @@ export default function RootLayout({
 	};
 
 	return (
-		<html lang="en" className="dark" suppressHydrationWarning>
+		<html lang="en" suppressHydrationWarning>
 			<body className="font-sans antialiased bg-background grid grid-cols-[1fr_minmax(0,1280px)_1fr] grid-rows-[1fr_auto]">
 				<script
 					type="application/ld+json"
@@ -77,8 +81,8 @@ export default function RootLayout({
 				/>
 				<ThemeProvider
 					attribute="class"
-					defaultTheme="dark"
-					enableSystem={false}
+					defaultTheme="system"
+					enableSystem
 					disableTransitionOnChange
 				>
 					<ViewTransition>
