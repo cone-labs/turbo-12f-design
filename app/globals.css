@@ -206,26 +206,26 @@
 
 @layer base {
 	* {
-		@apply border-border outline-ring/50;
+		@apply border-border;
 	}
 	:root {
 		font-synthesis: none;
 		text-rendering: optimizeLegibility;
 		-moz-osx-font-smoothing: grayscale;
 	}
+	/* color-scheme, accent-color and scrollbar-color come from tokens.css, next to the colours they match. */
 	html {
 		@apply scroll-smooth;
-		color-scheme: light dark;
 		overscroll-behavior: none;
-	}
-	html.light {
-		color-scheme: light;
-	}
-	html.dark {
-		color-scheme: dark;
 	}
 	body {
 		@apply bg-background text-foreground font-sans text-base antialiased;
+	}
+	/* A fallback face keeps Geist's x-height, so nothing reflows when the font arrives. Set where each family is
+	   set: an inherited value would size Geist Mono by Geist Sans. */
+	body,
+	:is(code, kbd, samp, pre, .font-mono) {
+		font-size-adjust: from-font;
 	}
 	h1,
 	h2,
@@ -255,6 +255,27 @@
 			--tw-exit-rotate: 0deg !important;
 		}
 	}
+}
+
+/* Focus: one solid outline, 3:1 against the page, on every control. It sits outside the layers so a component's
+   `outline-none` cannot hide it, and it replaces the translucent box-shadow ring, which forced colours erase. Items
+   inside a scrolling list or row draw it inset so the scroller does not clip it. */
+:focus-visible {
+	outline: 2px solid var(--ring);
+	outline-offset: 2px;
+	--tw-ring-shadow: 0 0 transparent;
+}
+:is(
+	[role="menuitem"],
+	[role="menuitemcheckbox"],
+	[role="menuitemradio"],
+	[role="option"],
+	[role="tab"],
+	[role="treeitem"],
+	[data-slot^="sidebar-menu"],
+	[data-slot="command-item"]
+):focus-visible {
+	outline-offset: -2px;
 }
 
 @supports (corner-shape: superellipse(1.333)) {

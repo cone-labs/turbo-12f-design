@@ -35,6 +35,7 @@ export const links: NavLinkGroup[] = [
 			{ name: "Motion", href: "/foundations/motion" },
 			{ name: "Racing cues", href: "/foundations/racing" },
 			{ name: "Iconography", href: "/foundations/iconography" },
+			{ name: "Web platform", href: "/foundations/web-platform" },
 		],
 	},
 	{
@@ -42,6 +43,7 @@ export const links: NavLinkGroup[] = [
 		items: [
 			{ name: "Page widths", href: "/patterns/page-widths" },
 			{ name: "Simple and Detailed", href: "/patterns/simple-detailed" },
+			{ name: "Information design", href: "/patterns/information-design" },
 			{ name: "Action next to info", href: "/patterns/action-next-to-info" },
 			{ name: "Urgent first", href: "/patterns/urgent-first" },
 			{ name: "Empty states", href: "/patterns/empty-states" },

@@ -10,11 +10,13 @@
 - [Motion](/foundations/motion): Two durations and reduced motion.
 - [Racing cues](/foundations/racing): kerb, kerb-danger, racing-line, track-dots and chequered, one meaning each.
 - [Iconography](/foundations/iconography): Lucide line icons.
+- [Web platform](/foundations/web-platform): browser policy, focus, targets, tooltips, tables, motion and forced colours.
 
 ## Patterns
 
 - [Page widths](/patterns/page-widths)
 - [Simple and Detailed](/patterns/simple-detailed)
+- [Information design](/patterns/information-design)
 - [Action next to info](/patterns/action-next-to-info)
 - [Urgent first](/patterns/urgent-first)
 - [Empty states](/patterns/empty-states)

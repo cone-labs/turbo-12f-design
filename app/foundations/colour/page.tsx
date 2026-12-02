@@ -1,7 +1,16 @@
 import { AlertTriangle, CheckCircle2, Download, Info, OctagonAlert } from "lucide-react";
 import type { Metadata } from "next";
 import { CopyChip } from "@/components/copy-chip";
-import { Code, DoDont, DocPage, DocSection, Prose, Specimen, Verdict } from "@/components/doc";
+import {
+	Code,
+	DoDont,
+	DocPage,
+	DocSection,
+	FactList,
+	Prose,
+	Specimen,
+	Verdict,
+} from "@/components/doc";
 import { ForesightLink as Link } from "@/components/link";
 import { contrast, isHex } from "@/lib/contrast";
 import { cn } from "@/lib/utils";
@@ -23,9 +32,13 @@ interface Row {
 	key: TokenKey;
 	css: string;
 	role: string;
-	/** Text tokens report contrast against the page background. */
-	against?: TokenKey;
+	/** Grounds the token is measured on; the worst ratio is shown. */
+	against?: TokenKey[];
+	/** 4.5 for text (WCAG 1.4.3), 3 for control edges and the scrollbar thumb (WCAG 1.4.11). */
+	floor?: number;
 }
+
+const surfaces: TokenKey[] = ["background", "card", "muted"];
 
 const groups: { title: string; description: string; rows: Row[] }[] = [
 	{
@@ -47,26 +60,46 @@ const groups: { title: string; description: string; rows: Row[] }[] = [
 				key: "foreground",
 				css: "--foreground",
 				role: "Headings, labels, values",
-				against: "background",
+				against: surfaces,
+				floor: 4.5,
 			},
 			{
 				key: "mutedForeground",
 				css: "--muted-foreground",
 				role: "Body prose, descriptions, metadata",
-				against: "background",
+				against: surfaces,
+				floor: 4.5,
 			},
 		],
 	},
 	{
 		title: "Lines",
-		description: "One hairline weight. The plum rule is the signature divider.",
+		description:
+			"Hairlines are decoration between rows. Anything a person operates gets an edge of at least 3:1.",
 		rows: [
-			{ key: "border", css: "--border", role: "1px hairline frames and row separators" },
-			{ key: "input", css: "--input", role: "Form control borders" },
+			{
+				key: "border",
+				css: "--border",
+				role: "1px hairline between rows and sections, never the only edge of a control",
+			},
+			{
+				key: "input",
+				css: "--input",
+				role: "Edge of inputs, selects, checkboxes and switches",
+				against: surfaces,
+				floor: 3,
+			},
+			{
+				key: "scrollbarThumb",
+				css: "--scrollbar-thumb",
+				role: "Scrollbar thumb on a transparent track",
+				against: surfaces,
+				floor: 3,
+			},
 			{
 				key: "plumRule",
 				css: "--plum-rule",
-				role: "Dashed page divider, 10px footer trim, scrollbars",
+				role: "Dashed page divider, 10px footer trim",
 			},
 		],
 	},
@@ -78,13 +111,15 @@ const groups: { title: string; description: string; rows: Row[] }[] = [
 				key: "primary",
 				css: "--primary",
 				role: "The one main button, links, active indicator, the mark",
-				against: "background",
+				against: surfaces,
+				floor: 4.5,
 			},
 			{
 				key: "primaryForeground",
 				css: "--primary-foreground",
 				role: "Ink on orchid fills",
-				against: "primary",
+				against: ["primary"],
+				floor: 4.5,
 			},
 			{ key: "accent", css: "--accent", role: "Hover and selection tint" },
 		],
@@ -97,25 +132,29 @@ const groups: { title: string; description: string; rows: Row[] }[] = [
 				key: "info",
 				css: "--info",
 				role: "Running, inspecting, network boundary",
-				against: "background",
+				against: surfaces,
+				floor: 4.5,
 			},
 			{
 				key: "success",
 				css: "--success",
 				role: "Checks passed, verified merges",
-				against: "background",
+				against: surfaces,
+				floor: 4.5,
 			},
 			{
 				key: "warning",
 				css: "--warning",
-				role: "Paused, needs a decision, waiting to retry",
-				against: "background",
+				role: "Paused, needs a decision, waiting to retry: slows work down",
+				against: surfaces,
+				floor: 4.5,
 			},
 			{
 				key: "danger",
 				css: "--danger",
-				role: "Blocked checks, failures, destructive actions",
-				against: "background",
+				role: "Act now: blocked checks, failures, destructive actions",
+				against: surfaces,
+				floor: 4.5,
 			},
 		],
 	},
@@ -135,19 +174,39 @@ function Swatch({ mode, token }: { mode: Mode; token: TokenKey }) {
 	);
 }
 
-function Ratio({ mode, row }: { mode: Mode; row: Row }) {
-	if (!row.against) return <span className="text-muted-foreground">-</span>;
-	const fg = value(mode, row.key);
-	const bg = value(mode, row.against);
-	if (!isHex(fg) || !isHex(bg)) return <span className="text-muted-foreground">-</span>;
-	const ratio = contrast(fg, bg);
+function worstRatio(fg: string, grounds: string[]): number | null {
+	const ratios = grounds.filter(isHex).map((bg) => contrast(fg, bg));
+	return isHex(fg) && ratios.length > 0 ? Math.min(...ratios) : null;
+}
+
+function Measure({ ratio, floor }: { ratio: number | null; floor: number }) {
+	if (ratio === null) return <span className="text-muted-foreground">-</span>;
 	return (
 		<span className="font-mono tabular-nums">
 			{ratio.toFixed(1)}:1{" "}
-			<span className="font-sans text-muted-foreground">{ratio >= 4.5 ? "AA" : "fails AA"}</span>
+			<span className="font-sans text-muted-foreground">
+				{ratio >= floor ? (floor === 3 ? "3:1" : "AA") : "fails"}
+			</span>
 		</span>
 	);
 }
+
+function Ratio({ mode, row }: { mode: Mode; row: Row }) {
+	if (!row.against || !row.floor) return <span className="text-muted-foreground">-</span>;
+	const ratio = worstRatio(
+		value(mode, row.key),
+		row.against.map((bg) => value(mode, bg)),
+	);
+	return <Measure ratio={ratio} floor={row.floor} />;
+}
+
+const members = [
+	{ key: "po", name: "Product Owner" },
+	{ key: "lead", name: "Tech Lead" },
+	{ key: "dev", name: "Developer" },
+	{ key: "qa", name: "QA" },
+	{ key: "ops", name: "DevOps" },
+] as const;
 
 const statuses = [
 	{ name: "info", Icon: Info, word: "Running", className: "text-info" },
@@ -270,7 +329,7 @@ export default function Page() {
 												Light
 											</th>
 											<th scope="col" className="py-2 pr-4 font-medium">
-												Contrast dark / light
+												Worst contrast dark / light
 											</th>
 											<th scope="col" className="py-2 font-medium">
 												Role
@@ -328,6 +387,78 @@ export default function Page() {
 						title="A bare red or green dot that someone with colour-blindness cannot read."
 					/>
 				</DoDont>
+			</DocSection>
+
+			<DocSection
+				id="members"
+				title="Team members"
+				description="One hue per member of the team, kept clear of the status colours. Always beside the member's name, never alone."
+			>
+				<ul className="flex flex-col divide-y border-y">
+					{members.map(({ key, name }) => (
+						<li key={key} className="flex flex-wrap items-center gap-x-4 gap-y-2 py-3">
+							<span
+								className="h-4 w-1 shrink-0 rounded-full"
+								style={{ backgroundColor: `var(--role-${key})` }}
+								aria-hidden
+							/>
+							<span className="font-medium" style={{ color: `var(--role-${key})` }}>
+								{name}
+							</span>
+							<CopyChip value={`var(--role-${key})`} label={`--role-${key}`} />
+							<span className="ml-auto text-sm">
+								{(["dark", "light"] as const).map((mode, i) => (
+									<span key={mode}>
+										{i > 0 && " / "}
+										<Measure
+											ratio={worstRatio(
+												tokens.role[mode][key].$value,
+												surfaces.map((bg) => value(mode, bg)),
+											)}
+											floor={4.5}
+										/>
+									</span>
+								))}
+							</span>
+						</li>
+					))}
+				</ul>
+			</DocSection>
+
+			<DocSection
+				id="preferences"
+				title="Contrast, forced colours and tints"
+				description="The reader's own settings are handled once, in tokens.css, so no component has to."
+			>
+				<FactList
+					rows={[
+						{
+							term: "Measured floors",
+							detail:
+								"Text and status words reach 4.5:1 on background, card and muted. Control edges, focus rings, icons and the scrollbar thumb reach 3:1. A new colour lands with its ratio.",
+						},
+						{
+							term: "More contrast",
+							detail:
+								"Under prefers-contrast: more, hairlines and the plum rule take the --input edge and the scrollbar thumb takes the text colour.",
+						},
+						{
+							term: "Forced colours",
+							detail:
+								"Under forced-colors: active, edges become CanvasText and the focus ring Highlight. Gradients vanish there, so every racing cue sits beside a word.",
+						},
+						{
+							term: "Tints and shades",
+							detail:
+								"Use an existing token first. A derived one is color-mix(in oklab, var(--token), white or black N%), never in oklch with a neutral and never a hand-edited lightness channel.",
+						},
+						{
+							term: "Native controls",
+							detail:
+								"tokens.css sets color-scheme beside the colours, accent-color to orchid and scrollbar-color to the thumb, so checkboxes, pickers and scrollbars follow the theme.",
+						},
+					]}
+				/>
 			</DocSection>
 
 			<DocSection
@@ -393,8 +524,9 @@ export default function Page() {
 					<p>
 						In a Tailwind v4 project, import <Code>tokens.css</Code> after{" "}
 						<Code>@import "tailwindcss"</Code> and map the variables with <Code>@theme inline</Code>
-						, as this site does in <Code>app/globals.css</Code>. Dark is the default: put{" "}
-						<Code>class="dark"</Code> on <Code>html</Code>.
+						, as this site does in <Code>app/globals.css</Code>. Put <Code>class="dark"</Code> on{" "}
+						<Code>html</Code> for the dark palette; <Code>tokens.css</Code> sets the matching{" "}
+						<Code>color-scheme</Code> itself.
 					</p>
 				</Prose>
 			</DocSection>
