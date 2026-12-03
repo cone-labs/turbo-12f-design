@@ -1966,6 +1966,24 @@
 					"target": "components/optics/blocks/finished-block.tsx"
 				}
 			]
+		},
+		{
+			"name": "error-block",
+			"type": "registry:block",
+			"title": "Error Block",
+			"description": "Unified error block with a danger kerb, step-by-step guidance, recovery actions, and copyable technical details.",
+			"registryDependencies": [
+				"https://design.turbo-12f.ggff.net/r/button.json",
+				"https://design.turbo-12f.ggff.net/r/utils.json"
+			],
+			"dependencies": ["lucide-react", "clsx", "tailwind-merge"],
+			"files": [
+				{
+					"path": "registry/optics/blocks/error-block.tsx",
+					"type": "registry:block",
+					"target": "components/optics/blocks/error-block.tsx"
+				}
+			]
 		}
 	]
 }
