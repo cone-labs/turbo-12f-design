@@ -41,6 +41,7 @@
 ## Blocks
 
 - [Overview](/blocks): Composed product sections built from Optics primitives and racing cues.
+- [Error Block](/blocks/error-block): Unified error block with a danger kerb, next steps, recovery actions, and copyable technical details.
 - [Finished Block](/blocks/finished-block): Framed section for completed work with a two-row chequered-line strip and checkered-flag header.
 
 ## Components

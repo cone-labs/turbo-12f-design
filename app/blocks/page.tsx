@@ -11,6 +11,12 @@ interface BlockEntry {
 
 const BLOCKS: BlockEntry[] = [
 	{
+		name: "Error Block",
+		href: "/blocks/error-block",
+		description:
+			"Unified error block with a danger kerb, step-by-step guidance, recovery actions, and copyable technical details.",
+	},
+	{
 		name: "Finished Block",
 		href: "/blocks/finished-block",
 		description:

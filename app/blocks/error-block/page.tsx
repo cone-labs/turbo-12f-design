@@ -1,0 +1,214 @@
+"use client";
+
+import { RefreshCw } from "lucide-react";
+import { useState } from "react";
+import { ComponentConfig, type ComponentConfigData } from "@/app/components/layout";
+import type { ManualFile } from "@/components/installation-guide";
+import {
+	ErrorBlock,
+	ErrorBlockActions,
+	ErrorBlockDescription,
+	ErrorBlockDetailsContent,
+	ErrorBlockDetailsTrigger,
+	ErrorBlockFooter,
+	ErrorBlockFooterActions,
+	ErrorBlockFooterDivider,
+	ErrorBlockHeader,
+	ErrorBlockStep,
+	ErrorBlockSteps,
+	ErrorBlockStepsList,
+	ErrorBlockStepsTitle,
+	ErrorBlockTitle,
+} from "@/registry/optics/blocks/error-block";
+import { Button } from "@/registry/optics/button";
+import generatedProps from "@/registry/optics/dist/blocks/error-block.json";
+import componentCode from "@/registry/optics/dist/blocks/error-block.tsx.txt";
+
+const componentFiles: ManualFile[] = [
+	{
+		path: "@/components/optics/blocks/error-block.tsx",
+		code: componentCode,
+	},
+];
+
+const SAMPLE_TECHNICAL_DETAILS = `endpoint: GET /api/scorecard?days=30
+status: 503 Service Unavailable
+request_id: req_01JQ7Z9K4M2N8X5V3W6Y1B0C4D
+timestamp: 2026-12-03T12:34:56.789Z
+cause: dial tcp 10.0.4.18:8080: connect: connection refused (factory-daemon unreachable)`;
+
+function ErrorBlockDemo() {
+	const [compact, setCompact] = useState(false);
+	const [statusNote, setStatusNote] = useState<string | null>(null);
+
+	return (
+		<div className="flex w-full max-w-xl flex-col gap-3">
+			<div className="flex items-center justify-between gap-2">
+				<span className="text-xs text-muted-foreground">
+					{statusNote ?? "Click Technical details to inspect and copy maintainer diagnostics."}
+				</span>
+				<Button
+					type="button"
+					size="xs"
+					variant="outline"
+					onClick={() => setCompact((prev) => !prev)}
+				>
+					{compact ? "With next steps" : "Compact"}
+				</Button>
+			</div>
+
+			<ErrorBlock>
+				<ErrorBlockHeader>
+					<ErrorBlockTitle>The factory could not be reached</ErrorBlockTitle>
+					<ErrorBlockDescription>Check the connection and try again.</ErrorBlockDescription>
+				</ErrorBlockHeader>
+
+				{!compact && (
+					<ErrorBlockSteps>
+						<ErrorBlockStepsTitle>What to do next</ErrorBlockStepsTitle>
+						<ErrorBlockStepsList>
+							<ErrorBlockStep>
+								Confirm the factory daemon is running and reachable on your network.
+							</ErrorBlockStep>
+							<ErrorBlockStep>
+								Try the request again once connectivity is restored, or reload the page.
+							</ErrorBlockStep>
+						</ErrorBlockStepsList>
+					</ErrorBlockSteps>
+				)}
+
+				<ErrorBlockActions>
+					<Button
+						type="button"
+						variant="outline"
+						size="sm"
+						onClick={() => setStatusNote("Retried /api/scorecard request.")}
+					>
+						<RefreshCw aria-hidden="true" className="size-3.5" />
+						Try again
+					</Button>
+					<Button
+						type="button"
+						variant="ghost"
+						size="sm"
+						onClick={() => setStatusNote("Triggered page reload action.")}
+					>
+						Reload page
+					</Button>
+				</ErrorBlockActions>
+
+				<ErrorBlockFooter>
+					<ErrorBlockFooterActions>
+						<ErrorBlockDetailsTrigger />
+						<ErrorBlockFooterDivider />
+						<Button
+							type="button"
+							variant="ghost"
+							size="sm"
+							className="text-muted-foreground hover:text-foreground"
+							onClick={() => setStatusNote("Opened Report a problem dialog with diagnostics.")}
+						>
+							Report a problem
+						</Button>
+					</ErrorBlockFooterActions>
+					<ErrorBlockDetailsContent value={SAMPLE_TECHNICAL_DETAILS} />
+				</ErrorBlockFooter>
+			</ErrorBlock>
+		</div>
+	);
+}
+
+ErrorBlockDemo.displayName = "ErrorBlockDemo";
+
+const demoImportsAndSetup = `import { RefreshCw } from "lucide-react";
+import {
+	ErrorBlock,
+	ErrorBlockActions,
+	ErrorBlockDescription,
+	ErrorBlockDetailsContent,
+	ErrorBlockDetailsTrigger,
+	ErrorBlockFooter,
+	ErrorBlockFooterActions,
+	ErrorBlockFooterDivider,
+	ErrorBlockHeader,
+	ErrorBlockStep,
+	ErrorBlockSteps,
+	ErrorBlockStepsList,
+	ErrorBlockStepsTitle,
+	ErrorBlockTitle,
+} from "@/components/optics/blocks/error-block";
+import { Button } from "@/components/optics/button";
+
+const technicalDetails = \`endpoint: GET /api/scorecard?days=30
+status: 503 Service Unavailable
+request_id: req_01JQ7Z9K4M2N8X5V3W6Y1B0C4D
+cause: dial tcp 10.0.4.18:8080: connect: connection refused\`;
+
+function ErrorBlockDemo() {
+	return (
+		<ErrorBlock>
+			<ErrorBlockHeader>
+				<ErrorBlockTitle>The factory could not be reached</ErrorBlockTitle>
+				<ErrorBlockDescription>Check the connection and try again.</ErrorBlockDescription>
+			</ErrorBlockHeader>
+			<ErrorBlockSteps>
+				<ErrorBlockStepsTitle>What to do next</ErrorBlockStepsTitle>
+				<ErrorBlockStepsList>
+					<ErrorBlockStep>
+						Confirm the factory daemon is running and reachable on your network.
+					</ErrorBlockStep>
+					<ErrorBlockStep>
+						Try the request again once connectivity is restored, or reload the page.
+					</ErrorBlockStep>
+				</ErrorBlockStepsList>
+			</ErrorBlockSteps>
+			<ErrorBlockActions>
+				<Button type="button" variant="outline" size="sm">
+					<RefreshCw aria-hidden="true" className="size-3.5" />
+					Try again
+				</Button>
+				<Button type="button" variant="ghost" size="sm">
+					Reload page
+				</Button>
+			</ErrorBlockActions>
+			<ErrorBlockFooter>
+				<ErrorBlockFooterActions>
+					<ErrorBlockDetailsTrigger />
+					<ErrorBlockFooterDivider />
+					<Button
+						type="button"
+						variant="ghost"
+						size="sm"
+						className="text-muted-foreground hover:text-foreground"
+					>
+						Report a problem
+					</Button>
+				</ErrorBlockFooterActions>
+				<ErrorBlockDetailsContent value={technicalDetails} />
+			</ErrorBlockFooter>
+		</ErrorBlock>
+	);
+}`;
+
+const componentConfig: ComponentConfigData = {
+	header: {
+		title: "Error Block",
+		description:
+			"Unified error block with a danger kerb, step-by-step guidance, recovery actions, and expandable technical details.",
+	},
+	content: {
+		children: <ErrorBlockDemo />,
+		imports: demoImportsAndSetup,
+		filename: "error-block.tsx",
+	},
+	installation: {
+		componentName: "error-block",
+		dependencies: "lucide-react clsx tailwind-merge",
+		manualFiles: componentFiles,
+	},
+	props: generatedProps,
+};
+
+export default function Page() {
+	return <ComponentConfig config={componentConfig}>{null}</ComponentConfig>;
+}
