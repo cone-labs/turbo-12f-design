@@ -1,6 +1,15 @@
 "use client";
 
-import { ArrowDown, ArrowUp, Bot, Circle, CircleDashed, FileText, Folder } from "lucide-react";
+import {
+	ArrowDown,
+	ArrowUp,
+	Bot,
+	Circle,
+	CircleDashed,
+	FileText,
+	Folder,
+	LayoutGrid,
+} from "lucide-react";
 import { useRouter } from "next/navigation";
 import * as React from "react";
 import type { NavLinkGroup } from "@/app/layout-content";
@@ -73,6 +82,8 @@ export function CommandDialogComponent({ links, className }: CommandDialogCompon
 													<FileText />
 												) : link.name === "Collections" ? (
 													<Folder />
+												) : link.name === "Blocks" ? (
+													<LayoutGrid />
 												) : link.name === "Components" ? (
 													<CircleDashed />
 												) : (
