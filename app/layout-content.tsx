@@ -42,6 +42,7 @@ export const links: NavLinkGroup[] = [
 		name: "Patterns",
 		items: [
 			{ name: "Page widths", href: "/patterns/page-widths" },
+			{ name: "Page and tile layout", href: "/patterns/page-layout" },
 			{ name: "Simple and Detailed", href: "/patterns/simple-detailed" },
 			{ name: "Information design", href: "/patterns/information-design" },
 			{ name: "Action next to info", href: "/patterns/action-next-to-info" },

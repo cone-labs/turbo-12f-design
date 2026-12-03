@@ -68,17 +68,17 @@ export default function Page() {
 						{
 							term: "Gaps",
 							detail:
-								"Rows are 1rem above and below their text, page header to content is 1.5rem, section to section is 2.5rem (space-y-10).",
+								"Page header to content is 1.5rem (mb-6); sibling tiles use 1rem (gap-4); major page bands (Settings, People) use 1.5rem (space-y-6); inside a Tile use 1rem padding (p-4) and 0.75rem between header and body (gap-3), bleeding full-width rows with -mx-4. Mock templates keep 1rem row padding and 2.5rem between sections.",
 						},
 						{
 							term: "Page padding",
 							detail:
-								"px-4 on mobile, px-6 from md, px-8 from xl on working pages; mock templates use clamp(1rem, 4vw, 2.5rem); documentation pages use 1.5rem and 3rem.",
+								"Working pages follow the main column container: px-4 by default, px-6 from @3xl/main, px-8 from @5xl/main; mock templates use clamp(1rem, 4vw, 2.5rem); documentation pages use 1.5rem and 3rem.",
 						},
 						{
 							term: "Touch targets",
 							detail:
-								"At least 2rem tall controls; icon-only buttons keep a visible label or tooltip.",
+								"At least 24 by 24 CSS px (and 2rem+ for primary controls) via min-block-size plus padding, never a fixed height, so text spacing overrides never clip; icon-only buttons keep an accessible label and tooltip.",
 						},
 					]}
 				/>

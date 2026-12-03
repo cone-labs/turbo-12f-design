@@ -20,7 +20,7 @@ const widths = [
 		name: "Working page",
 		value: "100%",
 		width: "100%",
-		use: "Tables, boards, lists and diagrams gain from the width. Padding is 1rem on mobile, 1.5rem from md, 2rem from xl.",
+		use: "Tables, boards, lists and diagrams gain from the width. Padding follows #main: 1rem by default, 1.5rem from @3xl/main, 2rem from @5xl/main.",
 	},
 	{
 		name: "Narrow page",
@@ -120,11 +120,21 @@ export default function Page() {
 								"Shape the grid to the content: four quadrants for a matrix, a time column for a schedule, bars for limits. No empty half-screens.",
 						},
 						{
+							term: "One tile per row by default",
+							detail:
+								"Stack tiles vertically with gap-4. Only split into a two-column grid (@4xl/main or @5xl/main) or a main list with a compact side rail (such as Members beside Roles) when the paired items are peer summaries or reference.",
+						},
+						{
+							term: "Overview order",
+							detail:
+								"Simple and Detailed views keep one order: Progress, Map, Needs you, Parts, Release (or Release | Activity), Tool errors, Blockers, Timeline, Models. Blockers and Needs you never share a row.",
+						},
+						{
 							term: "In the factory",
 							detail: (
 								<>
 									The page body is <Code>PageBody</Code>; a prose or form page passes{" "}
-									<Code>narrow</Code>.
+									<Code>narrow</Code> so the header and content share one centred column.
 								</>
 							),
 						},
