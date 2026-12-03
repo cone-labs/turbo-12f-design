@@ -1986,6 +1986,7 @@
 			"css": {
 				"@layer components": {
 					".kerb-danger": {
+						"--kerb-danger-color": "var(--danger, var(--destructive))",
 						"--kerb-tile-width": "12px",
 						"--kerb-tile-height": "24px",
 						"--kerb-slant": "-63.435deg",
@@ -2001,16 +2002,8 @@
 						"position": "absolute",
 						"inset": "calc(-1 * var(--kerb-tile-height)) 0 0",
 						"z-index": "-1",
-						"background-image": "repeating-linear-gradient(var(--kerb-slant), var(--danger) 0 calc(var(--kerb-stripe-period) / 2), color-mix(in oklab, var(--danger) 18%, transparent) calc(var(--kerb-stripe-period) / 2) var(--kerb-stripe-period))",
-						"background-size": "var(--kerb-tile-width) var(--kerb-tile-height)",
-						"@media (prefers-reduced-motion: no-preference)": {
-							"animation": "kerb-run 0.8s linear infinite"
-						}
-					}
-				},
-				"@keyframes kerb-run": {
-					"to": {
-						"transform": "translateY(var(--kerb-tile-height))"
+						"background-image": "repeating-linear-gradient(var(--kerb-slant), var(--kerb-danger-color) 0 calc(var(--kerb-stripe-period) / 2), color-mix(in oklab, var(--kerb-danger-color) 18%, transparent) calc(var(--kerb-stripe-period) / 2) var(--kerb-stripe-period))",
+						"background-size": "var(--kerb-tile-width) var(--kerb-tile-height)"
 					}
 				}
 			},

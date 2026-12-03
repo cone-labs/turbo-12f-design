@@ -2,8 +2,8 @@
 
 import { Check, ChevronRight, Copy } from "lucide-react";
 import * as React from "react";
-import { Button } from "@/registry/optics/button";
-import { cn } from "@/registry/optics/lib/utils";
+import { cn } from "@/lib/utils";
+import { Button } from "../button";
 
 interface ErrorBlockFooterContextValue {
 	detailsOpen: boolean;
@@ -25,9 +25,8 @@ function ErrorBlock({ className = "", children, ...props }: React.ComponentProps
 	return (
 		<div
 			data-slot="error-block"
-			role="alert"
 			className={cn(
-				"bg-card relative overflow-hidden rounded-xl border border-l-danger/60 py-3.5 pr-4 pl-5 text-sm shadow-xs",
+				"bg-card relative overflow-hidden rounded-xl border border-l-destructive/60 py-3.5 pr-4 pl-5 text-sm shadow-xs",
 				className,
 			)}
 			{...props}
@@ -35,7 +34,7 @@ function ErrorBlock({ className = "", children, ...props }: React.ComponentProps
 			<span
 				aria-hidden="true"
 				data-slot="error-block-kerb"
-				className="kerb-danger absolute inset-y-0 left-0 w-1"
+				className="kerb-danger absolute inset-y-0 left-0 w-1 before:animate-none"
 			/>
 			<div data-slot="error-block-body" className="space-y-3">
 				{children}
@@ -45,7 +44,14 @@ function ErrorBlock({ className = "", children, ...props }: React.ComponentProps
 }
 
 function ErrorBlockHeader({ className = "", ...props }: React.ComponentProps<"div">) {
-	return <div data-slot="error-block-header" className={cn("space-y-0.5", className)} {...props} />;
+	return (
+		<div
+			data-slot="error-block-header"
+			role="alert"
+			className={cn("space-y-0.5", className)}
+			{...props}
+		/>
+	);
 }
 
 function ErrorBlockTitle({ className = "", ...props }: React.ComponentProps<"p">) {
@@ -215,7 +221,7 @@ function ErrorBlockDetailsTrigger({
 		>
 			<ChevronRight
 				aria-hidden="true"
-				className={cn("size-3.5 transition-transform", detailsOpen && "rotate-90")}
+				className={cn("size-3.5 motion-safe:transition-transform", detailsOpen && "rotate-90")}
 			/>
 			{children ?? "Technical details"}
 		</Button>
@@ -241,72 +247,88 @@ function ErrorBlockDetailsContent({
 	...props
 }: ErrorBlockDetailsContentProps) {
 	const { detailsOpen, detailsId } = useErrorBlockFooter("ErrorBlockDetailsContent");
-	const [copied, setCopied] = React.useState(false);
-	const timeoutRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
-
-	React.useEffect(() => {
-		return () => {
-			if (timeoutRef.current) {
-				clearTimeout(timeoutRef.current);
-			}
-		};
-	}, []);
-
-	const handleCopy = React.useCallback(async () => {
-		if (typeof navigator === "undefined" || !navigator.clipboard?.writeText) {
-			return;
-		}
-		try {
-			await navigator.clipboard.writeText(value);
-			setCopied(true);
-			if (timeoutRef.current) {
-				clearTimeout(timeoutRef.current);
-			}
-			timeoutRef.current = setTimeout(() => {
-				setCopied(false);
-				timeoutRef.current = null;
-			}, 2000);
-		} catch {
-			// Clipboard write rejected (e.g. insecure context or denied permission)
-		}
-	}, [value]);
-
-	if (!detailsOpen) {
-		return null;
-	}
-
 	return (
 		<div
 			id={detailsId}
+			hidden={!detailsOpen}
 			data-slot="error-block-details-content"
 			className={cn("space-y-2", className)}
 			{...props}
 		>
-			<pre
-				data-slot="error-block-details-pre"
-				className="bg-muted max-h-56 overflow-auto rounded-md p-2.5 font-mono text-xs text-muted-foreground whitespace-pre-wrap break-words"
-			>
-				{children ?? value}
-			</pre>
-			<div className="flex items-center gap-2">
-				<Button
-					type="button"
-					variant="outline"
-					size="sm"
-					onClick={handleCopy}
-					aria-label={copied ? copiedLabel : copyLabel}
-				>
-					{copied ? (
-						<Check aria-hidden="true" className="size-3.5 text-success" />
-					) : (
-						<Copy aria-hidden="true" className="size-3.5" />
-					)}
-					{copied ? copiedLabel : copyLabel}
-				</Button>
-				<span className="sr-only" aria-live="polite">
-					{copied ? copiedLabel : ""}
-				</span>
-			</div>
+			{detailsOpen && (
+				<>
+					<pre
+						data-slot="error-block-details-pre"
+						tabIndex={0}
+						role="region"
+						aria-label="Technical details"
+						className="bg-muted max-h-56 overflow-auto rounded-md p-2.5 font-mono text-xs text-muted-foreground whitespace-pre-wrap break-words"
+					>
+						{children ?? value}
+					</pre>
+					<ErrorBlockCopyDetails
+						key={value}
+						value={value}
+						copyLabel={copyLabel}
+						copiedLabel={copiedLabel}
+					/>
+				</>
+			)}
+		</div>
+	);
+}
+
+type CopyOutcome = "copied" | "failed";
+
+function ErrorBlockCopyDetails({
+	value,
+	copyLabel,
+	copiedLabel,
+}: {
+	value: string;
+	copyLabel: string;
+	copiedLabel: string;
+}) {
+	const [feedback, setFeedback] = React.useState<{
+		outcome: CopyOutcome;
+		repeated: boolean;
+	} | null>(null);
+
+	React.useEffect(() => {
+		if (feedback?.outcome !== "copied") return;
+		const timeout = setTimeout(() => setFeedback(null), 2000);
+		return () => clearTimeout(timeout);
+	}, [feedback]);
+
+	async function copyDetails() {
+		let outcome: CopyOutcome;
+		try {
+			await navigator.clipboard.writeText(value);
+			outcome = "copied";
+		} catch {
+			outcome = "failed";
+		}
+		setFeedback((previous) => ({
+			outcome,
+			repeated: previous?.outcome === outcome && !previous.repeated,
+		}));
+	}
+
+	const copied = feedback?.outcome === "copied";
+	return (
+		<div className="flex flex-wrap items-center gap-2">
+			<Button type="button" variant="outline" size="sm" onClick={copyDetails}>
+				{copied ? (
+					<Check aria-hidden="true" className="size-3.5 text-success" />
+				) : (
+					<Copy aria-hidden="true" className="size-3.5" />
+				)}
+				{copyLabel}
+			</Button>
+			<span role="status" className="text-xs text-muted-foreground">
+				{copied ? copiedLabel : feedback && "Copy failed. Select the details to copy them."}
+				{feedback?.repeated && "\u00a0"}
+			</span>
 		</div>
 	);
 }

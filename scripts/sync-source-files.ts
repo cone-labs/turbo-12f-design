@@ -15,9 +15,12 @@ interface RegistryFile {
 	target: string;
 }
 
+type CssRules = { [name: string]: string | CssRules };
+
 interface RegistryItem {
 	name: string;
 	files: RegistryFile[];
+	css?: CssRules;
 }
 
 interface Registry {
@@ -155,3 +158,23 @@ for (const sourceFile of sourceFiles) {
 }
 
 console.log(`[sync] Completed - ${syncedCount} file(s) updated`);
+
+function serializeCss(rules: CssRules, indent = ""): string {
+	return Object.entries(rules)
+		.map(([name, value]) =>
+			typeof value === "string"
+				? `${indent}${name}: ${value};\n`
+				: `${indent}${name} {\n${serializeCss(value, `${indent}\t`)}${indent}}\n`,
+		)
+		.join("");
+}
+
+for (const { name, css } of registry.items) {
+	if (!css) continue;
+	const output = join(distPath, "styles", `${name}.css.txt`);
+	const content = serializeCss(css);
+	if (!existsSync(output) || readFileSync(output, "utf-8") !== content) {
+		mkdirSync(dirname(output), { recursive: true });
+		writeFileSync(output, content, "utf-8");
+	}
+}

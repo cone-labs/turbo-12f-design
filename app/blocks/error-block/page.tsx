@@ -23,11 +23,29 @@ import {
 import { Button } from "@/registry/optics/button";
 import generatedProps from "@/registry/optics/dist/blocks/error-block.json";
 import componentCode from "@/registry/optics/dist/blocks/error-block.tsx.txt";
+import buttonCode from "@/registry/optics/dist/button.tsx.txt";
+import utilsCode from "@/registry/optics/dist/lib/utils.ts.txt";
+import componentCss from "@/registry/optics/dist/styles/error-block.css.txt";
 
 const componentFiles: ManualFile[] = [
 	{
 		path: "@/components/optics/blocks/error-block.tsx",
 		code: componentCode,
+	},
+	{
+		path: "app/globals.css",
+		filename: "Append to your Tailwind stylesheet if missing",
+		code: componentCss,
+	},
+	{
+		path: "@/components/optics/button.tsx",
+		filename: "@/components/optics/button.tsx (if missing)",
+		code: buttonCode,
+	},
+	{
+		path: "@/lib/utils.ts",
+		filename: "@/lib/utils.ts (if missing)",
+		code: utilsCode,
 	},
 ];
 
@@ -203,7 +221,7 @@ const componentConfig: ComponentConfigData = {
 	},
 	installation: {
 		componentName: "error-block",
-		dependencies: "lucide-react clsx tailwind-merge",
+		dependencies: "@base-ui/react class-variance-authority clsx lucide-react tailwind-merge",
 		manualFiles: componentFiles,
 	},
 	props: generatedProps,
