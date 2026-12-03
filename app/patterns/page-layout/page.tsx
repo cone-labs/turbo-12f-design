@@ -204,7 +204,7 @@ export default function Page() {
 			<DocSection
 				id="breakpoints"
 				title="Main container breakpoints"
-				description="The desktop sidebar takes 16–18rem, so the window width is not the page width. Pages query #main (@container/main); viewport breakpoints stay only for the outer shell, dialogs and standalone auth pages."
+				description="The desktop sidebar takes 18rem, so the window width is not the page width. Pages query #main (@container/main); viewport breakpoints stay only for the outer shell, dialogs and standalone auth pages."
 			>
 				<Specimen>
 					<div

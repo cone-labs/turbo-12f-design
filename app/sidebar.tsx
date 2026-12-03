@@ -104,7 +104,7 @@ export function ListItems({ links, scrollHeight, isMobile, onLinkClick }: ListIt
 									size="lg"
 									variant="ghost"
 									nativeButton={false}
-									className="group w-full text-sm lg:text-xs pr-2 justify-between font-medium data-[active=true]:bg-sidebar-accent/80 data-[active=true]:lg:bg-sidebar-accent text-foreground lg:text-muted-foreground data-[active=true]:text-foreground transition-none transition-transform"
+									className="group w-full text-sm lg:text-xs pr-2 justify-between font-medium data-[active=true]:bg-sidebar-accent/80 data-[active=true]:lg:bg-sidebar-accent text-foreground lg:text-muted-foreground data-[active=true]:text-foreground transition-transform"
 									aria-disabled={item.disabled || undefined}
 									data-active={item.href === pathname}
 									render={
