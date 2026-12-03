@@ -19,11 +19,11 @@ export interface SidebarProps {
 
 export function Sidebar({ links, maxHeight = 0, width = "17.5rem" }: SidebarProps) {
 	const scrollHeight =
-		maxHeight > 0 ? `min(${maxHeight}px, calc(100vh - 4rem))` : "calc(100vh - 4rem)";
+		maxHeight > 0 ? `min(${maxHeight}px, calc(100dvh - 4rem))` : "calc(100dvh - 4rem)";
 
 	return (
 		<aside
-			className="hidden lg:block col-span-3 border-r h-full fixed top-16 max-h-[calc(100vh-4rem)]"
+			className="hidden lg:block col-span-3 border-r h-full fixed top-16 max-h-[calc(100dvh-4rem)]"
 			style={{ width }}
 		>
 			<ListItems links={links} scrollHeight={scrollHeight} />
@@ -104,16 +104,15 @@ export function ListItems({ links, scrollHeight, isMobile, onLinkClick }: ListIt
 									size="lg"
 									variant="ghost"
 									nativeButton={false}
-									className={cn(
-										"group w-full text-sm lg:text-xs pr-2 justify-between font-medium data-[active=true]:bg-sidebar-accent/80 data-[active=true]:lg:bg-sidebar-accent text-foreground lg:text-muted-foreground data-[active=true]:text-foreground transition-none transition-transform",
-										item.disabled && "cursor-not-allowed",
-									)}
+									className="group w-full text-sm lg:text-xs pr-2 justify-between font-medium data-[active=true]:bg-sidebar-accent/80 data-[active=true]:lg:bg-sidebar-accent text-foreground lg:text-muted-foreground data-[active=true]:text-foreground transition-transform"
+									aria-disabled={item.disabled || undefined}
 									data-active={item.href === pathname}
 									render={
 										<Link
 											href={item.href}
 											rel="noopener noreferrer"
 											target={item.href.includes("https://") ? "_blank" : "_self"}
+											aria-disabled={item.disabled || undefined}
 											onClick={(e) => {
 												if (item.disabled) {
 													e.preventDefault();
@@ -121,7 +120,6 @@ export function ListItems({ links, scrollHeight, isMobile, onLinkClick }: ListIt
 													onLinkClick();
 												}
 											}}
-											className={cn(item.disabled && "cursor-not-allowed")}
 										>
 											<div className="flex flex-row items-center justify-start gap-2">
 												{item.name}

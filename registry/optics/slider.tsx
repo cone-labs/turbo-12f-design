@@ -55,7 +55,7 @@ function Slider({
 						data-slot="slider-thumb"
 						key={index}
 						className={cn(
-							"border-primary ring-ring/30 size-4 border bg-background shadow-xs hover:ring-4 focus-visible:ring-4 focus-visible:outline-hidden block shrink-0 select-none disabled:pointer-events-none disabled:opacity-50",
+							"border-primary size-4 border bg-background shadow-xs hover:ring-4 hover:ring-ring/30 block shrink-0 select-none disabled:opacity-50",
 							buttonVariants({
 								variant: "raised",
 								size: "icon-xs",
