@@ -35,7 +35,13 @@ const cues = [
 	{
 		cls: "chequered",
 		meaning: "Finished",
-		detail: "Merged, released, deployed. Low contrast, sits behind the text.",
+		detail: "Merged, released, deployed. Subtle contrast, sits behind the text.",
+	},
+	{
+		cls: "chequered-line",
+		meaning: "Finished section strip",
+		detail:
+			"Two-row finish strip across the top of a Finished block. Higher contrast than chequered so it reads cleanly at 8px.",
 	},
 ] as const;
 
@@ -73,6 +79,8 @@ export default function Page() {
 										<div className="racing-line h-1.5 w-full max-w-[12rem] rounded-full" />
 									) : cue.cls === "track-dots" ? (
 										<div className="track-dots h-1 w-full max-w-[12rem]" />
+									) : cue.cls === "chequered-line" ? (
+										<div className="chequered-line box-content h-2 w-full max-w-[12rem] rounded-xs border" />
 									) : (
 										<div className="chequered h-8 w-full max-w-[12rem] rounded-sm border" />
 									)}
@@ -212,7 +220,7 @@ export default function Page() {
 						{
 							term: "Colour",
 							detail:
-								"Kerb uses --primary, kerb-danger uses --danger, the line uses --primary, the dots use --plum-rule, chequered uses --foreground at 7%. All follow the theme.",
+								"Kerb uses --primary, kerb-danger uses --danger, the line uses --primary, the dots use --plum-rule, chequered uses --foreground at 18%, chequered-line uses --foreground at 26%. All follow the theme.",
 						},
 					]}
 				/>
