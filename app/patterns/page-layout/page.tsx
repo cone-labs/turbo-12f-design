@@ -231,7 +231,10 @@ export default function Page() {
 							<tbody className="divide-y">
 								{breakpoints.map((b) => (
 									<tr key={b.token}>
-										<th scope="row" className="px-4 py-3 font-mono text-xs font-medium">
+										<th
+											scope="row"
+											className="px-4 py-3 font-mono text-xs font-medium whitespace-nowrap"
+										>
 											{b.token}
 										</th>
 										<td className="px-4 py-3 font-mono text-xs text-muted-foreground tabular-nums whitespace-nowrap">
