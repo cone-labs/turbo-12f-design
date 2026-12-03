@@ -83,6 +83,10 @@ export const links: NavLinkGroup[] = [
 				href: "/blocks",
 			},
 			{
+				name: "Error Block",
+				href: "/blocks/error-block",
+			},
+			{
 				name: "Finished Block",
 				href: "/blocks/finished-block",
 			},

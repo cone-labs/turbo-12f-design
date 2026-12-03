@@ -13,7 +13,7 @@ const nextConfig: NextConfig = {
 	turbopack: {
 		root: import.meta.dirname,
 		rules: {
-			"{*.tsx.txt,*.ts.txt}": {
+			"{*.tsx.txt,*.ts.txt,*.css.txt}": {
 				loaders: ["raw-loader"],
 				as: "*.js",
 			},

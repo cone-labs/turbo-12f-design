@@ -15,11 +15,23 @@ import {
 import { Button } from "@/registry/optics/button";
 import generatedProps from "@/registry/optics/dist/blocks/finished-block.json";
 import componentCode from "@/registry/optics/dist/blocks/finished-block.tsx.txt";
+import utilsCode from "@/registry/optics/dist/lib/utils.ts.txt";
+import componentCss from "@/registry/optics/dist/styles/finished-block.css.txt";
 
 const componentFiles: ManualFile[] = [
 	{
 		path: "@/components/optics/blocks/finished-block.tsx",
 		code: componentCode,
+	},
+	{
+		path: "app/globals.css",
+		filename: "Append to your Tailwind stylesheet if missing",
+		code: componentCss,
+	},
+	{
+		path: "@/lib/utils.ts",
+		filename: "@/lib/utils.ts (if missing)",
+		code: utilsCode,
 	},
 ];
 
@@ -75,13 +87,12 @@ function FinishedBlockDemo() {
 				</FinishedBlockHeader>
 				<FinishedBlockList>
 					{rows.map((row) => (
-						<FinishedBlockItem
-							key={row.id}
-							render={<a href={`#${row.id}`} onClick={(e) => e.preventDefault()} />}
-						>
-							<span className="min-w-0 flex-1 truncate">{row.title}</span>
-							<span className="shrink-0 text-xs text-muted-foreground/80">{row.project}</span>
-							<span className="shrink-0 text-xs tabular-nums">{row.updated}</span>
+						<FinishedBlockItem key={row.id} className="flex-wrap gap-y-0.5">
+							<span className="min-w-0 flex-[1_1_12rem] wrap-anywhere">{row.title}</span>
+							<span className="flex flex-wrap gap-x-2 text-xs">
+								<span className="text-muted-foreground/80">{row.project}</span>
+								<span className="tabular-nums">{row.updated}</span>
+							</span>
 						</FinishedBlockItem>
 					))}
 				</FinishedBlockList>
@@ -127,10 +138,12 @@ function FinishedBlockDemo() {
 			</FinishedBlockHeader>
 			<FinishedBlockList>
 				{rows.map((row) => (
-					<FinishedBlockItem key={row.id} render={<a href={\`#\${row.id}\`} />}>
-						<span className="min-w-0 flex-1 truncate">{row.title}</span>
-						<span className="shrink-0 text-xs text-muted-foreground/80">{row.project}</span>
-						<span className="shrink-0 text-xs tabular-nums">{row.updated}</span>
+					<FinishedBlockItem key={row.id} className="flex-wrap gap-y-0.5">
+						<span className="min-w-0 flex-[1_1_12rem] wrap-anywhere">{row.title}</span>
+						<span className="flex flex-wrap gap-x-2 text-xs">
+							<span className="text-muted-foreground/80">{row.project}</span>
+							<span className="tabular-nums">{row.updated}</span>
+						</span>
 					</FinishedBlockItem>
 				))}
 			</FinishedBlockList>

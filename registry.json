@@ -1972,6 +1972,48 @@
 					"target": "components/optics/blocks/finished-block.tsx"
 				}
 			]
+		},
+		{
+			"name": "error-block",
+			"type": "registry:block",
+			"title": "Error Block",
+			"description": "Unified error block with a danger kerb, step-by-step guidance, recovery actions, and copyable technical details.",
+			"registryDependencies": [
+				"https://design.turbo-12f.ggff.net/r/button.json",
+				"https://design.turbo-12f.ggff.net/r/utils.json"
+			],
+			"dependencies": ["lucide-react", "clsx", "tailwind-merge"],
+			"css": {
+				"@layer components": {
+					".kerb-danger": {
+						"--kerb-danger-color": "var(--danger, var(--destructive))",
+						"--kerb-tile-width": "12px",
+						"--kerb-tile-height": "24px",
+						"--kerb-slant": "-63.435deg",
+						"--kerb-stripe-period": "10.7331px",
+						"position": "relative",
+						"isolation": "isolate",
+						"overflow": "clip"
+					}
+				},
+				"@utility kerb-danger": {
+					"&::before": {
+						"content": "\"\"",
+						"position": "absolute",
+						"inset": "calc(-1 * var(--kerb-tile-height)) 0 0",
+						"z-index": "-1",
+						"background-image": "repeating-linear-gradient(var(--kerb-slant), var(--kerb-danger-color) 0 calc(var(--kerb-stripe-period) / 2), color-mix(in oklab, var(--kerb-danger-color) 18%, transparent) calc(var(--kerb-stripe-period) / 2) var(--kerb-stripe-period))",
+						"background-size": "var(--kerb-tile-width) var(--kerb-tile-height)"
+					}
+				}
+			},
+			"files": [
+				{
+					"path": "registry/optics/blocks/error-block.tsx",
+					"type": "registry:block",
+					"target": "components/optics/blocks/error-block.tsx"
+				}
+			]
 		}
 	]
 }
