@@ -51,13 +51,7 @@ type FinishedBlockHeaderState = {
 	slot: string;
 };
 
-export type FinishedBlockHeaderProps = Omit<
-	useRender.ComponentProps<"h2">,
-	"className" | "render"
-> & {
-	className?: string;
-	render?: useRender.RenderProp<FinishedBlockHeaderState>;
-};
+export type FinishedBlockHeaderProps = useRender.ComponentProps<"h2", FinishedBlockHeaderState>;
 
 function FinishedBlockHeader({
 	className = "",
@@ -123,13 +117,7 @@ type FinishedBlockItemState = {
 	slot: string;
 };
 
-export type FinishedBlockItemProps = Omit<
-	useRender.ComponentProps<"div">,
-	"className" | "render"
-> & {
-	className?: string;
-	render?: useRender.RenderProp<FinishedBlockItemState>;
-};
+export type FinishedBlockItemProps = useRender.ComponentProps<"div", FinishedBlockItemState>;
 
 function FinishedBlockItem({
 	className = "",
@@ -141,7 +129,7 @@ function FinishedBlockItem({
 		props: mergeProps<"div">(
 			{
 				className: cn(
-					"hover:bg-accent/40 text-muted-foreground hover:text-foreground -mx-2 flex items-baseline gap-2 rounded-lg px-2 py-2 text-sm outline-none transition-colors",
+					"hover:bg-accent/40 text-muted-foreground hover:text-foreground -mx-2 flex items-baseline gap-2 rounded-lg px-2 py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
 					className,
 				),
 			},

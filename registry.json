@@ -1959,6 +1959,12 @@
 			"description": "A framed section for completed work, topped with a two-row racing finish strip and a high-contrast checkered-flag header.",
 			"registryDependencies": ["https://design.turbo-12f.ggff.net/r/utils.json"],
 			"dependencies": ["@base-ui/react", "clsx", "tailwind-merge"],
+			"css": {
+				"@utility chequered-line": {
+					"background-image": "repeating-conic-gradient(color-mix(in oklab, var(--foreground) 26%, transparent) 0 25%, transparent 0 50%)",
+					"background-size": "0.5rem 0.5rem"
+				}
+			},
 			"files": [
 				{
 					"path": "registry/optics/blocks/finished-block.tsx",
