@@ -500,15 +500,22 @@
 	}
 }
 
-/* Chequered flag: finished and merged. Low contrast; sits behind text. */
+/* Chequered flag: finished and merged. Subtle contrast; sits behind text. */
 @utility chequered {
-	background-image: conic-gradient(
-		color-mix(in oklab, var(--foreground) 7%, transparent) 25%,
-		transparent 0 50%,
-		color-mix(in oklab, var(--foreground) 7%, transparent) 0 75%,
-		transparent 0
+	background-image: repeating-conic-gradient(
+		color-mix(in oklab, var(--foreground) 18%, transparent) 0 25%,
+		transparent 0 50%
 	);
 	background-size: 10px 10px;
+}
+
+/* Chequered finish line: two-row top strip for Finished blocks. */
+@utility chequered-line {
+	background-image: repeating-conic-gradient(
+		color-mix(in oklab, var(--foreground) 26%, transparent) 0 25%,
+		transparent 0 50%
+	);
+	background-size: 0.5rem 0.5rem;
 }
 
 /* Track markers: the dotted line between sectors that are not reached yet. */

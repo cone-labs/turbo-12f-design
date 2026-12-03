@@ -76,6 +76,19 @@ export const links: NavLinkGroup[] = [
 		items: [{ name: "Cursor Rules & MCPs", href: "/collections/cursor-rules" }],
 	},
 	{
+		name: "Blocks",
+		items: [
+			{
+				name: "Overview",
+				href: "/blocks",
+			},
+			{
+				name: "Finished Block",
+				href: "/blocks/finished-block",
+			},
+		],
+	},
+	{
 		name: "AI Elements",
 		items: [
 			{

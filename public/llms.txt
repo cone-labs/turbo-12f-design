@@ -38,6 +38,11 @@
 - [Animations](/resources/animations)
 - [Security](/resources/security)
 
+## Blocks
+
+- [Overview](/blocks): Composed product sections built from Optics primitives and racing cues.
+- [Finished Block](/blocks/finished-block): Framed section for completed work with a two-row chequered-line strip and checkered-flag header.
+
 ## Components
 
 - [Installation](/installation)
