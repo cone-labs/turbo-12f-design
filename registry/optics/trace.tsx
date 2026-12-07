@@ -74,12 +74,13 @@ function TraceLine({
 			{...props}
 		>
 			{children}
-			{resolvedIcon != null && resolvedIcon !== false && (
+			{resolvedIcon !== null && resolvedIcon !== undefined && resolvedIcon !== false && (
 				<TraceIcon data-slot="trace-status-icon">{resolvedIcon}</TraceIcon>
 			)}
-			{status && resolvedLabel != null && resolvedLabel !== false && (
-				<span className="sr-only"> ({resolvedLabel})</span>
-			)}
+			{status &&
+				resolvedLabel !== null &&
+				resolvedLabel !== undefined &&
+				resolvedLabel !== false && <span className="sr-only"> ({resolvedLabel})</span>}
 		</span>
 	);
 }

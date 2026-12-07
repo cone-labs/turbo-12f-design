@@ -156,7 +156,7 @@ export function ShowMore({
 	maskColor = "var(--background)",
 	showSeparator = true,
 }: ShowMoreProps) {
-	const hasMoreContent = moreContent != null;
+	const hasMoreContent = moreContent !== null && moreContent !== undefined;
 
 	const defaultColor = useMemo(
 		() =>

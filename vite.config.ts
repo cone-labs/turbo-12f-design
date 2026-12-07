@@ -46,7 +46,6 @@ export default defineConfig({
 			// Temporarily disabled during the @cloudflare/oxlint-config migration.
 			// Each rule is re-enabled with fixes, or kept off with a reason, in its own commit.
 			"@nkzw/no-instanceof": "off",
-			eqeqeq: "off",
 			"no-console": "off",
 			"no-promise-executor-return": "off",
 			"no-useless-assignment": "off",
