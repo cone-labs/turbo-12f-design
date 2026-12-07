@@ -1,24 +1,45 @@
 "use client";
 
 import * as React from "react";
-import ms from "ms";
-import { Tooltip, TooltipTrigger, TooltipContent } from "@/registry/optics/tooltip";
+import { Popover, PopoverTrigger, PopoverContent } from "@/registry/optics/popover";
 import { Button } from "@/registry/optics/button";
 import { cn } from "@/registry/optics/lib/utils";
 
-const ONE_SECOND = ms("1s");
-const ONE_MINUTE = ms("1m");
-const ONE_HOUR = ms("1h");
-const ONE_DAY = ms("1d");
+const ONE_SECOND = 1000;
+const ONE_MINUTE = 60 * ONE_SECOND;
+const ONE_HOUR = 60 * ONE_MINUTE;
+const ONE_DAY = 24 * ONE_HOUR;
+
+/** The largest unit that fits, so the relative time reads as one locale-correct phrase. */
+const RELATIVE_UNITS: [Intl.RelativeTimeFormatUnit, number][] = [
+	["year", 365 * ONE_DAY],
+	["month", 30 * ONE_DAY],
+	["day", ONE_DAY],
+	["hour", ONE_HOUR],
+	["minute", ONE_MINUTE],
+	["second", ONE_SECOND],
+];
+
+const DATE_TIME_OPTIONS: Intl.DateTimeFormatOptions = {
+	year: "numeric",
+	month: "short",
+	day: "numeric",
+	hour: "numeric",
+	minute: "2-digit",
+	second: "2-digit",
+};
 
 type CopiedButtonType = "user" | "utc" | "relative";
 
 export type TimezoneProps = Omit<
-	React.ComponentProps<typeof TooltipContent>,
+	React.ComponentProps<typeof PopoverContent>,
 	"children" | "render"
 > & {
 	timestamp?: number | string | Date;
-	render?: React.ComponentProps<typeof TooltipTrigger>["render"] | null;
+	/** The trigger. Defaults to a ghost button showing the time in the user's zone. */
+	render?: React.ComponentProps<typeof PopoverTrigger>["render"] | null;
+	/** Locale for the times and the relative time. Defaults to the user's locale. */
+	locale?: Intl.LocalesArgument;
 };
 
 const subscribeNever = () => () => {};
@@ -35,6 +56,7 @@ function describeTime(
 	now: number,
 	userFormatter: Intl.DateTimeFormat | null,
 	utcFormatter: Intl.DateTimeFormat,
+	relativeFormatter: Intl.RelativeTimeFormat,
 ): TimeDescription {
 	if (!timestamp || !userFormatter) return { user: "", utc: "", relative: "" };
 
@@ -52,38 +74,11 @@ function describeTime(
 	}
 
 	const diffInMs = date.getTime() - now;
-	const absDiffInMs = Math.abs(diffInMs);
-	const direction = diffInMs < 0 ? "ago" : "in";
-
-	let relative: string;
-
-	if (absDiffInMs < ONE_HOUR) {
-		const minutes = Math.floor(absDiffInMs / ONE_MINUTE);
-		const seconds = Math.floor((absDiffInMs % ONE_MINUTE) / ONE_SECOND);
-
-		if (seconds > 0 && minutes > 0) {
-			const minutesStr = ms(minutes * ONE_MINUTE, { long: true });
-			const secondsStr = ms(seconds * ONE_SECOND, { long: true });
-			relative = `${minutesStr} ${secondsStr} ${direction}`;
-		} else if (minutes > 0) {
-			relative = `${ms(minutes * ONE_MINUTE, { long: true })} ${direction}`;
-		} else {
-			relative = `${ms(absDiffInMs, { long: true })} ${direction}`;
-		}
-	} else if (absDiffInMs < ONE_DAY) {
-		const hours = Math.floor(absDiffInMs / ONE_HOUR);
-		const minutes = Math.floor((absDiffInMs % ONE_HOUR) / ONE_MINUTE);
-
-		if (minutes > 0) {
-			const hoursStr = ms(hours * ONE_HOUR, { long: true });
-			const minutesStr = ms(minutes * ONE_MINUTE, { long: true });
-			relative = `${hoursStr} ${minutesStr} ${direction}`;
-		} else {
-			relative = `${ms(hours * ONE_HOUR, { long: true })} ${direction}`;
-		}
-	} else {
-		relative = `${ms(absDiffInMs, { long: true })} ${direction}`;
-	}
+	const [unit, unitMs] = RELATIVE_UNITS.find(([, size]) => Math.abs(diffInMs) >= size) ?? [
+		"second",
+		ONE_SECOND,
+	];
+	const relative = relativeFormatter.format(Math.trunc(diffInMs / unitMs), unit);
 
 	return { user: userFormatter.format(date), utc: utcFormatter.format(date), relative };
 }
@@ -94,6 +89,7 @@ function Timezone({
 	className = "",
 	side = "top",
 	sideOffset = 4,
+	locale = undefined,
 	...props
 }: TimezoneProps) {
 	// The browser's time zone: unknown on the server and during hydration, known afterwards.
@@ -102,63 +98,53 @@ function Timezone({
 		() => Intl.DateTimeFormat().resolvedOptions().timeZone,
 		() => null,
 	);
-	// "Now" only moves while the tooltip is open; it is refreshed when it opens and every second after.
+	// "Now" only moves while the popover is open; it is refreshed when it opens and every second after.
 	const [now, setNow] = React.useState(() => Date.now());
 	const [fallbackTimestamp] = React.useState(() => Date.now());
 	const [isOpen, setIsOpen] = React.useState(false);
-	const [copiedButton, setCopiedButton] = React.useState<CopiedButtonType | null>(null);
+	const [copyState, setCopyState] = React.useState<{
+		row: CopiedButtonType;
+		status: "copied" | "error";
+	} | null>(null);
 	const [isExiting, setIsExiting] = React.useState(false);
 	const exitTimeoutRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
 	const resetTimeoutRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
 
 	const utcFormatter = React.useMemo(
-		() =>
-			new Intl.DateTimeFormat("en-US", {
-				timeZone: "UTC",
-				year: "numeric",
-				month: "short",
-				day: "numeric",
-				hour: "numeric",
-				minute: "2-digit",
-				second: "2-digit",
-				hour12: true,
-			}),
-		[],
+		() => new Intl.DateTimeFormat(locale, { ...DATE_TIME_OPTIONS, timeZone: "UTC" }),
+		[locale],
 	);
 
 	const userFormatter = React.useMemo(
 		() =>
 			userTimezone
-				? new Intl.DateTimeFormat("en-US", {
-						timeZone: userTimezone,
-						year: "numeric",
-						month: "short",
-						day: "numeric",
-						hour: "numeric",
-						minute: "2-digit",
-						second: "2-digit",
-						hour12: true,
-					})
+				? new Intl.DateTimeFormat(locale, { ...DATE_TIME_OPTIONS, timeZone: userTimezone })
 				: null,
-		[userTimezone],
+		[locale, userTimezone],
+	);
+
+	const relativeFormatter = React.useMemo(
+		() => new Intl.RelativeTimeFormat(locale, { numeric: "auto" }),
+		[locale],
 	);
 
 	const {
 		user: formattedUserTime,
 		utc: formattedUtcTime,
 		relative: relativeTime,
-	} = describeTime(timestamp ?? fallbackTimestamp, now, userFormatter, utcFormatter);
+	} = describeTime(
+		timestamp ?? fallbackTimestamp,
+		now,
+		userFormatter,
+		utcFormatter,
+		relativeFormatter,
+	);
 
 	React.useEffect(() => {
 		if (!isOpen) return;
 		const interval = setInterval(() => setNow(Date.now()), ONE_SECOND);
 		return () => clearInterval(interval);
 	}, [isOpen]);
-
-	const handleOpenChange = (open: boolean) => {
-		if (open) setNow(Date.now());
-		setIsOpen(open);
-	};
 
 	const clearCopyTimers = React.useCallback(() => {
 		if (exitTimeoutRef.current) {
@@ -171,26 +157,35 @@ function Timezone({
 		}
 	}, []);
 
-	const copyToClipboard = React.useCallback(
-		async (text: string, buttonId: CopiedButtonType) => {
-			if (!text || text === "—" || text === "Invalid date" || text === "Loading...") {
-				return;
-			}
+	const handleOpenChange = (open: boolean) => {
+		if (open) setNow(Date.now());
+		else {
+			clearCopyTimers();
+			setCopyState(null);
+			setIsExiting(false);
+		}
+		setIsOpen(open);
+	};
 
+	const copyToClipboard = React.useCallback(
+		async (text: string, row: CopiedButtonType) => {
+			if (!text || text === "Invalid date") return;
+
+			clearCopyTimers();
+			setIsExiting(false);
 			try {
 				await navigator.clipboard.writeText(text);
-				clearCopyTimers();
-				setIsExiting(false);
-				setCopiedButton(buttonId);
+				setCopyState({ row, status: "copied" });
 				exitTimeoutRef.current = setTimeout(() => {
 					setIsExiting(true);
 					resetTimeoutRef.current = setTimeout(() => {
-						setCopiedButton(null);
+						setCopyState(null);
 						setIsExiting(false);
-					}, 300);
+					}, 150);
 				}, 1500);
-			} catch (err) {
-				console.error("Error al copiar al portapapeles:", err);
+			} catch {
+				// Denied or unavailable (insecure context): keep the recovery hint until the next action.
+				setCopyState({ row, status: "error" });
 			}
 		},
 		[clearCopyTimers],
@@ -202,92 +197,77 @@ function Timezone({
 		};
 	}, [clearCopyTimers]);
 
+	const rows: { id: CopiedButtonType; label: string; value: string }[] = [
+		{ id: "user", label: userTimezone || "Loading…", value: formattedUserTime },
+		{ id: "utc", label: "UTC", value: formattedUtcTime },
+		{ id: "relative", label: "Relative", value: relativeTime },
+	];
+
+	const copyError = "Unable to copy. Select the text and copy it.";
+
 	return (
-		<Tooltip open={isOpen} onOpenChange={handleOpenChange}>
-			<TooltipTrigger render={render ?? undefined} />
-			<TooltipContent
-				className={cn("w-full max-w-none min-w-sm h-full hover:bg-background", className, "p-1")}
+		<Popover open={isOpen} onOpenChange={handleOpenChange}>
+			<PopoverTrigger
+				openOnHover
+				render={
+					render ?? (
+						<Button variant="ghost" size="sm" className="font-normal tabular-nums">
+							{/* UTC until the user's zone is known after hydration. */}
+							{formattedUserTime || formattedUtcTime}
+						</Button>
+					)
+				}
+			/>
+			<PopoverContent
+				className={cn("w-full max-w-[min(24rem,calc(100vw-2rem))] gap-0.5 p-1", className)}
 				side={side}
 				sideOffset={sideOffset}
 				{...props}
 			>
-				<div className="w-full flex flex-col gap-0.5 py-0 ">
-					<Button
-						variant="ghost"
-						size="sm"
-						className="font-normal"
-						animation="colors"
-						onClick={() => copyToClipboard(formattedUserTime, "user")}
-					>
-						<div className="w-full flex text-center justify-start gap-2 text-xs">
-							<div className="text-start text-muted-foreground w-40">
-								{userTimezone || "Loading..."}
-							</div>
-							<p
-								className={cn(
-									"tabular-nums font-mono transition-all duration-300 text-foreground",
-									copiedButton === "user"
-										? isExiting
-											? "opacity-0 scale-95"
-											: "opacity-100 scale-100 animate-in fade-in-0 zoom-in-95"
-										: "opacity-100 scale-100",
-								)}
+				{/* Mounted empty before any copy so screen readers announce each result. */}
+				<span role="status" className="sr-only">
+					{copyState?.status === "copied"
+						? "Copied"
+						: copyState?.status === "error"
+							? copyError
+							: ""}
+				</span>
+				{rows.map(({ id, label, value }) => {
+					const copied = copyState?.row === id && copyState.status === "copied";
+					const failed = copyState?.row === id && copyState.status === "error";
+					return (
+						<React.Fragment key={id}>
+							<Button
+								variant="ghost"
+								size="sm"
+								className="font-normal"
+								animation="colors"
+								onClick={() => copyToClipboard(value, id)}
 							>
-								{copiedButton === "user" ? "Copied!" : formattedUserTime || "—"}
-							</p>
-						</div>
-					</Button>
-
-					<Button
-						variant="ghost"
-						size="sm"
-						className="font-normal"
-						animation="colors"
-						onClick={() => copyToClipboard(formattedUtcTime, "utc")}
-					>
-						<div className="w-full flex text-center justify-start gap-2 text-xs">
-							<div className="text-start text-muted-foreground w-40">UTC</div>
-							<p
-								className={cn(
-									"tabular-nums font-mono transition-all duration-300 text-foreground",
-									copiedButton === "utc"
-										? isExiting
-											? "opacity-0 scale-95"
-											: "opacity-100 scale-100 animate-in fade-in-0 zoom-in-95"
-										: "opacity-100 scale-100",
-								)}
-							>
-								{copiedButton === "utc" ? "Copied!" : formattedUtcTime || "—"}
-							</p>
-						</div>
-					</Button>
-
-					<Button
-						variant="ghost"
-						size="sm"
-						className="font-normal z-10"
-						animation="colors"
-						onClick={() => copyToClipboard(relativeTime, "relative")}
-					>
-						<div className="w-full flex text-center justify-start gap-2 text-xs">
-							<div className="text-start text-muted-foreground w-40">Relative</div>
-							<p
-								className={cn(
-									"tabular-nums font-mono transition-all duration-300 text-foreground",
-									copiedButton === "relative"
-										? isExiting
-											? "opacity-0 scale-95"
-											: "opacity-100 scale-100 animate-in fade-in-0 zoom-in-95"
-										: "opacity-100 scale-100",
-								)}
-							>
-								{copiedButton === "relative" ? "Copied!" : relativeTime || "—"}
-							</p>
-						</div>
-					</Button>
-				</div>
-			</TooltipContent>
-		</Tooltip>
+								<div className="w-full flex justify-start gap-2 text-xs">
+									<div className="text-start text-muted-foreground w-40 min-w-0 shrink whitespace-normal break-words">
+										{label}
+									</div>
+									<p
+										className={cn(
+											"tabular-nums font-mono text-foreground transition-opacity duration-150",
+											copied && isExiting ? "opacity-0" : "opacity-100",
+										)}
+									>
+										{copied ? "Copied" : value || "—"}
+									</p>
+								</div>
+							</Button>
+							{failed && (
+								<p className="px-2.5 pb-1 text-xs text-muted-foreground">
+									{copyError} <span className="font-mono text-foreground select-all">{value}</span>
+								</p>
+							)}
+						</React.Fragment>
+					);
+				})}
+			</PopoverContent>
+		</Popover>
 	);
 }
 

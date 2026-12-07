@@ -133,7 +133,7 @@ function FormDescription({ className = "", ...props }: React.ComponentProps<"p">
 		<p
 			data-slot="form-description"
 			id={formDescriptionId}
-			className={cn("text-muted-foreground text-sm", className)}
+			className={cn("text-muted-foreground text-xs/relaxed", className)}
 			{...props}
 		/>
 	);
@@ -151,7 +151,7 @@ function FormMessage({ className = "", children = null, ...props }: React.Compon
 		<p
 			data-slot="form-message"
 			id={formMessageId}
-			className={cn("text-destructive text-sm", className)}
+			className={cn("text-destructive text-xs/relaxed", className)}
 			{...props}
 		>
 			{body}

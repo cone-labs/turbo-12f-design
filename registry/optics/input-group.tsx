@@ -4,27 +4,22 @@ import type * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "@/lib/utils";
-import { Button, buttonVariants } from "@/registry/optics/button";
-import { Input } from "@/registry/optics/input";
+import { Button, type buttonVariants } from "@/registry/optics/button";
+import { Input, inputVariants, type InputVariantProps } from "@/registry/optics/input";
 import { Textarea } from "@/registry/optics/textarea";
 
 function InputGroup({
 	className = "",
 	variant,
 	...props
-}: React.ComponentProps<"div"> & Pick<VariantProps<typeof buttonVariants>, "variant">) {
+}: React.ComponentProps<"div"> & InputVariantProps) {
 	return (
 		<div
 			data-slot="input-group"
 			role="group"
 			className={cn(
-				"border-input bg-input/20 dark:bg-input/30 has-[[data-slot=input-group-control]:focus-visible]:border-ring has-[[data-slot][aria-invalid=true]]:ring-destructive/20 has-[[data-slot][aria-invalid=true]]:border-destructive dark:has-[[data-slot][aria-invalid=true]]:ring-destructive/40 min-h-7 rounded-md border transition-colors has-data-[align=block-end]:rounded-md has-data-[align=block-start]:rounded-md has-[[data-slot][aria-invalid=true]]:ring-[2px] has-[textarea]:rounded-md has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-end]]:[&>input]:pt-3 has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=inline-end]]:[&>input]:pr-1.5 has-[>[data-align=inline-start]]:[&>input]:pl-1.5 [[data-slot=combobox-content]_&]:focus-within:border-inherit [[data-slot=combobox-content]_&]:focus-within:ring-0 group/input-group relative flex w-full min-w-0 items-center outline-none has-[>textarea]:h-auto",
-				variant &&
-					buttonVariants({
-						variant: variant,
-						className: "cursor-text",
-						animation: "colors",
-					}),
+				"border-input bg-input/20 dark:bg-input/30 has-[[data-slot=input-group-control]:focus-visible]:border-ring has-[[data-slot][aria-invalid=true]]:ring-destructive/20 has-[[data-slot][aria-invalid=true]]:border-destructive dark:has-[[data-slot][aria-invalid=true]]:ring-destructive/40 min-h-7 rounded-md border transition-colors has-data-[align=block-end]:rounded-md has-data-[align=block-start]:rounded-md has-[[data-slot][aria-invalid=true]]:ring-[2px] has-[textarea]:rounded-md has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-end]]:[&>input]:pt-3 has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=inline-end]]:[&>input]:pe-1.5 has-[>[data-align=inline-start]]:[&>input]:ps-1.5 [[data-slot=combobox-content]_&]:focus-within:border-inherit [[data-slot=combobox-content]_&]:focus-within:ring-0 group/input-group relative flex w-full min-w-0 items-center outline-none has-[>textarea]:h-auto",
+				inputVariants({ variant }),
 				className,
 			)}
 			{...props}
@@ -33,12 +28,12 @@ function InputGroup({
 }
 
 const inputGroupAddonVariants = cva(
-	"text-muted-foreground **:data-[slot=kbd]:bg-muted-foreground/10 h-auto gap-1 py-2 text-xs/relaxed font-medium group-data-[disabled=true]/input-group:opacity-50 **:data-[slot=kbd]:rounded-[calc(var(--radius-sm)-2px)] **:data-[slot=kbd]:px-1 **:data-[slot=kbd]:text-[0.625rem] [&>svg:not([class*='size-'])]:size-3.5 flex cursor-text items-center justify-center select-none",
+	"text-muted-foreground **:data-[slot=kbd]:bg-muted-foreground/10 h-auto gap-1 py-2 text-xs/relaxed font-medium group-data-[disabled=true]/input-group:opacity-50 **:data-[slot=kbd]:rounded-[calc(var(--radius-sm)-2px)] **:data-[slot=kbd]:px-1 **:data-[slot=kbd]:text-xs [&>svg:not([class*='size-'])]:size-3.5 flex cursor-text items-center justify-center",
 	{
 		variants: {
 			align: {
-				"inline-start": "pl-2 has-[>button]:ml-[-0.275rem] has-[>kbd]:ml-[-0.275rem] order-first",
-				"inline-end": "pr-2 has-[>button]:mr-[-0.275rem] has-[>kbd]:mr-[-0.275rem] order-last",
+				"inline-start": "ps-2 has-[>button]:ms-[-0.275rem] has-[>kbd]:ms-[-0.275rem] order-first",
+				"inline-end": "pe-2 has-[>button]:me-[-0.275rem] has-[>kbd]:me-[-0.275rem] order-last",
 				"block-start":
 					"px-2 pt-2 group-has-[>input]/input-group:pt-2 [.border-b]:pb-2 order-first w-full justify-start",
 				"block-end":
@@ -66,7 +61,7 @@ function InputGroupAddon({
 				if (e.target instanceof Element && e.target.closest("button")) {
 					return;
 				}
-				e.currentTarget.parentElement?.querySelector("input")?.focus();
+				e.currentTarget.parentElement?.querySelector<HTMLElement>("input, textarea")?.focus();
 			}}
 			{...props}
 		/>
@@ -105,6 +100,8 @@ function InputGroupButton({
 	return (
 		<Button
 			type={type}
+			// Button's own size sets the min-height; without it every size fell back to the 32px default.
+			size={size}
 			data-size={size}
 			variant={variant}
 			className={cn(inputGroupButtonVariants({ size }), className)}
