@@ -125,7 +125,8 @@ function TestResultsSummary({
 	}
 
 	const total = resolvedSummary.passed + resolvedSummary.failed + (resolvedSummary.skipped ?? 0);
-	const formatCount = new Intl.NumberFormat(undefined).format;
+	const numberFormat = new Intl.NumberFormat(undefined);
+	const formatCount = (count: number) => numberFormat.format(count);
 	// Pass children to replace the whole summary in other languages.
 	const testsWord = new Intl.PluralRules(undefined).select(total) === "one" ? "test" : "tests";
 
