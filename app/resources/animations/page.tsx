@@ -2,7 +2,7 @@
 
 import NumberFlow from "@number-flow/react";
 import { ArrowUpRight, Check, CheckCircle, Copy, Heart, Minus, Plus } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
 import { ForesightLink as Link } from "@/components/link";
 import { cn } from "@/lib/utils";
@@ -46,7 +46,13 @@ function AnimatedCounter() {
 
 	return (
 		<div className="flex items-center gap-4 p-6 bg-muted rounded-lg">
-			<Button variant="outline" size="icon" onClick={handleDecrement} disabled={count === 0}>
+			<Button
+				variant="outline"
+				size="icon"
+				onClick={handleDecrement}
+				disabled={count === 0}
+				aria-label="Decrease count"
+			>
 				<Minus className="h-4 w-4" />
 			</Button>
 			<div className="min-w-[4rem] text-center">
@@ -58,7 +64,7 @@ function AnimatedCounter() {
 					willChange
 				/>
 			</div>
-			<Button variant="outline" size="icon" onClick={handleIncrement}>
+			<Button variant="outline" size="icon" onClick={handleIncrement} aria-label="Increase count">
 				<Plus className="h-4 w-4" />
 			</Button>
 		</div>
@@ -68,6 +74,7 @@ function AnimatedCounter() {
 function AnimatedIcon() {
 	const [isLiked, setIsLiked] = useState(false);
 	const [isCopied, setIsCopied] = useState(false);
+	const reduce = useReducedMotion();
 
 	const handleLike = () => {
 		setIsLiked(!isLiked);
@@ -83,14 +90,13 @@ function AnimatedIcon() {
 			<button
 				type="button"
 				onClick={handleLike}
+				aria-label="Like"
+				aria-pressed={isLiked}
 				className="group flex items-center gap-2 transition-colors hover:text-danger"
 			>
 				<motion.div
-					animate={{
-						scale: isLiked ? [1, 1.2, 1] : 1,
-						rotate: isLiked ? [0, -10, 10, 0] : 0,
-					}}
-					transition={{ duration: 0.3 }}
+					animate={{ scale: reduce ? 1 : isLiked ? 1.1 : 1 }}
+					transition={{ type: "spring", duration: 0.25, bounce: 0 }}
 				>
 					<Heart
 						className={cn(
@@ -101,16 +107,22 @@ function AnimatedIcon() {
 				</motion.div>
 			</button>
 
-			<button type="button" onClick={handleCopy} className="button">
+			<button
+				type="button"
+				onClick={handleCopy}
+				aria-label={isCopied ? "Copied" : "Copy"}
+				className="button"
+			>
 				<AnimatePresence mode="popLayout" initial={false}>
 					<motion.div
 						key={isCopied ? "check" : "copy"}
-						initial={{ opacity: 0, scale: 0.25, filter: "blur(4px)" }}
-						animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-						exit={{ opacity: 0, scale: 0.25, filter: "blur(4px)" }}
+						// Reduced motion keeps the cross-fade and drops the scale and blur.
+						initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.25, filter: "blur(4px)" }}
+						animate={reduce ? { opacity: 1 } : { opacity: 1, scale: 1, filter: "blur(0px)" }}
+						exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.25, filter: "blur(4px)" }}
 						transition={{
 							type: "spring",
-							duration: 0.3,
+							duration: 0.25,
 							bounce: 0,
 						}}
 					>
@@ -128,31 +140,47 @@ function AnimatedIcon() {
 
 function ProgressIndicator() {
 	const [progress, setProgress] = useState(0);
+	const [running, setRunning] = useState(true);
+	const reduce = useReducedMotion();
 
 	useEffect(() => {
+		if (!running) return;
 		const interval = setInterval(() => {
 			setProgress((prev) => (prev >= 100 ? 0 : prev + 10));
 		}, 1000);
 
 		return () => clearInterval(interval);
-	}, []);
+	}, [running]);
 
 	return (
 		<div className="p-6 bg-muted rounded-lg w-full max-w-full overflow-hidden">
 			<div className="mb-4 w-full max-w-full">
-				<div className="flex justify-between text-sm text-muted-foreground mb-2 gap-8">
-					<span>Progress</span>
-					<div className="flex items-center gap-0.5 shrink-0">
-						<NumberFlow value={progress} locales="es-ES" className="font-medium" willChange />
-						<span>%</span>
+				<div className="flex justify-between items-center text-sm text-muted-foreground mb-2 gap-8">
+					<span id="demo-progress-label">Progress</span>
+					<div className="flex items-center gap-3 shrink-0">
+						<div className="flex items-center gap-0.5">
+							<NumberFlow value={progress} locales="es-ES" className="font-medium" willChange />
+							<span>%</span>
+						</div>
+						<Button size="sm" variant="outline" onClick={() => setRunning((r) => !r)}>
+							{running ? "Pause" : "Play"}
+						</Button>
 					</div>
 				</div>
-				<div className="w-full rounded-full h-2 overflow-hidden">
+				<div
+					className="w-full rounded-full h-2 overflow-hidden"
+					role="progressbar"
+					aria-labelledby="demo-progress-label"
+					aria-valuenow={progress}
+					aria-valuemin={0}
+					aria-valuemax={100}
+				>
+					{/* scaleX stays on the compositor; animating width forces layout every frame. */}
 					<motion.div
-						className="racing-line h-full rounded-full"
-						initial={{ width: 0 }}
-						animate={{ width: `${progress}%` }}
-						transition={{ duration: 0.5, ease: "easeOut" }}
+						className="racing-line h-full w-full rounded-full origin-left rtl:origin-right"
+						initial={{ scaleX: 0 }}
+						animate={{ scaleX: progress / 100 }}
+						transition={reduce ? { duration: 0 } : { duration: 0.25, ease: "easeOut" }}
 					/>
 				</div>
 			</div>
@@ -172,7 +200,7 @@ function AnimatedCounter() {
 
   return (
     <div className="flex items-center gap-4">
-      <button onClick={() => setCount(c => c - 1)}>-</button>
+      <button aria-label="Decrease count" onClick={() => setCount(c => c - 1)}>-</button>
       <NumberFlow
         value={count}
         locales="en-US"
@@ -180,7 +208,7 @@ function AnimatedCounter() {
         className="text-2xl font-semibold"
         willChange
       />
-      <button onClick={() => setCount(c => c + 1)}>+</button>
+      <button aria-label="Increase count" onClick={() => setCount(c => c + 1)}>+</button>
     </div>
   );
 }`,
@@ -191,49 +219,50 @@ const iconAnimationCode: [CodeBlockData, ...CodeBlockData[]] = [
 	{
 		language: "jsx",
 		filename: "animated-icon.jsx",
-		code: `import { motion, AnimatePresence } from 'motion/react';
+		code: `import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { Heart, Copy, Check } from 'lucide-react';
 import { useState } from 'react';
+
+const spring = { type: 'spring', duration: 0.25, bounce: 0 };
 
 function AnimatedIcon() {
   const [isLiked, setIsLiked] = useState(false);
   const [isCopied, setIsCopied] = useState(false);
+  const reduce = useReducedMotion();
+
+  // Reduced motion keeps the opacity fade and drops scale and blur.
+  const hidden = reduce ? { opacity: 0 } : { opacity: 0, scale: 0.25, filter: 'blur(4px)' };
+  const shown = reduce ? { opacity: 1 } : { opacity: 1, scale: 1, filter: 'blur(0px)' };
 
   return (
     <div className="flex items-center gap-4">
-      <button onClick={() => setIsLiked(!isLiked)}>
+      <button
+        aria-label="Like"
+        aria-pressed={isLiked}
+        onClick={() => setIsLiked(!isLiked)}
+      >
         <motion.div
-          animate={{
-            scale: isLiked ? [1, 1.2, 1] : 1,
-            rotate: isLiked ? [0, -10, 10, 0] : 0,
-          }}
-          transition={{ duration: 0.3 }}
+          animate={{ scale: reduce ? 1 : isLiked ? 1.1 : 1 }}
+          transition={spring}
         >
           <Heart className={isLiked ? "fill-danger" : ""} />
         </motion.div>
       </button>
 
-      <button onClick={() => setIsCopied(true)}>
-        <AnimatePresence mode="wait">
-          {isCopied ? (
-            <motion.div
-              key="check"
-              initial={{ scale: 0, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0, opacity: 0 }}
-            >
-              <Check />
-            </motion.div>
-          ) : (
-            <motion.div
-              key="copy"
-              initial={{ scale: 0, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0, opacity: 0 }}
-            >
-              <Copy />
-            </motion.div>
-          )}
+      <button
+        aria-label={isCopied ? "Copied" : "Copy"}
+        onClick={() => setIsCopied(true)}
+      >
+        <AnimatePresence mode="popLayout" initial={false}>
+          <motion.div
+            key={isCopied ? "check" : "copy"}
+            initial={hidden}
+            animate={shown}
+            exit={hidden}
+            transition={spring}
+          >
+            {isCopied ? <Check /> : <Copy />}
+          </motion.div>
         </AnimatePresence>
       </button>
     </div>
@@ -246,10 +275,11 @@ const layoutAnimationCode: [CodeBlockData, ...CodeBlockData[]] = [
 	{
 		language: "jsx",
 		filename: "layout-animation.jsx",
-		code: `import { motion, AnimatePresence } from 'motion/react';
+		code: `import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 
 function LayoutAnimation() {
   const [items, setItems] = useState([1, 2, 3]);
+  const reduce = useReducedMotion();
 
   const addItem = () => {
     setItems(prev => [...prev, prev.length + 1]);
@@ -259,18 +289,22 @@ function LayoutAnimation() {
     setItems(prev => prev.filter(item => item !== id));
   };
 
+  // Reduced motion: fade only, no scale and no layout movement.
+  const hidden = reduce ? { opacity: 0 } : { opacity: 0, scale: 0.97 };
+
   return (
     <div>
-      <button onClick={addItem}>Add Item</button>
-      <motion.div layout className="space-y-2">
+      <button onClick={addItem}>Add item</button>
+      <motion.div layout={!reduce} className="space-y-2">
         <AnimatePresence>
           {items.map(item => (
             <motion.div
               key={item}
-              layout
-              initial={{ opacity: 0, scale: 0.8 }}
+              layout={!reduce}
+              initial={hidden}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.8 }}
+              exit={hidden}
+              transition={{ type: 'spring', duration: 0.25, bounce: 0 }}
               className="p-4 bg-muted rounded"
             >
               Item {item}
@@ -289,45 +323,57 @@ const cssAnimationCode: [CodeBlockData, ...CodeBlockData[]] = [
 	{
 		language: "css",
 		filename: "css-animations.css",
-		code: `/* Smooth transitions */
+		code: `/* Feedback: 150ms. Movement: 250ms. Both ease-out. */
 .transition-smooth {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition-property: opacity, translate, scale;
+  transition-duration: 250ms;
+  transition-timing-function: ease-out;
 }
 
-/* Hover effects */
-.hover-lift {
-  transition: transform 0.2s ease;
+/* Hover lift: only on devices that hover, only when motion is welcome */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hover-lift {
+    transition: translate 150ms ease-out;
+  }
+
+  .hover-lift:hover {
+    translate: 0 -2px;
+  }
 }
 
-.hover-lift:hover {
-  transform: translateY(-2px);
-}
-
-/* Loading animations */
+/* Loading: opacity only, so it is safe under reduced motion */
 @keyframes pulse {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.5; }
 }
 
 .animate-pulse {
-  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  animation: pulse 2s ease-out infinite;
 }
 
-/* Stagger animations */
+/* Stagger: fade for everyone, add movement only when motion is welcome */
 .stagger-item {
-  animation: fadeInUp 0.6s ease forwards;
-  opacity: 0;
-  transform: translateY(20px);
+  animation: fadeIn 250ms ease-out both;
 }
 
-.stagger-item:nth-child(1) { animation-delay: 0.1s; }
-.stagger-item:nth-child(2) { animation-delay: 0.2s; }
-.stagger-item:nth-child(3) { animation-delay: 0.3s; }
+.stagger-item:nth-child(1) { animation-delay: 0ms; }
+.stagger-item:nth-child(2) { animation-delay: 100ms; }
+.stagger-item:nth-child(3) { animation-delay: 200ms; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .stagger-item {
+    animation-name: fadeInUp;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+}
 
 @keyframes fadeInUp {
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  from {
+    opacity: 0;
+    translate: 0 12px;
   }
 }`,
 	},
@@ -335,7 +381,11 @@ const cssAnimationCode: [CodeBlockData, ...CodeBlockData[]] = [
 
 export default function Page() {
 	return (
-		<main className="min-h-[calc(100vh-128px)] flex flex-col flex-1 gap-8 bg-background">
+		<main
+			id="main"
+			tabIndex={-1}
+			className="min-h-[calc(100vh-128px)] flex flex-col flex-1 gap-8 bg-background"
+		>
 			<div className="flex flex-col gap-4 p-6 lg:p-12 pb-4">
 				<h1 className="text-40 font-semibold text-balance">Animations</h1>
 				<p className="text-muted-foreground text-20 font-normal! text-pretty">
@@ -353,14 +403,14 @@ export default function Page() {
 						<Button
 							nativeButton={false}
 							variant="link"
-							className="gap-1"
+							className="gap-1 h-auto min-w-0 shrink whitespace-normal text-start"
 							render={
 								<Link
 									href="https://number-flow.barvian.me/"
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] lg:tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -370,6 +420,7 @@ export default function Page() {
 										Number Animations
 									</h2>
 									<ArrowUpRight size={16} className="mb-4" />
+									<span className="sr-only"> (opens in a new tab)</span>
 								</Link>
 							}
 						/>
@@ -395,7 +446,7 @@ export default function Page() {
 								<Accordion type="single" collapsible className="w-full">
 									<AccordionItem value="codeblock" className="rounded-b-xl">
 										<AccordionTrigger
-											className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer [data-state=open]:border-b rounded-none"
+											className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer rounded-none"
 											showArrow
 										>
 											Show Code
@@ -409,7 +460,7 @@ export default function Page() {
 												defaultValue={numberFlowCode[0].filename}
 												className="border-none rounded-none rounded-b-xl shadow-none group"
 											>
-												<CodeBlockHeader className="border-0 absolute right-0 z-10 group-hover:opacity-100 opacity-0 transition-opacity duration-150 ease-in-out bg-transparent">
+												<CodeBlockHeader className="border-0 absolute inset-e-0 z-10 bg-transparent">
 													<CodeBlockCopyButton />
 												</CodeBlockHeader>
 												<CodeBlockBody>
@@ -452,10 +503,10 @@ export default function Page() {
 						<Button
 							nativeButton={false}
 							variant="link"
-							className="gap-1"
+							className="gap-1 h-auto min-w-0 shrink whitespace-normal text-start"
 							render={
 								<Link href="https://motion.dev/" target="_blank" rel="noopener noreferrer">
-									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] lg:tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -465,6 +516,7 @@ export default function Page() {
 										Icon Animations with Motion
 									</h2>
 									<ArrowUpRight size={16} className="mb-4" />
+									<span className="sr-only"> (opens in a new tab)</span>
 								</Link>
 							}
 						/>
@@ -489,7 +541,7 @@ export default function Page() {
 							<Accordion type="single" collapsible className="w-full">
 								<AccordionItem value="codeblock" className="rounded-b-xl">
 									<AccordionTrigger
-										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer [data-state=open]:border-b rounded-none"
+										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer rounded-none"
 										showArrow
 									>
 										Show Code
@@ -503,7 +555,7 @@ export default function Page() {
 											defaultValue={iconAnimationCode[0].filename}
 											className="border-none rounded-none rounded-b-xl shadow-none group"
 										>
-											<CodeBlockHeader className="border-0 absolute right-0 z-10 group-hover:opacity-100 opacity-0 transition-opacity duration-150 ease-in-out bg-transparent">
+											<CodeBlockHeader className="border-0 absolute inset-e-0 z-10 bg-transparent">
 												<CodeBlockCopyButton />
 											</CodeBlockHeader>
 											<CodeBlockBody>
@@ -531,14 +583,14 @@ export default function Page() {
 						<Button
 							nativeButton={false}
 							variant="link"
-							className="gap-1"
+							className="gap-1 h-auto min-w-0 shrink whitespace-normal text-start"
 							render={
 								<Link
 									href="https://motion.dev/docs/react-layout-animations"
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] lg:tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -548,6 +600,7 @@ export default function Page() {
 										Layout Animations
 									</h2>
 									<ArrowUpRight size={16} className="mb-4" />
+									<span className="sr-only"> (opens in a new tab)</span>
 								</Link>
 							}
 						/>
@@ -561,7 +614,7 @@ export default function Page() {
 							<Accordion type="single" collapsible className="w-full">
 								<AccordionItem value="codeblock" className="rounded-b-xl">
 									<AccordionTrigger
-										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer [data-state=open]:border-b rounded-none"
+										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer rounded-none"
 										showArrow
 									>
 										Layout Animation Example
@@ -575,7 +628,7 @@ export default function Page() {
 											defaultValue={layoutAnimationCode[0].filename}
 											className="border-none rounded-none rounded-b-xl shadow-none group"
 										>
-											<CodeBlockHeader className="border-0 absolute right-0 z-10 group-hover:opacity-100 opacity-0 transition-opacity duration-150 ease-in-out bg-transparent">
+											<CodeBlockHeader className="border-0 absolute inset-e-0 z-10 bg-transparent">
 												<CodeBlockCopyButton />
 											</CodeBlockHeader>
 											<CodeBlockBody>
@@ -603,14 +656,14 @@ export default function Page() {
 						<Button
 							nativeButton={false}
 							variant="link"
-							className="gap-1"
+							className="gap-1 h-auto min-w-0 shrink whitespace-normal text-start"
 							render={
 								<Link
 									href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Animations"
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] lg:tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -620,6 +673,7 @@ export default function Page() {
 										Pure CSS Animations
 									</h2>
 									<ArrowUpRight size={16} className="mb-4" />
+									<span className="sr-only"> (opens in a new tab)</span>
 								</Link>
 							}
 						/>
@@ -633,7 +687,7 @@ export default function Page() {
 							<Accordion type="single" collapsible className="w-full">
 								<AccordionItem value="codeblock" className="rounded-b-xl">
 									<AccordionTrigger
-										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer [data-state=open]:border-b rounded-none"
+										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer rounded-none"
 										showArrow
 									>
 										CSS Animation Examples
@@ -647,7 +701,7 @@ export default function Page() {
 											defaultValue={cssAnimationCode[0].filename}
 											className="border-none rounded-none rounded-b-xl shadow-none group"
 										>
-											<CodeBlockHeader className="border-0 absolute right-0 z-10 group-hover:opacity-100 opacity-0 transition-opacity duration-150 ease-in-out bg-transparent">
+											<CodeBlockHeader className="border-0 absolute inset-e-0 z-10 bg-transparent">
 												<CodeBlockCopyButton />
 											</CodeBlockHeader>
 											<CodeBlockBody>
@@ -708,15 +762,18 @@ export default function Page() {
 							<CardContent className="text-sm space-y-2">
 								<p className="flex items-start gap-2">
 									<CheckCircle className="h-4 w-4 mt-0.5 flex-shrink-0" />
-									<span>Keep animations under 300ms for micro-interactions</span>
+									<span>Use 150ms for feedback and 250ms for movement</span>
 								</p>
 								<p className="flex items-start gap-2">
 									<CheckCircle className="h-4 w-4 mt-0.5 flex-shrink-0" />
-									<span>Use easing functions (ease-out, ease-in-out) for natural motion</span>
+									<span>Use ease-out, or springs with no bounce, so motion settles quickly</span>
 								</p>
 								<p className="flex items-start gap-2">
 									<CheckCircle className="h-4 w-4 mt-0.5 flex-shrink-0" />
-									<span>Respect prefers-reduced-motion for accessibility</span>
+									<span>
+										Under prefers-reduced-motion, drop movement, scale and blur, and keep an opacity
+										fade
+									</span>
 								</p>
 								<p className="flex items-start gap-2">
 									<CheckCircle className="h-4 w-4 mt-0.5 flex-shrink-0" />
@@ -735,6 +792,7 @@ export default function Page() {
 							<Link href="https://motion.dev/" target="_blank" rel="noopener noreferrer">
 								Motion (Framer Motion)
 								<ArrowUpRight size={16} />
+								<span className="sr-only"> (opens in a new tab)</span>
 							</Link>
 						}
 					/>
@@ -750,6 +808,7 @@ export default function Page() {
 							>
 								NumberFlow
 								<ArrowUpRight size={16} />
+								<span className="sr-only"> (opens in a new tab)</span>
 							</Link>
 						}
 					/>
@@ -761,6 +820,7 @@ export default function Page() {
 							<Link href="https://web.dev/animations/" target="_blank" rel="noopener noreferrer">
 								Web.dev Animation Guide
 								<ArrowUpRight size={16} />
+								<span className="sr-only"> (opens in a new tab)</span>
 							</Link>
 						}
 					/>
@@ -772,6 +832,7 @@ export default function Page() {
 							<Link href="https://animations.dev/" target="_blank" rel="noopener noreferrer">
 								Animations.dev
 								<ArrowUpRight size={16} />
+								<span className="sr-only"> (opens in a new tab)</span>
 							</Link>
 						}
 					/>

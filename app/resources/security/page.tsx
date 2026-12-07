@@ -115,10 +115,11 @@ const nextConfig = {
     // Only add non-sensitive public vars here
   },
 
-  // Configure allowed image domains
+  // Allow only the image hosts you trust
   images: {
-    domains: ['trusted-cdn.com', 'yourdomain.com'],
     remotePatterns: [
+      { protocol: 'https', hostname: 'trusted-cdn.com' },
+      { protocol: 'https', hostname: 'yourdomain.com' },
       {
         protocol: 'https',
         hostname: '**.vercel.app',
@@ -768,7 +769,11 @@ yarn-error.log*
 
 export default function Page() {
 	return (
-		<main className="min-h-[calc(100vh-128px)] flex flex-col flex-1 gap-8 bg-background">
+		<main
+			id="main"
+			tabIndex={-1}
+			className="min-h-[calc(100vh-128px)] flex flex-col flex-1 gap-8 bg-background"
+		>
 			<div className="flex flex-col gap-4 p-6 lg:p-12 pb-4">
 				<h1 className="text-40 font-semibold text-balance">Security</h1>
 				<p className="text-muted-foreground text-20 font-normal! text-pretty">
@@ -786,14 +791,14 @@ export default function Page() {
 						<Button
 							nativeButton={false}
 							variant="link"
-							className="gap-1"
+							className="gap-1 h-auto min-w-0 shrink whitespace-normal text-start"
 							render={
 								<Link
 									href="https://nextjs.org/docs/app/guides/content-security-policy"
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] lg:tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -803,6 +808,7 @@ export default function Page() {
 										Content Security Policy (CSP)
 									</h2>
 									<ArrowUpRight size={16} className="mb-4" />
+									<span className="sr-only"> (opens in a new tab)</span>
 								</Link>
 							}
 						/>
@@ -816,7 +822,7 @@ export default function Page() {
 							<Accordion type="single" collapsible className="w-full">
 								<AccordionItem value="codeblock" className="rounded-b-xl">
 									<AccordionTrigger
-										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer [data-state=open]:border-b rounded-none"
+										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer rounded-none"
 										showArrow
 									>
 										CSP Implementation with Proxy
@@ -830,7 +836,7 @@ export default function Page() {
 											defaultValue={cspProxyCode[0].filename}
 											className="border-none rounded-none rounded-b-xl shadow-none group"
 										>
-											<CodeBlockHeader className="border-0 absolute right-0 z-10 group-hover:opacity-100 opacity-0 transition-opacity duration-150 ease-in-out bg-transparent">
+											<CodeBlockHeader className="border-0 absolute inset-e-0 z-10 bg-transparent">
 												<CodeBlockCopyButton />
 											</CodeBlockHeader>
 											<CodeBlockBody>
@@ -858,14 +864,14 @@ export default function Page() {
 						<Button
 							nativeButton={false}
 							variant="link"
-							className="gap-1"
+							className="gap-1 h-auto min-w-0 shrink whitespace-normal text-start"
 							render={
 								<Link
 									href="https://vercel.com/docs/environment-variables/sensitive-environment-variables"
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] lg:tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -875,6 +881,7 @@ export default function Page() {
 										Secure Environment Variables
 									</h2>
 									<ArrowUpRight size={16} className="mb-4" />
+									<span className="sr-only"> (opens in a new tab)</span>
 								</Link>
 							}
 						/>
@@ -888,7 +895,7 @@ export default function Page() {
 							<Accordion type="single" collapsible className="w-full">
 								<AccordionItem value="codeblock" className="rounded-b-xl">
 									<AccordionTrigger
-										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer [data-state=open]:border-b rounded-none"
+										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer rounded-none"
 										showArrow
 									>
 										Variables Configuration
@@ -902,7 +909,7 @@ export default function Page() {
 											defaultValue={envVariablesCode[0].filename}
 											className="border-none rounded-none rounded-b-xl shadow-none group"
 										>
-											<CodeBlockHeader className="border-0 absolute right-0 z-10 group-hover:opacity-100 opacity-0 transition-opacity duration-150 ease-in-out bg-transparent">
+											<CodeBlockHeader className="border-0 absolute inset-e-0 z-10 bg-transparent">
 												<CodeBlockCopyButton />
 											</CodeBlockHeader>
 											<CodeBlockBody>
@@ -930,14 +937,14 @@ export default function Page() {
 						<Button
 							nativeButton={false}
 							variant="link"
-							className="gap-1"
+							className="gap-1 h-auto min-w-0 shrink whitespace-normal text-start"
 							render={
 								<Link
 									href="https://nextjs.org/docs/app/api-reference/file-conventions/proxy"
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] lg:tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -947,6 +954,7 @@ export default function Page() {
 										Authentication with Proxy
 									</h2>
 									<ArrowUpRight size={16} className="mb-4" />
+									<span className="sr-only"> (opens in a new tab)</span>
 								</Link>
 							}
 						/>
@@ -960,7 +968,7 @@ export default function Page() {
 							<Accordion type="single" collapsible className="w-full">
 								<AccordionItem value="codeblock" className="rounded-b-xl">
 									<AccordionTrigger
-										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer [data-state=open]:border-b rounded-none"
+										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer rounded-none"
 										showArrow
 									>
 										Security Proxy
@@ -974,7 +982,7 @@ export default function Page() {
 											defaultValue={authProxyCode[0].filename}
 											className="border-none rounded-none rounded-b-xl shadow-none group"
 										>
-											<CodeBlockHeader className="border-0 absolute right-0 z-10 group-hover:opacity-100 opacity-0 transition-opacity duration-150 ease-in-out bg-transparent">
+											<CodeBlockHeader className="border-0 absolute inset-e-0 z-10 bg-transparent">
 												<CodeBlockCopyButton />
 											</CodeBlockHeader>
 											<CodeBlockBody>
@@ -1002,14 +1010,14 @@ export default function Page() {
 						<Button
 							nativeButton={false}
 							variant="link"
-							className="gap-1"
+							className="gap-1 h-auto min-w-0 shrink whitespace-normal text-start"
 							render={
 								<Link
 									href="https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html"
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] lg:tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -1019,6 +1027,7 @@ export default function Page() {
 										Input Sanitization & Validation
 									</h2>
 									<ArrowUpRight size={16} className="mb-4" />
+									<span className="sr-only"> (opens in a new tab)</span>
 								</Link>
 							}
 						/>
@@ -1032,7 +1041,7 @@ export default function Page() {
 							<Accordion type="single" collapsible className="w-full">
 								<AccordionItem value="codeblock" className="rounded-b-xl">
 									<AccordionTrigger
-										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer [data-state=open]:border-b rounded-none"
+										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer rounded-none"
 										showArrow
 									>
 										Validation with Zod & DOMPurify
@@ -1046,7 +1055,7 @@ export default function Page() {
 											defaultValue={sanitizationCode[0].filename}
 											className="border-none rounded-none rounded-b-xl shadow-none group"
 										>
-											<CodeBlockHeader className="border-0 absolute right-0 z-10 group-hover:opacity-100 opacity-0 transition-opacity duration-150 ease-in-out bg-transparent">
+											<CodeBlockHeader className="border-0 absolute inset-e-0 z-10 bg-transparent">
 												<CodeBlockCopyButton />
 											</CodeBlockHeader>
 											<CodeBlockBody>
@@ -1074,14 +1083,14 @@ export default function Page() {
 						<Button
 							nativeButton={false}
 							variant="link"
-							className="gap-1"
+							className="gap-1 h-auto min-w-0 shrink whitespace-normal text-start"
 							render={
 								<Link
 									href="https://vercel.com/docs/security/rate-limiting"
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] lg:tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -1091,6 +1100,7 @@ export default function Page() {
 										Rate Limiting
 									</h2>
 									<ArrowUpRight size={16} className="mb-4" />
+									<span className="sr-only"> (opens in a new tab)</span>
 								</Link>
 							}
 						/>
@@ -1104,7 +1114,7 @@ export default function Page() {
 							<Accordion type="single" collapsible className="w-full">
 								<AccordionItem value="codeblock" className="rounded-b-xl">
 									<AccordionTrigger
-										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer [data-state=open]:border-b rounded-none"
+										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer rounded-none"
 										showArrow
 									>
 										Rate Limiter Implementation
@@ -1118,7 +1128,7 @@ export default function Page() {
 											defaultValue={rateLimitingCode[0].filename}
 											className="border-none rounded-none rounded-b-xl shadow-none group"
 										>
-											<CodeBlockHeader className="border-0 absolute right-0 z-10 group-hover:opacity-100 opacity-0 transition-opacity duration-150 ease-in-out bg-transparent">
+											<CodeBlockHeader className="border-0 absolute inset-e-0 z-10 bg-transparent">
 												<CodeBlockCopyButton />
 											</CodeBlockHeader>
 											<CodeBlockBody>
@@ -1146,14 +1156,14 @@ export default function Page() {
 						<Button
 							nativeButton={false}
 							variant="link"
-							className="gap-1"
+							className="gap-1 h-auto min-w-0 shrink whitespace-normal text-start"
 							render={
 								<Link
 									href="https://vercel.com/docs/security"
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] lg:tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -1163,6 +1173,7 @@ export default function Page() {
 										Vercel Security Features
 									</h2>
 									<ArrowUpRight size={16} className="mb-4" />
+									<span className="sr-only"> (opens in a new tab)</span>
 								</Link>
 							}
 						/>
@@ -1176,7 +1187,7 @@ export default function Page() {
 							<Accordion type="single" collapsible className="w-full">
 								<AccordionItem value="codeblock" className="rounded-b-xl">
 									<AccordionTrigger
-										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer [data-state=open]:border-b rounded-none"
+										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer rounded-none"
 										showArrow
 									>
 										Vercel Configuration
@@ -1190,7 +1201,7 @@ export default function Page() {
 											defaultValue={vercelSecurityCode[0].filename}
 											className="border-none rounded-none rounded-b-xl shadow-none group"
 										>
-											<CodeBlockHeader className="border-0 absolute right-0 z-10 group-hover:opacity-100 opacity-0 transition-opacity duration-150 ease-in-out bg-transparent">
+											<CodeBlockHeader className="border-0 absolute inset-e-0 z-10 bg-transparent">
 												<CodeBlockCopyButton />
 											</CodeBlockHeader>
 											<CodeBlockBody>
@@ -1218,14 +1229,14 @@ export default function Page() {
 						<Button
 							nativeButton={false}
 							variant="link"
-							className="gap-1"
+							className="gap-1 h-auto min-w-0 shrink whitespace-normal text-start"
 							render={
 								<Link
 									href="https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html"
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] lg:tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -1235,6 +1246,7 @@ export default function Page() {
 										CSRF Protection
 									</h2>
 									<ArrowUpRight size={16} className="mb-4" />
+									<span className="sr-only"> (opens in a new tab)</span>
 								</Link>
 							}
 						/>
@@ -1248,7 +1260,7 @@ export default function Page() {
 							<Accordion type="single" collapsible className="w-full">
 								<AccordionItem value="codeblock" className="rounded-b-xl">
 									<AccordionTrigger
-										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer [data-state=open]:border-b rounded-none"
+										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer rounded-none"
 										showArrow
 									>
 										CSRF Tokens Implementation
@@ -1262,7 +1274,7 @@ export default function Page() {
 											defaultValue={csrfProtectionCode[0].filename}
 											className="border-none rounded-none rounded-b-xl shadow-none group"
 										>
-											<CodeBlockHeader className="border-0 absolute right-0 z-10 group-hover:opacity-100 opacity-0 transition-opacity duration-150 ease-in-out bg-transparent">
+											<CodeBlockHeader className="border-0 absolute inset-e-0 z-10 bg-transparent">
 												<CodeBlockCopyButton />
 											</CodeBlockHeader>
 											<CodeBlockBody>
@@ -1290,14 +1302,14 @@ export default function Page() {
 						<Button
 							nativeButton={false}
 							variant="link"
-							className="gap-1"
+							className="gap-1 h-auto min-w-0 shrink whitespace-normal text-start"
 							render={
 								<Link
 									href="https://docs.npmjs.com/cli/v8/commands/npm-audit"
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] lg:tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -1307,6 +1319,7 @@ export default function Page() {
 										Dependency Security
 									</h2>
 									<ArrowUpRight size={16} className="mb-4" />
+									<span className="sr-only"> (opens in a new tab)</span>
 								</Link>
 							}
 						/>
@@ -1320,7 +1333,7 @@ export default function Page() {
 							<Accordion type="single" collapsible className="w-full">
 								<AccordionItem value="codeblock" className="rounded-b-xl">
 									<AccordionTrigger
-										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer [data-state=open]:border-b rounded-none"
+										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer rounded-none"
 										showArrow
 									>
 										Dependency Audit
@@ -1334,7 +1347,7 @@ export default function Page() {
 											defaultValue={dependencySecurityCode[0].filename}
 											className="border-none rounded-none rounded-b-xl shadow-none group"
 										>
-											<CodeBlockHeader className="border-0 absolute right-0 z-10 group-hover:opacity-100 opacity-0 transition-opacity duration-150 ease-in-out bg-transparent">
+											<CodeBlockHeader className="border-0 absolute inset-e-0 z-10 bg-transparent">
 												<CodeBlockCopyButton />
 											</CodeBlockHeader>
 											<CodeBlockBody>
@@ -1362,14 +1375,14 @@ export default function Page() {
 						<Button
 							nativeButton={false}
 							variant="link"
-							className="gap-1"
+							className="gap-1 h-auto min-w-0 shrink whitespace-normal text-start"
 							render={
 								<Link
 									href="https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html"
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] lg:tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -1379,6 +1392,7 @@ export default function Page() {
 										Secure Cookies & Sessions
 									</h2>
 									<ArrowUpRight size={16} className="mb-4" />
+									<span className="sr-only"> (opens in a new tab)</span>
 								</Link>
 							}
 						/>
@@ -1392,7 +1406,7 @@ export default function Page() {
 							<Accordion type="single" collapsible className="w-full">
 								<AccordionItem value="codeblock" className="rounded-b-xl">
 									<AccordionTrigger
-										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer [data-state=open]:border-b rounded-none"
+										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer rounded-none"
 										showArrow
 									>
 										Secure Cookies Configuration
@@ -1406,7 +1420,7 @@ export default function Page() {
 											defaultValue={secureCookiesCode[0].filename}
 											className="border-none rounded-none rounded-b-xl shadow-none group"
 										>
-											<CodeBlockHeader className="border-0 absolute right-0 z-10 group-hover:opacity-100 opacity-0 transition-opacity duration-150 ease-in-out bg-transparent">
+											<CodeBlockHeader className="border-0 absolute inset-e-0 z-10 bg-transparent">
 												<CodeBlockCopyButton />
 											</CodeBlockHeader>
 											<CodeBlockBody>
@@ -1434,14 +1448,14 @@ export default function Page() {
 						<Button
 							nativeButton={false}
 							variant="link"
-							className="gap-1"
+							className="gap-1 h-auto min-w-0 shrink whitespace-normal text-start"
 							render={
 								<Link
 									href="https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] lg:tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -1451,6 +1465,7 @@ export default function Page() {
 										SQL Injection Prevention
 									</h2>
 									<ArrowUpRight size={16} className="mb-4" />
+									<span className="sr-only"> (opens in a new tab)</span>
 								</Link>
 							}
 						/>
@@ -1464,7 +1479,7 @@ export default function Page() {
 							<Accordion type="single" collapsible className="w-full">
 								<AccordionItem value="codeblock" className="rounded-b-xl">
 									<AccordionTrigger
-										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer [data-state=open]:border-b rounded-none"
+										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer rounded-none"
 										showArrow
 									>
 										Secure Prisma Usage
@@ -1478,7 +1493,7 @@ export default function Page() {
 											defaultValue={sqlInjectionPreventionCode[0].filename}
 											className="border-none rounded-none rounded-b-xl shadow-none group"
 										>
-											<CodeBlockHeader className="border-0 absolute right-0 z-10 group-hover:opacity-100 opacity-0 transition-opacity duration-150 ease-in-out bg-transparent">
+											<CodeBlockHeader className="border-0 absolute inset-e-0 z-10 bg-transparent">
 												<CodeBlockCopyButton />
 											</CodeBlockHeader>
 											<CodeBlockBody>
@@ -1506,14 +1521,14 @@ export default function Page() {
 						<Button
 							nativeButton={false}
 							variant="link"
-							className="gap-1"
+							className="gap-1 h-auto min-w-0 shrink whitespace-normal text-start"
 							render={
 								<Link
 									href="https://nextjs.org/docs/app/api-reference/config/next-config-js/headers"
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] lg:tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -1523,6 +1538,7 @@ export default function Page() {
 										Security Headers
 									</h2>
 									<ArrowUpRight size={16} className="mb-4" />
+									<span className="sr-only"> (opens in a new tab)</span>
 								</Link>
 							}
 						/>
@@ -1536,7 +1552,7 @@ export default function Page() {
 							<Accordion type="single" collapsible className="w-full">
 								<AccordionItem value="codeblock" className="rounded-b-xl">
 									<AccordionTrigger
-										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer [data-state=open]:border-b rounded-none"
+										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer rounded-none"
 										showArrow
 									>
 										next.config.js with Security Headers
@@ -1550,7 +1566,7 @@ export default function Page() {
 											defaultValue={securityHeadersCode[0].filename}
 											className="border-none rounded-none rounded-b-xl shadow-none group"
 										>
-											<CodeBlockHeader className="border-0 absolute right-0 z-10 group-hover:opacity-100 opacity-0 transition-opacity duration-150 ease-in-out bg-transparent">
+											<CodeBlockHeader className="border-0 absolute inset-e-0 z-10 bg-transparent">
 												<CodeBlockCopyButton />
 											</CodeBlockHeader>
 											<CodeBlockBody>
@@ -1578,14 +1594,14 @@ export default function Page() {
 						<Button
 							nativeButton={false}
 							variant="link"
-							className="gap-1"
+							className="gap-1 h-auto min-w-0 shrink whitespace-normal text-start"
 							render={
 								<Link
 									href="https://nextjs.org/docs/app/getting-started/updating-data"
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] lg:tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -1595,6 +1611,7 @@ export default function Page() {
 										Server Actions Security
 									</h2>
 									<ArrowUpRight size={16} className="mb-4" />
+									<span className="sr-only"> (opens in a new tab)</span>
 								</Link>
 							}
 						/>
@@ -1608,7 +1625,7 @@ export default function Page() {
 							<Accordion type="single" collapsible className="w-full">
 								<AccordionItem value="codeblock" className="rounded-b-xl">
 									<AccordionTrigger
-										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer [data-state=open]:border-b rounded-none"
+										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer rounded-none"
 										showArrow
 									>
 										Secure Server Action
@@ -1622,7 +1639,7 @@ export default function Page() {
 											defaultValue={serverActionsSecurityCode[0].filename}
 											className="border-none rounded-none rounded-b-xl shadow-none group"
 										>
-											<CodeBlockHeader className="border-0 absolute right-0 z-10 group-hover:opacity-100 opacity-0 transition-opacity duration-150 ease-in-out bg-transparent">
+											<CodeBlockHeader className="border-0 absolute inset-e-0 z-10 bg-transparent">
 												<CodeBlockCopyButton />
 											</CodeBlockHeader>
 											<CodeBlockBody>
@@ -1650,14 +1667,14 @@ export default function Page() {
 						<Button
 							nativeButton={false}
 							variant="link"
-							className="gap-1"
+							className="gap-1 h-auto min-w-0 shrink whitespace-normal text-start"
 							render={
 								<Link
 									href="https://nextjs.org/docs/app/api-reference/config/next-config-js/productionBrowserSourceMaps"
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] lg:tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -1667,6 +1684,7 @@ export default function Page() {
 										Source Maps Security
 									</h2>
 									<ArrowUpRight size={16} className="mb-4" />
+									<span className="sr-only"> (opens in a new tab)</span>
 								</Link>
 							}
 						/>
@@ -1681,7 +1699,7 @@ export default function Page() {
 							<Accordion type="single" collapsible className="w-full">
 								<AccordionItem value="codeblock" className="rounded-b-xl">
 									<AccordionTrigger
-										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer [data-state=open]:border-b rounded-none"
+										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer rounded-none"
 										showArrow
 									>
 										Disable Source Maps in Production
@@ -1695,7 +1713,7 @@ export default function Page() {
 											defaultValue={sourceMapsSecurityCode[0].filename}
 											className="border-none rounded-none rounded-b-xl shadow-none group"
 										>
-											<CodeBlockHeader className="border-0 absolute right-0 z-10 group-hover:opacity-100 opacity-0 transition-opacity duration-150 ease-in-out bg-transparent">
+											<CodeBlockHeader className="border-0 absolute inset-e-0 z-10 bg-transparent">
 												<CodeBlockCopyButton />
 											</CodeBlockHeader>
 											<CodeBlockBody>
@@ -1732,11 +1750,13 @@ export default function Page() {
 									Multiple security layers to protect the application
 								</CardDescription>
 							</CardHeader>
-							<CardContent className="text-sm space-y-2">
-								<p>• Implement CSP, CSRF, and rate limiting</p>
-								<p>• Use multiple authentication methods</p>
-								<p>• Validate on both client and server</p>
-								<p>• Monitor logs and set up alerts</p>
+							<CardContent>
+								<ul className="list-disc ps-4 space-y-2 text-sm">
+									<li>Implement CSP, CSRF, and rate limiting</li>
+									<li>Use multiple authentication methods</li>
+									<li>Validate on both client and server</li>
+									<li>Monitor logs and set up alerts</li>
+								</ul>
 							</CardContent>
 						</Card>
 
@@ -1745,11 +1765,13 @@ export default function Page() {
 								<CardTitle>2. Least Privilege</CardTitle>
 								<CardDescription>Grant only the minimum permissions necessary</CardDescription>
 							</CardHeader>
-							<CardContent className="text-sm space-y-2">
-								<p>• Users only access what they need</p>
-								<p>• APIs and services with limited permissions</p>
-								<p>• Environment variables only where required</p>
-								<p>• Review permissions regularly</p>
+							<CardContent>
+								<ul className="list-disc ps-4 space-y-2 text-sm">
+									<li>Users only access what they need</li>
+									<li>APIs and services with limited permissions</li>
+									<li>Environment variables only where required</li>
+									<li>Review permissions regularly</li>
+								</ul>
 							</CardContent>
 						</Card>
 
@@ -1758,11 +1780,13 @@ export default function Page() {
 								<CardTitle>3. Input Validation</CardTitle>
 								<CardDescription>Never trust user data</CardDescription>
 							</CardHeader>
-							<CardContent className="text-sm space-y-2">
-								<p>• Validate and sanitize all inputs</p>
-								<p>• Use validation schemas (Zod, Yup)</p>
-								<p>• Implement HTML sanitization</p>
-								<p>• Prevent SQL injection and XSS</p>
+							<CardContent>
+								<ul className="list-disc ps-4 space-y-2 text-sm">
+									<li>Validate and sanitize all inputs</li>
+									<li>Use validation schemas (Zod, Yup)</li>
+									<li>Implement HTML sanitization</li>
+									<li>Prevent SQL injection and XSS</li>
+								</ul>
 							</CardContent>
 						</Card>
 
@@ -1771,11 +1795,13 @@ export default function Page() {
 								<CardTitle>4. Keep it Updated</CardTitle>
 								<CardDescription>Keep everything updated and monitored</CardDescription>
 							</CardHeader>
-							<CardContent className="text-sm space-y-2">
-								<p>• Update dependencies regularly</p>
-								<p>• Use audit tools (npm audit, Snyk)</p>
-								<p>• Apply security patches quickly</p>
-								<p>• Monitor known vulnerabilities</p>
+							<CardContent>
+								<ul className="list-disc ps-4 space-y-2 text-sm">
+									<li>Update dependencies regularly</li>
+									<li>Use audit tools (npm audit, Snyk)</li>
+									<li>Apply security patches quickly</li>
+									<li>Monitor known vulnerabilities</li>
+								</ul>
 							</CardContent>
 						</Card>
 					</div>
@@ -1793,6 +1819,7 @@ export default function Page() {
 							>
 								OWASP Cheat Sheets
 								<ArrowUpRight size={16} />
+								<span className="sr-only"> (opens in a new tab)</span>
 							</Link>
 						}
 					/>
@@ -1808,6 +1835,7 @@ export default function Page() {
 							>
 								Next.js Security
 								<ArrowUpRight size={16} />
+								<span className="sr-only"> (opens in a new tab)</span>
 							</Link>
 						}
 					/>
@@ -1823,6 +1851,7 @@ export default function Page() {
 							>
 								Vercel Security
 								<ArrowUpRight size={16} />
+								<span className="sr-only"> (opens in a new tab)</span>
 							</Link>
 						}
 					/>
@@ -1834,6 +1863,7 @@ export default function Page() {
 							<Link href="https://web.dev/security/" target="_blank" rel="noopener noreferrer">
 								Web.dev Security
 								<ArrowUpRight size={16} />
+								<span className="sr-only"> (opens in a new tab)</span>
 							</Link>
 						}
 					/>
