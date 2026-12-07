@@ -85,7 +85,7 @@ const GuidedTourOverlay = React.forwardRef<HTMLDivElement, React.ComponentPropsW
 			<div
 				ref={ref}
 				className={cn(
-					"fixed inset-0 z-[100] bg-(--color-fd-overlay) data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
+					"fixed inset-0 z-[100] bg-(--color-fd-overlay) animate-in fade-in-0",
 					className,
 				)}
 				{...props}
@@ -306,7 +306,7 @@ type GuidedTourContentProps = Omit<
 > &
 	Pick<
 		React.ComponentProps<typeof PopoverPrimitive.Positioner>,
-		"align" | "alignOffset" | "side" | "sideOffset"
+		"align" | "alignOffset" | "side" | "sideOffset" | "anchor"
 	> & {
 		className?: string;
 		heading?: React.ReactNode;
@@ -345,7 +345,7 @@ function GuidedTourContent({
 			sideOffset={sideOffset}
 			positionerClassName="z-[102]"
 			className={cn(
-				"w-80 rounded-lg border bg-popover p-4 text-popover-foreground shadow-md outline-hidden data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 motion-reduce:animate-none",
+				"w-[min(20rem,calc(100vw-1.5rem))] rounded-lg border bg-popover p-4 text-popover-foreground shadow-md outline-hidden data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-97 data-open:zoom-in-97",
 				className,
 			)}
 			data-slot="guided-tour-content"
@@ -365,8 +365,8 @@ function GuidedTourContent({
 								<button
 									type="button"
 									onClick={onSkip}
-									className="rounded-sm opacity-70 hover:opacity-100 transition-opacity p-1 -mt-1 -mr-1"
-									aria-label="Close"
+									className="rounded-sm opacity-70 hover:opacity-100 transition-opacity p-1 -mt-1 -me-1"
+									aria-label="Skip tour"
 								>
 									<X className="h-4 w-4" />
 								</button>
@@ -382,7 +382,7 @@ function GuidedTourContent({
 					<div className="flex items-center gap-2">
 						{onSkip && (
 							<Button variant="ghost" size="sm" onClick={onSkip} type="button">
-								Skip
+								Skip tour
 							</Button>
 						)}
 						{onBack && !isFirstStep && (
@@ -475,22 +475,9 @@ function GuidedTourPopover({
 
 	return (
 		<Popover open={open} onOpenChange={(nextOpen: boolean) => setOpen(nextOpen)} {...props}>
-			<PopoverTrigger
-				nativeButton={false}
-				render={
-					<div
-						style={{
-							position: "absolute",
-							left: currentElement.getBoundingClientRect().left,
-							top: currentElement.getBoundingClientRect().top,
-							width: currentElement.getBoundingClientRect().width,
-							height: currentElement.getBoundingClientRect().height,
-							pointerEvents: "none",
-						}}
-					/>
-				}
-			/>
+			{/* Anchor to the live element so the card follows scrolling and layout changes. */}
 			<GuidedTourContent
+				anchor={currentElement}
 				onSkip={handleSkip}
 				onNext={handleNext}
 				onBack={handleBack}
