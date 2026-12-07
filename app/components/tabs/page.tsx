@@ -9,8 +9,6 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/registry/optics/card";
-import slotCode from "@/registry/optics/dist/helpers/primitives/animate/slot.tsx.txt";
-import autoHeightCode from "@/registry/optics/dist/helpers/primitives/effects/auto-height.tsx.txt";
 import highlightCode from "@/registry/optics/dist/helpers/primitives/effects/highlight.tsx.txt";
 import controlledStateCode from "@/registry/optics/dist/hooks/use-controlled-state.ts.txt";
 import getStrictContextCode from "@/registry/optics/dist/lib/get-strict-context.tsx.txt";
@@ -31,14 +29,6 @@ const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/helpers/primitives/effects/highlight.tsx",
 		code: highlightCode,
-	},
-	{
-		path: "@/components/optics/helpers/primitives/effects/auto-height.tsx",
-		code: autoHeightCode,
-	},
-	{
-		path: "@/components/optics/helpers/primitives/animate/slot.tsx",
-		code: slotCode,
 	},
 	{
 		path: "@/components/optics/hooks/use-controlled-state.ts",

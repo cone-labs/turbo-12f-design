@@ -8,7 +8,7 @@ import {
 	transformerNotationHighlight,
 	transformerNotationWordHighlight,
 } from "@shikijs/transformers";
-import { CheckIcon, CopyIcon, Loader2 } from "lucide-react";
+import { CheckIcon, CopyIcon } from "lucide-react";
 import { createContext, useContext, useEffect, useState, useLayoutEffect, useRef } from "react";
 import type { ComponentProps, ComponentType, ReactNode } from "react";
 import { useRender } from "@base-ui/react/use-render";
@@ -577,18 +577,9 @@ export const CodeBlockCopyButton = ({
 				</div>
 				<div
 					className={cn(
-						"absolute inset-0 flex items-center justify-center transition-[transform,opacity,filter] motion-reduce:transition-opacity duration-150 ease-out",
-						isLoading
-							? "scale-100 opacity-100 blur-0"
-							: "motion-safe:blur-xs motion-safe:scale-[0.25] opacity-0",
-					)}
-				>
-					<Loader2 className="text-muted-foreground animate-spin" size={14} />
-				</div>
-				<div
-					className={cn(
+						// Copying resolves in a few milliseconds; a spinner would only flash, so the copy icon stays.
 						"transition-[transform,opacity,filter] motion-reduce:transition-opacity duration-150 ease-out",
-						isCopied || isLoading
+						isCopied
 							? "motion-safe:blur-xs motion-safe:scale-[0.25] opacity-0"
 							: "scale-100 opacity-100 blur-0",
 					)}

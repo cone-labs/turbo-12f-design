@@ -1157,7 +1157,6 @@
 			"description": "A set of layered sections of content—known as tab panels.",
 			"registryDependencies": [
 				"https://design.turbo-12f.ggff.net/r/highlight.json",
-				"https://design.turbo-12f.ggff.net/r/auto-height.json",
 				"https://design.turbo-12f.ggff.net/r/get-strict-context.json",
 				"https://design.turbo-12f.ggff.net/r/use-controlled-state.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"

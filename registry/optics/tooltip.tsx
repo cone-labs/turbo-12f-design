@@ -94,7 +94,8 @@ function TooltipContent({
 				<TooltipPrimitive.Popup
 					data-slot="tooltip-content"
 					className={cn(
-						"data-open:animate-in data-open:fade-in-0 data-open:zoom-in-97 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-97 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 duration-150 data-closed:duration-100 relative z-50 w-fit max-w-[min(20rem,calc(100vw-1.5rem))] origin-(--transform-origin) rounded-md border border-border bg-background px-3 py-1.5 text-xs/relaxed text-foreground shadow-md text-start whitespace-normal [overflow-wrap:anywhere] **:data-[slot=kbd]:rounded-md dark:bg-sidebar",
+						// Tooltips are swept past many times a day: a fade only, no zoom or slide.
+						"data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 duration-150 data-closed:duration-100 relative z-50 w-fit max-w-[min(20rem,calc(100vw-1.5rem))] rounded-md border border-border bg-background px-3 py-1.5 text-xs/relaxed text-foreground shadow-md text-start whitespace-normal [overflow-wrap:anywhere] **:data-[slot=kbd]:rounded-md dark:bg-sidebar",
 						className,
 					)}
 					{...props}

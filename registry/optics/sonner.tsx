@@ -96,7 +96,6 @@ interface ToastInstance {
 interface PromiseStateEntry {
 	state: PromiseStatus;
 	result: unknown;
-	isTransitioning: boolean;
 }
 
 interface ToastBounceDetail {
@@ -184,24 +183,19 @@ export function toast<TData = unknown>(toastConfig: ToastOptions<TData> = {}): s
 			promiseStates.set(id, {
 				state: "loading",
 				result: null,
-				isTransitioning: false,
 			});
 
 			promise
 				.then((data) => {
 					const currentState = promiseStates.get(id);
 					if (currentState) {
-						currentState.isTransitioning = true;
-						setTimeout(() => {
-							currentState.state = "success";
-							currentState.result = data;
-							currentState.isTransitioning = false;
-							window.dispatchEvent(
-								new CustomEvent<PromiseStateUpdateDetail>("promise-state-update", {
-									detail: { toastId: id, state: "success", result: data },
-								}),
-							);
-						}, 150);
+						currentState.state = "success";
+						currentState.result = data;
+						window.dispatchEvent(
+							new CustomEvent<PromiseStateUpdateDetail>("promise-state-update", {
+								detail: { toastId: id, state: "success", result: data },
+							}),
+						);
 						// The toast stays open while loading; a plain success then closes on the usual timer.
 						if (!button) {
 							setTimeout(() => sonnerToast.dismiss(promiseToastId), duration);
@@ -211,17 +205,13 @@ export function toast<TData = unknown>(toastConfig: ToastOptions<TData> = {}): s
 				.catch((error_: unknown) => {
 					const currentState = promiseStates.get(id);
 					if (currentState) {
-						currentState.isTransitioning = true;
-						setTimeout(() => {
-							currentState.state = "error";
-							currentState.result = error_;
-							currentState.isTransitioning = false;
-							window.dispatchEvent(
-								new CustomEvent<PromiseStateUpdateDetail>("promise-state-update", {
-									detail: { toastId: id, state: "error", result: error_ },
-								}),
-							);
-						}, 150);
+						currentState.state = "error";
+						currentState.result = error_;
+						window.dispatchEvent(
+							new CustomEvent<PromiseStateUpdateDetail>("promise-state-update", {
+								detail: { toastId: id, state: "error", result: error_ },
+							}),
+						);
 					}
 				});
 		}
@@ -324,7 +314,6 @@ function PromiseToast(props: PromiseToastProps) {
 	const [initial] = React.useState(() => promiseStates.get(toastId));
 	const [state, setState] = React.useState<PromiseStatus>(initial?.state ?? "loading");
 	const [result, setResult] = React.useState<unknown>(initial?.result ?? null);
-	const [isTransitioning, setIsTransitioning] = React.useState(initial?.isTransitioning ?? false);
 	const [isBouncing, setIsBouncing] = React.useState(false);
 
 	React.useEffect(() => {
@@ -356,7 +345,6 @@ function PromiseToast(props: PromiseToastProps) {
 			) {
 				setState(event.detail.state);
 				setResult(event.detail.result);
-				setIsTransitioning(false);
 			}
 		};
 
@@ -396,13 +384,7 @@ function PromiseToast(props: PromiseToastProps) {
 
 	const toastConfig = getToastConfig();
 	return (
-		<div
-			className={cn(
-				"transition-[opacity,scale] duration-250 ease-out",
-				isTransitioning && "opacity-75 scale-[0.97]",
-				isBouncing && "animate-zoom-subtle",
-			)}
-		>
+		<div className={cn(isBouncing && "animate-zoom-subtle")}>
 			<Toast {...toastConfig} id={id} button={button} />
 		</div>
 	);
@@ -448,7 +430,7 @@ function Toast(props: ToastProps) {
 	return (
 		<div
 			className={cn(
-				"bg-muted z-50 grid w-full gap-4 rounded-2xl border p-1 shadow-lg sm:min-w-md sm:max-w-md transition-[opacity,scale] duration-250 ease-out",
+				"bg-muted z-50 grid w-full gap-4 rounded-2xl border p-1 shadow-lg sm:min-w-md sm:max-w-md",
 				isBouncing && "animate-zoom-subtle",
 				!description && "sm:min-w-sm sm:max-w-sm",
 			)}
@@ -518,9 +500,7 @@ function Toast(props: ToastProps) {
 					</div>
 
 					{description && (
-						<p className="text-muted-foreground text-xs text-pretty transition-colors duration-300">
-							{description}
-						</p>
+						<p className="text-muted-foreground text-xs text-pretty">{description}</p>
 					)}
 				</div>
 

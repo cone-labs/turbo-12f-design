@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { Tabs as BaseTabs } from "@base-ui/react/tabs";
-import { motion, AnimatePresence, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import type { HTMLMotionProps, Transition } from "motion/react";
 
 import { Highlight, HighlightItem } from "@/registry/optics/helpers/primitives/effects/highlight";
@@ -10,8 +10,6 @@ import type {
 	HighlightProps,
 	HighlightItemProps,
 } from "@/registry/optics/helpers/primitives/effects/highlight";
-import { AutoHeight } from "@/registry/optics/helpers/primitives/effects/auto-height";
-import type { AutoHeightProps } from "@/registry/optics/helpers/primitives/effects/auto-height";
 import { getStrictContext } from "@/registry/optics/lib/get-strict-context";
 import { useControlledState } from "@/registry/optics/hooks/use-controlled-state";
 import { cn } from "@/registry/optics/lib/utils";
@@ -61,10 +59,10 @@ type PrimitiveTabsHighlightProps = {
 	]: HighlightProps<string>[K];
 };
 
-function PrimitiveTabsHighlight({
-	transition = { type: "spring", duration: 0.4, bounce: 0 },
-	...props
-}: PrimitiveTabsHighlightProps) {
+// Tab switches are frequent and arrow-key driven, so the indicator moves to the new tab at once.
+const INSTANT: Transition = { duration: 0 };
+
+function PrimitiveTabsHighlight({ transition = INSTANT, ...props }: PrimitiveTabsHighlightProps) {
 	const { value } = useTabs();
 
 	return (
@@ -99,52 +97,41 @@ type PrimitiveTabsPanelProps = Omit<HTMLMotionProps<"div">, "children"> & {
 	children?: React.ReactNode;
 	value?: string;
 	keepMounted?: boolean;
+	/** @deprecated Panels switch without animation; this is ignored. */
 	transition?: Transition;
 };
 
+// Panels switch at once: tabs are used too often for a cross-fade to read as anything but delay.
 function PrimitiveTabsPanel({
 	value = "",
 	keepMounted = false,
-	transition = { duration: 0.25, ease: "easeOut" },
+	transition: _transition,
 	...props
 }: PrimitiveTabsPanelProps) {
-	// Under reduced motion the panel cross-fades in place: no blur, no layout travel.
-	const reduceMotion = useReducedMotion();
-	const hidden = reduceMotion ? { opacity: 0 } : { opacity: 0, filter: "blur(4px)" };
-	const shown = reduceMotion ? { opacity: 1 } : { opacity: 1, filter: "blur(0px)" };
-
 	return (
-		<AnimatePresence mode="wait">
-			<BaseTabs.Panel
-				render={
-					<motion.div
-						data-slot="tabs-panel"
-						layout={!reduceMotion}
-						layoutDependency={value}
-						initial={hidden}
-						animate={shown}
-						exit={hidden}
-						transition={transition}
-						{...props}
-					/>
-				}
-				keepMounted={keepMounted}
-				value={value}
-			/>
-		</AnimatePresence>
+		<BaseTabs.Panel
+			render={<motion.div data-slot="tabs-panel" {...props} />}
+			keepMounted={keepMounted}
+			value={value}
+		/>
 	);
 }
 
-const defaultTransition: Transition = { type: "spring", duration: 0.4, bounce: 0 };
-
-type TabsPanelsAutoProps = Omit<AutoHeightProps, "deps"> & {
+type TabsPanelsAutoProps = Omit<HTMLMotionProps<"div">, "children"> & {
+	/** @deprecated The container no longer animates its height; both modes render the same. */
 	mode?: "auto-height";
 	children?: React.ReactNode;
+	/** @deprecated The container no longer animates its height; this is ignored. */
+	transition?: Transition;
+	/** @deprecated Ignored; the container always renders a `div`. */
+	render?: React.ReactElement<{ children?: React.ReactNode }>;
 };
 
 type TabsPanelsLayoutProps = Omit<HTMLMotionProps<"div">, "children"> & {
+	/** @deprecated The container no longer animates its size; both modes render the same. */
 	mode: "layout";
 	children?: React.ReactNode;
+	/** @deprecated The container no longer animates its size; this is ignored. */
 	transition?: Transition;
 };
 
@@ -154,38 +141,27 @@ function isAutoMode(props: TabsPanelsProps): props is TabsPanelsAutoProps {
 	return !props.mode || props.mode === "auto-height";
 }
 
+// The container takes each panel's height at once instead of animating to it.
 const PrimitiveTabsPanels: React.FC<TabsPanelsProps> = (props) => {
-	const { value } = useTabs();
-	const reduceMotion = useReducedMotion();
-
 	if (isAutoMode(props)) {
-		const { children = null, transition = defaultTransition, mode: _mode, ...autoProps } = props;
-
+		const {
+			children = null,
+			mode: _mode,
+			transition: _transition,
+			render: _render,
+			...rest
+		} = props;
 		return (
-			<AutoHeight data-slot="tabs-panels" deps={[value]} transition={transition} {...autoProps}>
-				<React.Fragment key={value}>{children}</React.Fragment>
-			</AutoHeight>
+			<motion.div data-slot="tabs-panels" {...rest}>
+				{children}
+			</motion.div>
 		);
 	}
 
-	const {
-		children = null,
-		style = {},
-		transition = defaultTransition,
-		mode: _mode,
-		...layoutProps
-	} = props;
-
+	const { children = null, mode: _mode, transition: _transition, ...rest } = props;
 	return (
-		<motion.div
-			data-slot="tabs-panels"
-			layout={reduceMotion ? false : "size"}
-			layoutDependency={value}
-			transition={{ layout: transition }}
-			style={{ overflow: "hidden", ...style }}
-			{...layoutProps}
-		>
-			<React.Fragment key={value}>{children}</React.Fragment>
+		<motion.div data-slot="tabs-panels" {...rest}>
+			{children}
 		</motion.div>
 	);
 };
