@@ -104,7 +104,7 @@ function ThemeSwitcherDemo() {
 			<ThemeSwitcher
 				ref={(node) => {
 					// The animation library only reads getBoundingClientRect, but types its ref as a button.
-					// oxlint-disable-next-line typescript/no-unsafe-type-assertion
+					// oxlint-disable-next-line typescript/no-unsafe-type-assertion, quality/no-chained-type-assertions
 					ref.current = node as unknown as HTMLButtonElement | null;
 				}}
 				defaultValue={themeSwitch}

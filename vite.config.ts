@@ -49,7 +49,6 @@ export default defineConfig({
 
 			// Temporarily disabled during the @cloudflare/oxlint-config migration.
 			// Each rule is re-enabled with fixes, or kept off with a reason, in its own commit.
-			"quality/no-chained-type-assertions": "off",
 			"quality/no-known-value-widening": "off",
 			"quality/no-unsafe-dictionary-type": "off",
 		},
@@ -58,7 +57,10 @@ export default defineConfig({
 				// Vendored polymorphic primitives (Slot, Highlight) clone arbitrary children and merge
 				// their props; React's element types can't express that without assertions.
 				files: ["registry/optics/helpers/primitives/**"],
-				rules: { "typescript/no-unsafe-type-assertion": "off" },
+				rules: {
+					"typescript/no-unsafe-type-assertion": "off",
+					"quality/no-chained-type-assertions": "off",
+				},
 			},
 			{
 				// Build scripts parse JSON files committed to this repository.
