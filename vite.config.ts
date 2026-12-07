@@ -75,7 +75,6 @@ export default defineConfig({
 			"unicorn/prefer-at": "off",
 			"unicorn/prefer-import-meta-properties": "off",
 			"unicorn/prefer-set-has": "off",
-			"unicorn/prefer-string-slice": "off",
 		},
 		overrides: [
 			// Temporary: the inherited TypeScript override re-enables this rule.

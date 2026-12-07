@@ -339,7 +339,7 @@ function shortenLongType(type: string): string {
 		}
 		const firstPart = parts[0].trim();
 		if (firstPart.length > 60) {
-			return `${firstPart.substring(0, 57)}...`;
+			return `${firstPart.slice(0, 57)}...`;
 		}
 		return `${firstPart} & ...`;
 	}
@@ -356,10 +356,10 @@ function shortenLongType(type: string): string {
 		for (const point of truncatePoints) {
 			const index = type.lastIndexOf(point, 60);
 			if (index > 20) {
-				return `${type.substring(0, index)}...`;
+				return `${type.slice(0, index)}...`;
 			}
 		}
-		return `${type.substring(0, 60)}...`;
+		return `${type.slice(0, 60)}...`;
 	}
 
 	return type;
@@ -384,7 +384,7 @@ function formatType(type: string): string {
 	if (!validateTypeSyntax(formatted) && formatted.length > 50) {
 		formatted = formatted.split("|")[0].split("&")[0].trim();
 		if (formatted.length > 60) {
-			formatted = `${formatted.substring(0, 57)}...`;
+			formatted = `${formatted.slice(0, 57)}...`;
 		}
 	}
 
@@ -405,7 +405,7 @@ function cleanDefaultValueText(rawText: string | undefined): string | undefined 
 		(text.startsWith("'") && text.endsWith("'"))
 	) {
 		const inner = text.slice(1, -1);
-		return inner.length > 30 ? `${inner.substring(0, 27)}...` : inner;
+		return inner.length > 30 ? `${inner.slice(0, 27)}...` : inner;
 	}
 	if (text === "true" || text === "false" || text === "null") {
 		return text;
@@ -416,7 +416,7 @@ function cleanDefaultValueText(rawText: string | undefined): string | undefined 
 	if (text.startsWith("{")) {
 		return "{ ... }";
 	}
-	return text.length > 30 ? `${text.substring(0, 27)}...` : text;
+	return text.length > 30 ? `${text.slice(0, 27)}...` : text;
 }
 
 function extractDefaultValue(param: ParameterDeclaration): string | undefined {
@@ -1096,12 +1096,12 @@ function extractComponentPropsJS(
 					let name: string;
 					let defaultValue: string | undefined;
 					if (equalsIndex > 0) {
-						name = trimmedParam.substring(0, equalsIndex).trim();
+						name = trimmedParam.slice(0, equalsIndex).trim();
 						if (name.startsWith("{")) {
-							name = name.substring(1).trim();
+							name = name.slice(1).trim();
 						}
 						name = name.replace(/\}+$/, "").trim();
-						const defaultValueText = trimmedParam.substring(equalsIndex + 1).trim();
+						const defaultValueText = trimmedParam.slice(equalsIndex + 1).trim();
 						defaultValue = defaultValueText;
 					} else {
 						name = trimmedParam;
