@@ -3,16 +3,17 @@
 import { CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts";
 import type { ManualFile } from "@/components/installation-guide";
 import {
-	type ChartConfig,
 	ChartContainer,
 	ChartLegend,
 	ChartLegendContent,
 	ChartTooltip,
 	ChartTooltipContent,
 } from "@/registry/optics/chart";
+import type { ChartConfig } from "@/registry/optics/chart";
 import generatedProps from "@/registry/optics/dist/chart.json";
 import componentCode from "@/registry/optics/dist/chart.tsx.txt";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
 const componentFiles: ManualFile[] = [
 	{

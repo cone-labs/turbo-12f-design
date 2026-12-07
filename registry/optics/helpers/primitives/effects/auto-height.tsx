@@ -1,5 +1,6 @@
 "use client";
-import { type HTMLMotionProps, motion, type Transition, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
+import type { HTMLMotionProps, Transition } from "motion/react";
 import * as React from "react";
 
 import { Slot } from "@/registry/optics/helpers/primitives/animate/slot";

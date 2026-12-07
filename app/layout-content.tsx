@@ -1,6 +1,7 @@
 "use client";
 import { usePathname } from "next/navigation";
-import { type ReactNode, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
+import type { ReactNode } from "react";
 import { useElementHeight } from "@/hooks/use-element-height";
 import { Footer } from "./footer";
 import { Sidebar } from "./sidebar";

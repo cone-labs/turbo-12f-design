@@ -2,13 +2,8 @@
 
 import * as React from "react";
 import { Accordion as BaseAccordion } from "@base-ui/react/accordion";
-import {
-	AnimatePresence,
-	motion,
-	useReducedMotion,
-	type HTMLMotionProps,
-	type Transition,
-} from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import type { HTMLMotionProps, Transition } from "motion/react";
 import { ChevronDownIcon } from "lucide-react";
 
 import { getStrictContext } from "@/registry/optics/lib/get-strict-context";

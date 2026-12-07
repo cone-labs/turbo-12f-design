@@ -4,7 +4,8 @@ import type { ManualFile } from "@/components/installation-guide";
 import generatedProps from "@/registry/optics/dist/toggle-group.json";
 import componentCode from "@/registry/optics/dist/toggle-group.tsx.txt";
 import { ToggleGroup, ToggleGroupItem } from "@/registry/optics/toggle-group";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
 const componentFiles: ManualFile[] = [
 	{

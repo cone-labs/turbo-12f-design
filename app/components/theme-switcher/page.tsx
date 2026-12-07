@@ -7,8 +7,10 @@ import { useHydrated } from "@/hooks/use-hydrated";
 import { useStoredThemeSwitch } from "@/hooks/use-stored-theme";
 import type { ComponentPropsGroup } from "@/components/props-table";
 import componentCode from "@/registry/optics/dist/theme-switcher.tsx.txt";
-import { ThemeSwitcher, type ThemeSwitcherValue } from "@/registry/optics/theme-switcher";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ThemeSwitcher } from "@/registry/optics/theme-switcher";
+import type { ThemeSwitcherValue } from "@/registry/optics/theme-switcher";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
 const componentFiles: ManualFile[] = [
 	{

@@ -13,7 +13,8 @@ import {
 	NavigationMenuList,
 	NavigationMenuTrigger,
 } from "@/registry/optics/navigation-menu";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
 const componentFiles: ManualFile[] = [
 	{

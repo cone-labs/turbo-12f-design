@@ -7,12 +7,12 @@ import {
 	CodeBlockBody,
 	CodeBlockContent,
 	CodeBlockCopyButton,
-	type CodeBlockData,
 	CodeBlockFilename,
 	CodeBlockFiles,
 	CodeBlockHeader,
 	CodeBlockItem,
 } from "@/registry/optics/code-block";
+import type { CodeBlockData } from "@/registry/optics/code-block";
 import { Tabs, TabsContent, TabsContents, TabsList, TabsTrigger } from "@/registry/optics/tabs";
 
 const domain = new URL(site.url).host;

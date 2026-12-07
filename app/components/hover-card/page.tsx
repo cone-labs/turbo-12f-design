@@ -3,7 +3,8 @@ import { Button } from "@/registry/optics/button";
 import generatedProps from "@/registry/optics/dist/hover-card.json";
 import componentCode from "@/registry/optics/dist/hover-card.tsx.txt";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/registry/optics/hover-card";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
 const componentFiles = [
 	{

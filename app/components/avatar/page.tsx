@@ -13,7 +13,8 @@ import {
 } from "@/registry/optics/avatar";
 import generatedProps from "@/registry/optics/dist/avatar.json";
 import componentCode from "@/registry/optics/dist/avatar.tsx.txt";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
 const componentFiles: ManualFile[] = [
 	{

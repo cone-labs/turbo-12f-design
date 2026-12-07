@@ -11,7 +11,8 @@ import {
 	EmptyMedia,
 	EmptyTitle,
 } from "@/registry/optics/empty";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
 const componentFiles = [
 	{

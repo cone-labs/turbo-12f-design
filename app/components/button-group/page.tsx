@@ -6,7 +6,8 @@ import { Button } from "@/registry/optics/button";
 import { ButtonGroup, ButtonGroupSeparator, ButtonGroupText } from "@/registry/optics/button-group";
 import generatedProps from "@/registry/optics/dist/button-group.json";
 import componentCode from "@/registry/optics/dist/button-group.tsx.txt";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
 const componentFiles: ManualFile[] = [
 	{

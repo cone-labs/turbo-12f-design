@@ -4,8 +4,10 @@ import * as React from "react";
 import { CheckIcon, CopyIcon, LoaderCircleIcon, TerminalIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import { Badge, type BadgeProps } from "@/registry/optics/badge";
-import { Button, type ButtonProps } from "@/registry/optics/button";
+import { Badge } from "@/registry/optics/badge";
+import type { BadgeProps } from "@/registry/optics/badge";
+import { Button } from "@/registry/optics/button";
+import type { ButtonProps } from "@/registry/optics/button";
 import {
 	Trace,
 	TraceCollapsible,

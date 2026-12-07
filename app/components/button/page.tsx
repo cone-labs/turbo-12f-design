@@ -6,7 +6,8 @@ import { ForesightLink as Link } from "@/components/link";
 import { Button } from "@/registry/optics/button";
 import generatedProps from "@/registry/optics/dist/button.json";
 import componentCode from "@/registry/optics/dist/button.tsx.txt";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
 const componentFiles: ManualFile[] = [
 	{

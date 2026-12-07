@@ -7,15 +7,16 @@ import {
 	CodeBlockBody,
 	CodeBlockContent,
 	CodeBlockCopyButton,
-	type CodeBlockData,
 	CodeBlockFilename,
 	CodeBlockFiles,
 	CodeBlockHeader,
 	CodeBlockItem,
 } from "@/registry/optics/code-block";
+import type { CodeBlockData } from "@/registry/optics/code-block";
 import componentCode from "@/registry/optics/dist/code-block.tsx.txt";
 import utilsCode from "@/registry/optics/dist/lib/utils.ts.txt";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
 const componentFiles: ManualFile[] = [
 	{

@@ -12,7 +12,8 @@ import {
 } from "@/registry/optics/guided-tour";
 import { Input } from "@/registry/optics/input";
 import { Label } from "@/registry/optics/label";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
 const componentFiles = [
 	{

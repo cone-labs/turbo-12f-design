@@ -4,7 +4,8 @@ import type { ManualFile } from "@/components/installation-guide";
 import { Badge } from "@/registry/optics/badge";
 import generatedProps from "@/registry/optics/dist/badge.json";
 import componentCode from "@/registry/optics/dist/badge.tsx.txt";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
 const componentFiles: ManualFile[] = [
 	{

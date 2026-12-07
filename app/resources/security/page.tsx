@@ -23,10 +23,10 @@ import {
 	CodeBlockBody,
 	CodeBlockContent,
 	CodeBlockCopyButton,
-	type CodeBlockData,
 	CodeBlockHeader,
 	CodeBlockItem,
 } from "@/registry/optics/code-block";
+import type { CodeBlockData } from "@/registry/optics/code-block";
 import { Separator } from "@/registry/optics/separator";
 
 const cspProxyCode: [CodeBlockData, ...CodeBlockData[]] = [

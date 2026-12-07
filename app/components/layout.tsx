@@ -1,12 +1,16 @@
 "use client";
 import { ArrowUpRight } from "lucide-react";
-import { createContext, type ReactNode, useContext, useMemo, useState } from "react";
+import { createContext, useContext, useMemo, useState } from "react";
+import type { ReactNode } from "react";
 import reactElementToJSXString from "react-element-to-jsx-string";
 import { ComponentNavigation } from "@/components/component-navigation";
-import { InstallationGuide, type ManualFile } from "@/components/installation-guide";
-import { type ComponentPropsGroup, PropsTable } from "@/components/props-table";
+import { InstallationGuide } from "@/components/installation-guide";
+import type { ManualFile } from "@/components/installation-guide";
+import { PropsTable } from "@/components/props-table";
+import type { ComponentPropsGroup } from "@/components/props-table";
 import { ForesightLink as Link } from "@/components/link";
-import { type PackageManagerCommand, useCookiePreferences } from "@/lib/use-cookie-preferences";
+import { useCookiePreferences } from "@/lib/use-cookie-preferences";
+import type { PackageManagerCommand } from "@/lib/use-cookie-preferences";
 import {
 	Accordion,
 	AccordionContent,
@@ -20,10 +24,10 @@ import {
 	CodeBlockBody,
 	CodeBlockContent,
 	CodeBlockCopyButton,
-	type CodeBlockData,
 	CodeBlockHeader,
 	CodeBlockItem,
 } from "@/registry/optics/code-block";
+import type { CodeBlockData } from "@/registry/optics/code-block";
 import { Separator } from "@/registry/optics/separator";
 
 export interface ComponentConfigHeader {

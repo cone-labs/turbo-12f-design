@@ -4,7 +4,8 @@ import type { ComponentPropsGroup } from "@/components/props-table";
 import { Button } from "@/registry/optics/button";
 import componentCode from "@/registry/optics/dist/sonner.tsx.txt";
 import { Toaster, toast } from "@/registry/optics/sonner";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
 const componentFiles: ManualFile[] = [
 	{

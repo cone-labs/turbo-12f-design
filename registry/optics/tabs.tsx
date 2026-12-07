@@ -2,24 +2,16 @@
 
 import * as React from "react";
 import { Tabs as BaseTabs } from "@base-ui/react/tabs";
-import {
-	motion,
-	AnimatePresence,
-	useReducedMotion,
-	type HTMLMotionProps,
-	type Transition,
-} from "motion/react";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
+import type { HTMLMotionProps, Transition } from "motion/react";
 
-import {
-	Highlight,
-	HighlightItem,
-	type HighlightProps,
-	type HighlightItemProps,
+import { Highlight, HighlightItem } from "@/registry/optics/helpers/primitives/effects/highlight";
+import type {
+	HighlightProps,
+	HighlightItemProps,
 } from "@/registry/optics/helpers/primitives/effects/highlight";
-import {
-	AutoHeight,
-	type AutoHeightProps,
-} from "@/registry/optics/helpers/primitives/effects/auto-height";
+import { AutoHeight } from "@/registry/optics/helpers/primitives/effects/auto-height";
+import type { AutoHeightProps } from "@/registry/optics/helpers/primitives/effects/auto-height";
 import { getStrictContext } from "@/registry/optics/lib/get-strict-context";
 import { useControlledState } from "@/registry/optics/hooks/use-controlled-state";
 import { cn } from "@/registry/optics/lib/utils";

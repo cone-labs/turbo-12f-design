@@ -1,6 +1,6 @@
 import { Download } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { type AssetGroup, type BrandAsset, type UseOn } from "@/lib/brand-assets";
+import type { AssetGroup, BrandAsset, UseOn } from "@/lib/brand-assets";
 import { Button } from "@/registry/optics/button";
 
 const useOnLabel: Record<UseOn, string> = {

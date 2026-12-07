@@ -1,8 +1,5 @@
-import {
-	ForesightManager,
-	type ForesightCallback,
-	type ForesightRegisterOptionsWithoutElement,
-} from "js.foresight";
+import { ForesightManager } from "js.foresight";
+import type { ForesightCallback, ForesightRegisterOptionsWithoutElement } from "js.foresight";
 import { useEffect, useEffectEvent } from "react";
 
 type ForesightOptions = Omit<ForesightRegisterOptionsWithoutElement, "callback">;

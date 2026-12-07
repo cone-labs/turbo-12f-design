@@ -1,7 +1,8 @@
 "use client";
 import componentCode from "@/registry/optics/dist/grid.tsx.txt";
 import { GridContainer, GridItem, GridRow } from "@/registry/optics/grid";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
 const componentFiles = [
 	{

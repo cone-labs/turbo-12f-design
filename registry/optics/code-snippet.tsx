@@ -1,7 +1,8 @@
 "use client";
 
 import { CheckIcon, CopyIcon } from "lucide-react";
-import { useState, type ComponentProps } from "react";
+import { useState } from "react";
+import type { ComponentProps } from "react";
 import { Button } from "@/registry/optics/button";
 import { useRender } from "@base-ui/react/use-render";
 import { mergeProps } from "@base-ui/react/merge-props";

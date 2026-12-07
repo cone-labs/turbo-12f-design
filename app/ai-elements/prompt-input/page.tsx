@@ -2,18 +2,19 @@
 
 import { PlusIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { ComponentConfig, type ComponentConfigData } from "@/app/components/layout";
+import { ComponentConfig } from "@/app/components/layout";
+import type { ComponentConfigData } from "@/app/components/layout";
 import type { ManualFile } from "@/components/installation-guide";
 import {
 	PromptInput,
 	PromptInputAttachButton,
 	PromptInputAttachments,
-	type PromptInputStatus,
 	PromptInputSubmit,
 	PromptInputTextarea,
 	PromptInputToolbar,
 	PromptInputTools,
 } from "@/registry/optics/ai-elements/prompt-input";
+import type { PromptInputStatus } from "@/registry/optics/ai-elements/prompt-input";
 import { Badge } from "@/registry/optics/badge";
 import { Button } from "@/registry/optics/button";
 import generatedProps from "@/registry/optics/dist/ai-elements/prompt-input.json";

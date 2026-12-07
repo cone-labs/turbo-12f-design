@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { ComponentConfig, type ComponentConfigData } from "@/app/components/layout";
+import { ComponentConfig } from "@/app/components/layout";
+import type { ComponentConfigData } from "@/app/components/layout";
 import type { ManualFile } from "@/components/installation-guide";
 import {
 	Tool,
@@ -9,8 +10,8 @@ import {
 	ToolHeader,
 	ToolInput,
 	ToolOutput,
-	type ToolState,
 } from "@/registry/optics/ai-elements/tool";
+import type { ToolState } from "@/registry/optics/ai-elements/tool";
 import { Button } from "@/registry/optics/button";
 import generatedProps from "@/registry/optics/dist/ai-elements/tool.json";
 import componentCode from "@/registry/optics/dist/ai-elements/tool.tsx.txt";

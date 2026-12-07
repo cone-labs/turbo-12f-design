@@ -7,8 +7,8 @@ import {
 	CircleCheckIcon,
 	CircleIcon,
 	LoaderCircleIcon,
-	type LucideIcon,
 } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { Badge } from "@/registry/optics/badge";

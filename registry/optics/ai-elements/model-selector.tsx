@@ -4,7 +4,8 @@ import * as React from "react";
 import { ArrowUpIcon, ChevronDownIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import { Button, type ButtonProps } from "@/registry/optics/button";
+import { Button } from "@/registry/optics/button";
+import type { ButtonProps } from "@/registry/optics/button";
 import {
 	DropdownMenu,
 	DropdownMenuContent,

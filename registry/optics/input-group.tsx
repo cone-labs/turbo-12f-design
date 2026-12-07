@@ -1,11 +1,14 @@
 "use client";
 
 import type * as React from "react";
-import { cva, type VariantProps } from "class-variance-authority";
+import { cva } from "class-variance-authority";
+import type { VariantProps } from "class-variance-authority";
 
 import { cn } from "@/lib/utils";
-import { Button, type buttonVariants } from "@/registry/optics/button";
-import { Input, inputVariants, type InputVariantProps } from "@/registry/optics/input";
+import { Button } from "@/registry/optics/button";
+import type { buttonVariants } from "@/registry/optics/button";
+import { Input, inputVariants } from "@/registry/optics/input";
+import type { InputVariantProps } from "@/registry/optics/input";
 import { Textarea } from "@/registry/optics/textarea";
 
 function InputGroup({

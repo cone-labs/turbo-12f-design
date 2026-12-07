@@ -7,7 +7,8 @@ import {
 	NativeSelectOptGroup,
 	NativeSelectOption,
 } from "@/registry/optics/native-select";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
 const componentFiles: ManualFile[] = [
 	{

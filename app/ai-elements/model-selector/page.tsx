@@ -1,15 +1,18 @@
 "use client";
 import { useState } from "react";
-import { ComponentConfig, type ComponentConfigData } from "@/app/components/layout";
+import { ComponentConfig } from "@/app/components/layout";
+import type { ComponentConfigData } from "@/app/components/layout";
 import type { ManualFile } from "@/components/installation-guide";
 import {
-	type EffortOption,
 	ModelEffortMenu,
-	type ModelProvider,
 	ModelSelector,
 	ModelSelectorComposer,
 	ModelSelectorMenu,
-	type ModelSelectorSubmitPayload,
+} from "@/registry/optics/ai-elements/model-selector";
+import type {
+	EffortOption,
+	ModelProvider,
+	ModelSelectorSubmitPayload,
 } from "@/registry/optics/ai-elements/model-selector";
 import generatedProps from "@/registry/optics/dist/ai-elements/model-selector.json";
 import componentCode from "@/registry/optics/dist/ai-elements/model-selector.tsx.txt";

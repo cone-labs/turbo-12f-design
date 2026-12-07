@@ -12,7 +12,8 @@ import {
 	SnippetTabsTrigger,
 } from "@/registry/optics/code-snippet";
 import componentCode from "@/registry/optics/dist/code-snippet.tsx.txt";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
 const componentFiles: ManualFile[] = [
 	{

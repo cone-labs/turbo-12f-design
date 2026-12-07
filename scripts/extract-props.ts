@@ -9,14 +9,8 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { createRequire } from "node:module";
 import { dirname, join, relative, sep as pathSeparator } from "node:path";
 import { fileURLToPath } from "node:url";
-import {
-	Node,
-	type ParameterDeclaration,
-	Project,
-	type SourceFile,
-	type Symbol as TsMorphSymbol,
-	type Type,
-} from "ts-morph";
+import { Node, Project } from "ts-morph";
+import type { ParameterDeclaration, SourceFile, Symbol as TsMorphSymbol, Type } from "ts-morph";
 
 interface ExtractedProp {
 	name: string;

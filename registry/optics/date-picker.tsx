@@ -2,11 +2,13 @@
 
 import type * as React from "react";
 import type { VariantProps } from "class-variance-authority";
-import { format, type Locale } from "date-fns";
+import { format } from "date-fns";
+import type { Locale } from "date-fns";
 import { CalendarIcon } from "lucide-react";
 
 import { cn } from "@/registry/optics/lib/utils";
-import { Button, type buttonVariants } from "@/registry/optics/button";
+import { Button } from "@/registry/optics/button";
+import type { buttonVariants } from "@/registry/optics/button";
 import { Calendar } from "@/registry/optics/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/registry/optics/popover";
 

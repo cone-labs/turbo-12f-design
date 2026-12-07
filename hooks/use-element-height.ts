@@ -1,5 +1,6 @@
 "use client";
-import { type RefObject, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { RefObject } from "react";
 
 export function useElementHeight<T extends HTMLElement = HTMLDivElement>(): readonly [
 	RefObject<T | null>,

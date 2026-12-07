@@ -3,7 +3,8 @@ import type { ManualFile } from "@/components/installation-guide";
 import generatedProps from "@/registry/optics/dist/star-rating.json";
 import componentCode from "@/registry/optics/dist/star-rating.tsx.txt";
 import { StarRating } from "@/registry/optics/star-rating";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
 const componentFiles: ManualFile[] = [
 	{

@@ -1,6 +1,7 @@
 "use client";
 
-import Image, { type ImageProps } from "next/image";
+import Image from "next/image";
+import type { ImageProps } from "next/image";
 import * as React from "react";
 import { Avatar as AvatarPrimitive } from "@base-ui/react/avatar";
 import type { TooltipPositioner } from "@base-ui/react/tooltip";

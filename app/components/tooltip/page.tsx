@@ -10,7 +10,8 @@ import {
 	TooltipProvider,
 	TooltipTrigger,
 } from "@/registry/optics/tooltip";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
 const componentFiles: ManualFile[] = [
 	{

@@ -11,7 +11,8 @@ import {
 } from "@/registry/optics/carousel";
 import generatedProps from "@/registry/optics/dist/carousel.json";
 import componentCode from "@/registry/optics/dist/carousel.tsx.txt";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
 const componentFiles: ManualFile[] = [
 	{

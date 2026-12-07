@@ -5,7 +5,8 @@ import { CheckIcon, ChevronLeftIcon, ChevronRightIcon, CopyIcon } from "lucide-r
 
 import { cn } from "@/lib/utils";
 import { Bubble, BubbleContent } from "@/registry/optics/bubble";
-import { Button, type ButtonProps } from "@/registry/optics/button";
+import { Button } from "@/registry/optics/button";
+import type { ButtonProps } from "@/registry/optics/button";
 import { Message, MessageContent, MessageFooter, MessageHeader } from "@/registry/optics/message";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/optics/tooltip";
 

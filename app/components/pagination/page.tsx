@@ -10,7 +10,8 @@ import {
 	PaginationNext,
 	PaginationPrevious,
 } from "@/registry/optics/pagination";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
 const componentFiles: ManualFile[] = [
 	{

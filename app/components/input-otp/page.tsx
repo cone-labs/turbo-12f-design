@@ -4,7 +4,8 @@ import generatedProps from "@/registry/optics/dist/input-otp.json";
 import componentCode from "@/registry/optics/dist/input-otp.tsx.txt";
 import { Label } from "@/registry/optics/label";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/registry/optics/input-otp";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
 const componentFiles: ManualFile[] = [
 	{

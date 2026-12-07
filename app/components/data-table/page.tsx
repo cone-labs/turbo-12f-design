@@ -3,7 +3,8 @@ import type { ColumnDef } from "@tanstack/react-table";
 import { DataTable } from "@/registry/optics/data-table";
 import generatedProps from "@/registry/optics/dist/data-table.json";
 import componentCode from "@/registry/optics/dist/data-table.tsx.txt";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
 type Payment = {
 	id: string;

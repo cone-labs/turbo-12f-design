@@ -23,7 +23,6 @@ import {
 	CodeBlockBody,
 	CodeBlockContent,
 	CodeBlockCopyButton,
-	type CodeBlockData,
 	CodeBlockHeader,
 	CodeBlockItem,
 	CodeBlockSelect,
@@ -32,6 +31,7 @@ import {
 	CodeBlockSelectTrigger,
 	CodeBlockSelectValue,
 } from "@/registry/optics/code-block";
+import type { CodeBlockData } from "@/registry/optics/code-block";
 import { Separator } from "@/registry/optics/separator";
 
 const serverComponentsCode: [CodeBlockData, ...CodeBlockData[]] = [

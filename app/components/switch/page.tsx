@@ -4,7 +4,8 @@ import generatedProps from "@/registry/optics/dist/switch.json";
 import componentCode from "@/registry/optics/dist/switch.tsx.txt";
 import { Label } from "@/registry/optics/label";
 import { Switch } from "@/registry/optics/switch";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
 const componentFiles: ManualFile[] = [
 	{

@@ -1,7 +1,8 @@
 "use client";
 import { RotateCcw } from "lucide-react";
 import { useEffect, useState } from "react";
-import { ComponentConfig, type ComponentConfigData } from "@/app/components/layout";
+import { ComponentConfig } from "@/app/components/layout";
+import type { ComponentConfigData } from "@/app/components/layout";
 import type { ManualFile } from "@/components/installation-guide";
 import {
 	ChainOfThought,
@@ -10,8 +11,8 @@ import {
 	ChainOfThoughtSearchResult,
 	ChainOfThoughtSearchResults,
 	ChainOfThoughtStep,
-	type ChainOfThoughtStatus,
 } from "@/registry/optics/ai-elements/chain-of-thought";
+import type { ChainOfThoughtStatus } from "@/registry/optics/ai-elements/chain-of-thought";
 import { Button } from "@/registry/optics/button";
 import generatedProps from "@/registry/optics/dist/ai-elements/chain-of-thought.json";
 import componentCode from "@/registry/optics/dist/ai-elements/chain-of-thought.tsx.txt";

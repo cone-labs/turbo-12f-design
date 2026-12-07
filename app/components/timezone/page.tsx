@@ -4,7 +4,8 @@ import { Button } from "@/registry/optics/button";
 import generatedProps from "@/registry/optics/dist/timezone.json";
 import componentCode from "@/registry/optics/dist/timezone.tsx.txt";
 import { Timezone } from "@/registry/optics/timezone";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
 const componentFiles: ManualFile[] = [
 	{

@@ -4,7 +4,8 @@ import type { ManualFile } from "@/components/installation-guide";
 import { Calendar } from "@/registry/optics/calendar";
 import generatedProps from "@/registry/optics/dist/calendar.json";
 import componentCode from "@/registry/optics/dist/calendar.tsx.txt";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
 const componentFiles: ManualFile[] = [
 	{

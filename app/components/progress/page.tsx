@@ -3,7 +3,8 @@ import type { ManualFile } from "@/components/installation-guide";
 import generatedProps from "@/registry/optics/dist/progress.json";
 import componentCode from "@/registry/optics/dist/progress.tsx.txt";
 import { Progress } from "@/registry/optics/progress";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
 const componentFiles: ManualFile[] = [
 	{

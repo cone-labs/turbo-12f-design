@@ -1,7 +1,8 @@
 import type * as React from "react";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
-import { cva, type VariantProps } from "class-variance-authority";
+import { cva } from "class-variance-authority";
+import type { VariantProps } from "class-variance-authority";
 import { buttonVariants } from "@/registry/optics/button";
 import { cn } from "@/lib/utils";
 import { Separator } from "@/registry/optics/separator";

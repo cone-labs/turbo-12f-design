@@ -2,17 +2,19 @@
 
 import * as React from "react";
 import {
-	type ColumnDef,
-	type ColumnFiltersState,
 	flexRender,
 	getCoreRowModel,
 	getFilteredRowModel,
 	getSortedRowModel,
-	type RowSelectionState,
-	type SortingState,
-	type TableOptions,
 	useReactTable,
-	type VisibilityState,
+} from "@tanstack/react-table";
+import type {
+	ColumnDef,
+	ColumnFiltersState,
+	RowSelectionState,
+	SortingState,
+	TableOptions,
+	VisibilityState,
 } from "@tanstack/react-table";
 
 import { Button } from "@/registry/optics/button";

@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
-import { ComponentConfig, type ComponentConfigData } from "@/app/components/layout";
+import { ComponentConfig } from "@/app/components/layout";
+import type { ComponentConfigData } from "@/app/components/layout";
 import type { ManualFile } from "@/components/installation-guide";
 import {
 	Context,
@@ -10,8 +11,8 @@ import {
 	ContextContentHeader,
 	ContextTrigger,
 	ContextUsageRow,
-	type ContextUsage,
 } from "@/registry/optics/ai-elements/context";
+import type { ContextUsage } from "@/registry/optics/ai-elements/context";
 import { Button } from "@/registry/optics/button";
 import generatedProps from "@/registry/optics/dist/ai-elements/context.json";
 import componentCode from "@/registry/optics/dist/ai-elements/context.tsx.txt";

@@ -4,7 +4,8 @@ import { Card, CardContent } from "@/registry/optics/card";
 import generatedProps from "@/registry/optics/dist/skeleton.json";
 import componentCode from "@/registry/optics/dist/skeleton.tsx.txt";
 import { Skeleton } from "@/registry/optics/skeleton";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
 const componentFiles: ManualFile[] = [
 	{

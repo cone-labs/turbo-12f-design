@@ -5,7 +5,8 @@ import useHasPrimaryTouchCode from "@/registry/optics/dist/hooks/use-has-primary
 import utilsCode from "@/registry/optics/dist/lib/utils.ts.txt";
 import componentCode from "@/registry/optics/dist/scroll-area.tsx.txt";
 import { ScrollArea } from "@/registry/optics/scroll-area";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
 const componentFiles: ManualFile[] = [
 	{

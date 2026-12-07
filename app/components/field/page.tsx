@@ -11,7 +11,8 @@ import {
 	FieldSet,
 } from "@/registry/optics/field";
 import { Input } from "@/registry/optics/input";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
 const componentFiles = [
 	{

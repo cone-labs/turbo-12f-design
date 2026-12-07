@@ -2,7 +2,8 @@
 
 import { CircleCheckIcon, CircleDotIcon, Trash2Icon } from "lucide-react";
 import { useState } from "react";
-import { ComponentConfig, type ComponentConfigData } from "@/app/components/layout";
+import { ComponentConfig } from "@/app/components/layout";
+import type { ComponentConfigData } from "@/app/components/layout";
 import type { ManualFile } from "@/components/installation-guide";
 import {
 	Queue,

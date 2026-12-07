@@ -13,7 +13,8 @@ import {
 	FormMessage,
 } from "@/registry/optics/form";
 import { Input } from "@/registry/optics/input";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
 interface FormValues {
 	username: string;

@@ -3,7 +3,8 @@ import type { ManualFile } from "@/components/installation-guide";
 import { ShowMore } from "@/registry/optics/show-more";
 import generatedProps from "@/registry/optics/dist/show-more.json";
 import componentCode from "@/registry/optics/dist/show-more.tsx.txt";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
 const componentFiles: ManualFile[] = [
 	{

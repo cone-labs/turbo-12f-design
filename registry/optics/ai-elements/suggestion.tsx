@@ -3,7 +3,8 @@
 import type * as React from "react";
 
 import { cn } from "@/lib/utils";
-import { Button, type ButtonProps } from "@/registry/optics/button";
+import { Button } from "@/registry/optics/button";
+import type { ButtonProps } from "@/registry/optics/button";
 
 export type SuggestionsProps = React.ComponentProps<"div">;
 

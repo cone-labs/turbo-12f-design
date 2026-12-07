@@ -3,13 +3,8 @@ import type { Metadata } from "next";
 import { AssetTable } from "@/components/brand-assets";
 import { Code, DocPage, DocSection, FactList, Prose } from "@/components/doc";
 import { ForesightLink as Link } from "@/components/link";
-import {
-	assetGroups,
-	kit,
-	socialCards,
-	wallpapers,
-	type Download as DownloadItem,
-} from "@/lib/brand-assets";
+import { assetGroups, kit, socialCards, wallpapers } from "@/lib/brand-assets";
+import type { Download as DownloadItem } from "@/lib/brand-assets";
 import { Button } from "@/registry/optics/button";
 
 export const metadata: Metadata = {

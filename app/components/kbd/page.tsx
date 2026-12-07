@@ -3,7 +3,8 @@ import type { ManualFile } from "@/components/installation-guide";
 import generatedProps from "@/registry/optics/dist/kbd.json";
 import componentCode from "@/registry/optics/dist/kbd.tsx.txt";
 import { Kbd, KbdGroup } from "@/registry/optics/kbd";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
 const componentFiles: ManualFile[] = [
 	{

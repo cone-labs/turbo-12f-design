@@ -14,7 +14,8 @@ import {
 } from "@/registry/optics/breadcrumb";
 import generatedProps from "@/registry/optics/dist/breadcrumb.json";
 import componentCode from "@/registry/optics/dist/breadcrumb.tsx.txt";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
 const componentFiles: ManualFile[] = [
 	{

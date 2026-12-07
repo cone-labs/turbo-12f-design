@@ -12,7 +12,8 @@ import componentCode from "@/registry/optics/dist/accordion.tsx.txt";
 import controlledStateCode from "@/registry/optics/dist/hooks/use-controlled-state.ts.txt";
 import getStrictContextCode from "@/registry/optics/dist/lib/get-strict-context.tsx.txt";
 import utilsCode from "@/registry/optics/dist/lib/utils.ts.txt";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
 const componentFiles: ManualFile[] = [
 	{

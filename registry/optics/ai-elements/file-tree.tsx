@@ -4,8 +4,10 @@ import * as React from "react";
 import { ChevronRightIcon, FileIcon, FolderIcon, FolderOpenIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import { Badge, type BadgeProps } from "@/registry/optics/badge";
-import { Button, type ButtonProps } from "@/registry/optics/button";
+import { Badge } from "@/registry/optics/badge";
+import type { BadgeProps } from "@/registry/optics/badge";
+import { Button } from "@/registry/optics/button";
+import type { ButtonProps } from "@/registry/optics/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/registry/optics/collapsible";
 
 export type FileTreeStatus = "added" | "modified" | "deleted";

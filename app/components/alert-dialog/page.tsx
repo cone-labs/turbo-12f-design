@@ -17,7 +17,8 @@ import {
 import { Button, buttonVariants } from "@/registry/optics/button";
 import generatedProps from "@/registry/optics/dist/alert-dialog.json";
 import componentCode from "@/registry/optics/dist/alert-dialog.tsx.txt";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
 const componentFiles: ManualFile[] = [
 	{

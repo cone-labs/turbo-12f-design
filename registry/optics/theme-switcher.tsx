@@ -1,7 +1,8 @@
 "use client";
 
 import { useControlledState } from "@/registry/optics/hooks/use-controlled-state";
-import { Monitor, Moon, Sun, type LucideIcon } from "lucide-react";
+import { Monitor, Moon, Sun } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import type * as React from "react";
 import { useCallback, useEffect, useId, useRef, useState, forwardRef } from "react";

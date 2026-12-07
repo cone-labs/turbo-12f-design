@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
-import { ComponentConfig, type ComponentConfigData } from "@/app/components/layout";
+import { ComponentConfig } from "@/app/components/layout";
+import type { ComponentConfigData } from "@/app/components/layout";
 import type { ManualFile } from "@/components/installation-guide";
 import { FileTree, FileTreeFile, FileTreeFolder } from "@/registry/optics/ai-elements/file-tree";
 import generatedProps from "@/registry/optics/dist/ai-elements/file-tree.json";

@@ -26,7 +26,8 @@ import {
 	SheetTrigger,
 } from "@/registry/optics/sheet";
 import { toast } from "@/registry/optics/sonner";
-import { ThemeSwitcher, type ThemeSwitcherValue } from "@/registry/optics/theme-switcher";
+import { ThemeSwitcher } from "@/registry/optics/theme-switcher";
+import type { ThemeSwitcherValue } from "@/registry/optics/theme-switcher";
 import { CommandDialogComponent } from "./command-dialog";
 import { ListItems } from "./sidebar";
 import { useSidebarWidth } from "./sidebar-width-provider";

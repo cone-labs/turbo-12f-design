@@ -1,7 +1,8 @@
 "use client";
 import { CheckIcon, MessageSquarePlus, Trash2 } from "lucide-react";
 import { useState } from "react";
-import { ComponentConfig, type ComponentConfigData } from "@/app/components/layout";
+import { ComponentConfig } from "@/app/components/layout";
+import type { ComponentConfigData } from "@/app/components/layout";
 import type { ManualFile } from "@/components/installation-guide";
 import {
 	Chat,
@@ -12,11 +13,8 @@ import {
 	ChatTurn,
 	ChatViewport,
 } from "@/registry/optics/ai-elements/chat";
-import {
-	AIMessage,
-	AIMessageContent,
-	type AIMessageFrom,
-} from "@/registry/optics/ai-elements/message";
+import { AIMessage, AIMessageContent } from "@/registry/optics/ai-elements/message";
+import type { AIMessageFrom } from "@/registry/optics/ai-elements/message";
 import { Button } from "@/registry/optics/button";
 import { toast } from "@/registry/optics/sonner";
 import generatedProps from "@/registry/optics/dist/ai-elements/chat.json";

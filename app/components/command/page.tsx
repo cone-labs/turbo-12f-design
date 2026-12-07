@@ -12,7 +12,8 @@ import {
 } from "@/registry/optics/command";
 import generatedProps from "@/registry/optics/dist/command.json";
 import componentCode from "@/registry/optics/dist/command.tsx.txt";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
 const componentFiles = [
 	{

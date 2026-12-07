@@ -10,7 +10,8 @@ import {
 } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import { Badge, type BadgeProps } from "@/registry/optics/badge";
+import { Badge } from "@/registry/optics/badge";
+import type { BadgeProps } from "@/registry/optics/badge";
 import {
 	Trace,
 	TraceCollapsible,

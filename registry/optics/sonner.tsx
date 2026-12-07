@@ -2,17 +2,11 @@
 
 import React from "react";
 import { useTheme } from "next-themes";
-import { toast as sonnerToast, Toaster as Sonner, type ToasterProps } from "sonner";
+import { toast as sonnerToast, Toaster as Sonner } from "sonner";
+import type { ToasterProps } from "sonner";
 import { Button } from "@/registry/optics/button";
-import {
-	Info,
-	Check,
-	AlertCircle,
-	AlertTriangle,
-	Loader2,
-	XIcon,
-	type LucideIcon,
-} from "lucide-react";
+import { Info, Check, AlertCircle, AlertTriangle, Loader2, XIcon } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { Spinner } from "@/registry/optics/spinner";
 import { cn } from "@/registry/optics/lib/utils";
 

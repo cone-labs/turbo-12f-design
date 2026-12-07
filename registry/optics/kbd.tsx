@@ -1,18 +1,11 @@
 "use client";
 
 import { cn } from "@/registry/optics/lib/utils";
-import { cva, type VariantProps } from "class-variance-authority";
+import { cva } from "class-variance-authority";
+import type { VariantProps } from "class-variance-authority";
 import { useHotkeys } from "react-hotkeys-hook";
-import {
-	type ComponentProps,
-	type ReactNode,
-	isValidElement,
-	useCallback,
-	useEffect,
-	useMemo,
-	useRef,
-	useState,
-} from "react";
+import { isValidElement, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { ComponentProps, ReactNode } from "react";
 
 /**
  * Extrae texto de children de React

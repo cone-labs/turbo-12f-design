@@ -1,12 +1,12 @@
 "use client";
 
 import * as React from "react";
-import {
-	Toast as ToastPrimitive,
-	type ToastManager,
-	type ToastManagerPromiseOptions,
-	type ToastManagerUpdateOptions,
-	type UseToastManagerReturnValue,
+import { Toast as ToastPrimitive } from "@base-ui/react/toast";
+import type {
+	ToastManager,
+	ToastManagerPromiseOptions,
+	ToastManagerUpdateOptions,
+	UseToastManagerReturnValue,
 } from "@base-ui/react/toast";
 import { AlertCircleIcon, CircleCheckIcon, InfoIcon, TriangleAlertIcon, XIcon } from "lucide-react";
 

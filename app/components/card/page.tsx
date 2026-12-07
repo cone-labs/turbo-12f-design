@@ -14,7 +14,8 @@ import {
 } from "@/registry/optics/card";
 import generatedProps from "@/registry/optics/dist/card.json";
 import componentCode from "@/registry/optics/dist/card.tsx.txt";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
 const componentFiles: ManualFile[] = [
 	{

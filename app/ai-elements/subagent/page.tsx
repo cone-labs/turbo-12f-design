@@ -2,16 +2,17 @@
 
 import { RotateCcwIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { ComponentConfig, type ComponentConfigData } from "@/app/components/layout";
+import { ComponentConfig } from "@/app/components/layout";
+import type { ComponentConfigData } from "@/app/components/layout";
 import type { ManualFile } from "@/components/installation-guide";
 import {
 	Subagent,
 	SubagentContent,
 	SubagentHeader,
 	SubagentResult,
-	type SubagentStatus,
 	SubagentToolCall,
 } from "@/registry/optics/ai-elements/subagent";
+import type { SubagentStatus } from "@/registry/optics/ai-elements/subagent";
 import { Button } from "@/registry/optics/button";
 import generatedProps from "@/registry/optics/dist/ai-elements/subagent.json";
 import componentCode from "@/registry/optics/dist/ai-elements/subagent.tsx.txt";

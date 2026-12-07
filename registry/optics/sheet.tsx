@@ -2,7 +2,8 @@
 
 import type * as React from "react";
 import { Dialog as SheetPrimitive } from "@base-ui/react/dialog";
-import { tv, type VariantProps } from "tailwind-variants";
+import { tv } from "tailwind-variants";
+import type { VariantProps } from "tailwind-variants";
 
 import { cn } from "@/registry/optics/lib/utils";
 import { XIcon } from "lucide-react";

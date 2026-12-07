@@ -5,7 +5,8 @@ import { Checkbox } from "@/registry/optics/checkbox";
 import generatedProps from "@/registry/optics/dist/checkbox.json";
 import componentCode from "@/registry/optics/dist/checkbox.tsx.txt";
 import { Label } from "@/registry/optics/label";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
 const componentFiles: ManualFile[] = [
 	{

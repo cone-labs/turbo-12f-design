@@ -1,5 +1,6 @@
 "use client";
-import { isMotionComponent, motion, type HTMLMotionProps } from "motion/react";
+import { isMotionComponent, motion } from "motion/react";
+import type { HTMLMotionProps } from "motion/react";
 import * as React from "react";
 import { cn } from "@/registry/optics/lib/utils";
 

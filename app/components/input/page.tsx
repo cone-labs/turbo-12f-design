@@ -3,7 +3,8 @@ import generatedProps from "@/registry/optics/dist/input.json";
 import componentCode from "@/registry/optics/dist/input.tsx.txt";
 import { Input } from "@/registry/optics/input";
 import { Label } from "@/registry/optics/label";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
 const componentFiles = [
 	{

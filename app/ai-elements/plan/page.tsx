@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
-import { ComponentConfig, type ComponentConfigData } from "@/app/components/layout";
+import { ComponentConfig } from "@/app/components/layout";
+import type { ComponentConfigData } from "@/app/components/layout";
 import type { ManualFile } from "@/components/installation-guide";
 import {
 	Plan,
@@ -9,9 +10,9 @@ import {
 	PlanHeader,
 	PlanProgress,
 	PlanStep,
-	type PlanStepStatus,
 	PlanTitle,
 } from "@/registry/optics/ai-elements/plan";
+import type { PlanStepStatus } from "@/registry/optics/ai-elements/plan";
 import { Button } from "@/registry/optics/button";
 import generatedProps from "@/registry/optics/dist/ai-elements/plan.json";
 import componentCode from "@/registry/optics/dist/ai-elements/plan.tsx.txt";

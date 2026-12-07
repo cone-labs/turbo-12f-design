@@ -4,7 +4,8 @@ import { Button } from "@/registry/optics/button";
 import generatedProps from "@/registry/optics/dist/toast.json";
 import componentCode from "@/registry/optics/dist/toast.tsx.txt";
 import { Toaster, toast } from "@/registry/optics/toast";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
 const componentFiles: ManualFile[] = [
 	{

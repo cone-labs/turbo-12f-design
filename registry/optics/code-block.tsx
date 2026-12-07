@@ -9,20 +9,12 @@ import {
 	transformerNotationWordHighlight,
 } from "@shikijs/transformers";
 import { CheckIcon, CopyIcon, Loader2 } from "lucide-react";
-import {
-	createContext,
-	useContext,
-	useEffect,
-	useState,
-	useLayoutEffect,
-	useRef,
-	type ComponentProps,
-	type ComponentType,
-	type ReactNode,
-} from "react";
+import { createContext, useContext, useEffect, useState, useLayoutEffect, useRef } from "react";
+import type { ComponentProps, ComponentType, ReactNode } from "react";
 import { useRender } from "@base-ui/react/use-render";
 import { mergeProps } from "@base-ui/react/merge-props";
-import { motion, AnimatePresence, useReducedMotion, type Transition } from "motion/react";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
+import type { Transition } from "motion/react";
 import {
 	SiAstro,
 	SiBiome,

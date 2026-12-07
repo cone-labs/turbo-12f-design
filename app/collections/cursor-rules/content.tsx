@@ -3,7 +3,8 @@
 import { ArrowUpRight, Info } from "lucide-react";
 import { useState } from "react";
 import { DocPage, DocSection } from "@/components/doc";
-import { InstallationGuide, type ManualFile } from "@/components/installation-guide";
+import { InstallationGuide } from "@/components/installation-guide";
+import type { ManualFile } from "@/components/installation-guide";
 import { ForesightLink as Link } from "@/components/link";
 import { useCookiePreferences } from "@/lib/use-cookie-preferences";
 import { Alert, AlertDescription, AlertTitle } from "@/registry/optics/alert";
@@ -14,12 +15,12 @@ import {
 	CodeBlockBody,
 	CodeBlockContent,
 	CodeBlockCopyButton,
-	type CodeBlockData,
 	CodeBlockFilename,
 	CodeBlockFiles,
 	CodeBlockHeader,
 	CodeBlockItem,
 } from "@/registry/optics/code-block";
+import type { CodeBlockData } from "@/registry/optics/code-block";
 import {
 	Dialog,
 	DialogDescription,

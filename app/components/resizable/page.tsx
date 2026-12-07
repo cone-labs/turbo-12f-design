@@ -3,7 +3,8 @@ import type { ManualFile } from "@/components/installation-guide";
 import generatedProps from "@/registry/optics/dist/resizable.json";
 import componentCode from "@/registry/optics/dist/resizable.tsx.txt";
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/registry/optics/resizable";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
 const componentFiles: ManualFile[] = [
 	{

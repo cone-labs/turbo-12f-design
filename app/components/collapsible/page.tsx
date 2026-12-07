@@ -3,7 +3,8 @@ import { ChevronDown } from "lucide-react";
 import { Button } from "@/registry/optics/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/registry/optics/collapsible";
 import componentCode from "@/registry/optics/dist/collapsible.tsx.txt";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
 const componentFiles = [
 	{
