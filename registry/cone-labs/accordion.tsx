@@ -24,9 +24,11 @@ type AccordionItemContextType = {
 	setIsOpen: React.Dispatch<React.SetStateAction<boolean>>;
 };
 
-// Height, travel and the mask move on the spatial spring; opacity never bounces.
+// Travel (y) moves on the spatial spring. Height and the mask change layout and paint every frame, so they take the
+// effects spring: no overshoot, shorter. Opacity never bounces.
 const panelSpring: Transition = {
-	...spring("spatial-default"),
+	...spring("effects-default"),
+	y: spring("spatial-default"),
 	opacity: spring("effects-default"),
 };
 

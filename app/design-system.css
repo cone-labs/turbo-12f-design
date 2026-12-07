@@ -428,6 +428,13 @@
 }
 /* spring-utilities:end */
 
+/* The accordion animates --mask-stop every frame. Unregistered custom properties inherit, so each change would
+   restyle the whole panel's subtree; registered with inherits: false it touches only the panel. */
+@property --mask-stop {
+	syntax: "<percentage>";
+	inherits: false;
+	initial-value: 0%;
+}
 @property --fade-start {
 	syntax: "<length>";
 	inherits: false;
