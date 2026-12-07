@@ -84,8 +84,9 @@ function Carousel({
 	const handleKeyDown = React.useCallback(
 		(event: React.KeyboardEvent<HTMLDivElement>) => {
 			// Leave arrow keys to text fields and sliders inside a slide.
-			const target = event.target as HTMLElement;
+			const target = event.target;
 			if (
+				target instanceof Element &&
 				target.closest(
 					"input, textarea, select, [contenteditable=''], [contenteditable='true'], [role=slider]",
 				)

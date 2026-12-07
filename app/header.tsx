@@ -225,6 +225,8 @@ export function Header({ links }: { links: Array<NavLinkGroup> }) {
 
 					<ThemeSwitcher
 						ref={(node) => {
+							// The animation library only reads getBoundingClientRect, but types its ref as a button.
+							// oxlint-disable-next-line typescript/no-unsafe-type-assertion
 							ref.current = node as unknown as HTMLButtonElement | null;
 						}}
 						defaultValue={themeSwitch}

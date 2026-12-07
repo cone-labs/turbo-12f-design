@@ -52,9 +52,19 @@ export default defineConfig({
 			"quality/no-chained-type-assertions": "off",
 			"quality/no-known-value-widening": "off",
 			"quality/no-unsafe-dictionary-type": "off",
-			"typescript/no-unsafe-type-assertion": "off",
 		},
 		overrides: [
+			{
+				// Vendored polymorphic primitives (Slot, Highlight) clone arbitrary children and merge
+				// their props; React's element types can't express that without assertions.
+				files: ["registry/optics/helpers/primitives/**"],
+				rules: { "typescript/no-unsafe-type-assertion": "off" },
+			},
+			{
+				// Build scripts parse JSON files committed to this repository.
+				files: ["scripts/**"],
+				rules: { "typescript/no-unsafe-type-assertion": "off" },
+			},
 			{
 				// Registry components follow the shadcn convention (`import * as React`, Recharts and
 				// resizable-panels namespaces) so they diff cleanly against upstream. The root hooks/lib

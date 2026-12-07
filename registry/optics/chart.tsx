@@ -55,10 +55,11 @@ function ChartContainer({
 	const descriptionId = `${chartId}-description`;
 	const labelled = Boolean(props["aria-label"] || props["aria-labelledby"]);
 	// Recharts leaves its keyboard and screen-reader layer off; turn it on unless the consumer chose.
-	const child = children as React.ReactElement<{ accessibilityLayer?: boolean }>;
-	const chart = React.cloneElement(child, {
-		accessibilityLayer: child.props.accessibilityLayer ?? true,
-	});
+	const chart = React.isValidElement<{ accessibilityLayer?: boolean }>(children)
+		? React.cloneElement(children, {
+				accessibilityLayer: children.props.accessibilityLayer ?? true,
+			})
+		: children;
 
 	return (
 		<ChartContext.Provider value={{ config }}>
