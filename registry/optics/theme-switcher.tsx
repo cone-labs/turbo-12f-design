@@ -46,8 +46,8 @@ export const ThemeSwitcher = forwardRef<HTMLDivElement, ThemeSwitcherProps>(
 		ref,
 	) => {
 		const [theme, setTheme] = useControlledState<ThemeSwitcherValue>({
-			defaultValue: defaultValue,
-			value: value,
+			defaultValue,
+			value,
 			onChange,
 		});
 		const [mounted, setMounted] = useState(false);
