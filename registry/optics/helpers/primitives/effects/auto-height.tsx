@@ -26,12 +26,11 @@ function AutoHeight({
 	// Under reduced motion the container takes its new height at once.
 	const reduceMotion = useReducedMotion();
 
+	// Variant labels (strings or arrays) can't be merged with the measured height.
+	const isTarget = typeof animate === "object" && animate !== null && !Array.isArray(animate);
 	const motionProps = {
 		style: { overflow: "hidden", ...style },
-		animate: {
-			height,
-			...(typeof animate === "object" && animate !== null ? animate : {}),
-		},
+		animate: isTarget ? { height, ...animate } : { height },
 		transition: reduceMotion ? { duration: 0 } : transition,
 	};
 

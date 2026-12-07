@@ -58,7 +58,6 @@ export default defineConfig({
 			"typescript/no-explicit-any": "off",
 			"typescript/no-floating-promises": "off",
 			"typescript/no-misused-promises": "off",
-			"typescript/no-misused-spread": "off",
 			"typescript/no-unsafe-argument": "off",
 			"typescript/no-unsafe-assignment": "off",
 			"typescript/no-unsafe-member-access": "off",
