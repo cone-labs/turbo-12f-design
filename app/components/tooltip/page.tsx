@@ -1,21 +1,21 @@
 "use client";
 import type { ManualFile } from "@/components/installation-guide";
 import { Plus } from "lucide-react";
-import { Button } from "@/registry/optics/button";
-import generatedProps from "@/registry/optics/dist/tooltip.json";
-import componentCode from "@/registry/optics/dist/tooltip.tsx.txt";
+import { Button } from "@/registry/cone-labs/button";
+import generatedProps from "@/registry/cone-labs/dist/tooltip.json";
+import componentCode from "@/registry/cone-labs/dist/tooltip.tsx.txt";
 import {
 	Tooltip,
 	TooltipContent,
 	TooltipProvider,
 	TooltipTrigger,
-} from "@/registry/optics/tooltip";
+} from "@/registry/cone-labs/tooltip";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/tooltip.tsx",
+		path: "@/components/cone-labs/tooltip.tsx",
 		code: componentCode,
 	},
 ];
@@ -47,8 +47,8 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/optics/tooltip";
-import { Button } from "@/components/optics/button";`,
+		imports: `import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/cone-labs/tooltip";
+import { Button } from "@/components/cone-labs/button";`,
 		filename: "tooltip.tsx",
 	},
 	installation: {

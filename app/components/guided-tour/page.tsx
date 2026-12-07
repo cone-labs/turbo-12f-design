@@ -1,23 +1,23 @@
 "use client";
 import { HelpCircle } from "lucide-react";
-import { Button } from "@/registry/optics/button";
-import generatedProps from "@/registry/optics/dist/guided-tour.json";
-import componentCode from "@/registry/optics/dist/guided-tour.tsx.txt";
+import { Button } from "@/registry/cone-labs/button";
+import generatedProps from "@/registry/cone-labs/dist/guided-tour.json";
+import componentCode from "@/registry/cone-labs/dist/guided-tour.tsx.txt";
 import {
 	GuidedTour,
 	GuidedTourOverlay,
 	GuidedTourProvider,
 	GuidedTourStep,
 	GuidedTourTrigger,
-} from "@/registry/optics/guided-tour";
-import { Input } from "@/registry/optics/input";
-import { Label } from "@/registry/optics/label";
+} from "@/registry/cone-labs/guided-tour";
+import { Input } from "@/registry/cone-labs/input";
+import { Label } from "@/registry/cone-labs/label";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles = [
 	{
-		path: "@/components/optics/guided-tour.tsx",
+		path: "@/components/cone-labs/guided-tour.tsx",
 		code: componentCode,
 	},
 ];
@@ -103,10 +103,10 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { GuidedTour, GuidedTourOverlay, GuidedTourProvider, GuidedTourStep, GuidedTourTrigger } from "@/components/optics/guided-tour";
-import { Button } from "@/components/optics/button";
-import { Input } from "@/components/optics/input";
-import { Label } from "@/components/optics/label";
+		imports: `import { GuidedTour, GuidedTourOverlay, GuidedTourProvider, GuidedTourStep, GuidedTourTrigger } from "@/components/cone-labs/guided-tour";
+import { Button } from "@/components/cone-labs/button";
+import { Input } from "@/components/cone-labs/input";
+import { Label } from "@/components/cone-labs/label";
 import { HelpCircle } from "lucide-react";`,
 		filename: "guided-tour.tsx",
 	},

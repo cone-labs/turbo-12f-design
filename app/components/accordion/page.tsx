@@ -6,18 +6,18 @@ import {
 	AccordionContent,
 	AccordionItem,
 	AccordionTrigger,
-} from "@/registry/optics/accordion";
-import generatedProps from "@/registry/optics/dist/accordion.json";
-import componentCode from "@/registry/optics/dist/accordion.tsx.txt";
-import controlledStateCode from "@/registry/optics/dist/hooks/use-controlled-state.ts.txt";
-import getStrictContextCode from "@/registry/optics/dist/lib/get-strict-context.tsx.txt";
-import utilsCode from "@/registry/optics/dist/lib/utils.ts.txt";
+} from "@/registry/cone-labs/accordion";
+import generatedProps from "@/registry/cone-labs/dist/accordion.json";
+import componentCode from "@/registry/cone-labs/dist/accordion.tsx.txt";
+import controlledStateCode from "@/registry/cone-labs/dist/hooks/use-controlled-state.ts.txt";
+import getStrictContextCode from "@/registry/cone-labs/dist/lib/get-strict-context.tsx.txt";
+import utilsCode from "@/registry/cone-labs/dist/lib/utils.ts.txt";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/accordion.tsx",
+		path: "@/components/cone-labs/accordion.tsx",
 		code: componentCode,
 	},
 	{
@@ -65,7 +65,7 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/optics/accordion";`,
+		imports: `import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/cone-labs/accordion";`,
 		filename: "accordion.tsx",
 		additionalCodeFiles: [
 			{

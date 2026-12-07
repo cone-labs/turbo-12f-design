@@ -1,13 +1,13 @@
 "use client";
-import { DatePicker } from "@/registry/optics/date-picker";
-import generatedProps from "@/registry/optics/dist/date-picker.json";
-import componentCode from "@/registry/optics/dist/date-picker.tsx.txt";
+import { DatePicker } from "@/registry/cone-labs/date-picker";
+import generatedProps from "@/registry/cone-labs/dist/date-picker.json";
+import componentCode from "@/registry/cone-labs/dist/date-picker.tsx.txt";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles = [
 	{
-		path: "@/components/optics/date-picker.tsx",
+		path: "@/components/cone-labs/date-picker.tsx",
 		code: componentCode,
 	},
 ];
@@ -23,7 +23,7 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { DatePicker } from "@/components/optics/date-picker";`,
+		imports: `import { DatePicker } from "@/components/cone-labs/date-picker";`,
 		filename: "date-picker.tsx",
 	},
 	installation: {

@@ -1,7 +1,7 @@
 import { Check, Flag, Hand, OctagonAlert } from "lucide-react";
 import type { Metadata } from "next";
 import { Code, DoDont, DocPage, DocSection, FactList, Specimen, Verdict } from "@/components/doc";
-import { Button } from "@/registry/optics/button";
+import { Button } from "@/registry/cone-labs/button";
 
 export const metadata: Metadata = {
 	title: "Racing cues",
@@ -59,8 +59,8 @@ export default function Page() {
 				title="One meaning each"
 				description={
 					<>
-						They are Tailwind utilities defined in <Code>app/globals.css</Code>. At most one or two
-						appear on a screen.
+						They are Tailwind utilities defined in <Code>app/design-system.css</Code> and shipped in{" "}
+						<Code>@cone-labs/design/styles.css</Code>. At most one or two appear on a screen.
 					</>
 				}
 			>

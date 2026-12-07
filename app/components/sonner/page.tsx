@@ -1,15 +1,15 @@
 "use client";
 import type { ManualFile } from "@/components/installation-guide";
 import type { ComponentPropsGroup } from "@/components/props-table";
-import { Button } from "@/registry/optics/button";
-import componentCode from "@/registry/optics/dist/sonner.tsx.txt";
-import { Toaster, toast } from "@/registry/optics/sonner";
+import { Button } from "@/registry/cone-labs/button";
+import componentCode from "@/registry/cone-labs/dist/sonner.tsx.txt";
+import { Toaster, toast } from "@/registry/cone-labs/sonner";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/sonner.tsx",
+		path: "@/components/cone-labs/sonner.tsx",
 		code: componentCode,
 	},
 ];
@@ -145,8 +145,8 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { toast, Toaster } from "@/components/optics/sonner";
-import { Button } from "@/components/optics/button";`,
+		imports: `import { toast, Toaster } from "@/components/cone-labs/sonner";
+import { Button } from "@/components/cone-labs/button";`,
 		filename: "sonner.tsx",
 	},
 	installation: {

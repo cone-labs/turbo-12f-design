@@ -1,8 +1,8 @@
 import { CheckCircle2, Hand } from "lucide-react";
-import { Spinner } from "@/registry/optics/spinner";
+import { Spinner } from "@/registry/cone-labs/spinner";
 import type { Metadata } from "next";
 import { DoDont, DocPage, DocSection, FactList, Specimen, Verdict } from "@/components/doc";
-import { Button } from "@/registry/optics/button";
+import { Button } from "@/registry/cone-labs/button";
 
 export const metadata: Metadata = {
 	title: "Urgent first",

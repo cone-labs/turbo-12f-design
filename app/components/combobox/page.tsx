@@ -7,15 +7,15 @@ import {
 	ComboboxInput,
 	ComboboxItem,
 	ComboboxList,
-} from "@/registry/optics/combobox";
-import generatedProps from "@/registry/optics/dist/combobox.json";
-import componentCode from "@/registry/optics/dist/combobox.tsx.txt";
+} from "@/registry/cone-labs/combobox";
+import generatedProps from "@/registry/cone-labs/dist/combobox.json";
+import componentCode from "@/registry/cone-labs/dist/combobox.tsx.txt";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/combobox.tsx",
+		path: "@/components/cone-labs/combobox.tsx",
 		code: componentCode,
 	},
 ];
@@ -48,7 +48,7 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxList } from "@/components/optics/combobox";
+		imports: `import { Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxList } from "@/components/cone-labs/combobox";
 
 const frameworks = ["Next.js", "SvelteKit", "Nuxt.js", "Remix", "Astro"];`,
 		filename: "combobox.tsx",

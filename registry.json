@@ -1,6 +1,6 @@
 {
 	"$schema": "https://ui.shadcn.com/schema/registry.json",
-	"name": "optics",
+	"name": "cone-labs",
 	"homepage": "https://design.turbo-12f.ggff.net",
 	"items": [
 		{
@@ -13,12 +13,18 @@
 				"https://design.turbo-12f.ggff.net/r/use-controlled-state.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["@base-ui/react", "lucide-react", "motion", "clsx", "tailwind-merge"],
+			"dependencies": [
+				"@base-ui/react@^1.9.0",
+				"lucide-react@^1.78.0",
+				"motion@^12.43.0",
+				"clsx@^2.1.1",
+				"tailwind-merge@^3.7.1"
+			],
 			"files": [
 				{
-					"path": "registry/optics/accordion.tsx",
+					"path": "registry/cone-labs/accordion.tsx",
 					"type": "registry:component",
-					"target": "components/optics/accordion.tsx"
+					"target": "components/cone-labs/accordion.tsx"
 				}
 			]
 		},
@@ -31,12 +37,17 @@
 				"https://design.turbo-12f.ggff.net/r/button.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["@base-ui/react", "lucide-react", "clsx", "tailwind-merge"],
+			"dependencies": [
+				"@base-ui/react@^1.9.0",
+				"lucide-react@^1.78.0",
+				"clsx@^2.1.1",
+				"tailwind-merge@^3.7.1"
+			],
 			"files": [
 				{
-					"path": "registry/optics/alert-dialog.tsx",
+					"path": "registry/cone-labs/alert-dialog.tsx",
 					"type": "registry:component",
-					"target": "components/optics/alert-dialog.tsx"
+					"target": "components/cone-labs/alert-dialog.tsx"
 				}
 			]
 		},
@@ -46,12 +57,17 @@
 			"title": "Alert",
 			"description": "Displays a callout for user attention.",
 			"registryDependencies": ["https://design.turbo-12f.ggff.net/r/utils.json"],
-			"dependencies": ["class-variance-authority", "lucide-react", "clsx", "tailwind-merge"],
+			"dependencies": [
+				"class-variance-authority@^0.7.1",
+				"lucide-react@^1.78.0",
+				"clsx@^2.1.1",
+				"tailwind-merge@^3.7.1"
+			],
 			"files": [
 				{
-					"path": "registry/optics/alert.tsx",
+					"path": "registry/cone-labs/alert.tsx",
 					"type": "registry:component",
-					"target": "components/optics/alert.tsx"
+					"target": "components/cone-labs/alert.tsx"
 				}
 			]
 		},
@@ -61,12 +77,12 @@
 			"title": "Aspect Ratio",
 			"description": "Displays content within a desired ratio.",
 			"registryDependencies": ["https://design.turbo-12f.ggff.net/r/utils.json"],
-			"dependencies": ["clsx", "tailwind-merge"],
+			"dependencies": ["clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/aspect-ratio.tsx",
+					"path": "registry/cone-labs/aspect-ratio.tsx",
 					"type": "registry:component",
-					"target": "components/optics/aspect-ratio.tsx"
+					"target": "components/cone-labs/aspect-ratio.tsx"
 				}
 			]
 		},
@@ -79,12 +95,17 @@
 				"https://design.turbo-12f.ggff.net/r/button.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["@base-ui/react", "class-variance-authority", "clsx", "tailwind-merge"],
+			"dependencies": [
+				"@base-ui/react@^1.9.0",
+				"class-variance-authority@^0.7.1",
+				"clsx@^2.1.1",
+				"tailwind-merge@^3.7.1"
+			],
 			"files": [
 				{
-					"path": "registry/optics/attachment.tsx",
+					"path": "registry/cone-labs/attachment.tsx",
 					"type": "registry:component",
-					"target": "components/optics/attachment.tsx"
+					"target": "components/cone-labs/attachment.tsx"
 				}
 			]
 		},
@@ -97,12 +118,12 @@
 				"https://design.turbo-12f.ggff.net/r/tooltip.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["@base-ui/react", "clsx", "tailwind-merge"],
+			"dependencies": ["@base-ui/react@^1.9.0", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/avatar.tsx",
+					"path": "registry/cone-labs/avatar.tsx",
 					"type": "registry:component",
-					"target": "components/optics/avatar.tsx"
+					"target": "components/cone-labs/avatar.tsx"
 				}
 			]
 		},
@@ -112,12 +133,17 @@
 			"title": "Badge",
 			"description": "Displays a badge or a component that looks like a badge.",
 			"registryDependencies": ["https://design.turbo-12f.ggff.net/r/utils.json"],
-			"dependencies": ["@base-ui/react", "class-variance-authority", "clsx", "tailwind-merge"],
+			"dependencies": [
+				"@base-ui/react@^1.9.0",
+				"class-variance-authority@^0.7.1",
+				"clsx@^2.1.1",
+				"tailwind-merge@^3.7.1"
+			],
 			"files": [
 				{
-					"path": "registry/optics/badge.tsx",
+					"path": "registry/cone-labs/badge.tsx",
 					"type": "registry:component",
-					"target": "components/optics/badge.tsx"
+					"target": "components/cone-labs/badge.tsx"
 				}
 			]
 		},
@@ -130,12 +156,17 @@
 				"https://design.turbo-12f.ggff.net/r/button.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["@base-ui/react", "lucide-react", "clsx", "tailwind-merge"],
+			"dependencies": [
+				"@base-ui/react@^1.9.0",
+				"lucide-react@^1.78.0",
+				"clsx@^2.1.1",
+				"tailwind-merge@^3.7.1"
+			],
 			"files": [
 				{
-					"path": "registry/optics/breadcrumb.tsx",
+					"path": "registry/cone-labs/breadcrumb.tsx",
 					"type": "registry:component",
-					"target": "components/optics/breadcrumb.tsx"
+					"target": "components/cone-labs/breadcrumb.tsx"
 				}
 			]
 		},
@@ -145,12 +176,17 @@
 			"title": "Bubble",
 			"description": "Styled chat message bubble with alignment variants and reaction badges.",
 			"registryDependencies": ["https://design.turbo-12f.ggff.net/r/utils.json"],
-			"dependencies": ["@base-ui/react", "class-variance-authority", "clsx", "tailwind-merge"],
+			"dependencies": [
+				"@base-ui/react@^1.9.0",
+				"class-variance-authority@^0.7.1",
+				"clsx@^2.1.1",
+				"tailwind-merge@^3.7.1"
+			],
 			"files": [
 				{
-					"path": "registry/optics/bubble.tsx",
+					"path": "registry/cone-labs/bubble.tsx",
 					"type": "registry:component",
-					"target": "components/optics/bubble.tsx"
+					"target": "components/cone-labs/bubble.tsx"
 				}
 			]
 		},
@@ -164,12 +200,17 @@
 				"https://design.turbo-12f.ggff.net/r/separator.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["@base-ui/react", "class-variance-authority", "clsx", "tailwind-merge"],
+			"dependencies": [
+				"@base-ui/react@^1.9.0",
+				"class-variance-authority@^0.7.1",
+				"clsx@^2.1.1",
+				"tailwind-merge@^3.7.1"
+			],
 			"files": [
 				{
-					"path": "registry/optics/button-group.tsx",
+					"path": "registry/cone-labs/button-group.tsx",
 					"type": "registry:component",
-					"target": "components/optics/button-group.tsx"
+					"target": "components/cone-labs/button-group.tsx"
 				}
 			]
 		},
@@ -178,13 +219,21 @@
 			"type": "registry:component",
 			"title": "Button",
 			"description": "Displays a button or a component that looks like a button.",
-			"registryDependencies": ["https://design.turbo-12f.ggff.net/r/utils.json"],
-			"dependencies": ["@base-ui/react", "class-variance-authority", "clsx", "tailwind-merge"],
+			"registryDependencies": [
+				"https://design.turbo-12f.ggff.net/r/spinner.json",
+				"https://design.turbo-12f.ggff.net/r/utils.json"
+			],
+			"dependencies": [
+				"@base-ui/react@^1.9.0",
+				"class-variance-authority@^0.7.1",
+				"clsx@^2.1.1",
+				"tailwind-merge@^3.7.1"
+			],
 			"files": [
 				{
-					"path": "registry/optics/button.tsx",
+					"path": "registry/cone-labs/button.tsx",
 					"type": "registry:component",
-					"target": "components/optics/button.tsx"
+					"target": "components/cone-labs/button.tsx"
 				}
 			]
 		},
@@ -195,14 +244,21 @@
 			"description": "A date field component that allows users to enter and edit date.",
 			"registryDependencies": [
 				"https://design.turbo-12f.ggff.net/r/button.json",
+				"https://design.turbo-12f.ggff.net/r/direction.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["react-day-picker", "date-fns", "lucide-react", "clsx", "tailwind-merge"],
+			"dependencies": [
+				"react-day-picker@^9.14.0",
+				"date-fns@^4.4.0",
+				"lucide-react@^1.78.0",
+				"clsx@^2.1.1",
+				"tailwind-merge@^3.7.1"
+			],
 			"files": [
 				{
-					"path": "registry/optics/calendar.tsx",
+					"path": "registry/cone-labs/calendar.tsx",
 					"type": "registry:component",
-					"target": "components/optics/calendar.tsx"
+					"target": "components/cone-labs/calendar.tsx"
 				}
 			]
 		},
@@ -212,12 +268,12 @@
 			"title": "Card",
 			"description": "Displays a card with header, content, and footer.",
 			"registryDependencies": ["https://design.turbo-12f.ggff.net/r/utils.json"],
-			"dependencies": ["clsx", "tailwind-merge"],
+			"dependencies": ["@base-ui/react@^1.9.0", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/card.tsx",
+					"path": "registry/cone-labs/card.tsx",
 					"type": "registry:component",
-					"target": "components/optics/card.tsx"
+					"target": "components/cone-labs/card.tsx"
 				}
 			]
 		},
@@ -228,14 +284,20 @@
 			"description": "A carousel with motion and swipe built using Embla.",
 			"registryDependencies": [
 				"https://design.turbo-12f.ggff.net/r/button.json",
+				"https://design.turbo-12f.ggff.net/r/direction.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["embla-carousel-react", "lucide-react", "clsx", "tailwind-merge"],
+			"dependencies": [
+				"embla-carousel-react@^8.6.0",
+				"lucide-react@^1.78.0",
+				"clsx@^2.1.1",
+				"tailwind-merge@^3.7.1"
+			],
 			"files": [
 				{
-					"path": "registry/optics/carousel.tsx",
+					"path": "registry/cone-labs/carousel.tsx",
 					"type": "registry:component",
-					"target": "components/optics/carousel.tsx"
+					"target": "components/cone-labs/carousel.tsx"
 				}
 			]
 		},
@@ -245,12 +307,12 @@
 			"title": "Chart",
 			"description": "Beautiful charts built with Recharts.",
 			"registryDependencies": ["https://design.turbo-12f.ggff.net/r/utils.json"],
-			"dependencies": ["recharts", "clsx", "tailwind-merge"],
+			"dependencies": ["recharts@^2.15.4", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/chart.tsx",
+					"path": "registry/cone-labs/chart.tsx",
 					"type": "registry:component",
-					"target": "components/optics/chart.tsx"
+					"target": "components/cone-labs/chart.tsx"
 				}
 			]
 		},
@@ -263,12 +325,17 @@
 				"https://design.turbo-12f.ggff.net/r/utils.json",
 				"https://design.turbo-12f.ggff.net/r/button.json"
 			],
-			"dependencies": ["@base-ui/react", "lucide-react", "clsx", "tailwind-merge"],
+			"dependencies": [
+				"@base-ui/react@^1.9.0",
+				"lucide-react@^1.78.0",
+				"clsx@^2.1.1",
+				"tailwind-merge@^3.7.1"
+			],
 			"files": [
 				{
-					"path": "registry/optics/checkbox.tsx",
+					"path": "registry/cone-labs/checkbox.tsx",
 					"type": "registry:component",
-					"target": "components/optics/checkbox.tsx"
+					"target": "components/cone-labs/checkbox.tsx"
 				}
 			]
 		},
@@ -286,20 +353,20 @@
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
 			"dependencies": [
-				"@base-ui/react",
-				"@shikijs/transformers",
-				"shiki",
-				"lucide-react",
-				"motion",
-				"react-icons",
-				"clsx",
-				"tailwind-merge"
+				"@base-ui/react@^1.9.0",
+				"@shikijs/transformers@^3.23.0",
+				"shiki@^3.23.0",
+				"lucide-react@^1.78.0",
+				"motion@^12.43.0",
+				"react-icons@^5.7.0",
+				"clsx@^2.1.1",
+				"tailwind-merge@^3.7.1"
 			],
 			"files": [
 				{
-					"path": "registry/optics/code-block.tsx",
+					"path": "registry/cone-labs/code-block.tsx",
 					"type": "registry:component",
-					"target": "components/optics/code-block.tsx"
+					"target": "components/cone-labs/code-block.tsx"
 				}
 			]
 		},
@@ -310,16 +377,22 @@
 			"description": "A code snippet component with tabs and copy functionality.",
 			"registryDependencies": [
 				"https://design.turbo-12f.ggff.net/r/button.json",
-				"https://design.turbo-12f.ggff.net/r/tabs.json",
 				"https://design.turbo-12f.ggff.net/r/scroll-area.json",
+				"https://design.turbo-12f.ggff.net/r/sonner.json",
+				"https://design.turbo-12f.ggff.net/r/tabs.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["lucide-react", "@base-ui/react", "clsx", "tailwind-merge"],
+			"dependencies": [
+				"lucide-react@^1.78.0",
+				"@base-ui/react@^1.9.0",
+				"clsx@^2.1.1",
+				"tailwind-merge@^3.7.1"
+			],
 			"files": [
 				{
-					"path": "registry/optics/code-snippet.tsx",
+					"path": "registry/cone-labs/code-snippet.tsx",
 					"type": "registry:component",
-					"target": "components/optics/code-snippet.tsx"
+					"target": "components/cone-labs/code-snippet.tsx"
 				}
 			]
 		},
@@ -329,12 +402,12 @@
 			"title": "Collapsible",
 			"description": "An interactive component which expands/collapses a panel.",
 			"registryDependencies": ["https://design.turbo-12f.ggff.net/r/utils.json"],
-			"dependencies": ["@base-ui/react", "clsx", "tailwind-merge"],
+			"dependencies": ["@base-ui/react@^1.9.0", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/collapsible.tsx",
+					"path": "registry/cone-labs/collapsible.tsx",
 					"type": "registry:component",
-					"target": "components/optics/collapsible.tsx"
+					"target": "components/cone-labs/collapsible.tsx"
 				}
 			]
 		},
@@ -348,12 +421,17 @@
 				"https://design.turbo-12f.ggff.net/r/input-group.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["@base-ui/react", "lucide-react", "clsx", "tailwind-merge"],
+			"dependencies": [
+				"@base-ui/react@^1.9.0",
+				"lucide-react@^1.78.0",
+				"clsx@^2.1.1",
+				"tailwind-merge@^3.7.1"
+			],
 			"files": [
 				{
-					"path": "registry/optics/combobox.tsx",
+					"path": "registry/cone-labs/combobox.tsx",
 					"type": "registry:component",
-					"target": "components/optics/combobox.tsx"
+					"target": "components/cone-labs/combobox.tsx"
 				}
 			]
 		},
@@ -367,12 +445,17 @@
 				"https://design.turbo-12f.ggff.net/r/scroll-area.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["@base-ui/react", "lucide-react", "clsx", "tailwind-merge"],
+			"dependencies": [
+				"@base-ui/react@^1.9.0",
+				"lucide-react@^1.78.0",
+				"clsx@^2.1.1",
+				"tailwind-merge@^3.7.1"
+			],
 			"files": [
 				{
-					"path": "registry/optics/command.tsx",
+					"path": "registry/cone-labs/command.tsx",
 					"type": "registry:component",
-					"target": "components/optics/command.tsx"
+					"target": "components/cone-labs/command.tsx"
 				}
 			]
 		},
@@ -382,12 +465,17 @@
 			"title": "Context Menu",
 			"description": "Displays a menu to the user triggered by a right click or a long press.",
 			"registryDependencies": ["https://design.turbo-12f.ggff.net/r/utils.json"],
-			"dependencies": ["@base-ui/react", "lucide-react", "clsx", "tailwind-merge"],
+			"dependencies": [
+				"@base-ui/react@^1.9.0",
+				"lucide-react@^1.78.0",
+				"clsx@^2.1.1",
+				"tailwind-merge@^3.7.1"
+			],
 			"files": [
 				{
-					"path": "registry/optics/context-menu.tsx",
+					"path": "registry/cone-labs/context-menu.tsx",
 					"type": "registry:component",
-					"target": "components/optics/context-menu.tsx"
+					"target": "components/cone-labs/context-menu.tsx"
 				}
 			]
 		},
@@ -397,15 +485,16 @@
 			"title": "Data Table",
 			"description": "Powerful table and datagrid built with TanStack Table.",
 			"registryDependencies": [
+				"https://design.turbo-12f.ggff.net/r/button.json",
 				"https://design.turbo-12f.ggff.net/r/table.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["@tanstack/react-table", "clsx", "tailwind-merge"],
+			"dependencies": ["@tanstack/react-table@^8.21.3", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/data-table.tsx",
+					"path": "registry/cone-labs/data-table.tsx",
 					"type": "registry:component",
-					"target": "components/optics/data-table.tsx"
+					"target": "components/cone-labs/data-table.tsx"
 				}
 			]
 		},
@@ -420,12 +509,18 @@
 				"https://design.turbo-12f.ggff.net/r/popover.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["react-day-picker", "date-fns", "lucide-react", "clsx", "tailwind-merge"],
+			"dependencies": [
+				"react-day-picker@^9.14.0",
+				"date-fns@^4.4.0",
+				"lucide-react@^1.78.0",
+				"clsx@^2.1.1",
+				"tailwind-merge@^3.7.1"
+			],
 			"files": [
 				{
-					"path": "registry/optics/date-picker.tsx",
+					"path": "registry/cone-labs/date-picker.tsx",
 					"type": "registry:component",
-					"target": "components/optics/date-picker.tsx"
+					"target": "components/cone-labs/date-picker.tsx"
 				}
 			]
 		},
@@ -438,12 +533,17 @@
 				"https://design.turbo-12f.ggff.net/r/button.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["@base-ui/react", "lucide-react", "clsx", "tailwind-merge"],
+			"dependencies": [
+				"@base-ui/react@^1.9.0",
+				"lucide-react@^1.78.0",
+				"clsx@^2.1.1",
+				"tailwind-merge@^3.7.1"
+			],
 			"files": [
 				{
-					"path": "registry/optics/dialog.tsx",
+					"path": "registry/cone-labs/dialog.tsx",
 					"type": "registry:component",
-					"target": "components/optics/dialog.tsx"
+					"target": "components/cone-labs/dialog.tsx"
 				}
 			]
 		},
@@ -453,12 +553,12 @@
 			"title": "Direction",
 			"description": "Provides RTL or LTR text direction context for interactive components.",
 			"registryDependencies": [],
-			"dependencies": ["@base-ui/react"],
+			"dependencies": ["@base-ui/react@^1.9.0"],
 			"files": [
 				{
-					"path": "registry/optics/direction.tsx",
+					"path": "registry/cone-labs/direction.tsx",
 					"type": "registry:component",
-					"target": "components/optics/direction.tsx"
+					"target": "components/cone-labs/direction.tsx"
 				}
 			]
 		},
@@ -468,12 +568,12 @@
 			"title": "Drawer",
 			"description": "A drawer component built with Vaul.",
 			"registryDependencies": ["https://design.turbo-12f.ggff.net/r/utils.json"],
-			"dependencies": ["vaul-base", "clsx", "tailwind-merge"],
+			"dependencies": ["vaul-base@^1.0.0", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/drawer.tsx",
+					"path": "registry/cone-labs/drawer.tsx",
 					"type": "registry:component",
-					"target": "components/optics/drawer.tsx"
+					"target": "components/cone-labs/drawer.tsx"
 				}
 			]
 		},
@@ -483,12 +583,17 @@
 			"title": "Dropdown Menu",
 			"description": "Displays a menu to the user — such as a set of actions or functions — triggered by a button.",
 			"registryDependencies": ["https://design.turbo-12f.ggff.net/r/utils.json"],
-			"dependencies": ["@base-ui/react", "lucide-react", "clsx", "tailwind-merge"],
+			"dependencies": [
+				"@base-ui/react@^1.9.0",
+				"lucide-react@^1.78.0",
+				"clsx@^2.1.1",
+				"tailwind-merge@^3.7.1"
+			],
 			"files": [
 				{
-					"path": "registry/optics/dropdown-menu.tsx",
+					"path": "registry/cone-labs/dropdown-menu.tsx",
 					"type": "registry:component",
-					"target": "components/optics/dropdown-menu.tsx"
+					"target": "components/cone-labs/dropdown-menu.tsx"
 				}
 			]
 		},
@@ -501,12 +606,12 @@
 				"https://design.turbo-12f.ggff.net/r/button.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["lucide-react", "clsx", "tailwind-merge"],
+			"dependencies": ["lucide-react@^1.78.0", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/empty.tsx",
+					"path": "registry/cone-labs/empty.tsx",
 					"type": "registry:component",
-					"target": "components/optics/empty.tsx"
+					"target": "components/cone-labs/empty.tsx"
 				}
 			]
 		},
@@ -517,14 +622,15 @@
 			"description": "A field component for grouping form elements with labels and descriptions.",
 			"registryDependencies": [
 				"https://design.turbo-12f.ggff.net/r/label.json",
+				"https://design.turbo-12f.ggff.net/r/separator.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["clsx", "tailwind-merge"],
+			"dependencies": ["class-variance-authority@^0.7.1", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/field.tsx",
+					"path": "registry/cone-labs/field.tsx",
 					"type": "registry:component",
-					"target": "components/optics/field.tsx"
+					"target": "components/cone-labs/field.tsx"
 				}
 			]
 		},
@@ -537,12 +643,12 @@
 				"https://design.turbo-12f.ggff.net/r/label.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["react-hook-form", "clsx", "tailwind-merge"],
+			"dependencies": ["react-hook-form@^7.92.0", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/form.tsx",
+					"path": "registry/cone-labs/form.tsx",
 					"type": "registry:component",
-					"target": "components/optics/form.tsx"
+					"target": "components/cone-labs/form.tsx"
 				}
 			]
 		},
@@ -552,12 +658,12 @@
 			"title": "Grid",
 			"description": "A flexible grid system component for layout.",
 			"registryDependencies": ["https://design.turbo-12f.ggff.net/r/utils.json"],
-			"dependencies": ["clsx", "tailwind-merge"],
+			"dependencies": ["clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/grid.tsx",
+					"path": "registry/cone-labs/grid.tsx",
 					"type": "registry:component",
-					"target": "components/optics/grid.tsx"
+					"target": "components/cone-labs/grid.tsx"
 				}
 			]
 		},
@@ -571,12 +677,17 @@
 				"https://design.turbo-12f.ggff.net/r/popover.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["@base-ui/react", "lucide-react", "clsx", "tailwind-merge"],
+			"dependencies": [
+				"@base-ui/react@^1.9.0",
+				"lucide-react@^1.78.0",
+				"clsx@^2.1.1",
+				"tailwind-merge@^3.7.1"
+			],
 			"files": [
 				{
-					"path": "registry/optics/guided-tour.tsx",
+					"path": "registry/cone-labs/guided-tour.tsx",
 					"type": "registry:component",
-					"target": "components/optics/guided-tour.tsx"
+					"target": "components/cone-labs/guided-tour.tsx"
 				}
 			]
 		},
@@ -586,12 +697,12 @@
 			"title": "Hover Card",
 			"description": "For sighted users to preview content available behind a link.",
 			"registryDependencies": ["https://design.turbo-12f.ggff.net/r/utils.json"],
-			"dependencies": ["@base-ui/react", "clsx", "tailwind-merge"],
+			"dependencies": ["@base-ui/react@^1.9.0", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/hover-card.tsx",
+					"path": "registry/cone-labs/hover-card.tsx",
 					"type": "registry:component",
-					"target": "components/optics/hover-card.tsx"
+					"target": "components/cone-labs/hover-card.tsx"
 				}
 			]
 		},
@@ -606,12 +717,12 @@
 				"https://design.turbo-12f.ggff.net/r/textarea.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+			"dependencies": ["class-variance-authority@^0.7.1", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/input-group.tsx",
+					"path": "registry/cone-labs/input-group.tsx",
 					"type": "registry:component",
-					"target": "components/optics/input-group.tsx"
+					"target": "components/cone-labs/input-group.tsx"
 				}
 			]
 		},
@@ -621,12 +732,17 @@
 			"title": "Input OTP",
 			"description": "Accessible one-time password component with copy paste support.",
 			"registryDependencies": ["https://design.turbo-12f.ggff.net/r/utils.json"],
-			"dependencies": ["input-otp", "lucide-react", "clsx", "tailwind-merge"],
+			"dependencies": [
+				"input-otp@^1.5.0",
+				"lucide-react@^1.78.0",
+				"clsx@^2.1.1",
+				"tailwind-merge@^3.7.1"
+			],
 			"files": [
 				{
-					"path": "registry/optics/input-otp.tsx",
+					"path": "registry/cone-labs/input-otp.tsx",
 					"type": "registry:component",
-					"target": "components/optics/input-otp.tsx"
+					"target": "components/cone-labs/input-otp.tsx"
 				}
 			]
 		},
@@ -639,12 +755,17 @@
 				"https://design.turbo-12f.ggff.net/r/button.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["@base-ui/react", "class-variance-authority", "clsx", "tailwind-merge"],
+			"dependencies": [
+				"@base-ui/react@^1.9.0",
+				"class-variance-authority@^0.7.1",
+				"clsx@^2.1.1",
+				"tailwind-merge@^3.7.1"
+			],
 			"files": [
 				{
-					"path": "registry/optics/input.tsx",
+					"path": "registry/cone-labs/input.tsx",
 					"type": "registry:component",
-					"target": "components/optics/input.tsx"
+					"target": "components/cone-labs/input.tsx"
 				}
 			]
 		},
@@ -653,13 +774,21 @@
 			"type": "registry:component",
 			"title": "Item",
 			"description": "A flexible item component for displaying content.",
-			"registryDependencies": ["https://design.turbo-12f.ggff.net/r/utils.json"],
-			"dependencies": ["@base-ui/react", "class-variance-authority", "clsx", "tailwind-merge"],
+			"registryDependencies": [
+				"https://design.turbo-12f.ggff.net/r/separator.json",
+				"https://design.turbo-12f.ggff.net/r/utils.json"
+			],
+			"dependencies": [
+				"@base-ui/react@^1.9.0",
+				"class-variance-authority@^0.7.1",
+				"clsx@^2.1.1",
+				"tailwind-merge@^3.7.1"
+			],
 			"files": [
 				{
-					"path": "registry/optics/item.tsx",
+					"path": "registry/cone-labs/item.tsx",
 					"type": "registry:component",
-					"target": "components/optics/item.tsx"
+					"target": "components/cone-labs/item.tsx"
 				}
 			]
 		},
@@ -669,12 +798,17 @@
 			"title": "KBD",
 			"description": "Keyboard key component for displaying keyboard shortcuts.",
 			"registryDependencies": ["https://design.turbo-12f.ggff.net/r/utils.json"],
-			"dependencies": ["react-hotkeys-hook", "class-variance-authority", "clsx", "tailwind-merge"],
+			"dependencies": [
+				"react-hotkeys-hook@^5.4.0",
+				"class-variance-authority@^0.7.1",
+				"clsx@^2.1.1",
+				"tailwind-merge@^3.7.1"
+			],
 			"files": [
 				{
-					"path": "registry/optics/kbd.tsx",
+					"path": "registry/cone-labs/kbd.tsx",
 					"type": "registry:component",
-					"target": "components/optics/kbd.tsx"
+					"target": "components/cone-labs/kbd.tsx"
 				}
 			]
 		},
@@ -684,12 +818,12 @@
 			"title": "Label",
 			"description": "Renders an accessible label associated with controls.",
 			"registryDependencies": ["https://design.turbo-12f.ggff.net/r/utils.json"],
-			"dependencies": ["clsx", "tailwind-merge"],
+			"dependencies": ["clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/label.tsx",
+					"path": "registry/cone-labs/label.tsx",
 					"type": "registry:component",
-					"target": "components/optics/label.tsx"
+					"target": "components/cone-labs/label.tsx"
 				}
 			]
 		},
@@ -699,12 +833,17 @@
 			"title": "Marker",
 			"description": "Highlights status indicators, badges, or timeline waypoints with icons and content.",
 			"registryDependencies": ["https://design.turbo-12f.ggff.net/r/utils.json"],
-			"dependencies": ["@base-ui/react", "class-variance-authority", "clsx", "tailwind-merge"],
+			"dependencies": [
+				"@base-ui/react@^1.9.0",
+				"class-variance-authority@^0.7.1",
+				"clsx@^2.1.1",
+				"tailwind-merge@^3.7.1"
+			],
 			"files": [
 				{
-					"path": "registry/optics/marker.tsx",
+					"path": "registry/cone-labs/marker.tsx",
 					"type": "registry:component",
-					"target": "components/optics/marker.tsx"
+					"target": "components/cone-labs/marker.tsx"
 				}
 			]
 		},
@@ -717,12 +856,17 @@
 				"https://design.turbo-12f.ggff.net/r/dropdown-menu.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["@base-ui/react", "lucide-react", "clsx", "tailwind-merge"],
+			"dependencies": [
+				"@base-ui/react@^1.9.0",
+				"lucide-react@^1.78.0",
+				"clsx@^2.1.1",
+				"tailwind-merge@^3.7.1"
+			],
 			"files": [
 				{
-					"path": "registry/optics/menubar.tsx",
+					"path": "registry/cone-labs/menubar.tsx",
 					"type": "registry:component",
-					"target": "components/optics/menubar.tsx"
+					"target": "components/cone-labs/menubar.tsx"
 				}
 			]
 		},
@@ -732,12 +876,12 @@
 			"title": "Message",
 			"description": "Structured chat message container with header, avatar, content, and footer slots.",
 			"registryDependencies": ["https://design.turbo-12f.ggff.net/r/utils.json"],
-			"dependencies": ["clsx", "tailwind-merge"],
+			"dependencies": ["clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/message.tsx",
+					"path": "registry/cone-labs/message.tsx",
 					"type": "registry:component",
-					"target": "components/optics/message.tsx"
+					"target": "components/cone-labs/message.tsx"
 				}
 			]
 		},
@@ -750,12 +894,17 @@
 				"https://design.turbo-12f.ggff.net/r/button.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["@shadcn/react", "lucide-react", "clsx", "tailwind-merge"],
+			"dependencies": [
+				"@shadcn/react@^0.3.1",
+				"lucide-react@^1.78.0",
+				"clsx@^2.1.1",
+				"tailwind-merge@^3.7.1"
+			],
 			"files": [
 				{
-					"path": "registry/optics/message-scroller.tsx",
+					"path": "registry/cone-labs/message-scroller.tsx",
 					"type": "registry:component",
-					"target": "components/optics/message-scroller.tsx"
+					"target": "components/cone-labs/message-scroller.tsx"
 				}
 			]
 		},
@@ -770,12 +919,17 @@
 				"https://design.turbo-12f.ggff.net/r/checkbox.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["@base-ui/react", "lucide-react", "clsx", "tailwind-merge"],
+			"dependencies": [
+				"@base-ui/react@^1.9.0",
+				"lucide-react@^1.78.0",
+				"clsx@^2.1.1",
+				"tailwind-merge@^3.7.1"
+			],
 			"files": [
 				{
-					"path": "registry/optics/multi-select.tsx",
+					"path": "registry/cone-labs/multi-select.tsx",
 					"type": "registry:component",
-					"target": "components/optics/multi-select.tsx"
+					"target": "components/cone-labs/multi-select.tsx"
 				}
 			]
 		},
@@ -785,12 +939,12 @@
 			"title": "Native Select",
 			"description": "Accessible styled native HTML select control with option group support.",
 			"registryDependencies": ["https://design.turbo-12f.ggff.net/r/utils.json"],
-			"dependencies": ["lucide-react", "clsx", "tailwind-merge"],
+			"dependencies": ["lucide-react@^1.78.0", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/native-select.tsx",
+					"path": "registry/cone-labs/native-select.tsx",
 					"type": "registry:component",
-					"target": "components/optics/native-select.tsx"
+					"target": "components/cone-labs/native-select.tsx"
 				}
 			]
 		},
@@ -804,17 +958,17 @@
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
 			"dependencies": [
-				"@base-ui/react",
-				"lucide-react",
-				"class-variance-authority",
-				"clsx",
-				"tailwind-merge"
+				"@base-ui/react@^1.9.0",
+				"lucide-react@^1.78.0",
+				"class-variance-authority@^0.7.1",
+				"clsx@^2.1.1",
+				"tailwind-merge@^3.7.1"
 			],
 			"files": [
 				{
-					"path": "registry/optics/navigation-menu.tsx",
+					"path": "registry/cone-labs/navigation-menu.tsx",
 					"type": "registry:component",
-					"target": "components/optics/navigation-menu.tsx"
+					"target": "components/cone-labs/navigation-menu.tsx"
 				}
 			]
 		},
@@ -827,12 +981,12 @@
 				"https://design.turbo-12f.ggff.net/r/button.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["lucide-react", "clsx", "tailwind-merge"],
+			"dependencies": ["lucide-react@^1.78.0", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/pagination.tsx",
+					"path": "registry/cone-labs/pagination.tsx",
 					"type": "registry:component",
-					"target": "components/optics/pagination.tsx"
+					"target": "components/cone-labs/pagination.tsx"
 				}
 			]
 		},
@@ -842,12 +996,12 @@
 			"title": "Popover",
 			"description": "Displays rich content in a portal, triggered by a button.",
 			"registryDependencies": ["https://design.turbo-12f.ggff.net/r/utils.json"],
-			"dependencies": ["@base-ui/react", "clsx", "tailwind-merge"],
+			"dependencies": ["@base-ui/react@^1.9.0", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/popover.tsx",
+					"path": "registry/cone-labs/popover.tsx",
 					"type": "registry:component",
-					"target": "components/optics/popover.tsx"
+					"target": "components/cone-labs/popover.tsx"
 				}
 			]
 		},
@@ -857,12 +1011,12 @@
 			"title": "Progress",
 			"description": "Displays an indicator showing the completion progress of a task.",
 			"registryDependencies": ["https://design.turbo-12f.ggff.net/r/utils.json"],
-			"dependencies": ["@base-ui/react", "clsx", "tailwind-merge"],
+			"dependencies": ["@base-ui/react@^1.9.0", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/progress.tsx",
+					"path": "registry/cone-labs/progress.tsx",
 					"type": "registry:component",
-					"target": "components/optics/progress.tsx"
+					"target": "components/cone-labs/progress.tsx"
 				}
 			]
 		},
@@ -875,12 +1029,17 @@
 				"https://design.turbo-12f.ggff.net/r/button.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["@shadcn/react", "lucide-react", "clsx", "tailwind-merge"],
+			"dependencies": [
+				"@shadcn/react@^0.3.1",
+				"lucide-react@^1.78.0",
+				"clsx@^2.1.1",
+				"tailwind-merge@^3.7.1"
+			],
 			"files": [
 				{
-					"path": "registry/optics/questionnaire.tsx",
+					"path": "registry/cone-labs/questionnaire.tsx",
 					"type": "registry:component",
-					"target": "components/optics/questionnaire.tsx"
+					"target": "components/cone-labs/questionnaire.tsx"
 				}
 			]
 		},
@@ -893,12 +1052,17 @@
 				"https://design.turbo-12f.ggff.net/r/button.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["@base-ui/react", "lucide-react", "clsx", "tailwind-merge"],
+			"dependencies": [
+				"@base-ui/react@^1.9.0",
+				"lucide-react@^1.78.0",
+				"clsx@^2.1.1",
+				"tailwind-merge@^3.7.1"
+			],
 			"files": [
 				{
-					"path": "registry/optics/radio-group.tsx",
+					"path": "registry/cone-labs/radio-group.tsx",
 					"type": "registry:component",
-					"target": "components/optics/radio-group.tsx"
+					"target": "components/cone-labs/radio-group.tsx"
 				}
 			]
 		},
@@ -908,12 +1072,12 @@
 			"title": "Resizable",
 			"description": "Accessible resizable panel groups and layouts.",
 			"registryDependencies": ["https://design.turbo-12f.ggff.net/r/utils.json"],
-			"dependencies": ["react-resizable-panels", "clsx", "tailwind-merge"],
+			"dependencies": ["react-resizable-panels@^3.0.6", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/resizable.tsx",
+					"path": "registry/cone-labs/resizable.tsx",
 					"type": "registry:component",
-					"target": "components/optics/resizable.tsx"
+					"target": "components/cone-labs/resizable.tsx"
 				}
 			]
 		},
@@ -923,12 +1087,12 @@
 			"title": "Scroll Area",
 			"description": "Augments native scroll functionality for custom, cross-browser styling.",
 			"registryDependencies": ["https://design.turbo-12f.ggff.net/r/utils.json"],
-			"dependencies": ["clsx", "tailwind-merge"],
+			"dependencies": ["clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/scroll-area.tsx",
+					"path": "registry/cone-labs/scroll-area.tsx",
 					"type": "registry:component",
-					"target": "components/optics/scroll-area.tsx"
+					"target": "components/cone-labs/scroll-area.tsx"
 				}
 			]
 		},
@@ -941,12 +1105,17 @@
 				"https://design.turbo-12f.ggff.net/r/button.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["@base-ui/react", "lucide-react", "clsx", "tailwind-merge"],
+			"dependencies": [
+				"@base-ui/react@^1.9.0",
+				"lucide-react@^1.78.0",
+				"clsx@^2.1.1",
+				"tailwind-merge@^3.7.1"
+			],
 			"files": [
 				{
-					"path": "registry/optics/select.tsx",
+					"path": "registry/cone-labs/select.tsx",
 					"type": "registry:component",
-					"target": "components/optics/select.tsx"
+					"target": "components/cone-labs/select.tsx"
 				}
 			]
 		},
@@ -956,12 +1125,12 @@
 			"title": "Separator",
 			"description": "Visually or semantically separates content.",
 			"registryDependencies": ["https://design.turbo-12f.ggff.net/r/utils.json"],
-			"dependencies": ["@base-ui/react", "clsx", "tailwind-merge"],
+			"dependencies": ["@base-ui/react@^1.9.0", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/separator.tsx",
+					"path": "registry/cone-labs/separator.tsx",
 					"type": "registry:component",
-					"target": "components/optics/separator.tsx"
+					"target": "components/cone-labs/separator.tsx"
 				}
 			]
 		},
@@ -972,17 +1141,17 @@
 			"description": "Extends the Dialog component to display content that complements the main content.",
 			"registryDependencies": ["https://design.turbo-12f.ggff.net/r/utils.json"],
 			"dependencies": [
-				"@base-ui/react",
-				"lucide-react",
-				"tailwind-variants",
-				"clsx",
-				"tailwind-merge"
+				"@base-ui/react@^1.9.0",
+				"lucide-react@^1.78.0",
+				"tailwind-variants@^3.3.1",
+				"clsx@^2.1.1",
+				"tailwind-merge@^3.7.1"
 			],
 			"files": [
 				{
-					"path": "registry/optics/sheet.tsx",
+					"path": "registry/cone-labs/sheet.tsx",
 					"type": "registry:component",
-					"target": "components/optics/sheet.tsx"
+					"target": "components/cone-labs/sheet.tsx"
 				}
 			]
 		},
@@ -997,12 +1166,17 @@
 				"https://design.turbo-12f.ggff.net/r/accordion.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["lucide-react", "motion", "clsx", "tailwind-merge"],
+			"dependencies": [
+				"lucide-react@^1.78.0",
+				"motion@^12.43.0",
+				"clsx@^2.1.1",
+				"tailwind-merge@^3.7.1"
+			],
 			"files": [
 				{
-					"path": "registry/optics/show-more.tsx",
+					"path": "registry/cone-labs/show-more.tsx",
 					"type": "registry:component",
-					"target": "components/optics/show-more.tsx"
+					"target": "components/cone-labs/show-more.tsx"
 				}
 			]
 		},
@@ -1018,20 +1192,21 @@
 				"https://design.turbo-12f.ggff.net/r/sheet.json",
 				"https://design.turbo-12f.ggff.net/r/skeleton.json",
 				"https://design.turbo-12f.ggff.net/r/tooltip.json",
+				"https://design.turbo-12f.ggff.net/r/use-mobile.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
 			"dependencies": [
-				"@base-ui/react",
-				"lucide-react",
-				"class-variance-authority",
-				"clsx",
-				"tailwind-merge"
+				"@base-ui/react@^1.9.0",
+				"lucide-react@^1.78.0",
+				"class-variance-authority@^0.7.1",
+				"clsx@^2.1.1",
+				"tailwind-merge@^3.7.1"
 			],
 			"files": [
 				{
-					"path": "registry/optics/sidebar.tsx",
+					"path": "registry/cone-labs/sidebar.tsx",
 					"type": "registry:component",
-					"target": "components/optics/sidebar.tsx"
+					"target": "components/cone-labs/sidebar.tsx"
 				}
 			]
 		},
@@ -1041,12 +1216,12 @@
 			"title": "Skeleton",
 			"description": "Use to show a placeholder while content is loading.",
 			"registryDependencies": ["https://design.turbo-12f.ggff.net/r/utils.json"],
-			"dependencies": ["clsx", "tailwind-merge"],
+			"dependencies": ["clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/skeleton.tsx",
+					"path": "registry/cone-labs/skeleton.tsx",
 					"type": "registry:component",
-					"target": "components/optics/skeleton.tsx"
+					"target": "components/cone-labs/skeleton.tsx"
 				}
 			]
 		},
@@ -1059,12 +1234,12 @@
 				"https://design.turbo-12f.ggff.net/r/button.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["@base-ui/react", "clsx", "tailwind-merge"],
+			"dependencies": ["@base-ui/react@^1.9.0", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/slider.tsx",
+					"path": "registry/cone-labs/slider.tsx",
 					"type": "registry:component",
-					"target": "components/optics/slider.tsx"
+					"target": "components/cone-labs/slider.tsx"
 				}
 			]
 		},
@@ -1078,12 +1253,18 @@
 				"https://design.turbo-12f.ggff.net/r/spinner.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["next-themes", "sonner", "lucide-react", "clsx", "tailwind-merge"],
+			"dependencies": [
+				"next-themes@^0.4.6",
+				"sonner@^2.0.8",
+				"lucide-react@^1.78.0",
+				"clsx@^2.1.1",
+				"tailwind-merge@^3.7.1"
+			],
 			"files": [
 				{
-					"path": "registry/optics/sonner.tsx",
+					"path": "registry/cone-labs/sonner.tsx",
 					"type": "registry:component",
-					"target": "components/optics/sonner.tsx"
+					"target": "components/cone-labs/sonner.tsx"
 				}
 			]
 		},
@@ -1093,12 +1274,12 @@
 			"title": "Spinner",
 			"description": "An animated spinner component.",
 			"registryDependencies": ["https://design.turbo-12f.ggff.net/r/utils.json"],
-			"dependencies": ["clsx", "tailwind-merge"],
+			"dependencies": ["clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/spinner.tsx",
+					"path": "registry/cone-labs/spinner.tsx",
 					"type": "registry:component",
-					"target": "components/optics/spinner.tsx"
+					"target": "components/cone-labs/spinner.tsx"
 				}
 			]
 		},
@@ -1107,13 +1288,21 @@
 			"type": "registry:component",
 			"title": "Star Rating",
 			"description": "An interactive star rating component.",
-			"registryDependencies": ["https://design.turbo-12f.ggff.net/r/utils.json"],
-			"dependencies": ["lucide-react", "motion", "clsx", "tailwind-merge"],
+			"registryDependencies": [
+				"https://design.turbo-12f.ggff.net/r/direction.json",
+				"https://design.turbo-12f.ggff.net/r/utils.json"
+			],
+			"dependencies": [
+				"lucide-react@^1.78.0",
+				"motion@^12.43.0",
+				"clsx@^2.1.1",
+				"tailwind-merge@^3.7.1"
+			],
 			"files": [
 				{
-					"path": "registry/optics/star-rating.tsx",
+					"path": "registry/cone-labs/star-rating.tsx",
 					"type": "registry:component",
-					"target": "components/optics/star-rating.tsx"
+					"target": "components/cone-labs/star-rating.tsx"
 				}
 			]
 		},
@@ -1126,12 +1315,12 @@
 				"https://design.turbo-12f.ggff.net/r/button.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["@base-ui/react", "clsx", "tailwind-merge"],
+			"dependencies": ["@base-ui/react@^1.9.0", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/switch.tsx",
+					"path": "registry/cone-labs/switch.tsx",
 					"type": "registry:component",
-					"target": "components/optics/switch.tsx"
+					"target": "components/cone-labs/switch.tsx"
 				}
 			]
 		},
@@ -1141,12 +1330,12 @@
 			"title": "Table",
 			"description": "A responsive table component.",
 			"registryDependencies": ["https://design.turbo-12f.ggff.net/r/utils.json"],
-			"dependencies": ["clsx", "tailwind-merge"],
+			"dependencies": ["clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/table.tsx",
+					"path": "registry/cone-labs/table.tsx",
 					"type": "registry:component",
-					"target": "components/optics/table.tsx"
+					"target": "components/cone-labs/table.tsx"
 				}
 			]
 		},
@@ -1161,12 +1350,17 @@
 				"https://design.turbo-12f.ggff.net/r/use-controlled-state.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["@base-ui/react", "motion", "clsx", "tailwind-merge"],
+			"dependencies": [
+				"@base-ui/react@^1.9.0",
+				"motion@^12.43.0",
+				"clsx@^2.1.1",
+				"tailwind-merge@^3.7.1"
+			],
 			"files": [
 				{
-					"path": "registry/optics/tabs.tsx",
+					"path": "registry/cone-labs/tabs.tsx",
 					"type": "registry:component",
-					"target": "components/optics/tabs.tsx"
+					"target": "components/cone-labs/tabs.tsx"
 				}
 			]
 		},
@@ -1177,14 +1371,15 @@
 			"description": "Displays a form textarea field or a component that looks like a textarea.",
 			"registryDependencies": [
 				"https://design.turbo-12f.ggff.net/r/button.json",
+				"https://design.turbo-12f.ggff.net/r/input.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["clsx", "tailwind-merge"],
+			"dependencies": ["clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/textarea.tsx",
+					"path": "registry/cone-labs/textarea.tsx",
 					"type": "registry:component",
-					"target": "components/optics/textarea.tsx"
+					"target": "components/cone-labs/textarea.tsx"
 				}
 			]
 		},
@@ -1197,12 +1392,17 @@
 				"https://design.turbo-12f.ggff.net/r/use-controlled-state.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["lucide-react", "motion", "clsx", "tailwind-merge"],
+			"dependencies": [
+				"lucide-react@^1.78.0",
+				"motion@^12.43.0",
+				"clsx@^2.1.1",
+				"tailwind-merge@^3.7.1"
+			],
 			"files": [
 				{
-					"path": "registry/optics/theme-switcher.tsx",
+					"path": "registry/cone-labs/theme-switcher.tsx",
 					"type": "registry:component",
-					"target": "components/optics/theme-switcher.tsx"
+					"target": "components/cone-labs/theme-switcher.tsx"
 				}
 			]
 		},
@@ -1212,16 +1412,17 @@
 			"title": "Timezone",
 			"description": "A component for displaying and converting timezones.",
 			"registryDependencies": [
-				"https://design.turbo-12f.ggff.net/r/tooltip.json",
 				"https://design.turbo-12f.ggff.net/r/button.json",
+				"https://design.turbo-12f.ggff.net/r/popover.json",
+				"https://design.turbo-12f.ggff.net/r/tooltip.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["ms", "clsx", "tailwind-merge"],
+			"dependencies": ["ms@^2.1.3", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/timezone.tsx",
+					"path": "registry/cone-labs/timezone.tsx",
 					"type": "registry:component",
-					"target": "components/optics/timezone.tsx"
+					"target": "components/cone-labs/timezone.tsx"
 				}
 			]
 		},
@@ -1232,14 +1433,20 @@
 			"description": "Accessible notification toast manager, viewport, and dismissible message cards.",
 			"registryDependencies": [
 				"https://design.turbo-12f.ggff.net/r/button.json",
+				"https://design.turbo-12f.ggff.net/r/spinner.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["@base-ui/react", "lucide-react", "clsx", "tailwind-merge"],
+			"dependencies": [
+				"@base-ui/react@^1.9.0",
+				"lucide-react@^1.78.0",
+				"clsx@^2.1.1",
+				"tailwind-merge@^3.7.1"
+			],
 			"files": [
 				{
-					"path": "registry/optics/toast.tsx",
+					"path": "registry/cone-labs/toast.tsx",
 					"type": "registry:component",
-					"target": "components/optics/toast.tsx"
+					"target": "components/cone-labs/toast.tsx"
 				}
 			]
 		},
@@ -1252,12 +1459,12 @@
 				"https://design.turbo-12f.ggff.net/r/toggle.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["@base-ui/react", "clsx", "tailwind-merge"],
+			"dependencies": ["@base-ui/react@^1.9.0", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/toggle-group.tsx",
+					"path": "registry/cone-labs/toggle-group.tsx",
 					"type": "registry:component",
-					"target": "components/optics/toggle-group.tsx"
+					"target": "components/cone-labs/toggle-group.tsx"
 				}
 			]
 		},
@@ -1267,12 +1474,17 @@
 			"title": "Toggle",
 			"description": "A two-state button that can be either on or off.",
 			"registryDependencies": ["https://design.turbo-12f.ggff.net/r/utils.json"],
-			"dependencies": ["@base-ui/react", "class-variance-authority", "clsx", "tailwind-merge"],
+			"dependencies": [
+				"@base-ui/react@^1.9.0",
+				"class-variance-authority@^0.7.1",
+				"clsx@^2.1.1",
+				"tailwind-merge@^3.7.1"
+			],
 			"files": [
 				{
-					"path": "registry/optics/toggle.tsx",
+					"path": "registry/cone-labs/toggle.tsx",
 					"type": "registry:component",
-					"target": "components/optics/toggle.tsx"
+					"target": "components/cone-labs/toggle.tsx"
 				}
 			]
 		},
@@ -1285,12 +1497,12 @@
 				"https://design.turbo-12f.ggff.net/r/button.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["@base-ui/react", "clsx", "tailwind-merge"],
+			"dependencies": ["@base-ui/react@^1.9.0", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/tooltip.tsx",
+					"path": "registry/cone-labs/tooltip.tsx",
 					"type": "registry:component",
-					"target": "components/optics/tooltip.tsx"
+					"target": "components/cone-labs/tooltip.tsx"
 				}
 			]
 		},
@@ -1303,12 +1515,12 @@
 				"https://design.turbo-12f.ggff.net/r/collapsible.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["lucide-react", "clsx", "tailwind-merge"],
+			"dependencies": ["lucide-react@^1.78.0", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/trace.tsx",
+					"path": "registry/cone-labs/trace.tsx",
 					"type": "registry:component",
-					"target": "components/optics/trace.tsx"
+					"target": "components/cone-labs/trace.tsx"
 				}
 			]
 		},
@@ -1322,12 +1534,12 @@
 				"https://design.turbo-12f.ggff.net/r/trace.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["lucide-react", "clsx", "tailwind-merge"],
+			"dependencies": ["lucide-react@^1.78.0", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/ai-elements/chain-of-thought.tsx",
+					"path": "registry/cone-labs/ai-elements/chain-of-thought.tsx",
 					"type": "registry:component",
-					"target": "components/optics/ai-elements/chain-of-thought.tsx"
+					"target": "components/cone-labs/ai-elements/chain-of-thought.tsx"
 				}
 			]
 		},
@@ -1341,12 +1553,12 @@
 				"https://design.turbo-12f.ggff.net/r/message-scroller.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["lucide-react", "clsx", "tailwind-merge"],
+			"dependencies": ["lucide-react@^1.78.0", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/ai-elements/chat.tsx",
+					"path": "registry/cone-labs/ai-elements/chat.tsx",
 					"type": "registry:component",
-					"target": "components/optics/ai-elements/chat.tsx"
+					"target": "components/cone-labs/ai-elements/chat.tsx"
 				}
 			]
 		},
@@ -1358,14 +1570,15 @@
 			"registryDependencies": [
 				"https://design.turbo-12f.ggff.net/r/button.json",
 				"https://design.turbo-12f.ggff.net/r/marker.json",
+				"https://design.turbo-12f.ggff.net/r/tooltip.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["lucide-react", "clsx", "tailwind-merge"],
+			"dependencies": ["lucide-react@^1.78.0", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/ai-elements/checkpoint.tsx",
+					"path": "registry/cone-labs/ai-elements/checkpoint.tsx",
 					"type": "registry:component",
-					"target": "components/optics/ai-elements/checkpoint.tsx"
+					"target": "components/cone-labs/ai-elements/checkpoint.tsx"
 				}
 			]
 		},
@@ -1380,12 +1593,12 @@
 				"https://design.turbo-12f.ggff.net/r/trace.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["lucide-react", "clsx", "tailwind-merge"],
+			"dependencies": ["lucide-react@^1.78.0", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/ai-elements/confirmation.tsx",
+					"path": "registry/cone-labs/ai-elements/confirmation.tsx",
 					"type": "registry:component",
-					"target": "components/optics/ai-elements/confirmation.tsx"
+					"target": "components/cone-labs/ai-elements/confirmation.tsx"
 				}
 			]
 		},
@@ -1397,15 +1610,16 @@
 			"registryDependencies": [
 				"https://design.turbo-12f.ggff.net/r/button.json",
 				"https://design.turbo-12f.ggff.net/r/hover-card.json",
+				"https://design.turbo-12f.ggff.net/r/popover.json",
 				"https://design.turbo-12f.ggff.net/r/progress.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["clsx", "tailwind-merge"],
+			"dependencies": ["clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/ai-elements/context.tsx",
+					"path": "registry/cone-labs/ai-elements/context.tsx",
 					"type": "registry:component",
-					"target": "components/optics/ai-elements/context.tsx"
+					"target": "components/cone-labs/ai-elements/context.tsx"
 				}
 			]
 		},
@@ -1420,12 +1634,12 @@
 				"https://design.turbo-12f.ggff.net/r/collapsible.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["lucide-react", "clsx", "tailwind-merge"],
+			"dependencies": ["lucide-react@^1.78.0", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/ai-elements/file-tree.tsx",
+					"path": "registry/cone-labs/ai-elements/file-tree.tsx",
 					"type": "registry:component",
-					"target": "components/optics/ai-elements/file-tree.tsx"
+					"target": "components/cone-labs/ai-elements/file-tree.tsx"
 				}
 			]
 		},
@@ -1438,14 +1652,15 @@
 				"https://design.turbo-12f.ggff.net/r/badge.json",
 				"https://design.turbo-12f.ggff.net/r/button.json",
 				"https://design.turbo-12f.ggff.net/r/hover-card.json",
+				"https://design.turbo-12f.ggff.net/r/popover.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["lucide-react", "clsx", "tailwind-merge"],
+			"dependencies": ["lucide-react@^1.78.0", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/ai-elements/inline-citation.tsx",
+					"path": "registry/cone-labs/ai-elements/inline-citation.tsx",
 					"type": "registry:component",
-					"target": "components/optics/ai-elements/inline-citation.tsx"
+					"target": "components/cone-labs/ai-elements/inline-citation.tsx"
 				}
 			]
 		},
@@ -1461,12 +1676,12 @@
 				"https://design.turbo-12f.ggff.net/r/tooltip.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["lucide-react", "clsx", "tailwind-merge"],
+			"dependencies": ["lucide-react@^1.78.0", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/ai-elements/message.tsx",
+					"path": "registry/cone-labs/ai-elements/message.tsx",
 					"type": "registry:component",
-					"target": "components/optics/ai-elements/message.tsx"
+					"target": "components/cone-labs/ai-elements/message.tsx"
 				}
 			]
 		},
@@ -1481,12 +1696,12 @@
 				"https://design.turbo-12f.ggff.net/r/input-group.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["lucide-react", "clsx", "tailwind-merge"],
+			"dependencies": ["lucide-react@^1.78.0", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/ai-elements/model-selector.tsx",
+					"path": "registry/cone-labs/ai-elements/model-selector.tsx",
 					"type": "registry:component",
-					"target": "components/optics/ai-elements/model-selector.tsx"
+					"target": "components/cone-labs/ai-elements/model-selector.tsx"
 				}
 			]
 		},
@@ -1501,12 +1716,12 @@
 				"https://design.turbo-12f.ggff.net/r/trace.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["lucide-react", "clsx", "tailwind-merge"],
+			"dependencies": ["lucide-react@^1.78.0", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/ai-elements/plan.tsx",
+					"path": "registry/cone-labs/ai-elements/plan.tsx",
 					"type": "registry:component",
-					"target": "components/optics/ai-elements/plan.tsx"
+					"target": "components/cone-labs/ai-elements/plan.tsx"
 				}
 			]
 		},
@@ -1520,12 +1735,12 @@
 				"https://design.turbo-12f.ggff.net/r/input-group.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["lucide-react", "clsx", "tailwind-merge"],
+			"dependencies": ["lucide-react@^1.78.0", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/ai-elements/prompt-input.tsx",
+					"path": "registry/cone-labs/ai-elements/prompt-input.tsx",
 					"type": "registry:component",
-					"target": "components/optics/ai-elements/prompt-input.tsx"
+					"target": "components/cone-labs/ai-elements/prompt-input.tsx"
 				}
 			]
 		},
@@ -1541,12 +1756,12 @@
 				"https://design.turbo-12f.ggff.net/r/trace.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["lucide-react", "clsx", "tailwind-merge"],
+			"dependencies": ["lucide-react@^1.78.0", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/ai-elements/queue.tsx",
+					"path": "registry/cone-labs/ai-elements/queue.tsx",
 					"type": "registry:component",
-					"target": "components/optics/ai-elements/queue.tsx"
+					"target": "components/cone-labs/ai-elements/queue.tsx"
 				}
 			]
 		},
@@ -1559,12 +1774,12 @@
 				"https://design.turbo-12f.ggff.net/r/trace.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["lucide-react", "clsx", "tailwind-merge"],
+			"dependencies": ["lucide-react@^1.78.0", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/ai-elements/reasoning.tsx",
+					"path": "registry/cone-labs/ai-elements/reasoning.tsx",
 					"type": "registry:component",
-					"target": "components/optics/ai-elements/reasoning.tsx"
+					"target": "components/cone-labs/ai-elements/reasoning.tsx"
 				}
 			]
 		},
@@ -1579,12 +1794,12 @@
 				"https://design.turbo-12f.ggff.net/r/trace.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["lucide-react", "clsx", "tailwind-merge"],
+			"dependencies": ["lucide-react@^1.78.0", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/ai-elements/sources.tsx",
+					"path": "registry/cone-labs/ai-elements/sources.tsx",
 					"type": "registry:component",
-					"target": "components/optics/ai-elements/sources.tsx"
+					"target": "components/cone-labs/ai-elements/sources.tsx"
 				}
 			]
 		},
@@ -1600,12 +1815,12 @@
 				"https://design.turbo-12f.ggff.net/r/trace.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["lucide-react", "clsx", "tailwind-merge"],
+			"dependencies": ["lucide-react@^1.78.0", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/ai-elements/stack-trace.tsx",
+					"path": "registry/cone-labs/ai-elements/stack-trace.tsx",
 					"type": "registry:component",
-					"target": "components/optics/ai-elements/stack-trace.tsx"
+					"target": "components/cone-labs/ai-elements/stack-trace.tsx"
 				}
 			]
 		},
@@ -1619,12 +1834,12 @@
 				"https://design.turbo-12f.ggff.net/r/trace.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["lucide-react", "clsx", "tailwind-merge"],
+			"dependencies": ["lucide-react@^1.78.0", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/ai-elements/subagent.tsx",
+					"path": "registry/cone-labs/ai-elements/subagent.tsx",
 					"type": "registry:component",
-					"target": "components/optics/ai-elements/subagent.tsx"
+					"target": "components/cone-labs/ai-elements/subagent.tsx"
 				}
 			]
 		},
@@ -1637,12 +1852,12 @@
 				"https://design.turbo-12f.ggff.net/r/button.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["clsx", "tailwind-merge"],
+			"dependencies": ["clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/ai-elements/suggestion.tsx",
+					"path": "registry/cone-labs/ai-elements/suggestion.tsx",
 					"type": "registry:component",
-					"target": "components/optics/ai-elements/suggestion.tsx"
+					"target": "components/cone-labs/ai-elements/suggestion.tsx"
 				}
 			]
 		},
@@ -1656,12 +1871,12 @@
 				"https://design.turbo-12f.ggff.net/r/trace.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["lucide-react", "clsx", "tailwind-merge"],
+			"dependencies": ["lucide-react@^1.78.0", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/ai-elements/task.tsx",
+					"path": "registry/cone-labs/ai-elements/task.tsx",
 					"type": "registry:component",
-					"target": "components/optics/ai-elements/task.tsx"
+					"target": "components/cone-labs/ai-elements/task.tsx"
 				}
 			]
 		},
@@ -1676,12 +1891,12 @@
 				"https://design.turbo-12f.ggff.net/r/trace.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["lucide-react", "clsx", "tailwind-merge"],
+			"dependencies": ["lucide-react@^1.78.0", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/ai-elements/terminal.tsx",
+					"path": "registry/cone-labs/ai-elements/terminal.tsx",
 					"type": "registry:component",
-					"target": "components/optics/ai-elements/terminal.tsx"
+					"target": "components/cone-labs/ai-elements/terminal.tsx"
 				}
 			]
 		},
@@ -1695,12 +1910,12 @@
 				"https://design.turbo-12f.ggff.net/r/trace.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["lucide-react", "clsx", "tailwind-merge"],
+			"dependencies": ["lucide-react@^1.78.0", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/ai-elements/test-results.tsx",
+					"path": "registry/cone-labs/ai-elements/test-results.tsx",
 					"type": "registry:component",
-					"target": "components/optics/ai-elements/test-results.tsx"
+					"target": "components/cone-labs/ai-elements/test-results.tsx"
 				}
 			]
 		},
@@ -1714,12 +1929,12 @@
 				"https://design.turbo-12f.ggff.net/r/trace.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["lucide-react", "clsx", "tailwind-merge"],
+			"dependencies": ["lucide-react@^1.78.0", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/ai-elements/tool.tsx",
+					"path": "registry/cone-labs/ai-elements/tool.tsx",
 					"type": "registry:component",
-					"target": "components/optics/ai-elements/tool.tsx"
+					"target": "components/cone-labs/ai-elements/tool.tsx"
 				}
 			]
 		},
@@ -1732,7 +1947,7 @@
 			"dependencies": [],
 			"files": [
 				{
-					"path": "registry/optics/lib/get-strict-context.tsx",
+					"path": "registry/cone-labs/lib/get-strict-context.tsx",
 					"type": "registry:lib",
 					"target": "lib/get-strict-context.tsx"
 				}
@@ -1747,9 +1962,39 @@
 			"dependencies": [],
 			"files": [
 				{
-					"path": "registry/optics/hooks/use-controlled-state.ts",
+					"path": "registry/cone-labs/hooks/use-controlled-state.ts",
 					"type": "registry:lib",
 					"target": "hooks/use-controlled-state.ts"
+				}
+			]
+		},
+		{
+			"name": "use-hydrated",
+			"type": "registry:lib",
+			"title": "Use hydrated",
+			"description": "Hook utility: use-hydrated",
+			"registryDependencies": [],
+			"dependencies": [],
+			"files": [
+				{
+					"path": "registry/cone-labs/hooks/use-hydrated.ts",
+					"type": "registry:lib",
+					"target": "hooks/use-hydrated.ts"
+				}
+			]
+		},
+		{
+			"name": "use-mobile",
+			"type": "registry:lib",
+			"title": "Use mobile",
+			"description": "Hook utility: use-mobile",
+			"registryDependencies": ["https://design.turbo-12f.ggff.net/r/use-hydrated.json"],
+			"dependencies": [],
+			"files": [
+				{
+					"path": "registry/cone-labs/hooks/use-mobile.ts",
+					"type": "registry:lib",
+					"target": "hooks/use-mobile.ts"
 				}
 			]
 		},
@@ -1759,10 +2004,10 @@
 			"title": "Utils",
 			"description": "Library utility: utils",
 			"registryDependencies": [],
-			"dependencies": ["clsx", "tailwind-merge"],
+			"dependencies": ["clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/lib/utils.ts",
+					"path": "registry/cone-labs/lib/utils.ts",
 					"type": "registry:lib",
 					"target": "lib/utils.ts"
 				}
@@ -1777,7 +2022,7 @@
 			"dependencies": [],
 			"files": [
 				{
-					"path": "registry/optics/hooks/use-auto-height.ts",
+					"path": "registry/cone-labs/hooks/use-auto-height.ts",
 					"type": "registry:lib",
 					"target": "hooks/use-auto-height.ts"
 				}
@@ -1792,7 +2037,7 @@
 			"dependencies": [],
 			"files": [
 				{
-					"path": "registry/optics/hooks/use-has-primary-touch.ts",
+					"path": "registry/cone-labs/hooks/use-has-primary-touch.ts",
 					"type": "registry:lib",
 					"target": "hooks/use-has-primary-touch.ts"
 				}
@@ -1804,12 +2049,12 @@
 			"title": "Highlight",
 			"description": "Highlight effect component for tabs and other interactive elements.",
 			"registryDependencies": ["https://design.turbo-12f.ggff.net/r/utils.json"],
-			"dependencies": ["motion", "clsx", "tailwind-merge"],
+			"dependencies": ["motion@^12.43.0", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/helpers/primitives/effects/highlight.tsx",
+					"path": "registry/cone-labs/helpers/primitives/effects/highlight.tsx",
 					"type": "registry:component",
-					"target": "components/optics/helpers/primitives/effects/highlight.tsx"
+					"target": "components/cone-labs/helpers/primitives/effects/highlight.tsx"
 				}
 			]
 		},
@@ -1822,12 +2067,12 @@
 				"https://design.turbo-12f.ggff.net/r/use-auto-height.json",
 				"https://design.turbo-12f.ggff.net/r/slot.json"
 			],
-			"dependencies": ["motion", "clsx", "tailwind-merge"],
+			"dependencies": ["motion@^12.43.0", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/helpers/primitives/effects/auto-height.tsx",
+					"path": "registry/cone-labs/helpers/primitives/effects/auto-height.tsx",
 					"type": "registry:component",
-					"target": "components/optics/helpers/primitives/effects/auto-height.tsx"
+					"target": "components/cone-labs/helpers/primitives/effects/auto-height.tsx"
 				}
 			]
 		},
@@ -1837,12 +2082,12 @@
 			"title": "Slot",
 			"description": "Slot component for motion animations.",
 			"registryDependencies": ["https://design.turbo-12f.ggff.net/r/utils.json"],
-			"dependencies": ["motion", "clsx", "tailwind-merge"],
+			"dependencies": ["motion@^12.43.0", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
-					"path": "registry/optics/helpers/primitives/animate/slot.tsx",
+					"path": "registry/cone-labs/helpers/primitives/animate/slot.tsx",
 					"type": "registry:component",
-					"target": "components/optics/helpers/primitives/animate/slot.tsx"
+					"target": "components/cone-labs/helpers/primitives/animate/slot.tsx"
 				}
 			]
 		},
@@ -1855,7 +2100,7 @@
 			"dependencies": [],
 			"files": [
 				{
-					"path": "registry/optics/cursor/rules/back-end.mdc",
+					"path": "registry/cone-labs/cursor/rules/back-end.mdc",
 					"type": "registry:file",
 					"target": "~/.cursor/rules/back-end.mdc"
 				}
@@ -1870,7 +2115,7 @@
 			"dependencies": [],
 			"files": [
 				{
-					"path": "registry/optics/cursor/rules/bulk-processing.mdc",
+					"path": "registry/cone-labs/cursor/rules/bulk-processing.mdc",
 					"type": "registry:file",
 					"target": "~/.cursor/rules/bulk-processing.mdc"
 				}
@@ -1885,7 +2130,7 @@
 			"dependencies": [],
 			"files": [
 				{
-					"path": "registry/optics/cursor/rules/commits-convention.mdc",
+					"path": "registry/cone-labs/cursor/rules/commits-convention.mdc",
 					"type": "registry:file",
 					"target": "~/.cursor/rules/commits-convention.mdc"
 				}
@@ -1900,7 +2145,7 @@
 			"dependencies": [],
 			"files": [
 				{
-					"path": "registry/optics/cursor/rules/front-end.mdc",
+					"path": "registry/cone-labs/cursor/rules/front-end.mdc",
 					"type": "registry:file",
 					"target": "~/.cursor/rules/front-end.mdc"
 				}
@@ -1915,7 +2160,7 @@
 			"dependencies": [],
 			"files": [
 				{
-					"path": "registry/optics/cursor/rules/general.mdc",
+					"path": "registry/cone-labs/cursor/rules/general.mdc",
 					"type": "registry:file",
 					"target": "~/.cursor/rules/general.mdc"
 				}
@@ -1930,7 +2175,7 @@
 			"dependencies": [],
 			"files": [
 				{
-					"path": "registry/optics/cursor/rules/react-optimization.mdc",
+					"path": "registry/cone-labs/cursor/rules/react-optimization.mdc",
 					"type": "registry:file",
 					"target": "~/.cursor/rules/react-optimization.mdc"
 				}
@@ -1945,7 +2190,7 @@
 			"dependencies": [],
 			"files": [
 				{
-					"path": "registry/optics/cursor/rules/web-interface-guidelines.mdc",
+					"path": "registry/cone-labs/cursor/rules/web-interface-guidelines.mdc",
 					"type": "registry:file",
 					"target": "~/.cursor/rules/web-interface-guidelines.mdc"
 				}
@@ -1957,7 +2202,7 @@
 			"title": "Finished Block",
 			"description": "A framed section for completed work, topped with a two-row racing finish strip and a high-contrast checkered-flag header.",
 			"registryDependencies": ["https://design.turbo-12f.ggff.net/r/utils.json"],
-			"dependencies": ["@base-ui/react", "clsx", "tailwind-merge"],
+			"dependencies": ["@base-ui/react@^1.9.0", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"css": {
 				"@utility chequered-line": {
 					"background-image": "repeating-conic-gradient(color-mix(in oklab, var(--foreground) 26%, transparent) 0 25%, transparent 0 50%)",
@@ -1966,9 +2211,9 @@
 			},
 			"files": [
 				{
-					"path": "registry/optics/blocks/finished-block.tsx",
+					"path": "registry/cone-labs/blocks/finished-block.tsx",
 					"type": "registry:block",
-					"target": "components/optics/blocks/finished-block.tsx"
+					"target": "components/cone-labs/blocks/finished-block.tsx"
 				}
 			]
 		},
@@ -1981,7 +2226,7 @@
 				"https://design.turbo-12f.ggff.net/r/button.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
-			"dependencies": ["lucide-react", "clsx", "tailwind-merge"],
+			"dependencies": ["lucide-react@^1.78.0", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"css": {
 				"@layer components": {
 					".kerb-danger": {
@@ -2008,9 +2253,9 @@
 			},
 			"files": [
 				{
-					"path": "registry/optics/blocks/error-block.tsx",
+					"path": "registry/cone-labs/blocks/error-block.tsx",
 					"type": "registry:block",
-					"target": "components/optics/blocks/error-block.tsx"
+					"target": "components/cone-labs/blocks/error-block.tsx"
 				}
 			]
 		}

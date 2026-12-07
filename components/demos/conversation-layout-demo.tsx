@@ -3,7 +3,7 @@
 import { Eye } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
-import { Button } from "@/registry/optics/button";
+import { Button } from "@/registry/cone-labs/button";
 
 /** The conversation frame in two states: chat at 70% centred, or chat at the leading side with the observer drawer beside it. */
 export function ConversationLayoutDemo() {

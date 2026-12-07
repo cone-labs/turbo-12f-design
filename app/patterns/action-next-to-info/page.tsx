@@ -1,7 +1,7 @@
 import { AlertTriangle, CheckCircle2 } from "lucide-react";
 import type { Metadata } from "next";
 import { DoDont, DocPage, DocSection, FactList, Specimen, Verdict } from "@/components/doc";
-import { Button } from "@/registry/optics/button";
+import { Button } from "@/registry/cone-labs/button";
 
 export const metadata: Metadata = {
 	title: "Action next to info",

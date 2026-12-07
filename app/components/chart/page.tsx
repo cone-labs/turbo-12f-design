@@ -8,16 +8,16 @@ import {
 	ChartLegendContent,
 	ChartTooltip,
 	ChartTooltipContent,
-} from "@/registry/optics/chart";
-import type { ChartConfig } from "@/registry/optics/chart";
-import generatedProps from "@/registry/optics/dist/chart.json";
-import componentCode from "@/registry/optics/dist/chart.tsx.txt";
+} from "@/registry/cone-labs/chart";
+import type { ChartConfig } from "@/registry/cone-labs/chart";
+import generatedProps from "@/registry/cone-labs/dist/chart.json";
+import componentCode from "@/registry/cone-labs/dist/chart.tsx.txt";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/chart.tsx",
+		path: "@/components/cone-labs/chart.tsx",
 		code: componentCode,
 	},
 ];
@@ -93,7 +93,7 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { ChartContainer, ChartLegend, ChartLegendContent, ChartTooltip, ChartTooltipContent } from "@/components/optics/chart";
+		imports: `import { ChartContainer, ChartLegend, ChartLegendContent, ChartTooltip, ChartTooltipContent } from "@/components/cone-labs/chart";
 import { Line, LineChart, XAxis, YAxis, CartesianGrid } from "recharts";
 
 const data = [

@@ -11,9 +11,9 @@ import {
 	CodeBlockFiles,
 	CodeBlockHeader,
 	CodeBlockItem,
-} from "@/registry/optics/code-block";
-import type { CodeBlockData } from "@/registry/optics/code-block";
-import { Tabs, TabsContent, TabsContents, TabsList, TabsTrigger } from "@/registry/optics/tabs";
+} from "@/registry/cone-labs/code-block";
+import type { CodeBlockData } from "@/registry/cone-labs/code-block";
+import { Tabs, TabsContent, TabsContents, TabsList, TabsTrigger } from "@/registry/cone-labs/tabs";
 
 const domain = new URL(site.url).host;
 
@@ -23,7 +23,7 @@ const componentsJsonCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 		filename: "components.json",
 		code: `{
   "registries": {
-    "@optics": "https://${domain}/r/{name}.json"
+    "@cone-labs": "https://${domain}/r/{name}.json"
   }
 }`,
 	},
@@ -78,11 +78,11 @@ export function McpServerContent() {
 	return (
 		<DocPage
 			title="Connect an MCP server"
-			description="The Model Context Protocol (MCP) lets AI agents use the shadcn CLI to browse, search and install components from the Optics registry. Follow the steps below to connect your agent."
+			description="The Model Context Protocol (MCP) lets AI agents use the shadcn CLI to browse, search and install components from the @cone-labs registry. Follow the steps below to connect your agent."
 		>
 			<DocSection title="Step 1. Configure your registry">
 				<p className="text-muted-foreground text-sm lg:leading-7">
-					Add the Optics registry to your{" "}
+					Add the @cone-labs registry to your{" "}
 					<code className="text-xs bg-muted px-1.5 py-0.5 rounded">components.json</code> file:
 				</p>
 				<CodeBlock data={componentsJsonCode} defaultValue={componentsJsonCode[0].filename}>
@@ -105,7 +105,7 @@ export function McpServerContent() {
 					</CodeBlockBody>
 				</CodeBlock>
 				<p className="text-sm text-muted-foreground">
-					Replace the URL with your actual Optics registry endpoint if different.
+					Point the URL at your own deployment if you host the registry elsewhere.
 				</p>
 			</DocSection>
 
@@ -207,14 +207,14 @@ export function McpServerContent() {
 
 			<DocSection title="Step 3. Use the MCP server">
 				<p className="text-muted-foreground text-sm lg:leading-7">
-					Once connected, you can use natural language commands to interact with the Optics
+					Once connected, you can use natural language commands to interact with the @cone-labs
 					registry:
 				</p>
 				<ul className="flex list-disc flex-col gap-3 ps-5 text-sm text-muted-foreground">
-					<li>“Show me all available components in the Optics registry”</li>
-					<li>“Add the button, dialog and card components from @optics”</li>
-					<li>“Search for form components in the Optics registry”</li>
-					<li>“Install @optics/button to my project”</li>
+					<li>“Show me all available components in the @cone-labs registry”</li>
+					<li>“Add the button, dialog and card components from @cone-labs”</li>
+					<li>“Search for form components in the @cone-labs registry”</li>
+					<li>“Install @cone-labs/button to my project”</li>
 				</ul>
 			</DocSection>
 		</DocPage>

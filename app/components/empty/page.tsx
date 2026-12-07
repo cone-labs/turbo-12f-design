@@ -1,8 +1,8 @@
 "use client";
 import { FolderCode } from "lucide-react";
-import { Button } from "@/registry/optics/button";
-import generatedProps from "@/registry/optics/dist/empty.json";
-import componentCode from "@/registry/optics/dist/empty.tsx.txt";
+import { Button } from "@/registry/cone-labs/button";
+import generatedProps from "@/registry/cone-labs/dist/empty.json";
+import componentCode from "@/registry/cone-labs/dist/empty.tsx.txt";
 import {
 	Empty,
 	EmptyContent,
@@ -10,13 +10,13 @@ import {
 	EmptyHeader,
 	EmptyMedia,
 	EmptyTitle,
-} from "@/registry/optics/empty";
+} from "@/registry/cone-labs/empty";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles = [
 	{
-		path: "@/components/optics/empty.tsx",
+		path: "@/components/cone-labs/empty.tsx",
 		code: componentCode,
 	},
 ];
@@ -57,8 +57,8 @@ const componentConfig: ComponentConfigData = {
 	EmptyHeader,
 	EmptyMedia,
 	EmptyTitle,
-} from "@/components/optics/empty";
-import { Button } from "@/components/optics/button";
+} from "@/components/cone-labs/empty";
+import { Button } from "@/components/cone-labs/button";
 import { FolderCode } from "lucide-react";`,
 		filename: "empty.tsx",
 	},

@@ -1,14 +1,14 @@
 "use client";
 import type { ManualFile } from "@/components/installation-guide";
-import generatedProps from "@/registry/optics/dist/star-rating.json";
-import componentCode from "@/registry/optics/dist/star-rating.tsx.txt";
-import { StarRating } from "@/registry/optics/star-rating";
+import generatedProps from "@/registry/cone-labs/dist/star-rating.json";
+import componentCode from "@/registry/cone-labs/dist/star-rating.tsx.txt";
+import { StarRating } from "@/registry/cone-labs/star-rating";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/star-rating.tsx",
+		path: "@/components/cone-labs/star-rating.tsx",
 		code: componentCode,
 	},
 ];
@@ -56,7 +56,7 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { StarRating } from "@/components/optics/star-rating";`,
+		imports: `import { StarRating } from "@/components/cone-labs/star-rating";`,
 		filename: "star-rating.tsx",
 	},
 	installation: {

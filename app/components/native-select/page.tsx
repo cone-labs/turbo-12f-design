@@ -1,18 +1,18 @@
 "use client";
 import type { ManualFile } from "@/components/installation-guide";
 import type { ComponentPropsGroup } from "@/components/props-table";
-import componentCode from "@/registry/optics/dist/native-select.tsx.txt";
+import componentCode from "@/registry/cone-labs/dist/native-select.tsx.txt";
 import {
 	NativeSelect,
 	NativeSelectOptGroup,
 	NativeSelectOption,
-} from "@/registry/optics/native-select";
+} from "@/registry/cone-labs/native-select";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/native-select.tsx",
+		path: "@/components/cone-labs/native-select.tsx",
 		code: componentCode,
 	},
 ];
@@ -135,7 +135,7 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from "@/components/optics/native-select";`,
+		imports: `import { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from "@/components/cone-labs/native-select";`,
 		filename: "native-select.tsx",
 	},
 	installation: {

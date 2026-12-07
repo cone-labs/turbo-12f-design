@@ -1,6 +1,6 @@
 "use client";
-import generatedProps from "@/registry/optics/dist/field.json";
-import componentCode from "@/registry/optics/dist/field.tsx.txt";
+import generatedProps from "@/registry/cone-labs/dist/field.json";
+import componentCode from "@/registry/cone-labs/dist/field.tsx.txt";
 import {
 	Field,
 	FieldControl,
@@ -9,14 +9,14 @@ import {
 	FieldLabel,
 	FieldLegend,
 	FieldSet,
-} from "@/registry/optics/field";
-import { Input } from "@/registry/optics/input";
+} from "@/registry/cone-labs/field";
+import { Input } from "@/registry/cone-labs/input";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles = [
 	{
-		path: "@/components/optics/field.tsx",
+		path: "@/components/cone-labs/field.tsx",
 		code: componentCode,
 	},
 ];
@@ -69,8 +69,8 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { Field, FieldControl, FieldDescription, FieldGroup, FieldLabel, FieldLegend, FieldSet } from "@/components/optics/field";
-import { Input } from "@/components/optics/input";`,
+		imports: `import { Field, FieldControl, FieldDescription, FieldGroup, FieldLabel, FieldLegend, FieldSet } from "@/components/cone-labs/field";
+import { Input } from "@/components/cone-labs/input";`,
 		filename: "field.tsx",
 	},
 	installation: {

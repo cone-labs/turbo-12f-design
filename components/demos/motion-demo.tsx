@@ -2,7 +2,7 @@
 
 import { useState, useSyncExternalStore } from "react";
 import { cn } from "@/lib/utils";
-import { Button } from "@/registry/optics/button";
+import { Button } from "@/registry/cone-labs/button";
 
 const query = "(prefers-reduced-motion: reduce)";
 

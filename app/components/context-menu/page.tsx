@@ -13,15 +13,15 @@ import {
 	ContextMenuSubContent,
 	ContextMenuSubTrigger,
 	ContextMenuTrigger,
-} from "@/registry/optics/context-menu";
-import generatedProps from "@/registry/optics/dist/context-menu.json";
-import componentCode from "@/registry/optics/dist/context-menu.tsx.txt";
+} from "@/registry/cone-labs/context-menu";
+import generatedProps from "@/registry/cone-labs/dist/context-menu.json";
+import componentCode from "@/registry/cone-labs/dist/context-menu.tsx.txt";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles = [
 	{
-		path: "@/components/optics/context-menu.tsx",
+		path: "@/components/cone-labs/context-menu.tsx",
 		code: componentCode,
 	},
 ];
@@ -82,7 +82,7 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuRadioGroup, ContextMenuRadioItem, ContextMenuSeparator, ContextMenuShortcut, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, ContextMenuTrigger } from "@/components/optics/context-menu";`,
+		imports: `import { ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuRadioGroup, ContextMenuRadioItem, ContextMenuSeparator, ContextMenuShortcut, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, ContextMenuTrigger } from "@/components/cone-labs/context-menu";`,
 		filename: "context-menu.tsx",
 	},
 	installation: {

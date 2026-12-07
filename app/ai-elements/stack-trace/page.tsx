@@ -16,13 +16,13 @@ import {
 	StackTraceFrame,
 	StackTraceFrames,
 	StackTraceHeader,
-} from "@/registry/optics/ai-elements/stack-trace";
-import generatedProps from "@/registry/optics/dist/ai-elements/stack-trace.json";
-import componentCode from "@/registry/optics/dist/ai-elements/stack-trace.tsx.txt";
+} from "@/registry/cone-labs/ai-elements/stack-trace";
+import generatedProps from "@/registry/cone-labs/dist/ai-elements/stack-trace.json";
+import componentCode from "@/registry/cone-labs/dist/ai-elements/stack-trace.tsx.txt";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/ai-elements/stack-trace.tsx",
+		path: "@/components/cone-labs/ai-elements/stack-trace.tsx",
 		code: componentCode,
 	},
 ];
@@ -143,7 +143,7 @@ import {
 	StackTraceFrame,
 	StackTraceFrames,
 	StackTraceHeader,
-} from "@/components/optics/ai-elements/stack-trace";
+} from "@/components/cone-labs/ai-elements/stack-trace";
 import { cn } from "@/lib/utils";
 
 interface TraceFrameEntry {

@@ -1,6 +1,6 @@
 "use client";
 import type { ManualFile } from "@/components/installation-guide";
-import { Button } from "@/registry/optics/button";
+import { Button } from "@/registry/cone-labs/button";
 import {
 	Card,
 	CardContent,
@@ -8,38 +8,38 @@ import {
 	CardFooter,
 	CardHeader,
 	CardTitle,
-} from "@/registry/optics/card";
-import highlightCode from "@/registry/optics/dist/helpers/primitives/effects/highlight.tsx.txt";
-import controlledStateCode from "@/registry/optics/dist/hooks/use-controlled-state.ts.txt";
-import getStrictContextCode from "@/registry/optics/dist/lib/get-strict-context.tsx.txt";
-import utilsCode from "@/registry/optics/dist/lib/utils.ts.txt";
-import generatedProps from "@/registry/optics/dist/tabs.json";
-import componentCode from "@/registry/optics/dist/tabs.tsx.txt";
-import { Input } from "@/registry/optics/input";
-import { Label } from "@/registry/optics/label";
-import { Tabs, TabsContent, TabsContents, TabsList, TabsTrigger } from "@/registry/optics/tabs";
+} from "@/registry/cone-labs/card";
+import highlightCode from "@/registry/cone-labs/dist/helpers/primitives/effects/highlight.tsx.txt";
+import controlledStateCode from "@/registry/cone-labs/dist/hooks/use-controlled-state.ts.txt";
+import getStrictContextCode from "@/registry/cone-labs/dist/lib/get-strict-context.tsx.txt";
+import utilsCode from "@/registry/cone-labs/dist/lib/utils.ts.txt";
+import generatedProps from "@/registry/cone-labs/dist/tabs.json";
+import componentCode from "@/registry/cone-labs/dist/tabs.tsx.txt";
+import { Input } from "@/registry/cone-labs/input";
+import { Label } from "@/registry/cone-labs/label";
+import { Tabs, TabsContent, TabsContents, TabsList, TabsTrigger } from "@/registry/cone-labs/tabs";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/tabs.tsx",
+		path: "@/components/cone-labs/tabs.tsx",
 		code: componentCode,
 	},
 	{
-		path: "@/components/optics/helpers/primitives/effects/highlight.tsx",
+		path: "@/components/cone-labs/helpers/primitives/effects/highlight.tsx",
 		code: highlightCode,
 	},
 	{
-		path: "@/components/optics/hooks/use-controlled-state.ts",
+		path: "@/components/cone-labs/hooks/use-controlled-state.ts",
 		code: controlledStateCode,
 	},
 	{
-		path: "@/components/optics/lib/utils.ts",
+		path: "@/components/cone-labs/lib/utils.ts",
 		code: utilsCode,
 	},
 	{
-		path: "@/components/optics/lib/get-strict-context.tsx",
+		path: "@/components/cone-labs/lib/get-strict-context.tsx",
 		code: getStrictContextCode,
 	},
 ];
@@ -105,11 +105,11 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { Tabs, TabsContent, TabsContents, TabsList, TabsTrigger } from "@/components/optics/tabs";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/optics/card";
-import { Input } from "@/components/optics/input";
-import { Label } from "@/components/optics/label";
-import { Button } from "@/components/optics/button";`,
+		imports: `import { Tabs, TabsContent, TabsContents, TabsList, TabsTrigger } from "@/components/cone-labs/tabs";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/cone-labs/card";
+import { Input } from "@/components/cone-labs/input";
+import { Label } from "@/components/cone-labs/label";
+import { Button } from "@/components/cone-labs/button";`,
 		filename: "tabs.tsx",
 	},
 	installation: {

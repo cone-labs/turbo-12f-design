@@ -1,7 +1,7 @@
 "use client";
 import { ArrowRight } from "lucide-react";
 import { ForesightLink as Link } from "@/components/link";
-import { Separator } from "@/registry/optics/separator";
+import { Separator } from "@/registry/cone-labs/separator";
 
 interface AiElementEntry {
 	name: string;
@@ -124,8 +124,8 @@ export default function Page() {
 			<div className="flex flex-col gap-4 p-6 lg:p-12 pb-4">
 				<h1 className="text-40 font-semibold text-balance">AI Elements</h1>
 				<p className="text-muted-foreground text-20 font-normal! text-pretty">
-					Patterns for agentic interfaces built from Optics and Base UI components. Copy-ready
-					blocks for traces, threads, approvals, and tool outputs.
+					Patterns for agentic interfaces built from the turbo-12f components and Base UI.
+					Copy-ready blocks for traces, threads, approvals, and tool outputs.
 				</p>
 			</div>
 

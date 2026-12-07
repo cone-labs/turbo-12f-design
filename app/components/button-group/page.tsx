@@ -2,16 +2,20 @@
 
 import { Copy, Download, Share2 } from "lucide-react";
 import type { ManualFile } from "@/components/installation-guide";
-import { Button } from "@/registry/optics/button";
-import { ButtonGroup, ButtonGroupSeparator, ButtonGroupText } from "@/registry/optics/button-group";
-import generatedProps from "@/registry/optics/dist/button-group.json";
-import componentCode from "@/registry/optics/dist/button-group.tsx.txt";
+import { Button } from "@/registry/cone-labs/button";
+import {
+	ButtonGroup,
+	ButtonGroupSeparator,
+	ButtonGroupText,
+} from "@/registry/cone-labs/button-group";
+import generatedProps from "@/registry/cone-labs/dist/button-group.json";
+import componentCode from "@/registry/cone-labs/dist/button-group.tsx.txt";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/button-group.tsx",
+		path: "@/components/cone-labs/button-group.tsx",
 		code: componentCode,
 	},
 ];
@@ -76,8 +80,8 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { ButtonGroup, ButtonGroupSeparator, ButtonGroupText } from "@/components/optics/button-group";
-import { Button } from "@/components/optics/button";
+		imports: `import { ButtonGroup, ButtonGroupSeparator, ButtonGroupText } from "@/components/cone-labs/button-group";
+import { Button } from "@/components/cone-labs/button";
 import { Copy, Download, Share2 } from "lucide-react";`,
 		filename: "button-group.tsx",
 	},

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
-import { useHydrated } from "@/hooks/use-hydrated";
+import { useHydrated } from "@/registry/cone-labs/hooks/use-hydrated";
 import { getCookie, setCookie } from "@/lib/cookies";
 
 export interface PackageManagerCommand {
@@ -8,7 +8,7 @@ export interface PackageManagerCommand {
 }
 
 function generateCommands(componentName: string): Array<PackageManagerCommand> {
-	const registryPrefix = process.env.NEXT_PUBLIC_REGISTRY_PREFIX || "@optics";
+	const registryPrefix = process.env.NEXT_PUBLIC_REGISTRY_PREFIX || "@cone-labs";
 
 	return [
 		{

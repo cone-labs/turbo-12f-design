@@ -10,14 +10,14 @@ import {
 	TaskItem,
 	TaskItemFile,
 	TaskTrigger,
-} from "@/registry/optics/ai-elements/task";
-import { Button } from "@/registry/optics/button";
-import generatedProps from "@/registry/optics/dist/ai-elements/task.json";
-import componentCode from "@/registry/optics/dist/ai-elements/task.tsx.txt";
+} from "@/registry/cone-labs/ai-elements/task";
+import { Button } from "@/registry/cone-labs/button";
+import generatedProps from "@/registry/cone-labs/dist/ai-elements/task.json";
+import componentCode from "@/registry/cone-labs/dist/ai-elements/task.tsx.txt";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/ai-elements/task.tsx",
+		path: "@/components/cone-labs/ai-elements/task.tsx",
 		code: componentCode,
 	},
 ];
@@ -76,8 +76,8 @@ import {
 	TaskItem,
 	TaskItemFile,
 	TaskTrigger,
-} from "@/components/optics/ai-elements/task";
-import { Button } from "@/components/optics/button";
+} from "@/components/cone-labs/ai-elements/task";
+import { Button } from "@/components/cone-labs/button";
 
 function TaskDemo() {
 	const [completed, setCompleted] = useState(false);

@@ -1,0 +1,21 @@
+/* Optional: the faces the tokens name. Geist Sans and Geist Mono carry the UI (SIL OFL, see fonts/OFL.txt); Noto fills
+   the scripts Geist lacks, downloaded per unicode-range subset only when a page uses them. Skip this file if the app
+   already loads Geist under the family names "Geist" and "Geist Mono". */
+@import "@fontsource-variable/noto-sans/wght.css";
+@import "@fontsource-variable/noto-sans-mono/wght.css";
+
+@font-face {
+	font-family: "Geist";
+	font-style: normal;
+	font-display: swap;
+	font-weight: 100 900;
+	src: url("./fonts/Geist-Variable.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "Geist Mono";
+	font-style: normal;
+	font-display: swap;
+	font-weight: 100 900;
+	src: url("./fonts/GeistMono-Variable.woff2") format("woff2");
+}

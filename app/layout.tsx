@@ -2,7 +2,7 @@ import { VercelToolbar } from "@vercel/toolbar/next";
 import type { Metadata, Viewport } from "next";
 import { ViewTransition } from "react";
 import "./globals.css";
-import { Toaster } from "@/registry/optics/sonner";
+import { Toaster } from "@/registry/cone-labs/sonner";
 import { site } from "@/lib/site";
 import { Header } from "./header";
 import { LayoutContent, links } from "./layout-content";

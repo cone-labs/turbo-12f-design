@@ -11,15 +11,15 @@ import {
 	AttachmentMedia,
 	AttachmentTitle,
 	AttachmentTrigger,
-} from "@/registry/optics/attachment";
-import generatedProps from "@/registry/optics/dist/attachment.json";
-import componentCode from "@/registry/optics/dist/attachment.tsx.txt";
+} from "@/registry/cone-labs/attachment";
+import generatedProps from "@/registry/cone-labs/dist/attachment.json";
+import componentCode from "@/registry/cone-labs/dist/attachment.tsx.txt";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/attachment.tsx",
+		path: "@/components/cone-labs/attachment.tsx",
 		code: componentCode,
 	},
 ];
@@ -82,7 +82,7 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { Attachment, AttachmentAction, AttachmentActions, AttachmentContent, AttachmentDescription, AttachmentGroup, AttachmentMedia, AttachmentTitle, AttachmentTrigger } from "@/components/optics/attachment";
+		imports: `import { Attachment, AttachmentAction, AttachmentActions, AttachmentContent, AttachmentDescription, AttachmentGroup, AttachmentMedia, AttachmentTitle, AttachmentTrigger } from "@/components/cone-labs/attachment";
 import { Download, FileText, Loader2, Upload, X } from "lucide-react";`,
 		filename: "attachment.tsx",
 	},

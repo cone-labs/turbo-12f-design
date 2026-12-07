@@ -10,6 +10,8 @@
  *  - transition-all (name the properties that change)
  *  - text below 12px
  *  - physical left/right utilities in the component library (use ms-, pe-, text-start, inset-s-...)
+ *  - registry sources importing app code (`@/lib/...`, `@/hooks/...`): the shadcn registry and the npm package only
+ *    resolve `@/registry/cone-labs/...`
  *
  * A line (or the line after a `design-check: allow <reason>` comment) can opt out on purpose.
  * Run: bun scripts/check-design.ts
@@ -19,7 +21,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 
 const root = join(import.meta.dirname, "..");
-const roots = ["app", "components", "hooks", "lib", "registry/optics"];
+const roots = ["app", "components", "hooks", "lib", "registry/cone-labs"];
 const extensions = [".ts", ".tsx", ".css"];
 const skipDirs = new Set(["node_modules", "dist", ".next", "r"]);
 
@@ -113,10 +115,17 @@ const rules: Array<{
 		// Tailwind values do (a number, `[`, `(`, auto, full, px), so prose like "right-clicking" isn't flagged.
 		test: /(?<=^|[\s"'`])(?:[^\s"'`]*:)?!?-?(?:(?:m[lr]|p[lr]|scroll-[mp][lr]|border-[lr]|rounded-(?:tl|tr|bl|br|l|r)|left|right)-(?:[\d[(]|auto\b|full\b|px\b|none\b|sm\b|md\b|lg\b|xl\b|2xl\b|3xl\b|4xl\b|(?:[a-z]+-)*[a-z]+\/\d)[^\s"'`]*|(?:text-(?:left|right)|border-[lr]|rounded-[lr])!?)(?=$|[\s"'`])/,
 		// The registry ships to products; the docs and demos are what consumers copy, so both are checked.
-		allowlisted: (file) => !/^(registry\/optics|app|components)\//.test(file),
+		allowlisted: (file) => !/^(registry\/cone-labs|app|components)\//.test(file),
 		// Placement keyed to a physical side prop, code (always LTR) and left-50% centring are physical on purpose.
 		skip: (match) =>
 			/side=|direction=|\.line/.test(match) || /(?:left|right)-(?:1\/2|\[50%\])$/.test(match),
+	},
+	{
+		id: "registry-import",
+		message:
+			"Registry source imports app code; move it into registry/cone-labs/ and import @/registry/cone-labs/..., so the shadcn registry and @cone-labs/design both ship it",
+		test: /(?:from\s+|import\s*\(\s*)["']@\/(?!registry\/cone-labs\/)/,
+		allowlisted: (file) => !file.startsWith("registry/cone-labs/"),
 	},
 ];
 

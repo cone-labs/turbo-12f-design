@@ -1,10 +1,10 @@
 "use client";
 import { Home, Inbox, Settings2, Users } from "lucide-react";
 import type { ManualFile } from "@/components/installation-guide";
-import { Button } from "@/registry/optics/button";
-import generatedProps from "@/registry/optics/dist/sidebar.json";
-import componentCode from "@/registry/optics/dist/sidebar.tsx.txt";
-import { Input } from "@/registry/optics/input";
+import { Button } from "@/registry/cone-labs/button";
+import generatedProps from "@/registry/cone-labs/dist/sidebar.json";
+import componentCode from "@/registry/cone-labs/dist/sidebar.tsx.txt";
+import { Input } from "@/registry/cone-labs/input";
 import {
 	Sidebar,
 	SidebarContent,
@@ -20,13 +20,13 @@ import {
 	SidebarProvider,
 	SidebarSeparator,
 	SidebarTrigger,
-} from "@/registry/optics/sidebar";
+} from "@/registry/cone-labs/sidebar";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/sidebar.tsx",
+		path: "@/components/cone-labs/sidebar.tsx",
 		code: componentCode,
 	},
 ];
@@ -135,9 +135,9 @@ const componentConfig: ComponentConfigData = {
   SidebarFooter,
   SidebarSeparator,
   SidebarInset,
-} from "@/components/optics/sidebar";
-import { Input } from "@/components/optics/input";
-import { Button } from "@/components/optics/button";
+} from "@/components/cone-labs/sidebar";
+import { Input } from "@/components/cone-labs/input";
+import { Button } from "@/components/cone-labs/button";
 import { Home, Inbox, Settings2, Users } from "lucide-react";`,
 	},
 	installation: {

@@ -14,8 +14,8 @@ import {
 import { ForesightLink as Link } from "@/components/link";
 import { contrast, isHex } from "@/lib/contrast";
 import { cn } from "@/lib/utils";
-import { Badge } from "@/registry/optics/badge";
-import { Button } from "@/registry/optics/button";
+import { Badge } from "@/registry/cone-labs/badge";
+import { Button } from "@/registry/cone-labs/button";
 import tokens from "@/public/tokens/tokens.json";
 
 export const metadata: Metadata = {
@@ -534,7 +534,8 @@ export default function Page() {
 					<p>
 						In a Tailwind v4 project, import <Code>tokens.css</Code> after{" "}
 						<Code>@import &quot;tailwindcss&quot;</Code> and map the variables with{" "}
-						<Code>@theme inline</Code>, as this site does in <Code>app/globals.css</Code>. Put{" "}
+						<Code>@theme inline</Code>, as this site does in <Code>app/design-system.css</Code>, or
+						import <Code>@cone-labs/design/styles.css</Code>, which does both. Put{" "}
 						<Code>class=&quot;dark&quot;</Code> on <Code>html</Code> for the dark palette;{" "}
 						<Code>tokens.css</Code> sets the matching <Code>color-scheme</Code> itself.
 					</p>

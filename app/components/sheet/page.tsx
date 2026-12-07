@@ -1,10 +1,10 @@
 "use client";
 import type { ManualFile } from "@/components/installation-guide";
-import { Button } from "@/registry/optics/button";
-import generatedProps from "@/registry/optics/dist/sheet.json";
-import componentCode from "@/registry/optics/dist/sheet.tsx.txt";
-import { Input } from "@/registry/optics/input";
-import { Label } from "@/registry/optics/label";
+import { Button } from "@/registry/cone-labs/button";
+import generatedProps from "@/registry/cone-labs/dist/sheet.json";
+import componentCode from "@/registry/cone-labs/dist/sheet.tsx.txt";
+import { Input } from "@/registry/cone-labs/input";
+import { Label } from "@/registry/cone-labs/label";
 import {
 	Sheet,
 	SheetClose,
@@ -14,13 +14,13 @@ import {
 	SheetPopup,
 	SheetTitle,
 	SheetTrigger,
-} from "@/registry/optics/sheet";
+} from "@/registry/cone-labs/sheet";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/sheet.tsx",
+		path: "@/components/cone-labs/sheet.tsx",
 		code: componentCode,
 	},
 ];
@@ -72,10 +72,10 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { Button } from "@/components/optics/button";
-import { Input } from "@/components/optics/input";
-import { Label } from "@/components/optics/label";
-import { Sheet, SheetClose, SheetDescription, SheetFooter, SheetHeader, SheetPopup, SheetTitle, SheetTrigger } from "@/components/optics/sheet";`,
+		imports: `import { Button } from "@/components/cone-labs/button";
+import { Input } from "@/components/cone-labs/input";
+import { Label } from "@/components/cone-labs/label";
+import { Sheet, SheetClose, SheetDescription, SheetFooter, SheetHeader, SheetPopup, SheetTitle, SheetTrigger } from "@/components/cone-labs/sheet";`,
 		filename: "sheet.tsx",
 	},
 	installation: {

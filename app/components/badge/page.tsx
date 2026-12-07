@@ -1,15 +1,15 @@
 "use client";
 
 import type { ManualFile } from "@/components/installation-guide";
-import { Badge } from "@/registry/optics/badge";
-import generatedProps from "@/registry/optics/dist/badge.json";
-import componentCode from "@/registry/optics/dist/badge.tsx.txt";
+import { Badge } from "@/registry/cone-labs/badge";
+import generatedProps from "@/registry/cone-labs/dist/badge.json";
+import componentCode from "@/registry/cone-labs/dist/badge.tsx.txt";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/badge.tsx",
+		path: "@/components/cone-labs/badge.tsx",
 		code: componentCode,
 	},
 ];
@@ -34,7 +34,7 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { Badge } from "@/components/optics/badge";`,
+		imports: `import { Badge } from "@/components/cone-labs/badge";`,
 		filename: "badge.tsx",
 	},
 	installation: {

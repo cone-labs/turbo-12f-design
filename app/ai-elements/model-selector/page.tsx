@@ -8,18 +8,18 @@ import {
 	ModelSelector,
 	ModelSelectorComposer,
 	ModelSelectorMenu,
-} from "@/registry/optics/ai-elements/model-selector";
+} from "@/registry/cone-labs/ai-elements/model-selector";
 import type {
 	EffortOption,
 	ModelProvider,
 	ModelSelectorSubmitPayload,
-} from "@/registry/optics/ai-elements/model-selector";
-import generatedProps from "@/registry/optics/dist/ai-elements/model-selector.json";
-import componentCode from "@/registry/optics/dist/ai-elements/model-selector.tsx.txt";
+} from "@/registry/cone-labs/ai-elements/model-selector";
+import generatedProps from "@/registry/cone-labs/dist/ai-elements/model-selector.json";
+import componentCode from "@/registry/cone-labs/dist/ai-elements/model-selector.tsx.txt";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/ai-elements/model-selector.tsx",
+		path: "@/components/cone-labs/ai-elements/model-selector.tsx",
 		code: componentCode,
 	},
 ];
@@ -119,7 +119,7 @@ import {
 	ModelSelectorComposer,
 	ModelSelectorMenu,
 	type ModelSelectorSubmitPayload,
-} from "@/components/optics/ai-elements/model-selector";
+} from "@/components/cone-labs/ai-elements/model-selector";
 
 const PROVIDERS: ModelProvider[] = [
 	{

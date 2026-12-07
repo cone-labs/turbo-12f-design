@@ -3,7 +3,7 @@ import { BrandMark } from "@/components/brand-mark";
 import { Code, DocSection } from "@/components/doc";
 import { ForesightLink as Link } from "@/components/link";
 import { site } from "@/lib/site";
-import { Button } from "@/registry/optics/button";
+import { Button } from "@/registry/cone-labs/button";
 
 const sections = [
 	{
@@ -35,7 +35,7 @@ const sections = [
 	},
 	{
 		title: "Components",
-		body: "Base UI components and AI elements from Optics, restyled with these tokens. Install them with the shadcn CLI.",
+		body: "Base UI components and AI elements forked from Optics and restyled with these tokens. Install them with the shadcn CLI or from npm as @cone-labs/design.",
 		links: [
 			{ name: "All components", href: "/components" },
 			{ name: "AI elements", href: "/ai-elements" },

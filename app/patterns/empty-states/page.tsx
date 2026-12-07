@@ -1,7 +1,7 @@
 import { Inbox, Plug } from "lucide-react";
 import type { Metadata } from "next";
 import { DoDont, DocPage, DocSection, FactList, Specimen, Verdict } from "@/components/doc";
-import { Button } from "@/registry/optics/button";
+import { Button } from "@/registry/cone-labs/button";
 import {
 	Empty,
 	EmptyContent,
@@ -9,7 +9,7 @@ import {
 	EmptyHeader,
 	EmptyMedia,
 	EmptyTitle,
-} from "@/registry/optics/empty";
+} from "@/registry/cone-labs/empty";
 
 export const metadata: Metadata = {
 	title: "Empty states",

@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v5
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
-      # Type-aware lint resolves imports of the gitignored registry/optics/dist output.
+      # Type-aware lint resolves imports of the gitignored registry/cone-labs/dist output.
       - name: Generate sources
         run: bun run generate
       - name: Design rules

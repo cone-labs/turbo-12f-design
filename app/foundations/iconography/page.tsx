@@ -8,7 +8,7 @@ import {
 	SnippetCopyButton,
 	SnippetHeader,
 	SnippetTabsContent,
-} from "@/registry/optics/code-snippet";
+} from "@/registry/cone-labs/code-snippet";
 
 export const metadata: Metadata = { title: "Iconography" };
 

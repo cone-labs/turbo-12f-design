@@ -5,7 +5,7 @@ import { links } from "@/app/layout-content";
 import type { NavLinkItem } from "@/app/layout-content";
 import { ForesightLink as Link } from "@/components/link";
 import { cn } from "@/lib/utils";
-import { Button } from "@/registry/optics/button";
+import { Button } from "@/registry/cone-labs/button";
 
 function getSiblingComponent(
 	currentPathname: string,

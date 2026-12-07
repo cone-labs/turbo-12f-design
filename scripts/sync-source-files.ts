@@ -26,7 +26,7 @@ interface Registry {
 	items: Array<RegistryItem>;
 }
 
-const registryPath = join(import.meta.dirname, "..", "registry", "optics");
+const registryPath = join(import.meta.dirname, "..", "registry", "cone-labs");
 const distPath = join(registryPath, "dist");
 const registryJsonPath = join(import.meta.dirname, "..", "registry.json");
 
@@ -46,7 +46,7 @@ function createPathMap() {
 			pathMap.set(sourcePath, targetPath);
 
 			const sourceName = sourcePath
-				.replace("registry/optics/", "")
+				.replace("registry/cone-labs/", "")
 				.replace(/\.(jsx|js|ts|tsx)$/, "");
 			const targetName = targetPath.replace(/\.(jsx|js|ts|tsx)$/, "");
 
@@ -66,12 +66,12 @@ function targetToImportPath(targetPath: string): string {
 function fixImports(content: string): string {
 	const { pathMap, nameToPathMap } = createPathMap();
 
-	const importPattern = /@\/registry\/optics\/([a-zA-Z0-9\-_/]+)(?:\.(jsx|js|ts|tsx))?/g;
+	const importPattern = /@\/registry\/cone-labs\/([a-zA-Z0-9\-_/]+)(?:\.(jsx|js|ts|tsx))?/g;
 
 	return content.replaceAll(importPattern, (_match, importPath: string) => {
 		const pathWithoutExt = importPath.replace(/\.(jsx|js|ts|tsx)$/, "");
 
-		const fullRegistryPath = `registry/optics/${importPath}`;
+		const fullRegistryPath = `registry/cone-labs/${importPath}`;
 		const mappedFullPath = pathMap.get(fullRegistryPath);
 		if (mappedFullPath) {
 			return targetToImportPath(mappedFullPath);
@@ -89,10 +89,10 @@ function fixImports(content: string): string {
 			return `@/${pathWithoutExt}`;
 		}
 		if (pathWithoutExt.startsWith("helpers/")) {
-			return `@/components/optics/${pathWithoutExt}`;
+			return `@/components/cone-labs/${pathWithoutExt}`;
 		}
 
-		return `@/components/optics/${pathWithoutExt}`;
+		return `@/components/cone-labs/${pathWithoutExt}`;
 	});
 }
 

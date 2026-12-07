@@ -11,15 +11,15 @@ import {
 	PlanProgress,
 	PlanStep,
 	PlanTitle,
-} from "@/registry/optics/ai-elements/plan";
-import type { PlanStepStatus } from "@/registry/optics/ai-elements/plan";
-import { Button } from "@/registry/optics/button";
-import generatedProps from "@/registry/optics/dist/ai-elements/plan.json";
-import componentCode from "@/registry/optics/dist/ai-elements/plan.tsx.txt";
+} from "@/registry/cone-labs/ai-elements/plan";
+import type { PlanStepStatus } from "@/registry/cone-labs/ai-elements/plan";
+import { Button } from "@/registry/cone-labs/button";
+import generatedProps from "@/registry/cone-labs/dist/ai-elements/plan.json";
+import componentCode from "@/registry/cone-labs/dist/ai-elements/plan.tsx.txt";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/ai-elements/plan.tsx",
+		path: "@/components/cone-labs/ai-elements/plan.tsx",
 		code: componentCode,
 	},
 ];
@@ -138,8 +138,8 @@ import {
 	PlanStep,
 	type PlanStepStatus,
 	PlanTitle,
-} from "@/components/optics/ai-elements/plan";
-import { Button } from "@/components/optics/button";
+} from "@/components/cone-labs/ai-elements/plan";
+import { Button } from "@/components/cone-labs/button";
 
 interface PlanStepItem {
 	id: string;

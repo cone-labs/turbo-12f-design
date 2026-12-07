@@ -11,7 +11,7 @@ import {
 	CodeBlockFiles,
 	CodeBlockHeader,
 	CodeBlockItem,
-} from "@/registry/optics/code-block";
+} from "@/registry/cone-labs/code-block";
 import {
 	Snippet,
 	SnippetCopyButton,
@@ -20,9 +20,9 @@ import {
 	SnippetTabsContents,
 	SnippetTabsList,
 	SnippetTabsTrigger,
-} from "@/registry/optics/code-snippet";
-import { ShowMore } from "@/registry/optics/show-more";
-import { Tabs, TabsContent, TabsContents, TabsList, TabsTrigger } from "@/registry/optics/tabs";
+} from "@/registry/cone-labs/code-snippet";
+import { ShowMore } from "@/registry/cone-labs/show-more";
+import { Tabs, TabsContent, TabsContents, TabsList, TabsTrigger } from "@/registry/cone-labs/tabs";
 
 export interface ManualFile {
 	path: string;
@@ -104,7 +104,7 @@ export function InstallationGuide({
 	showUpdateImportPaths = true,
 }: InstallationGuideProps) {
 	const commands = useMemo(() => {
-		const registryPrefix = "@optics";
+		const registryPrefix = "@cone-labs";
 
 		return [
 			{

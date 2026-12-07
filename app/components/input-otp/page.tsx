@@ -1,15 +1,15 @@
 "use client";
 import type { ManualFile } from "@/components/installation-guide";
-import generatedProps from "@/registry/optics/dist/input-otp.json";
-import componentCode from "@/registry/optics/dist/input-otp.tsx.txt";
-import { Label } from "@/registry/optics/label";
-import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/registry/optics/input-otp";
+import generatedProps from "@/registry/cone-labs/dist/input-otp.json";
+import componentCode from "@/registry/cone-labs/dist/input-otp.tsx.txt";
+import { Label } from "@/registry/cone-labs/label";
+import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/registry/cone-labs/input-otp";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/input-otp.tsx",
+		path: "@/components/cone-labs/input-otp.tsx",
 		code: componentCode,
 	},
 ];
@@ -39,7 +39,7 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/optics/input-otp";`,
+		imports: `import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/cone-labs/input-otp";`,
 		filename: "input-otp.tsx",
 	},
 	installation: {

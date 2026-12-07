@@ -1,8 +1,8 @@
 "use client";
 import { CheckIcon, CircleDotIcon, Loader2Icon } from "lucide-react";
 import type { ManualFile } from "@/components/installation-guide";
-import generatedProps from "@/registry/optics/dist/trace.json";
-import componentCode from "@/registry/optics/dist/trace.tsx.txt";
+import generatedProps from "@/registry/cone-labs/dist/trace.json";
+import componentCode from "@/registry/cone-labs/dist/trace.tsx.txt";
 import {
 	Trace,
 	TraceCollapsible,
@@ -12,13 +12,13 @@ import {
 	TraceIcon,
 	TraceLine,
 	TraceTitle,
-} from "@/registry/optics/trace";
+} from "@/registry/cone-labs/trace";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/trace.tsx",
+		path: "@/components/cone-labs/trace.tsx",
 		code: componentCode,
 	},
 ];
@@ -93,7 +93,7 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { Trace, TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger, TraceDescription, TraceIcon, TraceLine, TraceTitle } from "@/components/optics/trace";
+		imports: `import { Trace, TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger, TraceDescription, TraceIcon, TraceLine, TraceTitle } from "@/components/cone-labs/trace";
 import { CheckIcon, CircleDotIcon, Loader2Icon } from "lucide-react";`,
 		filename: "trace.tsx",
 	},

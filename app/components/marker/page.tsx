@@ -1,15 +1,15 @@
 "use client";
 import { Calendar, CheckCircle2, Sparkles } from "lucide-react";
 import type { ManualFile } from "@/components/installation-guide";
-import generatedProps from "@/registry/optics/dist/marker.json";
-import componentCode from "@/registry/optics/dist/marker.tsx.txt";
-import { Marker, MarkerContent, MarkerIcon } from "@/registry/optics/marker";
+import generatedProps from "@/registry/cone-labs/dist/marker.json";
+import componentCode from "@/registry/cone-labs/dist/marker.tsx.txt";
+import { Marker, MarkerContent, MarkerIcon } from "@/registry/cone-labs/marker";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/marker.tsx",
+		path: "@/components/cone-labs/marker.tsx",
 		code: componentCode,
 	},
 ];
@@ -49,7 +49,7 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { Marker, MarkerContent, MarkerIcon } from "@/components/optics/marker";
+		imports: `import { Marker, MarkerContent, MarkerIcon } from "@/components/cone-labs/marker";
 import { Calendar, CheckCircle2, Sparkles } from "lucide-react";`,
 		filename: "marker.tsx",
 	},

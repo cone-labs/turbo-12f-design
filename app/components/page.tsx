@@ -3,8 +3,8 @@ import { ArrowRight } from "lucide-react";
 import { useMemo } from "react";
 import { links } from "@/app/layout-content";
 import { ForesightLink as Link } from "@/components/link";
-import { Button } from "@/registry/optics/button";
-import { Separator } from "@/registry/optics/separator";
+import { Button } from "@/registry/cone-labs/button";
+import { Separator } from "@/registry/cone-labs/separator";
 
 export default function Page() {
 	const components = useMemo(() => {

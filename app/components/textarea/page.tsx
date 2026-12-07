@@ -1,15 +1,15 @@
 "use client";
 import type { ManualFile } from "@/components/installation-guide";
-import generatedProps from "@/registry/optics/dist/textarea.json";
-import componentCode from "@/registry/optics/dist/textarea.tsx.txt";
-import { Label } from "@/registry/optics/label";
-import { Textarea } from "@/registry/optics/textarea";
+import generatedProps from "@/registry/cone-labs/dist/textarea.json";
+import componentCode from "@/registry/cone-labs/dist/textarea.tsx.txt";
+import { Label } from "@/registry/cone-labs/label";
+import { Textarea } from "@/registry/cone-labs/textarea";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/textarea.tsx",
+		path: "@/components/cone-labs/textarea.tsx",
 		code: componentCode,
 	},
 ];
@@ -37,8 +37,8 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { Textarea } from "@/components/optics/textarea";
-import { Label } from "@/components/optics/label";`,
+		imports: `import { Textarea } from "@/components/cone-labs/textarea";
+import { Label } from "@/components/cone-labs/label";`,
 		filename: "textarea.tsx",
 	},
 	installation: {

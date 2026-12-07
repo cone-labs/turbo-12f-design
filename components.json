@@ -20,7 +20,7 @@
 		"flags": "@/flags"
 	},
 	"registries": {
-		"@optics": "https://design.turbo-12f.ggff.net/r/{name}.json",
+		"@cone-labs": "https://design.turbo-12f.ggff.net/r/{name}.json",
 		"@animate-ui": "https://animate-ui.com/r/{name}.json"
 	}
 }

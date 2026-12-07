@@ -1,7 +1,7 @@
 "use client";
 import type { ManualFile } from "@/components/installation-guide";
-import generatedProps from "@/registry/optics/dist/pagination.json";
-import componentCode from "@/registry/optics/dist/pagination.tsx.txt";
+import generatedProps from "@/registry/cone-labs/dist/pagination.json";
+import componentCode from "@/registry/cone-labs/dist/pagination.tsx.txt";
 import {
 	Pagination,
 	PaginationContent,
@@ -9,13 +9,13 @@ import {
 	PaginationLink,
 	PaginationNext,
 	PaginationPrevious,
-} from "@/registry/optics/pagination";
+} from "@/registry/cone-labs/pagination";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/pagination.tsx",
+		path: "@/components/cone-labs/pagination.tsx",
 		code: componentCode,
 	},
 ];
@@ -53,7 +53,7 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from "@/components/optics/pagination";`,
+		imports: `import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from "@/components/cone-labs/pagination";`,
 		filename: "pagination.tsx",
 	},
 	installation: {
