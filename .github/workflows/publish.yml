@@ -1,0 +1,50 @@
+# Publishes @cone-labs/design to npm when main carries a version npm doesn't have yet. Releases bump
+# packages/design/package.json on the way through staging, so every staging -> main release publishes once and any
+# other push to main is a no-op.
+#
+# Auth is npm trusted publishing (OIDC): no token is stored. npmjs.com -> @cone-labs/design -> Settings ->
+# Trusted Publisher -> GitHub Actions: cone-labs / turbo-12f-design / publish.yml. npm adds provenance itself.
+name: Publish
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: publish-npm
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+      # Trusted publishing needs npm 11.5.1+ and Node 22.14+; Node 24 ships both.
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: Check whether this version is on npm
+        id: version
+        run: |
+          version=$(jq -r .version packages/design/package.json)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if npm view "@cone-labs/design@$version" version >/dev/null 2>&1; then
+            echo "@cone-labs/design@$version is already on npm; nothing to publish."
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.version.outputs.publish == 'true'
+        run: bun install --frozen-lockfile
+      # prepublishOnly builds packages/design/dist with vp pack first.
+      - if: steps.version.outputs.publish == 'true'
+        name: Publish @cone-labs/design@${{ steps.version.outputs.version }}
+        working-directory: packages/design
+        run: npm publish --access public

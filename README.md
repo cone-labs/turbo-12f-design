@@ -104,7 +104,7 @@ Pull requests target `staging`, the default branch; merging there deploys nothin
 
 - Add a line under `## Unreleased` in `CHANGELOG.md` in every pull request.
 - To release, on a branch from `staging` run `bun run release <patch|minor|major|x.y.z>`, merge it into `staging`, then merge `staging` into `main` with a merge commit.
-- After the release merges, publish the same version from `main`: `npm login` as a member of the `cone-labs` npm organization, then `bun run publish:design`.
+- The merge into `main` also publishes `@cone-labs/design` at the new version: the `Publish` workflow (`.github/workflows/publish.yml`) runs on every push to `main` and publishes only when npm doesn't have that version yet. It authenticates with npm trusted publishing, so no token is stored. `bun run publish:design` remains for a manual publish.
 
 ## Community
 
