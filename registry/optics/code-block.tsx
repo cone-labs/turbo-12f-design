@@ -529,7 +529,7 @@ export const CodeBlockCopyButton = ({
 			textArea.style.top = "-999999px";
 			textArea.style.opacity = "0";
 			textArea.setAttribute("readonly", "");
-			document.body.appendChild(textArea);
+			document.body.append(textArea);
 
 			textArea.select();
 			textArea.setSelectionRange(0, 99_999);

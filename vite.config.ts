@@ -74,7 +74,6 @@ export default defineConfig({
 			"unicorn/catch-error-name": "off",
 			"unicorn/consistent-function-scoping": "off",
 			"unicorn/prefer-at": "off",
-			"unicorn/prefer-dom-node-append": "off",
 			"unicorn/prefer-import-meta-properties": "off",
 			"unicorn/prefer-set-has": "off",
 			"unicorn/prefer-string-raw": "off",

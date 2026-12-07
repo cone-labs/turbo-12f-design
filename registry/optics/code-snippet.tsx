@@ -67,7 +67,7 @@ export const SnippetCopyButton = ({
 				textArea.value = value;
 				textArea.style.position = "fixed";
 				textArea.style.opacity = "0";
-				document.body.appendChild(textArea);
+				document.body.append(textArea);
 				textArea.select();
 				const copied = document.execCommand("copy");
 				document.body.removeChild(textArea);
