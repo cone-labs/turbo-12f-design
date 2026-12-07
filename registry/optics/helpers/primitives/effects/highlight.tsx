@@ -1,8 +1,11 @@
 "use client";
-import { AnimatePresence, motion, type Transition } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion, type Transition } from "motion/react";
 import * as React from "react";
 
 import { cn } from "@/registry/optics/lib/utils";
+
+/** Stable so hooks that depend on the transition do not re-run on every render. */
+const INSTANT: Transition = { duration: 0 };
 
 export type HighlightMode = "children" | "parent";
 
@@ -76,7 +79,7 @@ function Highlight<T extends string = string>({ ref, ...props }: HighlightProps<
 		onValueChange,
 		className,
 		style,
-		transition = { type: "spring", stiffness: 350, damping: 35 },
+		transition: transitionProp = { type: "spring", duration: 0.3, bounce: 0 },
 		hover = false,
 		click = true,
 		enabled = true,
@@ -89,6 +92,10 @@ function Highlight<T extends string = string>({ ref, ...props }: HighlightProps<
 		itemsClassName,
 		forceUpdateBounds,
 	} = props;
+
+	// Under reduced motion the highlight jumps to the active item instead of travelling to it.
+	const reduceMotion = useReducedMotion();
+	const transition = reduceMotion ? INSTANT : transitionProp;
 
 	const localRef = React.useRef<HTMLElement | null>(null);
 	React.useImperativeHandle<HTMLElement | null, HTMLElement | null>(ref, () => localRef.current);
@@ -350,7 +357,8 @@ function HighlightItem({
 		itemId;
 	const isActive = activeValue === childValue;
 	const isDisabled = disabled === undefined ? contextDisabled : disabled;
-	const itemTransition = transition ?? contextTransition;
+	const reduceMotion = useReducedMotion();
+	const itemTransition = reduceMotion ? INSTANT : (transition ?? contextTransition);
 
 	const localRef = React.useRef<HTMLElement | null>(null);
 	React.useImperativeHandle<HTMLElement | null, HTMLElement | null>(ref, () => localRef.current);
@@ -409,7 +417,6 @@ function HighlightItem({
 
 	const dataAttributes: Record<string, unknown> = {
 		"data-active": isActive ? "true" : "false",
-		"aria-selected": isActive,
 		"data-disabled": isDisabled,
 		"data-value": childValue,
 		"data-highlight": true,

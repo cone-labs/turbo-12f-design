@@ -41,25 +41,11 @@ function ShowMoreButton({ isOpen }: { isOpen: boolean }) {
 					"rounded-full squircle-none z-10 relative overflow-hidden",
 				)}
 			>
-				<div
-					className={cn(
-						"absolute inset-0 flex mr-6 items-center justify-center transition-all duration-300 ease-in-out will-change-[transform,opacity]",
-						isOpen ? "translate-y-0 opacity-100" : "translate-y-full opacity-0",
-					)}
-				>
-					Show Less
-				</div>
-				<div
-					className={cn(
-						"transition-all duration-300 ease-in-out will-change-[transform,opacity]",
-						isOpen ? "-translate-y-full opacity-0" : "translate-y-0 opacity-100",
-					)}
-				>
-					Show More
-				</div>
+				{isOpen ? "Show less" : "Show more"}
 				<ChevronDown
+					aria-hidden="true"
 					className={cn(
-						"text-muted-foreground pointer-events-none size-4 shrink-0 translate-y-0.5 transition-transform duration-300 ease-in-out -mt-0.5",
+						"text-muted-foreground pointer-events-none size-4 shrink-0 translate-y-0.5 -mt-0.5 motion-safe:transition-transform motion-safe:duration-250 motion-safe:ease-out",
 						isOpen ? "rotate-180" : "rotate-0",
 					)}
 				/>
@@ -76,6 +62,33 @@ interface ShowMoreContentProps {
 	darkColor: string;
 }
 
+function ShowMoreGradient({
+	color,
+	height,
+}: {
+	color: { default: string; dark: string };
+	height: number;
+}) {
+	return (
+		<>
+			<div
+				className="dark:hidden absolute inset-x-0 bottom-0"
+				style={{
+					height,
+					backgroundImage: `linear-gradient(to top, ${getColorVar(color.default)}, transparent)`,
+				}}
+			/>
+			<div
+				className="hidden dark:block absolute inset-x-0 bottom-0"
+				style={{
+					height,
+					backgroundImage: `linear-gradient(to top, ${getColorVar(color.dark)}, transparent)`,
+				}}
+			/>
+		</>
+	);
+}
+
 function ShowMoreContent({
 	children,
 	moreContent,
@@ -84,98 +97,46 @@ function ShowMoreContent({
 	darkColor,
 }: ShowMoreContentProps) {
 	const { isOpen } = useAccordionItem();
+	const color = { default: defaultColor, dark: darkColor };
 
 	return (
 		<div className="relative">
 			<div className="relative">{children}</div>
 
-			<AnimatePresence mode="wait">
-				{!isOpen && (
-					<motion.div
-						initial={{ opacity: 0 }}
-						animate={{ opacity: 1 }}
-						exit={{ opacity: 0 }}
-						transition={{ duration: 0.25, ease: "easeInOut" }}
-						className="w-full pt-6 relative z-10"
-					>
-						{showSeparator && (
-							<div className="relative z-[1]">
-								<Separator decoration />
-							</div>
-						)}
-						<div
-							aria-hidden="true"
-							className="pointer-events-none absolute inset-x-0 bottom-6.75 z-[5]"
-							style={{ height: "80px" }}
-						>
-							<div
-								className="dark:hidden absolute inset-x-0 bottom-0 h-full"
-								style={{
-									backgroundImage: `linear-gradient(to top, ${getColorVar(defaultColor)}, transparent)`,
-								}}
-							/>
-							<div
-								className="hidden dark:block absolute inset-x-0 bottom-0 h-full"
-								style={{
-									backgroundImage: `linear-gradient(to top, ${getColorVar(darkColor)}, transparent)`,
-								}}
-							/>
-						</div>
-						<AccordionTrigger
-							showArrow={false}
-							className="w-full px-0 pt-0 pb-0 group flex-row-reverse items-center justify-end hover:no-underline hover:cursor-pointer rounded-none [&>svg]:hidden relative z-10"
-						>
-							<ShowMoreButton isOpen={isOpen} />
-						</AccordionTrigger>
-					</motion.div>
-				)}
-			</AnimatePresence>
-
 			<AccordionContent className="border-none p-0 relative overflow-hidden" keepRendered>
 				{moreContent}
 			</AccordionContent>
 
-			<AnimatePresence mode="wait">
-				{isOpen && (
+			{/* One trigger that stays mounted, so focus never drops on toggle; only the mask animates. */}
+			<div className={cn("w-full relative z-10", isOpen ? "mt-8" : "pt-6")}>
+				{showSeparator && (
+					<div className={cn("relative", isOpen ? "z-[10]" : "z-[1]")}>
+						<Separator decoration />
+					</div>
+				)}
+				<AnimatePresence initial={false} mode="wait">
 					<motion.div
+						key={isOpen ? "open" : "closed"}
+						aria-hidden="true"
 						initial={{ opacity: 0 }}
 						animate={{ opacity: 1 }}
 						exit={{ opacity: 0 }}
-						transition={{ duration: 0.25, ease: "easeInOut" }}
-						className="w-full mt-8 relative z-10"
-					>
-						{showSeparator && (
-							<div className="relative z-[10]">
-								<Separator decoration />
-							</div>
+						transition={{ duration: 0.25, ease: "easeOut" }}
+						className={cn(
+							"pointer-events-none absolute inset-x-0 bottom-6.75",
+							isOpen ? "z-[9]" : "z-[5]",
 						)}
-						<AccordionTrigger
-							showArrow={false}
-							className="w-full px-0 pt-0 pb-0 group flex-row-reverse items-center justify-end hover:no-underline hover:cursor-pointer rounded-none [&>svg]:hidden relative z-[11]"
-						>
-							<ShowMoreButton isOpen={isOpen} />
-						</AccordionTrigger>
-						<div
-							aria-hidden="true"
-							className="pointer-events-none absolute inset-x-0 bottom-6.75 z-[9]"
-							style={{ height: "40px" }}
-						>
-							<div
-								className="dark:hidden absolute inset-x-0 bottom-0 h-full"
-								style={{
-									backgroundImage: `linear-gradient(to top, ${getColorVar(defaultColor)}, transparent)`,
-								}}
-							/>
-							<div
-								className="hidden dark:block absolute inset-x-0 bottom-0 h-full"
-								style={{
-									backgroundImage: `linear-gradient(to top, ${getColorVar(darkColor)}, transparent)`,
-								}}
-							/>
-						</div>
+					>
+						<ShowMoreGradient color={color} height={isOpen ? 40 : 80} />
 					</motion.div>
-				)}
-			</AnimatePresence>
+				</AnimatePresence>
+				<AccordionTrigger
+					showArrow={false}
+					className="w-full px-0 pt-0 pb-0 group flex-row-reverse items-center justify-end hover:no-underline hover:cursor-pointer rounded-none [&>svg]:hidden relative z-[11]"
+				>
+					<ShowMoreButton isOpen={isOpen} />
+				</AccordionTrigger>
+			</div>
 		</div>
 	);
 }

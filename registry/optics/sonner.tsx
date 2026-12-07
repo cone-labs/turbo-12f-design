@@ -4,7 +4,15 @@ import React from "react";
 import { useTheme } from "next-themes";
 import { toast as sonnerToast, Toaster as Sonner, type ToasterProps } from "sonner";
 import { Button } from "@/registry/optics/button";
-import { Info, Check, AlertCircle, AlertTriangle, Loader2, type LucideIcon } from "lucide-react";
+import {
+	Info,
+	Check,
+	AlertCircle,
+	AlertTriangle,
+	Loader2,
+	XIcon,
+	type LucideIcon,
+} from "lucide-react";
 import { Spinner } from "@/registry/optics/spinner";
 import { cn } from "@/registry/optics/lib/utils";
 
@@ -53,8 +61,8 @@ const TOAST_TYPES: Record<ToastType, ToastTypeConfig> = {
 	},
 	error: {
 		icon: AlertCircle,
-		bgColor: "bg-danger/20",
-		iconColor: "text-danger",
+		bgColor: "bg-destructive/20",
+		iconColor: "text-destructive",
 	},
 	promise: {
 		icon: Loader2,
@@ -128,17 +136,20 @@ function isPromiseStateUpdateDetail(detail: unknown): detail is PromiseStateUpda
 	);
 }
 
+const ERROR_TITLE = "Unable to finish that";
+const ERROR_RECOVERY = "Check your connection and try again.";
+
 function getErrorMessage(err: unknown): string {
-	if (err instanceof Error) return err.message || "Something went wrong!";
+	if (err instanceof Error) return err.message || ERROR_RECOVERY;
 	if (
 		typeof err === "object" &&
 		err !== null &&
 		"message" in err &&
 		typeof err.message === "string"
 	) {
-		return err.message || "Something went wrong!";
+		return err.message || ERROR_RECOVERY;
 	}
-	return "Something went wrong!";
+	return ERROR_RECOVERY;
 }
 
 const toastInstances = new Map<string, ToastInstance>();
@@ -162,6 +173,9 @@ export function toast<TData = unknown>(toastConfig: ToastOptions<TData> = {}): s
 	} = toastConfig;
 
 	const id = toastId || `${type}-${Date.now()}-${Math.random()}`;
+	// Errors and toasts with an action stay until the person dismisses them; a timer would take them away
+	// before keyboard and screen-reader users reach them.
+	const persistent = type === "error" || button !== undefined;
 
 	const existingToast = toastInstances.get(id);
 	if (existingToast) {
@@ -192,6 +206,8 @@ export function toast<TData = unknown>(toastConfig: ToastOptions<TData> = {}): s
 								}),
 							);
 						}, 150);
+						// The toast stays open while loading; a plain success then closes on the usual timer.
+						if (!button) setTimeout(() => sonnerToast.dismiss(promiseToastId), duration);
 					}
 				})
 				.catch((err: unknown) => {
@@ -217,15 +233,15 @@ export function toast<TData = unknown>(toastConfig: ToastOptions<TData> = {}): s
 				<PromiseToast
 					id={sonnerId}
 					toastId={id}
-					loading={loading || "Loading..."}
-					success={success || "Success!"}
-					error={error || "Something went wrong!"}
+					loading={loading || "Loading…"}
+					success={success || "Done"}
+					error={error || ERROR_TITLE}
 					button={button}
 					duration={duration}
 				/>
 			),
 			{
-				duration: duration,
+				duration: Infinity,
 			},
 		);
 
@@ -269,7 +285,7 @@ export function toast<TData = unknown>(toastConfig: ToastOptions<TData> = {}): s
 			/>
 		),
 		{
-			duration: duration,
+			duration: persistent ? Infinity : duration,
 		},
 	);
 
@@ -355,14 +371,14 @@ function PromiseToast(props: PromiseToastProps) {
 	const getToastConfig = (): {
 		type: ToastType;
 		title: React.ReactNode;
-		description: string;
+		description?: string;
 	} => {
 		switch (state) {
 			case "success":
 				return {
 					type: "success",
 					title: success,
-					description: typeof result === "string" ? result : "Operation completed successfully!",
+					description: typeof result === "string" ? result : undefined,
 				};
 			case "error":
 				return {
@@ -374,7 +390,7 @@ function PromiseToast(props: PromiseToastProps) {
 				return {
 					type: "promise",
 					title: loading,
-					description: "Please wait while we process your request.",
+					description: undefined,
 				};
 		}
 	};
@@ -383,8 +399,8 @@ function PromiseToast(props: PromiseToastProps) {
 	return (
 		<div
 			className={cn(
-				"transition-all duration-300 ease-in-out",
-				isTransitioning && "opacity-75 scale-95",
+				"transition-[opacity,scale] duration-250 ease-out",
+				isTransitioning && "opacity-75 scale-[0.97]",
 				isBouncing && "animate-zoom-subtle",
 			)}
 		>
@@ -433,7 +449,7 @@ function Toast(props: ToastProps) {
 	return (
 		<div
 			className={cn(
-				"bg-muted z-50 grid w-full gap-4 rounded-2xl border p-1 shadow-lg sm:min-w-md sm:max-w-md select-none transition-all duration-300",
+				"bg-muted z-50 grid w-full gap-4 rounded-2xl border p-1 shadow-lg sm:min-w-md sm:max-w-md transition-[opacity,scale] duration-250 ease-out",
 				isBouncing && "animate-zoom-subtle",
 				!description && "sm:min-w-sm sm:max-w-sm",
 			)}
@@ -445,7 +461,7 @@ function Toast(props: ToastProps) {
 				)}
 			>
 				<div className="absolute inset-0 bg-[linear-gradient(135deg,var(--background)_45%,transparent_100%)] rounded-lg" />
-				<div className={cn("flex flex-col gap-2 text-center sm:text-left relative")}>
+				<div className={cn("flex flex-col gap-2 text-center sm:text-start relative")}>
 					<div
 						className={cn(
 							"w-full flex items-start justify-between -mt-2",
@@ -454,13 +470,13 @@ function Toast(props: ToastProps) {
 					>
 						<div
 							className={cn(
-								"flex items-center justify-center gap-2.5 -ml-2",
+								"flex items-center justify-center gap-2.5 -ms-2",
 								!description && "-mb-1",
 							)}
 						>
 							<div
 								className={cn(
-									"p-1 rounded-full squircle-none flex items-center justify-center shadow-md transition-all duration-300 ease-in-out",
+									"p-1 rounded-full squircle-none flex items-center justify-center shadow-md transition-[background-color,box-shadow] duration-150 ease-out",
 									toastType.bgColor,
 									toastType.useSpinner && "shadow-none",
 								)}
@@ -468,17 +484,22 @@ function Toast(props: ToastProps) {
 								{toastType.useSpinner ? (
 									<Spinner
 										size="size-4"
-										className={cn("transition-colors duration-300", toastType.iconColor)}
+										aria-hidden="true"
+										className={cn("transition-colors duration-150 ease-out", toastType.iconColor)}
 									/>
 								) : (
 									<IconComponent
-										className={cn("size-4 transition-colors duration-300", toastType.iconColor)}
+										aria-hidden="true"
+										className={cn(
+											"size-4 transition-colors duration-150 ease-out",
+											toastType.iconColor,
+										)}
 									/>
 								)}
 							</div>
 							<h2
 								className={cn(
-									"text-base font-medium transition-all duration-300",
+									"text-sm font-medium transition-colors duration-150 ease-out",
 									toastType.iconColor,
 									!description && "text-sm !text-foreground",
 								)}
@@ -486,10 +507,19 @@ function Toast(props: ToastProps) {
 								{title}
 							</h2>
 						</div>
+						<Button
+							variant="ghost"
+							size="icon-sm"
+							className="rounded-full squircle-none -me-3"
+							aria-label="Dismiss notification"
+							onClick={() => sonnerToast.dismiss(id)}
+						>
+							<XIcon />
+						</Button>
 					</div>
 
 					{description && (
-						<p className="text-muted-foreground text-xs text-pretty transition-all duration-300">
+						<p className="text-muted-foreground text-xs text-pretty transition-colors duration-300">
 							{description}
 						</p>
 					)}
@@ -500,7 +530,7 @@ function Toast(props: ToastProps) {
 						<Button
 							variant="raised"
 							size="sm"
-							className="-mr-4 -mb-4"
+							className="-me-4 -mb-4"
 							onClick={() => {
 								button.onClick();
 								sonnerToast.dismiss(id);

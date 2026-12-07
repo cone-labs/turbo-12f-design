@@ -26,7 +26,7 @@ function ErrorBlock({ className = "", children, ...props }: React.ComponentProps
 		<div
 			data-slot="error-block"
 			className={cn(
-				"bg-card relative overflow-hidden rounded-xl border border-l-destructive/60 py-3.5 pr-4 pl-5 text-sm shadow-xs",
+				"bg-card relative overflow-hidden rounded-xl border border-s-destructive/60 py-3.5 pe-4 ps-5 text-sm shadow-xs",
 				className,
 			)}
 			{...props}
@@ -34,7 +34,7 @@ function ErrorBlock({ className = "", children, ...props }: React.ComponentProps
 			<span
 				aria-hidden="true"
 				data-slot="error-block-kerb"
-				className="kerb-danger absolute inset-y-0 left-0 w-1 before:animate-none"
+				className="kerb-danger absolute inset-y-0 inset-s-0 w-1 before:animate-none"
 			/>
 			<div data-slot="error-block-body" className="space-y-3">
 				{children}
@@ -101,7 +101,7 @@ function ErrorBlockStepsList({ className = "", ...props }: React.ComponentProps<
 	return (
 		<ol
 			data-slot="error-block-steps-list"
-			className={cn("text-muted-foreground mt-1.5 list-decimal space-y-1 pl-4", className)}
+			className={cn("text-muted-foreground mt-1.5 list-decimal space-y-1 ps-4", className)}
 			{...props}
 		/>
 	);
@@ -210,7 +210,7 @@ function ErrorBlockDetailsTrigger({
 			size={size}
 			aria-expanded={detailsOpen}
 			aria-controls={detailsId}
-			className={cn("-ml-2.5 text-muted-foreground hover:text-foreground", className)}
+			className={cn("-ms-2.5 text-muted-foreground hover:text-foreground", className)}
 			onClick={(event) => {
 				onClick?.(event);
 				if (!event.defaultPrevented) {
@@ -221,7 +221,10 @@ function ErrorBlockDetailsTrigger({
 		>
 			<ChevronRight
 				aria-hidden="true"
-				className={cn("size-3.5 motion-safe:transition-transform", detailsOpen && "rotate-90")}
+				className={cn(
+					"size-3.5 motion-safe:transition-transform",
+					detailsOpen ? "rotate-90" : "rtl:rotate-180",
+				)}
 			/>
 			{children ?? "Technical details"}
 		</Button>

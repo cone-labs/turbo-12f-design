@@ -2,7 +2,13 @@
 
 import * as React from "react";
 import { Tabs as BaseTabs } from "@base-ui/react/tabs";
-import { motion, AnimatePresence, type HTMLMotionProps, type Transition } from "motion/react";
+import {
+	motion,
+	AnimatePresence,
+	useReducedMotion,
+	type HTMLMotionProps,
+	type Transition,
+} from "motion/react";
 
 import {
 	Highlight,
@@ -64,7 +70,7 @@ type PrimitiveTabsHighlightProps = {
 };
 
 function PrimitiveTabsHighlight({
-	transition = { type: "spring", stiffness: 200, damping: 25 },
+	transition = { type: "spring", duration: 0.4, bounce: 0 },
 	...props
 }: PrimitiveTabsHighlightProps) {
 	const { value } = useTabs();
@@ -107,20 +113,24 @@ type PrimitiveTabsPanelProps = Omit<HTMLMotionProps<"div">, "children"> & {
 function PrimitiveTabsPanel({
 	value = "",
 	keepMounted = false,
-	transition = { duration: 0.5, ease: "easeInOut" },
+	transition = { duration: 0.25, ease: "easeOut" },
 	...props
 }: PrimitiveTabsPanelProps) {
+	// Under reduced motion the panel cross-fades in place: no blur, no layout travel.
+	const reduceMotion = useReducedMotion();
+	const blur = reduceMotion ? {} : { filter: "blur(4px)" };
+
 	return (
 		<AnimatePresence mode="wait">
 			<BaseTabs.Panel
 				render={
 					<motion.div
 						data-slot="tabs-panel"
-						layout
+						layout={!reduceMotion}
 						layoutDependency={value}
-						initial={{ opacity: 0, filter: "blur(4px)" }}
-						animate={{ opacity: 1, filter: "blur(0px)" }}
-						exit={{ opacity: 0, filter: "blur(4px)" }}
+						initial={{ opacity: 0, ...blur }}
+						animate={{ opacity: 1, ...(reduceMotion ? {} : { filter: "blur(0px)" }) }}
+						exit={{ opacity: 0, ...blur }}
 						transition={transition}
 						{...props}
 					/>
@@ -132,11 +142,7 @@ function PrimitiveTabsPanel({
 	);
 }
 
-const defaultTransition: Transition = {
-	type: "spring",
-	stiffness: 200,
-	damping: 30,
-};
+const defaultTransition: Transition = { type: "spring", duration: 0.4, bounce: 0 };
 
 type TabsPanelsAutoProps = Omit<AutoHeightProps, "deps"> & {
 	mode?: "auto-height";
@@ -157,6 +163,7 @@ function isAutoMode(props: TabsPanelsProps): props is TabsPanelsAutoProps {
 
 const PrimitiveTabsPanels: React.FC<TabsPanelsProps> = (props) => {
 	const { value } = useTabs();
+	const reduceMotion = useReducedMotion();
 
 	if (isAutoMode(props)) {
 		const { children = null, transition = defaultTransition, mode: _mode, ...autoProps } = props;
@@ -179,7 +186,7 @@ const PrimitiveTabsPanels: React.FC<TabsPanelsProps> = (props) => {
 	return (
 		<motion.div
 			data-slot="tabs-panels"
-			layout="size"
+			layout={reduceMotion ? false : "size"}
 			layoutDependency={value}
 			transition={{ layout: transition }}
 			style={{ overflow: "hidden", ...style }}
@@ -206,9 +213,9 @@ export type TabsListProps = Omit<React.ComponentProps<typeof PrimitiveTabsList>,
 function TabsList({ className = "", variant = "default", ...props }: TabsListProps) {
 	const highlightStyles: Record<TabsListVariant, string> = {
 		default:
-			"absolute z-0 inset-0 border border-transparent rounded-md bg-background dark:border-input dark:bg-input/30 shadow-sm",
-		outline: "absolute z-0 inset-0 border rounded-md dark:border-input dark:bg-input/30",
-		underline: "absolute z-0 -bottom-0.25 left-0 right-0 h-0.5 bg-foreground",
+			"absolute z-0 inset-0 border border-input rounded-md bg-background dark:bg-input/30 shadow-sm",
+		outline: "absolute z-0 inset-0 border border-input rounded-md dark:bg-input/30",
+		underline: "absolute z-0 -bottom-0.25 inset-s-0 inset-e-0 h-0.5 bg-foreground",
 	};
 
 	const listStyles: Record<TabsListVariant, string> = {
@@ -237,11 +244,11 @@ function TabsTab({ className = "", value = "", ...props }: TabsTabProps) {
 
 	const triggerStyles: Record<TabsListVariant, string> = {
 		default:
-			"data-[selected]:text-foreground focus-visible:border-ring text-muted-foreground inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-md w-full px-2 py-1 text-sm font-medium whitespace-nowrap transition-colors duration-500 ease-in-out disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+			"data-[selected]:text-foreground focus-visible:border-ring text-muted-foreground inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-md w-full px-2 py-1 text-sm font-medium whitespace-nowrap transition-colors duration-150 ease-out disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
 		outline:
-			"data-[selected]:text-foreground focus-visible:border-ring text-muted-foreground inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-md w-full px-2 py-1 text-sm font-medium whitespace-nowrap transition-colors duration-500 ease-in-out disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+			"data-[selected]:text-foreground focus-visible:border-ring text-muted-foreground inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-md w-full px-2 py-1 text-sm font-medium whitespace-nowrap transition-colors duration-150 ease-out disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
 		underline:
-			"data-[selected]:text-foreground text-muted-foreground inline-flex h-full flex-1 items-center justify-center gap-1.5 w-full px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors duration-200 ease-in-out disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+			"data-[selected]:text-foreground text-muted-foreground inline-flex h-full flex-1 items-center justify-center gap-1.5 w-full px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors duration-150 ease-out disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
 	};
 
 	return (

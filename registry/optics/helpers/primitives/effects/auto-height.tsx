@@ -1,5 +1,5 @@
 "use client";
-import { type HTMLMotionProps, motion, type Transition } from "motion/react";
+import { type HTMLMotionProps, motion, type Transition, useReducedMotion } from "motion/react";
 import * as React from "react";
 
 import { Slot } from "@/registry/optics/helpers/primitives/animate/slot";
@@ -15,19 +15,15 @@ export type AutoHeightProps = Omit<HTMLMotionProps<"div">, "children"> & {
 function AutoHeight({
 	children,
 	deps = [],
-	transition = {
-		type: "spring",
-		stiffness: 300,
-		damping: 30,
-		bounce: 0,
-		restDelta: 0.01,
-	},
+	transition = { type: "spring", duration: 0.4, bounce: 0 },
 	style,
 	animate,
 	render,
 	...props
 }: AutoHeightProps) {
 	const { ref, height } = useAutoHeight<HTMLDivElement>(deps);
+	// Under reduced motion the container takes its new height at once.
+	const reduceMotion = useReducedMotion();
 
 	const motionProps = {
 		style: { overflow: "hidden", ...style },
@@ -35,7 +31,7 @@ function AutoHeight({
 			height,
 			...(typeof animate === "object" && animate !== null ? animate : {}),
 		},
-		transition,
+		transition: reduceMotion ? { duration: 0 } : transition,
 	};
 
 	if (render) {
