@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 
 const baseUrl = site.url;
 
-const EXCLUDED_PATHS: Array<string> = [];
+const EXCLUDED_PATHS = new Set<string>();
 
 function getAppRoutes(dir: string, baseDir = ""): Array<string> {
 	let routes: Array<string> = [];
@@ -31,7 +31,7 @@ function getAppRoutes(dir: string, baseDir = ""): Array<string> {
 			const normalizedPath = baseDir.replaceAll("\\", "/");
 			const routePath = normalizedPath === "" ? "/" : `/${normalizedPath}`;
 
-			if (!EXCLUDED_PATHS.includes(routePath)) {
+			if (!EXCLUDED_PATHS.has(routePath)) {
 				routes.push(routePath);
 			}
 		}

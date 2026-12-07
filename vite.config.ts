@@ -71,7 +71,6 @@ export default defineConfig({
 			"typescript/switch-exhaustiveness-check": "off",
 			"typescript/unbound-method": "off",
 			"unicorn/consistent-function-scoping": "off",
-			"unicorn/prefer-set-has": "off",
 		},
 		overrides: [
 			// Temporary: the inherited TypeScript override re-enables this rule.

@@ -133,14 +133,14 @@ function matchesHotkey(hotkey: string, event: KeyboardEvent): boolean {
 	}
 
 	// Hotkey con modificadores + tecla principal
-	const modifiers = parts.slice(0, -1);
+	const modifiers = new Set(parts.slice(0, -1));
 	const key = lastPart;
 
 	// Verificar modificadores requeridos
-	const requiresMod = modifiers.includes("mod");
-	const requiresCtrl = modifiers.includes("ctrl");
-	const requiresAlt = modifiers.includes("alt");
-	const requiresShift = modifiers.includes("shift");
+	const requiresMod = modifiers.has("mod");
+	const requiresCtrl = modifiers.has("ctrl");
+	const requiresAlt = modifiers.has("alt");
+	const requiresShift = modifiers.has("shift");
 
 	// Verificar que los modificadores requeridos estén presionados
 	const hasMod = requiresMod ? event.metaKey || event.ctrlKey : true;
