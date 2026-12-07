@@ -2,9 +2,9 @@
 import { Plus } from "lucide-react";
 import { useState } from "react";
 import type { ManualFile } from "@/components/installation-guide";
-import { Button } from "@/registry/optics/button";
-import generatedProps from "@/registry/optics/dist/message-scroller.json";
-import componentCode from "@/registry/optics/dist/message-scroller.tsx.txt";
+import { Button } from "@/registry/cone-labs/button";
+import generatedProps from "@/registry/cone-labs/dist/message-scroller.json";
+import componentCode from "@/registry/cone-labs/dist/message-scroller.tsx.txt";
 import {
 	MessageScroller,
 	MessageScrollerButton,
@@ -12,13 +12,13 @@ import {
 	MessageScrollerItem,
 	MessageScrollerProvider,
 	MessageScrollerViewport,
-} from "@/registry/optics/message-scroller";
+} from "@/registry/cone-labs/message-scroller";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/message-scroller.tsx",
+		path: "@/components/cone-labs/message-scroller.tsx",
 		code: componentCode,
 	},
 ];
@@ -131,7 +131,7 @@ export default function Page() {
 			children: demoComponent,
 			imports: `import { useState } from "react";
 import { Plus } from "lucide-react";
-import { Button } from "@/components/optics/button";
+import { Button } from "@/components/cone-labs/button";
 import {
 	MessageScroller,
 	MessageScrollerButton,
@@ -139,7 +139,7 @@ import {
 	MessageScrollerItem,
 	MessageScrollerProvider,
 	MessageScrollerViewport,
-} from "@/components/optics/message-scroller";
+} from "@/components/cone-labs/message-scroller";
 
 const [messages, setMessages] = useState(initialMessages);
 

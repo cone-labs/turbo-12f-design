@@ -1,15 +1,15 @@
 "use client";
 import type { ManualFile } from "@/components/installation-guide";
-import generatedProps from "@/registry/optics/dist/radio-group.json";
-import componentCode from "@/registry/optics/dist/radio-group.tsx.txt";
-import { Label } from "@/registry/optics/label";
-import { RadioGroup, RadioGroupItem } from "@/registry/optics/radio-group";
+import generatedProps from "@/registry/cone-labs/dist/radio-group.json";
+import componentCode from "@/registry/cone-labs/dist/radio-group.tsx.txt";
+import { Label } from "@/registry/cone-labs/label";
+import { RadioGroup, RadioGroupItem } from "@/registry/cone-labs/radio-group";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/radio-group.tsx",
+		path: "@/components/cone-labs/radio-group.tsx",
 		code: componentCode,
 	},
 ];
@@ -45,8 +45,8 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { RadioGroup, RadioGroupItem } from "@/components/optics/radio-group";
-import { Label } from "@/components/optics/label";`,
+		imports: `import { RadioGroup, RadioGroupItem } from "@/components/cone-labs/radio-group";
+import { Label } from "@/components/cone-labs/label";`,
 		filename: "radio-group.tsx",
 	},
 	installation: {

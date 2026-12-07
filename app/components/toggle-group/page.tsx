@@ -1,15 +1,15 @@
 "use client";
 import { Bold, Italic, Underline } from "lucide-react";
 import type { ManualFile } from "@/components/installation-guide";
-import generatedProps from "@/registry/optics/dist/toggle-group.json";
-import componentCode from "@/registry/optics/dist/toggle-group.tsx.txt";
-import { ToggleGroup, ToggleGroupItem } from "@/registry/optics/toggle-group";
+import generatedProps from "@/registry/cone-labs/dist/toggle-group.json";
+import componentCode from "@/registry/cone-labs/dist/toggle-group.tsx.txt";
+import { ToggleGroup, ToggleGroupItem } from "@/registry/cone-labs/toggle-group";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/toggle-group.tsx",
+		path: "@/components/cone-labs/toggle-group.tsx",
 		code: componentCode,
 	},
 ];
@@ -37,7 +37,7 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { ToggleGroup, ToggleGroupItem } from "@/components/optics/toggle-group";
+		imports: `import { ToggleGroup, ToggleGroupItem } from "@/components/cone-labs/toggle-group";
 import { Bold, Italic, Underline } from "lucide-react";`,
 		filename: "toggle-group.tsx",
 	},

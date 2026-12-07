@@ -2,9 +2,9 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
 import type { ManualFile } from "@/components/installation-guide";
-import { Button } from "@/registry/optics/button";
-import generatedProps from "@/registry/optics/dist/questionnaire.json";
-import componentCode from "@/registry/optics/dist/questionnaire.tsx.txt";
+import { Button } from "@/registry/cone-labs/button";
+import generatedProps from "@/registry/cone-labs/dist/questionnaire.json";
+import componentCode from "@/registry/cone-labs/dist/questionnaire.tsx.txt";
 import {
 	Questionnaire,
 	QuestionnaireActions,
@@ -21,13 +21,13 @@ import {
 	QuestionnaireSkip,
 	QuestionnaireSubmit,
 	QuestionnaireTitle,
-} from "@/registry/optics/questionnaire";
+} from "@/registry/cone-labs/questionnaire";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/questionnaire.tsx",
+		path: "@/components/cone-labs/questionnaire.tsx",
 		code: componentCode,
 	},
 ];
@@ -166,7 +166,7 @@ function QuestionnaireDemo() {
 QuestionnaireDemo.displayName = "QuestionnaireDemo";
 
 const demoImportsAndSetup = `import * as React from "react";
-import { Button } from "@/components/optics/button";
+import { Button } from "@/components/cone-labs/button";
 import {
 	Questionnaire,
 	QuestionnaireActions,
@@ -183,7 +183,7 @@ import {
 	QuestionnaireSkip,
 	QuestionnaireSubmit,
 	QuestionnaireTitle,
-} from "@/components/optics/questionnaire";
+} from "@/components/cone-labs/questionnaire";
 
 interface SubmittedAnswers {
 	role: string;

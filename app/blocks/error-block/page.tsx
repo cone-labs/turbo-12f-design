@@ -20,17 +20,17 @@ import {
 	ErrorBlockStepsList,
 	ErrorBlockStepsTitle,
 	ErrorBlockTitle,
-} from "@/registry/optics/blocks/error-block";
-import { Button } from "@/registry/optics/button";
-import generatedProps from "@/registry/optics/dist/blocks/error-block.json";
-import componentCode from "@/registry/optics/dist/blocks/error-block.tsx.txt";
-import buttonCode from "@/registry/optics/dist/button.tsx.txt";
-import utilsCode from "@/registry/optics/dist/lib/utils.ts.txt";
-import componentCss from "@/registry/optics/dist/styles/error-block.css.txt";
+} from "@/registry/cone-labs/blocks/error-block";
+import { Button } from "@/registry/cone-labs/button";
+import generatedProps from "@/registry/cone-labs/dist/blocks/error-block.json";
+import componentCode from "@/registry/cone-labs/dist/blocks/error-block.tsx.txt";
+import buttonCode from "@/registry/cone-labs/dist/button.tsx.txt";
+import utilsCode from "@/registry/cone-labs/dist/lib/utils.ts.txt";
+import componentCss from "@/registry/cone-labs/dist/styles/error-block.css.txt";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/blocks/error-block.tsx",
+		path: "@/components/cone-labs/blocks/error-block.tsx",
 		code: componentCode,
 	},
 	{
@@ -39,8 +39,8 @@ const componentFiles: Array<ManualFile> = [
 		code: componentCss,
 	},
 	{
-		path: "@/components/optics/button.tsx",
-		filename: "@/components/optics/button.tsx (if missing)",
+		path: "@/components/cone-labs/button.tsx",
+		filename: "@/components/cone-labs/button.tsx (if missing)",
 		code: buttonCode,
 	},
 	{
@@ -155,8 +155,8 @@ import {
 	ErrorBlockStepsList,
 	ErrorBlockStepsTitle,
 	ErrorBlockTitle,
-} from "@/components/optics/blocks/error-block";
-import { Button } from "@/components/optics/button";
+} from "@/components/cone-labs/blocks/error-block";
+import { Button } from "@/components/cone-labs/button";
 
 const technicalDetails = \`endpoint: GET /api/scorecard?days=30
 status: 503 Service Unavailable

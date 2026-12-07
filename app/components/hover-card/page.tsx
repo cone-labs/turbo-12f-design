@@ -1,14 +1,14 @@
 "use client";
-import { Button } from "@/registry/optics/button";
-import generatedProps from "@/registry/optics/dist/hover-card.json";
-import componentCode from "@/registry/optics/dist/hover-card.tsx.txt";
-import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/registry/optics/hover-card";
+import { Button } from "@/registry/cone-labs/button";
+import generatedProps from "@/registry/cone-labs/dist/hover-card.json";
+import componentCode from "@/registry/cone-labs/dist/hover-card.tsx.txt";
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/registry/cone-labs/hover-card";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles = [
 	{
-		path: "@/components/optics/hover-card.tsx",
+		path: "@/components/cone-labs/hover-card.tsx",
 		code: componentCode,
 	},
 ];
@@ -36,8 +36,8 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/optics/hover-card";
-import { Button } from "@/components/optics/button";`,
+		imports: `import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/cone-labs/hover-card";
+import { Button } from "@/components/cone-labs/button";`,
 		filename: "hover-card.tsx",
 	},
 	installation: {

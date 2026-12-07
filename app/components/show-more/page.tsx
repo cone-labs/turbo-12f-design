@@ -1,14 +1,14 @@
 "use client";
 import type { ManualFile } from "@/components/installation-guide";
-import { ShowMore } from "@/registry/optics/show-more";
-import generatedProps from "@/registry/optics/dist/show-more.json";
-import componentCode from "@/registry/optics/dist/show-more.tsx.txt";
+import { ShowMore } from "@/registry/cone-labs/show-more";
+import generatedProps from "@/registry/cone-labs/dist/show-more.json";
+import componentCode from "@/registry/cone-labs/dist/show-more.tsx.txt";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/show-more.tsx",
+		path: "@/components/cone-labs/show-more.tsx",
 		code: componentCode,
 	},
 ];
@@ -51,7 +51,7 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { ShowMore } from "@/components/optics/show-more";`,
+		imports: `import { ShowMore } from "@/components/cone-labs/show-more";`,
 		filename: "show-more.tsx",
 	},
 	installation: {

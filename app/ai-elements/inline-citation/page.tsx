@@ -10,13 +10,13 @@ import {
 	InlineCitationQuote,
 	InlineCitationSource,
 	InlineCitationText,
-} from "@/registry/optics/ai-elements/inline-citation";
-import generatedProps from "@/registry/optics/dist/ai-elements/inline-citation.json";
-import componentCode from "@/registry/optics/dist/ai-elements/inline-citation.tsx.txt";
+} from "@/registry/cone-labs/ai-elements/inline-citation";
+import generatedProps from "@/registry/cone-labs/dist/ai-elements/inline-citation.json";
+import componentCode from "@/registry/cone-labs/dist/ai-elements/inline-citation.tsx.txt";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/ai-elements/inline-citation.tsx",
+		path: "@/components/cone-labs/ai-elements/inline-citation.tsx",
 		code: componentCode,
 	},
 ];
@@ -127,7 +127,7 @@ const componentConfig: ComponentConfigData = {
 	InlineCitationQuote,
 	InlineCitationSource,
 	InlineCitationText,
-} from "@/components/optics/ai-elements/inline-citation";`,
+} from "@/components/cone-labs/ai-elements/inline-citation";`,
 		filename: "inline-citation.tsx",
 	},
 	installation: {

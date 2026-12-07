@@ -11,16 +11,16 @@ import {
 	CodeBlockFiles,
 	CodeBlockHeader,
 	CodeBlockItem,
-} from "@/registry/optics/code-block";
-import type { CodeBlockData } from "@/registry/optics/code-block";
-import componentCode from "@/registry/optics/dist/code-block.tsx.txt";
-import utilsCode from "@/registry/optics/dist/lib/utils.ts.txt";
+} from "@/registry/cone-labs/code-block";
+import type { CodeBlockData } from "@/registry/cone-labs/code-block";
+import componentCode from "@/registry/cone-labs/dist/code-block.tsx.txt";
+import utilsCode from "@/registry/cone-labs/dist/lib/utils.ts.txt";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/code-block.tsx",
+		path: "@/components/cone-labs/code-block.tsx",
 		code: componentCode,
 	},
 	{
@@ -259,7 +259,7 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { CodeBlock, CodeBlockBody, CodeBlockContent, CodeBlockCopyButton, CodeBlockFilename, CodeBlockFiles, CodeBlockHeader, CodeBlockItem } from "@/components/optics/code-block";
+		imports: `import { CodeBlock, CodeBlockBody, CodeBlockContent, CodeBlockCopyButton, CodeBlockFilename, CodeBlockFiles, CodeBlockHeader, CodeBlockItem } from "@/components/cone-labs/code-block";
 
 const demoData = [
 	{

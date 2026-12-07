@@ -5,7 +5,7 @@ import { Code, DocPage, DocSection, FactList, Prose } from "@/components/doc";
 import { ForesightLink as Link } from "@/components/link";
 import { assetGroups, kit, socialCards, wallpapers } from "@/lib/brand-assets";
 import type { Download as DownloadItem } from "@/lib/brand-assets";
-import { Button } from "@/registry/optics/button";
+import { Button } from "@/registry/cone-labs/button";
 
 export const metadata: Metadata = {
 	title: "Brand assets",

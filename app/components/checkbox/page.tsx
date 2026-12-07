@@ -1,16 +1,16 @@
 "use client";
 
 import type { ManualFile } from "@/components/installation-guide";
-import { Checkbox } from "@/registry/optics/checkbox";
-import generatedProps from "@/registry/optics/dist/checkbox.json";
-import componentCode from "@/registry/optics/dist/checkbox.tsx.txt";
-import { Label } from "@/registry/optics/label";
+import { Checkbox } from "@/registry/cone-labs/checkbox";
+import generatedProps from "@/registry/cone-labs/dist/checkbox.json";
+import componentCode from "@/registry/cone-labs/dist/checkbox.tsx.txt";
+import { Label } from "@/registry/cone-labs/label";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/checkbox.tsx",
+		path: "@/components/cone-labs/checkbox.tsx",
 		code: componentCode,
 	},
 ];
@@ -45,8 +45,8 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { Checkbox } from "@/components/optics/checkbox";
-import { Label } from "@/components/optics/label";`,
+		imports: `import { Checkbox } from "@/components/cone-labs/checkbox";
+import { Label } from "@/components/cone-labs/label";`,
 		filename: "checkbox.tsx",
 	},
 	installation: {

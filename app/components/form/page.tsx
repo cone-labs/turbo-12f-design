@@ -1,9 +1,9 @@
 "use client";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { Button } from "@/registry/optics/button";
-import generatedProps from "@/registry/optics/dist/form.json";
-import componentCode from "@/registry/optics/dist/form.tsx.txt";
+import { Button } from "@/registry/cone-labs/button";
+import generatedProps from "@/registry/cone-labs/dist/form.json";
+import componentCode from "@/registry/cone-labs/dist/form.tsx.txt";
 import {
 	Form,
 	FormControl,
@@ -12,8 +12,8 @@ import {
 	FormItem,
 	FormLabel,
 	FormMessage,
-} from "@/registry/optics/form";
-import { Input } from "@/registry/optics/input";
+} from "@/registry/cone-labs/form";
+import { Input } from "@/registry/cone-labs/input";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
@@ -23,7 +23,7 @@ interface FormValues {
 
 const componentFiles = [
 	{
-		path: "@/components/optics/form.tsx",
+		path: "@/components/cone-labs/form.tsx",
 		code: componentCode,
 	},
 ];
@@ -80,9 +80,9 @@ export default function Page() {
 		content: {
 			children: demoComponent,
 			imports: `import { useForm } from "react-hook-form";
-import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/optics/form";
-import { Input } from "@/components/optics/input";
-import { Button } from "@/components/optics/button";
+import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/cone-labs/form";
+import { Input } from "@/components/cone-labs/input";
+import { Button } from "@/components/cone-labs/button";
 
 interface FormValues {
 	username: string;

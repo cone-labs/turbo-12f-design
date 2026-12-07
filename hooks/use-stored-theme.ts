@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
-import type { ThemeSwitcherValue } from "@/registry/optics/theme-switcher";
+import type { ThemeSwitcherValue } from "@/registry/cone-labs/theme-switcher";
 
 const KEY = "theme2";
 const EVENT = "theme2-change";

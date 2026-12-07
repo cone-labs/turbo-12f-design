@@ -7,10 +7,10 @@ import {
 	AccordionContent,
 	AccordionItem,
 	AccordionTrigger,
-} from "@/registry/optics/accordion";
-import { Badge } from "@/registry/optics/badge";
-import { Button } from "@/registry/optics/button";
-import { Card, CardFooter } from "@/registry/optics/card";
+} from "@/registry/cone-labs/accordion";
+import { Badge } from "@/registry/cone-labs/badge";
+import { Button } from "@/registry/cone-labs/button";
+import { Card, CardFooter } from "@/registry/cone-labs/card";
 import {
 	CodeBlock,
 	CodeBlockBody,
@@ -23,9 +23,9 @@ import {
 	CodeBlockSelectItem,
 	CodeBlockSelectTrigger,
 	CodeBlockSelectValue,
-} from "@/registry/optics/code-block";
-import type { CodeBlockData } from "@/registry/optics/code-block";
-import { Separator } from "@/registry/optics/separator";
+} from "@/registry/cone-labs/code-block";
+import type { CodeBlockData } from "@/registry/cone-labs/code-block";
+import { Separator } from "@/registry/cone-labs/separator";
 
 const completeMetadataCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{

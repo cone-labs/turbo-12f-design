@@ -1,15 +1,15 @@
 "use client";
 import { Rocket, ThumbsUp } from "lucide-react";
 import type { ManualFile } from "@/components/installation-guide";
-import { Bubble, BubbleContent, BubbleGroup, BubbleReactions } from "@/registry/optics/bubble";
-import generatedProps from "@/registry/optics/dist/bubble.json";
-import componentCode from "@/registry/optics/dist/bubble.tsx.txt";
+import { Bubble, BubbleContent, BubbleGroup, BubbleReactions } from "@/registry/cone-labs/bubble";
+import generatedProps from "@/registry/cone-labs/dist/bubble.json";
+import componentCode from "@/registry/cone-labs/dist/bubble.tsx.txt";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/bubble.tsx",
+		path: "@/components/cone-labs/bubble.tsx",
 		code: componentCode,
 	},
 ];
@@ -53,7 +53,7 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { Bubble, BubbleContent, BubbleGroup, BubbleReactions } from "@/components/optics/bubble";`,
+		imports: `import { Bubble, BubbleContent, BubbleGroup, BubbleReactions } from "@/components/cone-labs/bubble";`,
 		filename: "bubble.tsx",
 	},
 	installation: {

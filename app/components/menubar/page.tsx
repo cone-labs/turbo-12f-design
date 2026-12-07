@@ -1,7 +1,7 @@
 "use client";
 import type { ManualFile } from "@/components/installation-guide";
-import generatedProps from "@/registry/optics/dist/menubar.json";
-import componentCode from "@/registry/optics/dist/menubar.tsx.txt";
+import generatedProps from "@/registry/cone-labs/dist/menubar.json";
+import componentCode from "@/registry/cone-labs/dist/menubar.tsx.txt";
 import {
 	Menubar,
 	MenubarCheckboxItem,
@@ -16,13 +16,13 @@ import {
 	MenubarSubContent,
 	MenubarSubTrigger,
 	MenubarTrigger,
-} from "@/registry/optics/menubar";
+} from "@/registry/cone-labs/menubar";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/menubar.tsx",
+		path: "@/components/cone-labs/menubar.tsx",
 		code: componentCode,
 	},
 ];
@@ -124,7 +124,7 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { Menubar, MenubarCheckboxItem, MenubarContent, MenubarItem, MenubarMenu, MenubarRadioGroup, MenubarRadioItem, MenubarSeparator, MenubarShortcut, MenubarSub, MenubarSubContent, MenubarSubTrigger, MenubarTrigger } from "@/components/optics/menubar";`,
+		imports: `import { Menubar, MenubarCheckboxItem, MenubarContent, MenubarItem, MenubarMenu, MenubarRadioGroup, MenubarRadioItem, MenubarSeparator, MenubarShortcut, MenubarSub, MenubarSubContent, MenubarSubTrigger, MenubarTrigger } from "@/components/cone-labs/menubar";`,
 		filename: "menubar.tsx",
 	},
 	installation: {

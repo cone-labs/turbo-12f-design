@@ -2,7 +2,7 @@
 
 import { Bell } from "lucide-react";
 import type { ManualFile } from "@/components/installation-guide";
-import { Button } from "@/registry/optics/button";
+import { Button } from "@/registry/cone-labs/button";
 import {
 	Card,
 	CardAction,
@@ -11,15 +11,15 @@ import {
 	CardFooter,
 	CardHeader,
 	CardTitle,
-} from "@/registry/optics/card";
-import generatedProps from "@/registry/optics/dist/card.json";
-import componentCode from "@/registry/optics/dist/card.tsx.txt";
+} from "@/registry/cone-labs/card";
+import generatedProps from "@/registry/cone-labs/dist/card.json";
+import componentCode from "@/registry/cone-labs/dist/card.tsx.txt";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/card.tsx",
+		path: "@/components/cone-labs/card.tsx",
 		code: componentCode,
 	},
 ];
@@ -73,8 +73,8 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, CardAction } from "@/components/optics/card";
-import { Button } from "@/components/optics/button";
+		imports: `import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, CardAction } from "@/components/cone-labs/card";
+import { Button } from "@/components/cone-labs/button";
 import { Bell } from "lucide-react";`,
 		filename: "card.tsx",
 	},

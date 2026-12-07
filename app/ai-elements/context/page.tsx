@@ -11,15 +11,15 @@ import {
 	ContextContentHeader,
 	ContextTrigger,
 	ContextUsageRow,
-} from "@/registry/optics/ai-elements/context";
-import type { ContextUsage } from "@/registry/optics/ai-elements/context";
-import { Button } from "@/registry/optics/button";
-import generatedProps from "@/registry/optics/dist/ai-elements/context.json";
-import componentCode from "@/registry/optics/dist/ai-elements/context.tsx.txt";
+} from "@/registry/cone-labs/ai-elements/context";
+import type { ContextUsage } from "@/registry/cone-labs/ai-elements/context";
+import { Button } from "@/registry/cone-labs/button";
+import generatedProps from "@/registry/cone-labs/dist/ai-elements/context.json";
+import componentCode from "@/registry/cone-labs/dist/ai-elements/context.tsx.txt";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/ai-elements/context.tsx",
+		path: "@/components/cone-labs/ai-elements/context.tsx",
 		code: componentCode,
 	},
 ];
@@ -155,8 +155,8 @@ import {
 	ContextTrigger,
 	ContextUsageRow,
 	type ContextUsage,
-} from "@/components/optics/ai-elements/context";
-import { Button } from "@/components/optics/button";
+} from "@/components/cone-labs/ai-elements/context";
+import { Button } from "@/components/cone-labs/button";
 
 type PresetId = "24" | "68" | "94";
 

@@ -1,15 +1,15 @@
 "use client";
 import { Bold, Italic, Underline } from "lucide-react";
 import type { ManualFile } from "@/components/installation-guide";
-import generatedProps from "@/registry/optics/dist/toggle.json";
-import componentCode from "@/registry/optics/dist/toggle.tsx.txt";
-import { Toggle } from "@/registry/optics/toggle";
+import generatedProps from "@/registry/cone-labs/dist/toggle.json";
+import componentCode from "@/registry/cone-labs/dist/toggle.tsx.txt";
+import { Toggle } from "@/registry/cone-labs/toggle";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/toggle.tsx",
+		path: "@/components/cone-labs/toggle.tsx",
 		code: componentCode,
 	},
 ];
@@ -37,7 +37,7 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { Toggle } from "@/components/optics/toggle";
+		imports: `import { Toggle } from "@/components/cone-labs/toggle";
 import { Bold, Italic, Underline } from "lucide-react";`,
 		filename: "toggle.tsx",
 	},

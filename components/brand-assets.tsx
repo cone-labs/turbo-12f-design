@@ -1,7 +1,7 @@
 import { Download } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { AssetGroup, BrandAsset, UseOn } from "@/lib/brand-assets";
-import { Button } from "@/registry/optics/button";
+import { Button } from "@/registry/cone-labs/button";
 
 const useOnLabel: Record<UseOn, string> = {
 	dark: "Dark backgrounds",

@@ -3,18 +3,18 @@ import { useTheme } from "next-themes";
 import { useEffect } from "react";
 import { ThemeAnimationType, useModeAnimation } from "react-theme-switch-animation";
 import type { ManualFile } from "@/components/installation-guide";
-import { useHydrated } from "@/hooks/use-hydrated";
+import { useHydrated } from "@/registry/cone-labs/hooks/use-hydrated";
 import { useStoredThemeSwitch } from "@/hooks/use-stored-theme";
 import type { ComponentPropsGroup } from "@/components/props-table";
-import componentCode from "@/registry/optics/dist/theme-switcher.tsx.txt";
-import { ThemeSwitcher } from "@/registry/optics/theme-switcher";
-import type { ThemeSwitcherValue } from "@/registry/optics/theme-switcher";
+import componentCode from "@/registry/cone-labs/dist/theme-switcher.tsx.txt";
+import { ThemeSwitcher } from "@/registry/cone-labs/theme-switcher";
+import type { ThemeSwitcherValue } from "@/registry/cone-labs/theme-switcher";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/theme-switcher.tsx",
+		path: "@/components/cone-labs/theme-switcher.tsx",
 		code: componentCode,
 	},
 ];
@@ -128,7 +128,7 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: <ThemeSwitcherDemo />,
-		imports: `import { ThemeSwitcher } from "@/components/optics/theme-switcher";
+		imports: `import { ThemeSwitcher } from "@/components/cone-labs/theme-switcher";
 import { useTheme } from "next-themes";
 import { useModeAnimation, ThemeAnimationType } from "react-theme-switch-animation";
 import * as React from "react";`,

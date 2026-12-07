@@ -1,14 +1,18 @@
 "use client";
 import { ChevronDown } from "lucide-react";
-import { Button } from "@/registry/optics/button";
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/registry/optics/collapsible";
-import componentCode from "@/registry/optics/dist/collapsible.tsx.txt";
+import { Button } from "@/registry/cone-labs/button";
+import {
+	Collapsible,
+	CollapsibleContent,
+	CollapsibleTrigger,
+} from "@/registry/cone-labs/collapsible";
+import componentCode from "@/registry/cone-labs/dist/collapsible.tsx.txt";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles = [
 	{
-		path: "@/components/optics/collapsible.tsx",
+		path: "@/components/cone-labs/collapsible.tsx",
 		code: componentCode,
 	},
 ];
@@ -101,8 +105,8 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/optics/collapsible";
-import { Button } from "@/components/optics/button";
+		imports: `import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/cone-labs/collapsible";
+import { Button } from "@/components/cone-labs/button";
 import { ChevronDown } from "lucide-react";`,
 		filename: "collapsible.tsx",
 	},

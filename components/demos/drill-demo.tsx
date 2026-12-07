@@ -84,7 +84,7 @@ export function DrillDemo() {
 		<div className="grid min-h-[17rem] md:grid-cols-[16rem_1fr]">
 			<div className="relative overflow-hidden border-b bg-sidebar md:border-b-0 md:border-e">
 				<div
-					className="flex h-full motion-reduce:transition-none transition-transform duration-250 ease-out [transform:translateX(calc(-1*var(--drill-x)))] rtl:[transform:translateX(var(--drill-x))]"
+					className="flex h-full motion-reduce:transition-none transition-transform spring-spatial-default [transform:translateX(calc(-1*var(--drill-x)))] rtl:[transform:translateX(var(--drill-x))]"
 					style={{
 						width: `${shown.length * 100}%`,
 						["--drill-x" as string]: `${(level * 100) / shown.length}%`,

@@ -3,15 +3,15 @@
 import { ArrowUpRight, Sparkle } from "lucide-react";
 import type { ManualFile } from "@/components/installation-guide";
 import { ForesightLink as Link } from "@/components/link";
-import { Button } from "@/registry/optics/button";
-import generatedProps from "@/registry/optics/dist/button.json";
-import componentCode from "@/registry/optics/dist/button.tsx.txt";
+import { Button } from "@/registry/cone-labs/button";
+import generatedProps from "@/registry/cone-labs/dist/button.json";
+import componentCode from "@/registry/cone-labs/dist/button.tsx.txt";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/button.tsx",
+		path: "@/components/cone-labs/button.tsx",
 		code: componentCode,
 	},
 ];
@@ -62,7 +62,7 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { Button } from "@/components/optics/button";
+		imports: `import { Button } from "@/components/cone-labs/button";
 import { Sparkle } from "lucide-react";
 import Link from "next/link";`,
 		filename: "button.tsx",

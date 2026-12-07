@@ -2,7 +2,8 @@ import { VercelToolbar } from "@vercel/toolbar/next";
 import type { Metadata, Viewport } from "next";
 import { ViewTransition } from "react";
 import "./globals.css";
-import { Toaster } from "@/registry/optics/sonner";
+import { motionPauseScript } from "@/registry/cone-labs/lib/motion";
+import { Toaster } from "@/registry/cone-labs/sonner";
 import { site } from "@/lib/site";
 import { Header } from "./header";
 import { LayoutContent, links } from "./layout-content";
@@ -72,6 +73,10 @@ export default function RootLayout({
 
 	return (
 		<html lang="en" suppressHydrationWarning>
+			<head>
+				{/* Applies a saved "Pause animations" choice before first paint. */}
+				<script dangerouslySetInnerHTML={{ __html: motionPauseScript }} />
+			</head>
 			<body className="font-sans antialiased bg-background grid grid-cols-[1fr_minmax(0,1280px)_1fr] grid-rows-[1fr_auto]">
 				<a
 					href="#main"

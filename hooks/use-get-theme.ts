@@ -2,7 +2,7 @@
 
 import { useTheme } from "next-themes";
 import React from "react";
-import { useHydrated } from "@/hooks/use-hydrated";
+import { useHydrated } from "@/registry/cone-labs/hooks/use-hydrated";
 
 function useActiveTheme(): string | null {
 	const { resolvedTheme } = useTheme();

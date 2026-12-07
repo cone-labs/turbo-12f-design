@@ -10,15 +10,15 @@ import {
 	PromptInputTextarea,
 	PromptInputToolbar,
 	PromptInputTools,
-} from "@/registry/optics/ai-elements/prompt-input";
-import { Suggestion, Suggestions } from "@/registry/optics/ai-elements/suggestion";
-import { Button } from "@/registry/optics/button";
-import generatedProps from "@/registry/optics/dist/ai-elements/suggestion.json";
-import componentCode from "@/registry/optics/dist/ai-elements/suggestion.tsx.txt";
+} from "@/registry/cone-labs/ai-elements/prompt-input";
+import { Suggestion, Suggestions } from "@/registry/cone-labs/ai-elements/suggestion";
+import { Button } from "@/registry/cone-labs/button";
+import generatedProps from "@/registry/cone-labs/dist/ai-elements/suggestion.json";
+import componentCode from "@/registry/cone-labs/dist/ai-elements/suggestion.tsx.txt";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/ai-elements/suggestion.tsx",
+		path: "@/components/cone-labs/ai-elements/suggestion.tsx",
 		code: componentCode,
 	},
 ];
@@ -107,9 +107,9 @@ import {
 	PromptInputTextarea,
 	PromptInputToolbar,
 	PromptInputTools,
-} from "@/components/optics/ai-elements/prompt-input";
-import { Suggestion, Suggestions } from "@/components/optics/ai-elements/suggestion";
-import { Button } from "@/components/optics/button";
+} from "@/components/cone-labs/ai-elements/prompt-input";
+import { Suggestion, Suggestions } from "@/components/cone-labs/ai-elements/suggestion";
+import { Button } from "@/components/cone-labs/button";
 
 const SUGGESTIONS = [
 	"Explain the auth middleware flow",

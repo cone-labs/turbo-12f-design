@@ -1,19 +1,19 @@
 "use client";
 import { Search } from "lucide-react";
-import generatedProps from "@/registry/optics/dist/input-group.json";
-import componentCode from "@/registry/optics/dist/input-group.tsx.txt";
+import generatedProps from "@/registry/cone-labs/dist/input-group.json";
+import componentCode from "@/registry/cone-labs/dist/input-group.tsx.txt";
 import {
 	InputGroup,
 	InputGroupAddon,
 	InputGroupInput,
 	InputGroupText,
-} from "@/registry/optics/input-group";
+} from "@/registry/cone-labs/input-group";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles = [
 	{
-		path: "@/components/optics/input-group.tsx",
+		path: "@/components/cone-labs/input-group.tsx",
 		code: componentCode,
 	},
 ];
@@ -41,7 +41,7 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "@/components/optics/input-group";
+		imports: `import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "@/components/cone-labs/input-group";
 import { Search } from "lucide-react";`,
 		filename: "input-group.tsx",
 	},

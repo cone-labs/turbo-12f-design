@@ -1,16 +1,16 @@
 "use client";
 import { useState } from "react";
 import type { ManualFile } from "@/components/installation-guide";
-import generatedProps from "@/registry/optics/dist/slider.json";
-import componentCode from "@/registry/optics/dist/slider.tsx.txt";
-import { Label } from "@/registry/optics/label";
-import { Slider } from "@/registry/optics/slider";
+import generatedProps from "@/registry/cone-labs/dist/slider.json";
+import componentCode from "@/registry/cone-labs/dist/slider.tsx.txt";
+import { Label } from "@/registry/cone-labs/label";
+import { Slider } from "@/registry/cone-labs/slider";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/slider.tsx",
+		path: "@/components/cone-labs/slider.tsx",
 		code: componentCode,
 	},
 ];
@@ -66,7 +66,7 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { Slider } from "@/components/optics/slider";`,
+		imports: `import { Slider } from "@/components/cone-labs/slider";`,
 		filename: "slider.tsx",
 	},
 	installation: {

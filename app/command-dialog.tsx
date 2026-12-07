@@ -6,7 +6,7 @@ import { useState, useSyncExternalStore } from "react";
 import type { ComponentType } from "react";
 import type { NavLinkGroup } from "@/app/layout-content";
 import { cn } from "@/lib/utils";
-import { Button } from "@/registry/optics/button";
+import { Button } from "@/registry/cone-labs/button";
 import {
 	CommandDialog,
 	CommandEmpty,
@@ -14,9 +14,9 @@ import {
 	CommandInput,
 	CommandItem,
 	CommandList,
-} from "@/registry/optics/command";
-import { DialogFooter } from "@/registry/optics/dialog";
-import { Kbd } from "@/registry/optics/kbd";
+} from "@/registry/cone-labs/command";
+import { DialogFooter } from "@/registry/cone-labs/dialog";
+import { Kbd } from "@/registry/cone-labs/kbd";
 
 export interface CommandDialogComponentProps {
 	links: Array<NavLinkGroup>;

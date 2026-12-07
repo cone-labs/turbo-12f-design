@@ -1,8 +1,8 @@
 import { ALargeSmall, Binary } from "lucide-react";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
-import { Badge } from "@/registry/optics/badge";
-import { ShowMore } from "@/registry/optics/show-more";
+import { Badge } from "@/registry/cone-labs/badge";
+import { ShowMore } from "@/registry/cone-labs/show-more";
 import {
 	Table,
 	TableBody,
@@ -10,7 +10,7 @@ import {
 	TableHead,
 	TableHeader,
 	TableRow,
-} from "@/registry/optics/table";
+} from "@/registry/cone-labs/table";
 
 export interface PropDefinition {
 	name: string;

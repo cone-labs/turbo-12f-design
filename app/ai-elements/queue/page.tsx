@@ -17,15 +17,15 @@ import {
 	QueueSection,
 	QueueSectionContent,
 	QueueSectionTrigger,
-} from "@/registry/optics/ai-elements/queue";
-import { Button } from "@/registry/optics/button";
-import { Checkbox } from "@/registry/optics/checkbox";
-import generatedProps from "@/registry/optics/dist/ai-elements/queue.json";
-import componentCode from "@/registry/optics/dist/ai-elements/queue.tsx.txt";
+} from "@/registry/cone-labs/ai-elements/queue";
+import { Button } from "@/registry/cone-labs/button";
+import { Checkbox } from "@/registry/cone-labs/checkbox";
+import generatedProps from "@/registry/cone-labs/dist/ai-elements/queue.json";
+import componentCode from "@/registry/cone-labs/dist/ai-elements/queue.tsx.txt";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/ai-elements/queue.tsx",
+		path: "@/components/cone-labs/ai-elements/queue.tsx",
 		code: componentCode,
 	},
 ];
@@ -209,9 +209,9 @@ import {
 	QueueSection,
 	QueueSectionContent,
 	QueueSectionTrigger,
-} from "@/components/optics/ai-elements/queue";
-import { Button } from "@/components/optics/button";
-import { Checkbox } from "@/components/optics/checkbox";
+} from "@/components/cone-labs/ai-elements/queue";
+import { Button } from "@/components/cone-labs/button";
+import { Checkbox } from "@/components/cone-labs/checkbox";
 
 interface QueueTask {
 	id: string;

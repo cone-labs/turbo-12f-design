@@ -12,15 +12,15 @@ import {
 	ConfirmationRejected,
 	ConfirmationRequest,
 	ConfirmationTitle,
-} from "@/registry/optics/ai-elements/confirmation";
-import type { ConfirmationState } from "@/registry/optics/ai-elements/confirmation";
-import { Button } from "@/registry/optics/button";
-import generatedProps from "@/registry/optics/dist/ai-elements/confirmation.json";
-import componentCode from "@/registry/optics/dist/ai-elements/confirmation.tsx.txt";
+} from "@/registry/cone-labs/ai-elements/confirmation";
+import type { ConfirmationState } from "@/registry/cone-labs/ai-elements/confirmation";
+import { Button } from "@/registry/cone-labs/button";
+import generatedProps from "@/registry/cone-labs/dist/ai-elements/confirmation.json";
+import componentCode from "@/registry/cone-labs/dist/ai-elements/confirmation.tsx.txt";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/ai-elements/confirmation.tsx",
+		path: "@/components/cone-labs/ai-elements/confirmation.tsx",
 		code: componentCode,
 	},
 ];
@@ -96,8 +96,8 @@ import {
 	ConfirmationRequest,
 	ConfirmationTitle,
 	type ConfirmationState,
-} from "@/components/optics/ai-elements/confirmation";
-import { Button } from "@/components/optics/button";
+} from "@/components/cone-labs/ai-elements/confirmation";
+import { Button } from "@/components/cone-labs/button";
 
 function ConfirmationDemo() {
 	const [state, setState] = useState<ConfirmationState>("approval-requested");

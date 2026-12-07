@@ -47,8 +47,8 @@ export default function Page() {
 							detail: (
 								<>
 									The stage moves toward the trailing edge when the level grows and back when it
-									shrinks, over 250ms, and not at all with reduced motion. Each panel is a step
-									deeper than its parent: list 0, then 1, 2, 3.
+									shrinks, on the spatial-default spring, and not at all with reduced motion. Each
+									panel is a step deeper than its parent: list 0, then 1, 2, 3.
 								</>
 							),
 						},

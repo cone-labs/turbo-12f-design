@@ -1,0 +1,7 @@
+/* @cone-labs/design stylesheet. Import it after Tailwind v4: `@import "tailwindcss"; @import "@cone-labs/design/styles.css";`
+   The @source line makes Tailwind generate the utilities the package's components use. */
+@import "tw-animate-css";
+@import "./shadcn.css";
+@import "./tokens.css";
+@import "./design-system.css";
+@source "./";

@@ -10,15 +10,15 @@ import {
 	ToolHeader,
 	ToolInput,
 	ToolOutput,
-} from "@/registry/optics/ai-elements/tool";
-import type { ToolState } from "@/registry/optics/ai-elements/tool";
-import { Button } from "@/registry/optics/button";
-import generatedProps from "@/registry/optics/dist/ai-elements/tool.json";
-import componentCode from "@/registry/optics/dist/ai-elements/tool.tsx.txt";
+} from "@/registry/cone-labs/ai-elements/tool";
+import type { ToolState } from "@/registry/cone-labs/ai-elements/tool";
+import { Button } from "@/registry/cone-labs/button";
+import generatedProps from "@/registry/cone-labs/dist/ai-elements/tool.json";
+import componentCode from "@/registry/cone-labs/dist/ai-elements/tool.tsx.txt";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/ai-elements/tool.tsx",
+		path: "@/components/cone-labs/ai-elements/tool.tsx",
 		code: componentCode,
 	},
 ];
@@ -108,7 +108,7 @@ function ToolDemo() {
 					<Tool>
 						<ToolHeader name="read_file" state="output-available" />
 						<ToolContent>
-							<ToolInput input={{ path: "registry/optics/ai-elements/tool.tsx" }} />
+							<ToolInput input={{ path: "registry/cone-labs/ai-elements/tool.tsx" }} />
 							<ToolOutput output={JSON.stringify({ lines: 276, exports: 5 }, null, 2)} />
 						</ToolContent>
 					</Tool>
@@ -136,8 +136,8 @@ import {
 	ToolInput,
 	ToolOutput,
 	type ToolState,
-} from "@/components/optics/ai-elements/tool";
-import { Button } from "@/components/optics/button";
+} from "@/components/cone-labs/ai-elements/tool";
+import { Button } from "@/components/cone-labs/button";
 
 const LIFECYCLE_STATES = [
 	"input-streaming",
@@ -228,7 +228,7 @@ function ToolDemo() {
 					<Tool>
 						<ToolHeader name="read_file" state="output-available" />
 						<ToolContent>
-							<ToolInput input={{ path: "registry/optics/ai-elements/tool.tsx" }} />
+							<ToolInput input={{ path: "registry/cone-labs/ai-elements/tool.tsx" }} />
 							<ToolOutput
 								output={JSON.stringify({ lines: 276, exports: 5 }, null, 2)}
 							/>

@@ -3,8 +3,8 @@ import { CircleCheckIcon, CircleHelpIcon, CircleIcon } from "lucide-react";
 import type { ComponentProps } from "react";
 import type { ManualFile } from "@/components/installation-guide";
 import { ForesightLink as Link } from "@/components/link";
-import generatedProps from "@/registry/optics/dist/navigation-menu.json";
-import componentCode from "@/registry/optics/dist/navigation-menu.tsx.txt";
+import generatedProps from "@/registry/cone-labs/dist/navigation-menu.json";
+import componentCode from "@/registry/cone-labs/dist/navigation-menu.tsx.txt";
 import {
 	NavigationMenu,
 	NavigationMenuContent,
@@ -12,13 +12,13 @@ import {
 	NavigationMenuLink,
 	NavigationMenuList,
 	NavigationMenuTrigger,
-} from "@/registry/optics/navigation-menu";
+} from "@/registry/cone-labs/navigation-menu";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/navigation-menu.tsx",
+		path: "@/components/cone-labs/navigation-menu.tsx",
 		code: componentCode,
 	},
 ];
@@ -97,7 +97,7 @@ export default function Page() {
 									render={
 										<Link
 											href="/"
-											className="from-muted/50 to-muted flex h-full w-full flex-col justify-end rounded-md bg-gradient-to-b p-4 no-underline outline-none transition-shadow duration-200 select-none focus:shadow-md md:p-6"
+											className="from-muted/50 to-muted flex h-full w-full flex-col justify-end rounded-md bg-gradient-to-b p-4 no-underline outline-none transition-shadow spring-effects-fast select-none focus:shadow-md md:p-6"
 										>
 											<div className="mb-2 text-lg font-medium sm:mt-4">shadcn/ui</div>
 											<p className="text-muted-foreground text-sm leading-tight">
@@ -225,7 +225,7 @@ export default function Page() {
 		content: {
 			children: demoComponent,
 			imports: `import type { ComponentProps } from "react";
-import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger } from "@/components/optics/navigation-menu";
+import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger } from "@/components/cone-labs/navigation-menu";
 import { CircleCheckIcon, CircleHelpIcon, CircleIcon } from "lucide-react";
 import Link from "next/link";
 

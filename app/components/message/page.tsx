@@ -1,9 +1,9 @@
 "use client";
 import type { ManualFile } from "@/components/installation-guide";
-import { Avatar, AvatarFallback, AvatarImage } from "@/registry/optics/avatar";
-import { Bubble, BubbleContent } from "@/registry/optics/bubble";
-import generatedProps from "@/registry/optics/dist/message.json";
-import componentCode from "@/registry/optics/dist/message.tsx.txt";
+import { Avatar, AvatarFallback, AvatarImage } from "@/registry/cone-labs/avatar";
+import { Bubble, BubbleContent } from "@/registry/cone-labs/bubble";
+import generatedProps from "@/registry/cone-labs/dist/message.json";
+import componentCode from "@/registry/cone-labs/dist/message.tsx.txt";
 import {
 	Message,
 	MessageAvatar,
@@ -11,13 +11,13 @@ import {
 	MessageFooter,
 	MessageGroup,
 	MessageHeader,
-} from "@/registry/optics/message";
+} from "@/registry/cone-labs/message";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/message.tsx",
+		path: "@/components/cone-labs/message.tsx",
 		code: componentCode,
 	},
 ];
@@ -32,7 +32,7 @@ const demoComponent = (
 				</Avatar>
 			</MessageAvatar>
 			<MessageContent>
-				<MessageHeader>Optics Assistant</MessageHeader>
+				<MessageHeader>turbo-12f Assistant</MessageHeader>
 				<Bubble variant="muted">
 					<BubbleContent>
 						Here is the structured message layout with aligned avatar, header, and footer slots.
@@ -71,8 +71,8 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { Avatar, AvatarFallback, AvatarImage } from "@/components/optics/avatar";
-import { Bubble, BubbleContent } from "@/components/optics/bubble";
+		imports: `import { Avatar, AvatarFallback, AvatarImage } from "@/components/cone-labs/avatar";
+import { Bubble, BubbleContent } from "@/components/cone-labs/bubble";
 import {
 	Message,
 	MessageAvatar,
@@ -80,7 +80,7 @@ import {
 	MessageFooter,
 	MessageGroup,
 	MessageHeader,
-} from "@/components/optics/message";`,
+} from "@/components/cone-labs/message";`,
 		filename: "message.tsx",
 	},
 	installation: {

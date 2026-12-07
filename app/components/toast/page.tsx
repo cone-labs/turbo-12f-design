@@ -1,15 +1,15 @@
 "use client";
 import type { ManualFile } from "@/components/installation-guide";
-import { Button } from "@/registry/optics/button";
-import generatedProps from "@/registry/optics/dist/toast.json";
-import componentCode from "@/registry/optics/dist/toast.tsx.txt";
-import { Toaster, toast } from "@/registry/optics/toast";
+import { Button } from "@/registry/cone-labs/button";
+import generatedProps from "@/registry/cone-labs/dist/toast.json";
+import componentCode from "@/registry/cone-labs/dist/toast.tsx.txt";
+import { Toaster, toast } from "@/registry/cone-labs/toast";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/toast.tsx",
+		path: "@/components/cone-labs/toast.tsx",
 		code: componentCode,
 	},
 ];
@@ -123,8 +123,8 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { Toaster, toast } from "@/components/optics/toast";
-import { Button } from "@/components/optics/button";`,
+		imports: `import { Toaster, toast } from "@/components/cone-labs/toast";
+import { Button } from "@/components/cone-labs/button";`,
 		filename: "toast.tsx",
 	},
 	installation: {

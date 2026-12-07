@@ -41,7 +41,7 @@ export default function Page() {
 						{
 							term: "Easing",
 							detail:
-								"The columns ease over 250ms, and not at all with reduced motion. The drawer keeps its width while the chat column reflows.",
+								"The columns move on the spatial-default spring, and not at all with reduced motion. The drawer keeps its width while the chat column reflows.",
 						},
 						{
 							term: "Narrow containers",

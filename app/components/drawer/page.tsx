@@ -1,7 +1,7 @@
 "use client";
-import { Button } from "@/registry/optics/button";
-import generatedProps from "@/registry/optics/dist/drawer.json";
-import componentCode from "@/registry/optics/dist/drawer.tsx.txt";
+import { Button } from "@/registry/cone-labs/button";
+import generatedProps from "@/registry/cone-labs/dist/drawer.json";
+import componentCode from "@/registry/cone-labs/dist/drawer.tsx.txt";
 import {
 	Drawer,
 	DrawerClose,
@@ -11,15 +11,15 @@ import {
 	DrawerHeader,
 	DrawerTitle,
 	DrawerTrigger,
-} from "@/registry/optics/drawer";
-import { Input } from "@/registry/optics/input";
-import { Label } from "@/registry/optics/label";
+} from "@/registry/cone-labs/drawer";
+import { Input } from "@/registry/cone-labs/input";
+import { Label } from "@/registry/cone-labs/label";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles = [
 	{
-		path: "@/components/optics/drawer.tsx",
+		path: "@/components/cone-labs/drawer.tsx",
 		code: componentCode,
 	},
 ];
@@ -57,10 +57,10 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from "@/components/optics/drawer";
-import { Button } from "@/components/optics/button";
-import { Input } from "@/components/optics/input";
-import { Label } from "@/components/optics/label";`,
+		imports: `import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from "@/components/cone-labs/drawer";
+import { Button } from "@/components/cone-labs/button";
+import { Input } from "@/components/cone-labs/input";
+import { Label } from "@/components/cone-labs/label";`,
 		filename: "drawer.tsx",
 	},
 	installation: {

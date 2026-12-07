@@ -1,14 +1,14 @@
 "use client";
-import generatedProps from "@/registry/optics/dist/input.json";
-import componentCode from "@/registry/optics/dist/input.tsx.txt";
-import { Input } from "@/registry/optics/input";
-import { Label } from "@/registry/optics/label";
+import generatedProps from "@/registry/cone-labs/dist/input.json";
+import componentCode from "@/registry/cone-labs/dist/input.tsx.txt";
+import { Input } from "@/registry/cone-labs/input";
+import { Label } from "@/registry/cone-labs/label";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles = [
 	{
-		path: "@/components/optics/input.tsx",
+		path: "@/components/cone-labs/input.tsx",
 		code: componentCode,
 	},
 ];
@@ -47,8 +47,8 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { Input } from "@/components/optics/input";
-import { Label } from "@/components/optics/label";`,
+		imports: `import { Input } from "@/components/cone-labs/input";
+import { Label } from "@/components/cone-labs/label";`,
 		filename: "input.tsx",
 	},
 	installation: {

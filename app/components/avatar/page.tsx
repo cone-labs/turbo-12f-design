@@ -10,15 +10,15 @@ import {
 	AvatarGroupCount,
 	AvatarImage,
 	AvatarStack,
-} from "@/registry/optics/avatar";
-import generatedProps from "@/registry/optics/dist/avatar.json";
-import componentCode from "@/registry/optics/dist/avatar.tsx.txt";
+} from "@/registry/cone-labs/avatar";
+import generatedProps from "@/registry/cone-labs/dist/avatar.json";
+import componentCode from "@/registry/cone-labs/dist/avatar.tsx.txt";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/avatar.tsx",
+		path: "@/components/cone-labs/avatar.tsx",
 		code: componentCode,
 	},
 ];
@@ -26,9 +26,9 @@ const componentFiles: Array<ManualFile> = [
 const demoComponent = (
 	<div className="flex flex-col gap-6">
 		<div className="flex items-center gap-4">
-			<Avatar title="Optics">
+			<Avatar title="turbo-12f">
 				<AvatarImage src="/brand/turbo-12f-icon-dark.svg" alt="turbo-12f" />
-				<AvatarFallback>OP</AvatarFallback>
+				<AvatarFallback>TF</AvatarFallback>
 			</Avatar>
 
 			<AvatarStack
@@ -60,9 +60,9 @@ const demoComponent = (
 					<AvatarImage src="https://github.com/clcautomation.png" alt="CLC Automation" />
 					<AvatarFallback>CLC</AvatarFallback>
 				</Avatar>
-				<Avatar title="Optics">
+				<Avatar title="turbo-12f">
 					<AvatarImage src="/brand/turbo-12f-icon-dark.svg" alt="turbo-12f" />
-					<AvatarFallback>OP</AvatarFallback>
+					<AvatarFallback>TF</AvatarFallback>
 					<AvatarBadge className="bg-muted-foreground">
 						<Minus />
 						<span className="sr-only">Do not disturb</span>
@@ -85,7 +85,7 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { Avatar, AvatarBadge, AvatarGroup, AvatarGroupCount, AvatarImage, AvatarFallback, AvatarStack } from "@/components/optics/avatar";`,
+		imports: `import { Avatar, AvatarBadge, AvatarGroup, AvatarGroupCount, AvatarImage, AvatarFallback, AvatarStack } from "@/components/cone-labs/avatar";`,
 		filename: "avatar.tsx",
 	},
 	installation: {
