@@ -30,10 +30,11 @@ export function useAutoWidth<T extends HTMLElement = HTMLDivElement>(
 		if (options.includeParentBox && el.parentElement) {
 			const cs = getComputedStyle(el.parentElement);
 			const paddingX =
-				(parseFloat(cs.paddingLeft || "0") || 0) + (parseFloat(cs.paddingRight || "0") || 0);
+				(Number.parseFloat(cs.paddingLeft || "0") || 0) +
+				(Number.parseFloat(cs.paddingRight || "0") || 0);
 			const borderX =
-				(parseFloat(cs.borderLeftWidth || "0") || 0) +
-				(parseFloat(cs.borderRightWidth || "0") || 0);
+				(Number.parseFloat(cs.borderLeftWidth || "0") || 0) +
+				(Number.parseFloat(cs.borderRightWidth || "0") || 0);
 			const isBorderBox = cs.boxSizing === "border-box";
 			if (isBorderBox) {
 				extra += paddingX + borderX;
@@ -43,10 +44,11 @@ export function useAutoWidth<T extends HTMLElement = HTMLDivElement>(
 		if (options.includeSelfBox) {
 			const cs = getComputedStyle(el);
 			const paddingX =
-				(parseFloat(cs.paddingLeft || "0") || 0) + (parseFloat(cs.paddingRight || "0") || 0);
+				(Number.parseFloat(cs.paddingLeft || "0") || 0) +
+				(Number.parseFloat(cs.paddingRight || "0") || 0);
 			const borderX =
-				(parseFloat(cs.borderLeftWidth || "0") || 0) +
-				(parseFloat(cs.borderRightWidth || "0") || 0);
+				(Number.parseFloat(cs.borderLeftWidth || "0") || 0) +
+				(Number.parseFloat(cs.borderRightWidth || "0") || 0);
 			const isBorderBox = cs.boxSizing === "border-box";
 			if (isBorderBox) {
 				extra += paddingX + borderX;

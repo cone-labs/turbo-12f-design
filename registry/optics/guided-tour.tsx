@@ -137,8 +137,8 @@ function GuidedTourTrigger({
 
 		const tourSteps = document.querySelectorAll(`[data-tour="${tourId}"][data-step]`);
 		const sortedSteps = Array.from(tourSteps).sort((a, b) => {
-			const stepA = parseInt(a.getAttribute("data-step") ?? "0", 10) || 0;
-			const stepB = parseInt(b.getAttribute("data-step") ?? "0", 10) || 0;
+			const stepA = Number.parseInt(a.getAttribute("data-step") ?? "0", 10) || 0;
+			const stepB = Number.parseInt(b.getAttribute("data-step") ?? "0", 10) || 0;
 			return stepA - stepB;
 		});
 

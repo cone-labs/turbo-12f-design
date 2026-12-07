@@ -71,7 +71,7 @@ function describeTime(
 		date = new Date(timestamp);
 	}
 
-	if (isNaN(date.getTime())) {
+	if (Number.isNaN(date.getTime())) {
 		return { user: "Invalid date", utc: "Invalid date", relative: "Invalid date" };
 	}
 
