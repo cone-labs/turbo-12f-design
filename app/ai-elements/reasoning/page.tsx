@@ -8,14 +8,14 @@ import {
 	Reasoning,
 	ReasoningContent,
 	ReasoningTrigger,
-} from "@/registry/optics/ai-elements/reasoning";
-import { Button } from "@/registry/optics/button";
-import generatedProps from "@/registry/optics/dist/ai-elements/reasoning.json";
-import componentCode from "@/registry/optics/dist/ai-elements/reasoning.tsx.txt";
+} from "@/registry/cone-labs/ai-elements/reasoning";
+import { Button } from "@/registry/cone-labs/button";
+import generatedProps from "@/registry/cone-labs/dist/ai-elements/reasoning.json";
+import componentCode from "@/registry/cone-labs/dist/ai-elements/reasoning.tsx.txt";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/ai-elements/reasoning.tsx",
+		path: "@/components/cone-labs/ai-elements/reasoning.tsx",
 		code: componentCode,
 	},
 ];
@@ -92,8 +92,8 @@ import {
 	Reasoning,
 	ReasoningContent,
 	ReasoningTrigger,
-} from "@/components/optics/ai-elements/reasoning";
-import { Button } from "@/components/optics/button";
+} from "@/components/cone-labs/ai-elements/reasoning";
+import { Button } from "@/components/cone-labs/button";
 
 const REASONING_TEXT = [
 	"1. Inspecting route dependencies to locate where session cookies are parsed.",

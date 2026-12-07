@@ -1,6 +1,6 @@
 {
 	"name": "turbo-12f-design",
-	"version": "0.2.0",
+	"version": "0.3.0",
 	"private": true,
 	"scripts": {
 		"generate": "bun scripts/sync-source-files.ts && bun scripts/extract-props.ts",
@@ -12,13 +12,15 @@
 		"lint": "vp lint --deny-warnings",
 		"format": "vp fmt",
 		"check": "vp check --deny-warnings && bun run check:design",
-		"check:design": "bun scripts/check-design.ts",
+		"check:design": "bun scripts/check-design.ts && bun scripts/check-registry.ts && bun scripts/motion-tokens.ts --check",
 		"registry:build": "shadcn build",
 		"sync:sources": "bun scripts/sync-source-files.ts",
 		"extract-props": "bun scripts/extract-props.ts",
 		"precheck-types": "bun run generate",
 		"check-types": "tsc --noEmit",
-		"release": "bun scripts/release.ts"
+		"release": "bun scripts/release.ts",
+		"pack:design": "cd packages/design && vp pack",
+		"publish:design": "cd packages/design && npm publish"
 	},
 	"dependencies": {
 		"@base-ui/react": "^1.9.0",

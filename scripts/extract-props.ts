@@ -475,7 +475,7 @@ function isFromComponentOrBaseUI(declaration?: Node, onlyBaseUI = false): boolea
 		return false;
 	}
 
-	if (filePath.includes(`${pathSeparator}registry${pathSeparator}optics`)) {
+	if (filePath.includes(`${pathSeparator}registry${pathSeparator}cone-labs`)) {
 		return true;
 	}
 
@@ -1211,8 +1211,8 @@ function generatePropsForComponent(
 		"",
 	);
 
-	const relativePath = relative(join(rootDir, "registry", "optics"), sourceDir);
-	const distDir = join(rootDir, "registry", "optics", "dist", relativePath);
+	const relativePath = relative(join(rootDir, "registry", "cone-labs"), sourceDir);
+	const distDir = join(rootDir, "registry", "cone-labs", "dist", relativePath);
 	if (!existsSync(distDir)) {
 		mkdirSync(distDir, { recursive: true });
 	}
@@ -1261,7 +1261,7 @@ function getAllSourceFiles(dir: string, fileList: Array<string> = []): Array<str
 }
 
 function scanAndExtractAllComponents(): void {
-	const registryDir = join(rootDir, "registry", "optics");
+	const registryDir = join(rootDir, "registry", "cone-labs");
 
 	if (!existsSync(registryDir)) {
 		console.warn(`[props] Registry directory not found: ${registryDir}`);
@@ -1281,7 +1281,9 @@ function scanAndExtractAllComponents(): void {
 			return;
 		}
 
-		const fileName = relativePath.replace("registry/optics/", "").replace(/\.(jsx|js|tsx|ts)$/, "");
+		const fileName = relativePath
+			.replace("registry/cone-labs/", "")
+			.replace(/\.(jsx|js|tsx|ts)$/, "");
 
 		try {
 			generatePropsForComponent(fileName, relativePath, componentsToExtract);

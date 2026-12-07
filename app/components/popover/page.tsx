@@ -1,15 +1,15 @@
 "use client";
 import type { ManualFile } from "@/components/installation-guide";
-import { Button } from "@/registry/optics/button";
-import generatedProps from "@/registry/optics/dist/popover.json";
-import componentCode from "@/registry/optics/dist/popover.tsx.txt";
-import { Popover, PopoverContent, PopoverTrigger } from "@/registry/optics/popover";
+import { Button } from "@/registry/cone-labs/button";
+import generatedProps from "@/registry/cone-labs/dist/popover.json";
+import componentCode from "@/registry/cone-labs/dist/popover.tsx.txt";
+import { Popover, PopoverContent, PopoverTrigger } from "@/registry/cone-labs/popover";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/popover.tsx",
+		path: "@/components/cone-labs/popover.tsx",
 		code: componentCode,
 	},
 ];
@@ -35,8 +35,8 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { Popover, PopoverContent, PopoverTrigger } from "@/components/optics/popover";
-import { Button } from "@/components/optics/button";`,
+		imports: `import { Popover, PopoverContent, PopoverTrigger } from "@/components/cone-labs/popover";
+import { Button } from "@/components/cone-labs/button";`,
 		filename: "popover.tsx",
 	},
 	installation: {

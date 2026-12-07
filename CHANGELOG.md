@@ -6,9 +6,48 @@ number. Each version is a merge of `staging` into `main`, which deploys producti
 
 Add a line under `## Unreleased` in every pull request into `staging`. To release, run
 `bun run release <patch|minor|major|x.y.z>` on a branch from `staging`: it renames that section to the new version and
-date and bumps `version` in `package.json` to match. Merge that pull request into `staging`, then `staging` into `main`.
+date and bumps `version` in `package.json` and `packages/design/package.json` to match. Merge that pull request into
+`staging`, then `staging` into `main`, then publish the package with `bun run publish:design`.
 
 ## Unreleased
+
+## 0.3.0 (2026-12-07)
+
+### Added
+
+- npm package `@cone-labs/design`: every registry component, AI element and block as its own entry point, with
+  `styles.css` (tokens, theme, racing utilities) and optional `fonts.css`.
+- Registry items `use-hydrated` and `use-mobile`; `sidebar` now installs `use-mobile` instead of expecting it.
+- Material 3 Expressive motion: six springs (spatial and effects at fast, default and slow) as `--motion-*` tokens,
+  `spring-*` utilities and `spring()` for motion/react, shipped as the `motion` registry item and in
+  `@cone-labs/design`. Every component uses them; a transition without one uses `effects-fast`.
+- Pause animations button in the header and the `motion-pause` registry item (`MotionPauseToggle`,
+  `motionPauseScript`).
+
+### Changed
+
+- The shadcn registry is `@cone-labs` (was `@optics`, which shadcn's public index resolves to upstream Optics).
+  Components install into `components/cone-labs/`. Add `"@cone-labs": "https://design.turbo-12f.ggff.net/r/{name}.json"`
+  under `registries` in `components.json`.
+- The installation page covers both the shadcn CLI and npm.
+- The kerb runs without end instead of four laps. It pauses while the pointer or focus is on it or its row, and with
+  Pause animations (WCAG 2.2.2).
+
+### Removed
+
+- `--motion-ease-out`, `--motion-ease-in-out` and `--motion-ease-drawer`, and the `ease-out`, `ease-in-out` and
+  `ease-drawer` overrides that mapped to them. Use a `spring-*` utility.
+- `DialogPopup`'s `transitionPreset` prop: every dialog enters on `spring-spatial-default` and leaves on
+  `spring-spatial-fast`.
+
+### Fixed
+
+- `shadcn add` copies every file an item imports: 14 items (`button`, `toast`, `textarea`, `timezone`, `calendar`, ...)
+  were missing `registryDependencies`, and `card` and `field` were missing npm dependencies.
+- Registry items pin their npm dependencies to the versions the docs site runs (`recharts@^2.15.4`,
+  `@tanstack/react-table@^8.21.3`, ...). Unpinned, the CLI installed new majors that `chart`, `calendar`, `data-table`
+  and `resizable` do not compile against. `check:design` now fails on either gap.
+- `toast` typechecks under TypeScript 5.
 
 ## 0.2.0 (2026-12-07)
 

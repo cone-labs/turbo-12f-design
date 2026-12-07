@@ -1,5 +1,5 @@
 "use client";
-import { Button } from "@/registry/optics/button";
+import { Button } from "@/registry/cone-labs/button";
 import {
 	Dialog,
 	DialogDescription,
@@ -8,17 +8,17 @@ import {
 	DialogPopup,
 	DialogTitle,
 	DialogTrigger,
-} from "@/registry/optics/dialog";
-import generatedProps from "@/registry/optics/dist/dialog.json";
-import componentCode from "@/registry/optics/dist/dialog.tsx.txt";
-import { Input } from "@/registry/optics/input";
-import { Label } from "@/registry/optics/label";
+} from "@/registry/cone-labs/dialog";
+import generatedProps from "@/registry/cone-labs/dist/dialog.json";
+import componentCode from "@/registry/cone-labs/dist/dialog.tsx.txt";
+import { Input } from "@/registry/cone-labs/input";
+import { Label } from "@/registry/cone-labs/label";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles = [
 	{
-		path: "@/components/optics/dialog.tsx",
+		path: "@/components/cone-labs/dialog.tsx",
 		code: componentCode,
 	},
 ];
@@ -66,10 +66,10 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { Dialog, DialogDescription, DialogFooter, DialogHeader, DialogPopup, DialogTitle, DialogTrigger } from "@/components/optics/dialog";
-import { Button } from "@/components/optics/button";
-import { Input } from "@/components/optics/input";
-import { Label } from "@/components/optics/label";`,
+		imports: `import { Dialog, DialogDescription, DialogFooter, DialogHeader, DialogPopup, DialogTitle, DialogTrigger } from "@/components/cone-labs/dialog";
+import { Button } from "@/components/cone-labs/button";
+import { Input } from "@/components/cone-labs/input";
+import { Label } from "@/components/cone-labs/label";`,
 		filename: "dialog.tsx",
 	},
 	installation: {

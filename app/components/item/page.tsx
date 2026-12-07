@@ -1,9 +1,9 @@
 "use client";
 import { Mail, Star } from "lucide-react";
 import type { ManualFile } from "@/components/installation-guide";
-import { Button } from "@/registry/optics/button";
-import generatedProps from "@/registry/optics/dist/item.json";
-import componentCode from "@/registry/optics/dist/item.tsx.txt";
+import { Button } from "@/registry/cone-labs/button";
+import generatedProps from "@/registry/cone-labs/dist/item.json";
+import componentCode from "@/registry/cone-labs/dist/item.tsx.txt";
 import {
 	Item,
 	ItemActions,
@@ -13,13 +13,13 @@ import {
 	ItemMedia,
 	ItemSeparator,
 	ItemTitle,
-} from "@/registry/optics/item";
+} from "@/registry/cone-labs/item";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/item.tsx",
+		path: "@/components/cone-labs/item.tsx",
 		code: componentCode,
 	},
 ];
@@ -66,8 +66,8 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemSeparator, ItemTitle } from "@/components/optics/item";
-import { Button } from "@/components/optics/button";
+		imports: `import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemSeparator, ItemTitle } from "@/components/cone-labs/item";
+import { Button } from "@/components/cone-labs/button";
 import { Mail, Star } from "lucide-react";`,
 		filename: "item.tsx",
 	},

@@ -1,14 +1,14 @@
 "use client";
 import type { ManualFile } from "@/components/installation-guide";
-import generatedProps from "@/registry/optics/dist/spinner.json";
-import componentCode from "@/registry/optics/dist/spinner.tsx.txt";
-import { Spinner } from "@/registry/optics/spinner";
+import generatedProps from "@/registry/cone-labs/dist/spinner.json";
+import componentCode from "@/registry/cone-labs/dist/spinner.tsx.txt";
+import { Spinner } from "@/registry/cone-labs/spinner";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/spinner.tsx",
+		path: "@/components/cone-labs/spinner.tsx",
 		code: componentCode,
 	},
 ];
@@ -30,7 +30,7 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { Spinner } from "@/components/optics/spinner";`,
+		imports: `import { Spinner } from "@/components/cone-labs/spinner";`,
 		filename: "spinner.tsx",
 	},
 	installation: {

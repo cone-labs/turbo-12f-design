@@ -10,14 +10,14 @@ import {
 	SnippetTabsContents,
 	SnippetTabsList,
 	SnippetTabsTrigger,
-} from "@/registry/optics/code-snippet";
-import componentCode from "@/registry/optics/dist/code-snippet.tsx.txt";
+} from "@/registry/cone-labs/code-snippet";
+import componentCode from "@/registry/cone-labs/dist/code-snippet.tsx.txt";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/code-snippet.tsx",
+		path: "@/components/cone-labs/code-snippet.tsx",
 		code: componentCode,
 	},
 ];
@@ -92,7 +92,7 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { Snippet, SnippetCopyButton, SnippetHeader, SnippetTabsContent, SnippetTabsContents, SnippetTabsList, SnippetTabsTrigger } from "@/components/optics/code-snippet";
+		imports: `import { Snippet, SnippetCopyButton, SnippetHeader, SnippetTabsContent, SnippetTabsContents, SnippetTabsList, SnippetTabsTrigger } from "@/components/cone-labs/code-snippet";
 
 const commandsExample = [
 	{

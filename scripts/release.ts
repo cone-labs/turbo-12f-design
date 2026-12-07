@@ -1,7 +1,8 @@
 #!/usr/bin/env bun
 /**
- * Cuts a release: bumps `version` in package.json and renames `## Unreleased` in CHANGELOG.md to
- * `## <version> (YYYY-MM-DD)`, leaving an empty `## Unreleased` above it.
+ * Cuts a release: bumps `version` in package.json and packages/design/package.json (the @cone-labs/design npm package
+ * ships with the site's version) and renames `## Unreleased` in CHANGELOG.md to `## <version> (YYYY-MM-DD)`, leaving
+ * an empty `## Unreleased` above it.
  * Run: bun run release <patch|minor|major|x.y.z>
  */
 
@@ -32,6 +33,10 @@ const bodyEnd = nextHeading === -1 ? changelog.length : bodyStart + nextHeading;
 if (!changelog.slice(bodyStart, bodyEnd).trim()) {
 	fail("'## Unreleased' in CHANGELOG.md is empty: nothing to release");
 }
+const designPkgText = readFileSync("packages/design/package.json", "utf8");
+if (!designPkgText.includes(`"version": "${current}"`)) {
+	fail(`packages/design/package.json is not at version ${current}`);
+}
 
 const date = new Date().toISOString().slice(0, 10);
 writeFileSync(
@@ -39,9 +44,13 @@ writeFileSync(
 	`${changelog.slice(0, bodyStart)}\n## ${next} (${date})\n${changelog.slice(bodyStart)}`,
 );
 writeFileSync("package.json", pkgText.replace(`"version": "${current}"`, `"version": "${next}"`));
+writeFileSync(
+	"packages/design/package.json",
+	designPkgText.replace(`"version": "${current}"`, `"version": "${next}"`),
+);
 
 console.log(
-	`${current} -> ${next}. Merge this into staging, then: gh pr create --base main --head staging --title "release: v${next}"`,
+	`${current} -> ${next}. Merge this into staging, then: gh pr create --base main --head staging --title "release: v${next}". After the release merges: bun run publish:design`,
 );
 
 function nextVersion(version: string, bump: string): string {

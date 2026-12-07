@@ -1,15 +1,15 @@
 "use client";
 import type { ManualFile } from "@/components/installation-guide";
-import { Card, CardContent } from "@/registry/optics/card";
-import generatedProps from "@/registry/optics/dist/skeleton.json";
-import componentCode from "@/registry/optics/dist/skeleton.tsx.txt";
-import { Skeleton } from "@/registry/optics/skeleton";
+import { Card, CardContent } from "@/registry/cone-labs/card";
+import generatedProps from "@/registry/cone-labs/dist/skeleton.json";
+import componentCode from "@/registry/cone-labs/dist/skeleton.tsx.txt";
+import { Skeleton } from "@/registry/cone-labs/skeleton";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/skeleton.tsx",
+		path: "@/components/cone-labs/skeleton.tsx",
 		code: componentCode,
 	},
 ];
@@ -37,7 +37,7 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { Skeleton } from "@/components/optics/skeleton";`,
+		imports: `import { Skeleton } from "@/components/cone-labs/skeleton";`,
 		filename: "skeleton.tsx",
 	},
 	installation: {

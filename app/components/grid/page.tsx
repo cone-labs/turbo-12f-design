@@ -1,12 +1,12 @@
 "use client";
-import componentCode from "@/registry/optics/dist/grid.tsx.txt";
-import { GridContainer, GridItem, GridRow } from "@/registry/optics/grid";
+import componentCode from "@/registry/cone-labs/dist/grid.tsx.txt";
+import { GridContainer, GridItem, GridRow } from "@/registry/cone-labs/grid";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles = [
 	{
-		path: "@/components/optics/grid.tsx",
+		path: "@/components/cone-labs/grid.tsx",
 		code: componentCode,
 	},
 ];
@@ -174,7 +174,7 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { GridContainer, GridItem, GridRow } from "@/components/optics/grid";`,
+		imports: `import { GridContainer, GridItem, GridRow } from "@/components/cone-labs/grid";`,
 		filename: "grid.tsx",
 	},
 	installation: {

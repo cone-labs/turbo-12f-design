@@ -1,22 +1,22 @@
 "use client";
 
 import type { ManualFile } from "@/components/installation-guide";
-import { Card, CardContent } from "@/registry/optics/card";
+import { Card, CardContent } from "@/registry/cone-labs/card";
 import {
 	Carousel,
 	CarouselContent,
 	CarouselItem,
 	CarouselNext,
 	CarouselPrevious,
-} from "@/registry/optics/carousel";
-import generatedProps from "@/registry/optics/dist/carousel.json";
-import componentCode from "@/registry/optics/dist/carousel.tsx.txt";
+} from "@/registry/cone-labs/carousel";
+import generatedProps from "@/registry/cone-labs/dist/carousel.json";
+import componentCode from "@/registry/cone-labs/dist/carousel.tsx.txt";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/carousel.tsx",
+		path: "@/components/cone-labs/carousel.tsx",
 		code: componentCode,
 	},
 ];
@@ -52,8 +52,8 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/optics/carousel";
-import { Card, CardContent } from "@/components/optics/card";`,
+		imports: `import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/cone-labs/carousel";
+import { Card, CardContent } from "@/components/cone-labs/card";`,
 		filename: "carousel.tsx",
 	},
 	installation: {

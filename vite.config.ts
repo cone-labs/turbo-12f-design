@@ -5,7 +5,13 @@ export default defineConfig({
 	fmt: {
 		useTabs: true,
 		singleQuote: false,
-		ignorePatterns: [".next/**", "public/**", "app/tokens.css", "registry/optics/dist/**"],
+		ignorePatterns: [
+			".next/**",
+			"public/**",
+			"app/tokens.css",
+			"registry/cone-labs/dist/**",
+			"packages/design/dist/**",
+		],
 	},
 	lint: {
 		extends: [cloudflare],
@@ -14,7 +20,8 @@ export default defineConfig({
 			...cloudflare.ignorePatterns,
 			".next/**",
 			"public/r/**",
-			"registry/optics/dist/**",
+			"registry/cone-labs/dist/**",
+			"packages/design/dist/**",
 		],
 		// Carried forward from the previous config, which enabled the Next.js plugin.
 		plugins: [...(cloudflare.plugins ?? []), "nextjs"],
@@ -54,13 +61,13 @@ export default defineConfig({
 			{
 				// GuidedTour clones arbitrary children with `data-tour`/`data-step` attributes, which
 				// React's element prop types can only accept through an open props record.
-				files: ["registry/optics/guided-tour.tsx"],
+				files: ["registry/cone-labs/guided-tour.tsx"],
 				rules: { "quality/no-unsafe-dictionary-type": "off" },
 			},
 			{
 				// Vendored polymorphic primitives (Slot, Highlight) clone arbitrary children and merge
 				// their props; React's element types can't express that without assertions.
-				files: ["registry/optics/helpers/primitives/**"],
+				files: ["registry/cone-labs/helpers/primitives/**"],
 				rules: {
 					"typescript/no-unsafe-type-assertion": "off",
 					"quality/no-chained-type-assertions": "off",
@@ -77,7 +84,7 @@ export default defineConfig({
 				// resizable-panels namespaces) so they diff cleanly against upstream. The root hooks/lib
 				// files listed here are byte-identical copies of registry files and must stay so.
 				files: [
-					"registry/optics/**",
+					"registry/cone-labs/**",
 					"hooks/use-auto-height.ts",
 					"hooks/use-controlled-state.ts",
 					"lib/get-strict-context.tsx",
@@ -92,7 +99,7 @@ export default defineConfig({
 			{
 				// The toast manager wrappers mirror Base UI's `Data extends object = any` default so
 				// consumers keep untyped `toast.data` access; `object` would break existing reads.
-				files: ["registry/optics/toast.tsx"],
+				files: ["registry/cone-labs/toast.tsx"],
 				rules: { "typescript/no-explicit-any": "off" },
 			},
 		],
@@ -126,7 +133,7 @@ export default defineConfig({
 						"package.json",
 						"registry.json",
 					],
-					output: [".next/**", "registry/optics/dist/**"],
+					output: [".next/**", "registry/cone-labs/dist/**"],
 				},
 			},
 		},

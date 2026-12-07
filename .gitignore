@@ -45,9 +45,10 @@ next-env.d.ts
 
 bun.lockb
 package-lock.json
-/registry/optics/**/*.txt
-/registry/optics/**/*.json
-/registry/optics/dist
+/registry/cone-labs/**/*.txt
+/registry/cone-labs/**/*.json
+/registry/cone-labs/dist
+/packages/design/dist
 .env*.local
 
 /public/r/*

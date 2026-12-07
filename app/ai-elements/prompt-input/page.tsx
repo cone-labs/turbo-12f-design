@@ -13,16 +13,16 @@ import {
 	PromptInputTextarea,
 	PromptInputToolbar,
 	PromptInputTools,
-} from "@/registry/optics/ai-elements/prompt-input";
-import type { PromptInputStatus } from "@/registry/optics/ai-elements/prompt-input";
-import { Badge } from "@/registry/optics/badge";
-import { Button } from "@/registry/optics/button";
-import generatedProps from "@/registry/optics/dist/ai-elements/prompt-input.json";
-import componentCode from "@/registry/optics/dist/ai-elements/prompt-input.tsx.txt";
+} from "@/registry/cone-labs/ai-elements/prompt-input";
+import type { PromptInputStatus } from "@/registry/cone-labs/ai-elements/prompt-input";
+import { Badge } from "@/registry/cone-labs/badge";
+import { Button } from "@/registry/cone-labs/button";
+import generatedProps from "@/registry/cone-labs/dist/ai-elements/prompt-input.json";
+import componentCode from "@/registry/cone-labs/dist/ai-elements/prompt-input.tsx.txt";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/ai-elements/prompt-input.tsx",
+		path: "@/components/cone-labs/ai-elements/prompt-input.tsx",
 		code: componentCode,
 	},
 ];
@@ -172,9 +172,9 @@ import {
 	PromptInputTextarea,
 	PromptInputToolbar,
 	PromptInputTools,
-} from "@/components/optics/ai-elements/prompt-input";
-import { Badge } from "@/components/optics/badge";
-import { Button } from "@/components/optics/button";
+} from "@/components/cone-labs/ai-elements/prompt-input";
+import { Badge } from "@/components/cone-labs/badge";
+import { Button } from "@/components/cone-labs/button";
 
 interface SampleAttachment {
 	name: string;

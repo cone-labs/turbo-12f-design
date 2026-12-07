@@ -7,16 +7,16 @@ import type { NavLinkGroup } from "@/app/layout-content";
 import { BrandMark, TURBO_MARK_PATH } from "@/components/brand-mark";
 import { ForesightLink as Link } from "@/components/link";
 import { useAutoWidth } from "@/hooks/use-auto-width";
-import { useHydrated } from "@/hooks/use-hydrated";
+import { useHydrated } from "@/registry/cone-labs/hooks/use-hydrated";
 import { useStoredThemeSwitch } from "@/hooks/use-stored-theme";
-import { useIsMobile } from "@/hooks/use-mobile";
-import { Button } from "@/registry/optics/button";
+import { useIsMobile } from "@/registry/cone-labs/hooks/use-mobile";
+import { Button } from "@/registry/cone-labs/button";
 import {
 	ContextMenu,
 	ContextMenuContent,
 	ContextMenuItem,
 	ContextMenuTrigger,
-} from "@/registry/optics/context-menu";
+} from "@/registry/cone-labs/context-menu";
 import {
 	Sheet,
 	SheetClose,
@@ -24,10 +24,11 @@ import {
 	SheetPopup,
 	SheetTitle,
 	SheetTrigger,
-} from "@/registry/optics/sheet";
-import { toast } from "@/registry/optics/sonner";
-import { ThemeSwitcher } from "@/registry/optics/theme-switcher";
-import type { ThemeSwitcherValue } from "@/registry/optics/theme-switcher";
+} from "@/registry/cone-labs/sheet";
+import { toast } from "@/registry/cone-labs/sonner";
+import { MotionPauseToggle } from "@/registry/cone-labs/motion-pause";
+import { ThemeSwitcher } from "@/registry/cone-labs/theme-switcher";
+import type { ThemeSwitcherValue } from "@/registry/cone-labs/theme-switcher";
 import { CommandDialogComponent } from "./command-dialog";
 import { ListItems } from "./sidebar";
 import { useSidebarWidth } from "./sidebar-width-provider";
@@ -222,6 +223,8 @@ export function Header({ links }: { links: Array<NavLinkGroup> }) {
 							</Link>
 						}
 					/>
+
+					<MotionPauseToggle size="lg" />
 
 					<ThemeSwitcher
 						ref={(node) => {

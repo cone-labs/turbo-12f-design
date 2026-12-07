@@ -9,16 +9,16 @@ import {
 	CheckpointIcon,
 	CheckpointLabel,
 	CheckpointTrigger,
-} from "@/registry/optics/ai-elements/checkpoint";
-import { AIMessage, AIMessageContent } from "@/registry/optics/ai-elements/message";
-import type { AIMessageFrom } from "@/registry/optics/ai-elements/message";
-import { Button } from "@/registry/optics/button";
-import generatedProps from "@/registry/optics/dist/ai-elements/checkpoint.json";
-import componentCode from "@/registry/optics/dist/ai-elements/checkpoint.tsx.txt";
+} from "@/registry/cone-labs/ai-elements/checkpoint";
+import { AIMessage, AIMessageContent } from "@/registry/cone-labs/ai-elements/message";
+import type { AIMessageFrom } from "@/registry/cone-labs/ai-elements/message";
+import { Button } from "@/registry/cone-labs/button";
+import generatedProps from "@/registry/cone-labs/dist/ai-elements/checkpoint.json";
+import componentCode from "@/registry/cone-labs/dist/ai-elements/checkpoint.tsx.txt";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/ai-elements/checkpoint.tsx",
+		path: "@/components/cone-labs/ai-elements/checkpoint.tsx",
 		code: componentCode,
 	},
 ];
@@ -127,9 +127,9 @@ import {
 	CheckpointIcon,
 	CheckpointLabel,
 	CheckpointTrigger,
-} from "@/components/optics/ai-elements/checkpoint";
-import { AIMessage, AIMessageContent, type AIMessageFrom } from "@/components/optics/ai-elements/message";
-import { Button } from "@/components/optics/button";
+} from "@/components/cone-labs/ai-elements/checkpoint";
+import { AIMessage, AIMessageContent, type AIMessageFrom } from "@/components/cone-labs/ai-elements/message";
+import { Button } from "@/components/cone-labs/button";
 
 interface ConversationTurn {
 	id: string;

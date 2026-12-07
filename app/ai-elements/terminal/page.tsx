@@ -12,14 +12,14 @@ import {
 	TerminalHeader,
 	TerminalStatus,
 	TerminalTitle,
-} from "@/registry/optics/ai-elements/terminal";
-import { Button } from "@/registry/optics/button";
-import generatedProps from "@/registry/optics/dist/ai-elements/terminal.json";
-import componentCode from "@/registry/optics/dist/ai-elements/terminal.tsx.txt";
+} from "@/registry/cone-labs/ai-elements/terminal";
+import { Button } from "@/registry/cone-labs/button";
+import generatedProps from "@/registry/cone-labs/dist/ai-elements/terminal.json";
+import componentCode from "@/registry/cone-labs/dist/ai-elements/terminal.tsx.txt";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/ai-elements/terminal.tsx",
+		path: "@/components/cone-labs/ai-elements/terminal.tsx",
 		code: componentCode,
 	},
 ];
@@ -120,8 +120,8 @@ import {
 	TerminalHeader,
 	TerminalStatus,
 	TerminalTitle,
-} from "@/components/optics/ai-elements/terminal";
-import { Button } from "@/components/optics/button";
+} from "@/components/cone-labs/ai-elements/terminal";
+import { Button } from "@/components/cone-labs/button";
 
 type TerminalMode = "success" | "streaming" | "error";
 

@@ -1,8 +1,8 @@
 import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import { ForesightLink as Link } from "@/components/link";
-import { Button } from "@/registry/optics/button";
-import { Empty, EmptyContent, EmptyDescription, EmptyHeader } from "@/registry/optics/empty";
+import { Button } from "@/registry/cone-labs/button";
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader } from "@/registry/cone-labs/empty";
 
 export const metadata: Metadata = { title: "Page not found" };
 

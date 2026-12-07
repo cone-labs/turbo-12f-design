@@ -1,15 +1,15 @@
 "use client";
 import type { ManualFile } from "@/components/installation-guide";
-import generatedProps from "@/registry/optics/dist/switch.json";
-import componentCode from "@/registry/optics/dist/switch.tsx.txt";
-import { Label } from "@/registry/optics/label";
-import { Switch } from "@/registry/optics/switch";
+import generatedProps from "@/registry/cone-labs/dist/switch.json";
+import componentCode from "@/registry/cone-labs/dist/switch.tsx.txt";
+import { Label } from "@/registry/cone-labs/label";
+import { Switch } from "@/registry/cone-labs/switch";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/switch.tsx",
+		path: "@/components/cone-labs/switch.tsx",
 		code: componentCode,
 	},
 ];
@@ -30,8 +30,8 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { Switch } from "@/components/optics/switch";
-import { Label } from "@/components/optics/label";`,
+		imports: `import { Switch } from "@/components/cone-labs/switch";
+import { Label } from "@/components/cone-labs/label";`,
 		filename: "switch.tsx",
 	},
 	installation: {

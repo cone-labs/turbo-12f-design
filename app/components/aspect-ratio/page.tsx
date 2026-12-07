@@ -2,15 +2,15 @@
 
 import Image from "next/image";
 import type { ManualFile } from "@/components/installation-guide";
-import { AspectRatio } from "@/registry/optics/aspect-ratio";
-import generatedProps from "@/registry/optics/dist/aspect-ratio.json";
-import componentCode from "@/registry/optics/dist/aspect-ratio.tsx.txt";
+import { AspectRatio } from "@/registry/cone-labs/aspect-ratio";
+import generatedProps from "@/registry/cone-labs/dist/aspect-ratio.json";
+import componentCode from "@/registry/cone-labs/dist/aspect-ratio.tsx.txt";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/aspect-ratio.tsx",
+		path: "@/components/cone-labs/aspect-ratio.tsx",
 		code: componentCode,
 	},
 ];
@@ -38,7 +38,7 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { AspectRatio } from "@/components/optics/aspect-ratio";
+		imports: `import { AspectRatio } from "@/components/cone-labs/aspect-ratio";
 import Image from "next/image";`,
 		filename: "aspect-ratio.tsx",
 	},

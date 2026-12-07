@@ -1,7 +1,7 @@
 "use client";
 import { ArrowRight } from "lucide-react";
 import { ForesightLink as Link } from "@/components/link";
-import { Separator } from "@/registry/optics/separator";
+import { Separator } from "@/registry/cone-labs/separator";
 
 interface BlockEntry {
 	name: string;
@@ -30,7 +30,7 @@ export default function Page() {
 			<div className="flex flex-col gap-4 p-6 lg:p-12 pb-4">
 				<h1 className="text-40 font-semibold text-balance">Blocks</h1>
 				<p className="text-muted-foreground text-20 font-normal! text-pretty">
-					Composed product sections built from Optics primitives and racing cues. Drop-in blocks
+					Composed product sections built from turbo-12f primitives and racing cues. Drop-in blocks
 					that stay router-agnostic and follow the token system.
 				</p>
 			</div>

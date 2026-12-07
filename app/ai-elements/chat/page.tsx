@@ -12,18 +12,24 @@ import {
 	ChatScrollButton,
 	ChatTurn,
 	ChatViewport,
-} from "@/registry/optics/ai-elements/chat";
-import { AIMessage, AIMessageContent } from "@/registry/optics/ai-elements/message";
-import type { AIMessageFrom } from "@/registry/optics/ai-elements/message";
-import { Button } from "@/registry/optics/button";
-import { toast } from "@/registry/optics/sonner";
-import generatedProps from "@/registry/optics/dist/ai-elements/chat.json";
-import componentCode from "@/registry/optics/dist/ai-elements/chat.tsx.txt";
-import { Trace, TraceDescription, TraceIcon, TraceLine, TraceTitle } from "@/registry/optics/trace";
+} from "@/registry/cone-labs/ai-elements/chat";
+import { AIMessage, AIMessageContent } from "@/registry/cone-labs/ai-elements/message";
+import type { AIMessageFrom } from "@/registry/cone-labs/ai-elements/message";
+import { Button } from "@/registry/cone-labs/button";
+import { toast } from "@/registry/cone-labs/sonner";
+import generatedProps from "@/registry/cone-labs/dist/ai-elements/chat.json";
+import componentCode from "@/registry/cone-labs/dist/ai-elements/chat.tsx.txt";
+import {
+	Trace,
+	TraceDescription,
+	TraceIcon,
+	TraceLine,
+	TraceTitle,
+} from "@/registry/cone-labs/trace";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/ai-elements/chat.tsx",
+		path: "@/components/cone-labs/ai-elements/chat.tsx",
 		code: componentCode,
 	},
 ];
@@ -191,11 +197,11 @@ import {
 	ChatScrollButton,
 	ChatTurn,
 	ChatViewport,
-} from "@/components/optics/ai-elements/chat";
-import { AIMessage, AIMessageContent, type AIMessageFrom } from "@/components/optics/ai-elements/message";
-import { Button } from "@/components/optics/button";
-import { toast } from "@/components/optics/sonner";
-import { Trace, TraceDescription, TraceIcon, TraceLine, TraceTitle } from "@/components/optics/trace";
+} from "@/components/cone-labs/ai-elements/chat";
+import { AIMessage, AIMessageContent, type AIMessageFrom } from "@/components/cone-labs/ai-elements/message";
+import { Button } from "@/components/cone-labs/button";
+import { toast } from "@/components/cone-labs/sonner";
+import { Trace, TraceDescription, TraceIcon, TraceLine, TraceTitle } from "@/components/cone-labs/trace";
 
 interface ChatEntry {
 	id: string;

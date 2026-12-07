@@ -9,15 +9,15 @@ import {
 	CommandList,
 	CommandSeparator,
 	CommandShortcut,
-} from "@/registry/optics/command";
-import generatedProps from "@/registry/optics/dist/command.json";
-import componentCode from "@/registry/optics/dist/command.tsx.txt";
+} from "@/registry/cone-labs/command";
+import generatedProps from "@/registry/cone-labs/dist/command.json";
+import componentCode from "@/registry/cone-labs/dist/command.tsx.txt";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles = [
 	{
-		path: "@/components/optics/command.tsx",
+		path: "@/components/cone-labs/command.tsx",
 		code: componentCode,
 	},
 ];
@@ -72,7 +72,7 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator, CommandShortcut } from "@/components/optics/command";
+		imports: `import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator, CommandShortcut } from "@/components/cone-labs/command";
 import { Calculator, Calendar, CreditCard, Settings, Smile, User } from "lucide-react";`,
 		filename: "command.tsx",
 	},

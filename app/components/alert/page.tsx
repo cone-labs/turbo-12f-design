@@ -2,15 +2,15 @@
 
 import { AlertCircle, Terminal } from "lucide-react";
 import type { ManualFile } from "@/components/installation-guide";
-import { Alert, AlertDescription, AlertTitle } from "@/registry/optics/alert";
-import generatedProps from "@/registry/optics/dist/alert.json";
-import componentCode from "@/registry/optics/dist/alert.tsx.txt";
+import { Alert, AlertDescription, AlertTitle } from "@/registry/cone-labs/alert";
+import generatedProps from "@/registry/cone-labs/dist/alert.json";
+import componentCode from "@/registry/cone-labs/dist/alert.tsx.txt";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/alert.tsx",
+		path: "@/components/cone-labs/alert.tsx",
 		code: componentCode,
 	},
 ];
@@ -40,7 +40,7 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { Alert, AlertTitle, AlertDescription } from "@/components/optics/alert";
+		imports: `import { Alert, AlertTitle, AlertDescription } from "@/components/cone-labs/alert";
 import { Terminal, AlertCircle } from "lucide-react";`,
 		filename: "alert.tsx",
 	},

@@ -1,14 +1,14 @@
 "use client";
 import type { ManualFile } from "@/components/installation-guide";
-import generatedProps from "@/registry/optics/dist/progress.json";
-import componentCode from "@/registry/optics/dist/progress.tsx.txt";
-import { Progress } from "@/registry/optics/progress";
+import generatedProps from "@/registry/cone-labs/dist/progress.json";
+import componentCode from "@/registry/cone-labs/dist/progress.tsx.txt";
+import { Progress } from "@/registry/cone-labs/progress";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/progress.tsx",
+		path: "@/components/cone-labs/progress.tsx",
 		code: componentCode,
 	},
 ];
@@ -30,7 +30,7 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { Progress } from "@/components/optics/progress";`,
+		imports: `import { Progress } from "@/components/cone-labs/progress";`,
 		filename: "progress.tsx",
 	},
 	installation: {

@@ -7,9 +7,9 @@ import { InstallationGuide } from "@/components/installation-guide";
 import type { ManualFile } from "@/components/installation-guide";
 import { ForesightLink as Link } from "@/components/link";
 import { useCookiePreferences } from "@/lib/use-cookie-preferences";
-import { Alert, AlertDescription, AlertTitle } from "@/registry/optics/alert";
-import { Button } from "@/registry/optics/button";
-import { Card, CardDescription, CardHeader, CardTitle } from "@/registry/optics/card";
+import { Alert, AlertDescription, AlertTitle } from "@/registry/cone-labs/alert";
+import { Button } from "@/registry/cone-labs/button";
+import { Card, CardDescription, CardHeader, CardTitle } from "@/registry/cone-labs/card";
 import {
 	CodeBlock,
 	CodeBlockBody,
@@ -19,8 +19,8 @@ import {
 	CodeBlockFiles,
 	CodeBlockHeader,
 	CodeBlockItem,
-} from "@/registry/optics/code-block";
-import type { CodeBlockData } from "@/registry/optics/code-block";
+} from "@/registry/cone-labs/code-block";
+import type { CodeBlockData } from "@/registry/cone-labs/code-block";
 import {
 	Dialog,
 	DialogDescription,
@@ -28,15 +28,15 @@ import {
 	DialogPopup,
 	DialogTitle,
 	DialogTrigger,
-} from "@/registry/optics/dialog";
-import backEndCode from "@/registry/optics/dist/cursor/rules/back-end.mdc.txt";
-import bulkProcessingCode from "@/registry/optics/dist/cursor/rules/bulk-processing.mdc.txt";
-import commitsConventionCode from "@/registry/optics/dist/cursor/rules/commits-convention.mdc.txt";
-import frontEndCode from "@/registry/optics/dist/cursor/rules/front-end.mdc.txt";
-import generalCode from "@/registry/optics/dist/cursor/rules/general.mdc.txt";
-import reactOptimizationCode from "@/registry/optics/dist/cursor/rules/react-optimization.mdc.txt";
-import webInterfaceGuidelinesCode from "@/registry/optics/dist/cursor/rules/web-interface-guidelines.mdc.txt";
-import { ScrollArea, ScrollBar } from "@/registry/optics/scroll-area";
+} from "@/registry/cone-labs/dialog";
+import backEndCode from "@/registry/cone-labs/dist/cursor/rules/back-end.mdc.txt";
+import bulkProcessingCode from "@/registry/cone-labs/dist/cursor/rules/bulk-processing.mdc.txt";
+import commitsConventionCode from "@/registry/cone-labs/dist/cursor/rules/commits-convention.mdc.txt";
+import frontEndCode from "@/registry/cone-labs/dist/cursor/rules/front-end.mdc.txt";
+import generalCode from "@/registry/cone-labs/dist/cursor/rules/general.mdc.txt";
+import reactOptimizationCode from "@/registry/cone-labs/dist/cursor/rules/react-optimization.mdc.txt";
+import webInterfaceGuidelinesCode from "@/registry/cone-labs/dist/cursor/rules/web-interface-guidelines.mdc.txt";
+import { ScrollArea, ScrollBar } from "@/registry/cone-labs/scroll-area";
 
 interface CursorRule {
 	name: string;
@@ -111,7 +111,7 @@ const mcps: Array<McpGuide> = [
 		name: "shadcn",
 		title: "shadcn/ui MCP",
 		description:
-			"Enables interaction with the shadcn CLI to search, explore, and install components from custom registries like Optics.",
+			"Enables interaction with the shadcn CLI to search, explore, and install components from custom registries like @cone-labs.",
 		config: {
 			filename: ".cursor/mcp.json",
 			code: `{
@@ -200,7 +200,7 @@ export function CursorRulesContent() {
 	return (
 		<DocPage
 			title="Cursor rules and MCPs"
-			description="Install Cursor rules and MCP servers to bring the Optics guidelines into your editor."
+			description="Install Cursor rules and MCP servers to bring the turbo-12f guidelines into your editor."
 		>
 			<Alert>
 				<Info />

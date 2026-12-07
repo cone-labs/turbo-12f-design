@@ -1,14 +1,14 @@
 "use client";
 import type { ManualFile } from "@/components/installation-guide";
-import generatedProps from "@/registry/optics/dist/kbd.json";
-import componentCode from "@/registry/optics/dist/kbd.tsx.txt";
-import { Kbd, KbdGroup } from "@/registry/optics/kbd";
+import generatedProps from "@/registry/cone-labs/dist/kbd.json";
+import componentCode from "@/registry/cone-labs/dist/kbd.tsx.txt";
+import { Kbd, KbdGroup } from "@/registry/cone-labs/kbd";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/kbd.tsx",
+		path: "@/components/cone-labs/kbd.tsx",
 		code: componentCode,
 	},
 ];
@@ -41,7 +41,7 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { Kbd, KbdGroup } from "@/components/optics/kbd";`,
+		imports: `import { Kbd, KbdGroup } from "@/components/cone-labs/kbd";`,
 		filename: "kbd.tsx",
 	},
 	installation: {

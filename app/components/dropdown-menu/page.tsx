@@ -1,7 +1,7 @@
 "use client";
-import { Button } from "@/registry/optics/button";
-import generatedProps from "@/registry/optics/dist/dropdown-menu.json";
-import componentCode from "@/registry/optics/dist/dropdown-menu.tsx.txt";
+import { Button } from "@/registry/cone-labs/button";
+import generatedProps from "@/registry/cone-labs/dist/dropdown-menu.json";
+import componentCode from "@/registry/cone-labs/dist/dropdown-menu.tsx.txt";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -15,13 +15,13 @@ import {
 	DropdownMenuSubContent,
 	DropdownMenuSubTrigger,
 	DropdownMenuTrigger,
-} from "@/registry/optics/dropdown-menu";
+} from "@/registry/cone-labs/dropdown-menu";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles = [
 	{
-		path: "@/components/optics/dropdown-menu.tsx",
+		path: "@/components/cone-labs/dropdown-menu.tsx",
 		code: componentCode,
 	},
 ];
@@ -90,8 +90,8 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuPortal, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger } from "@/components/optics/dropdown-menu";
-import { Button } from "@/components/optics/button";`,
+		imports: `import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuPortal, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger } from "@/components/cone-labs/dropdown-menu";
+import { Button } from "@/components/cone-labs/button";`,
 		filename: "dropdown-menu.tsx",
 	},
 	installation: {

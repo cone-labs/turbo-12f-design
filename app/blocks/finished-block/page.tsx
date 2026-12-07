@@ -12,16 +12,16 @@ import {
 	FinishedBlockItem,
 	FinishedBlockList,
 	FinishedBlockTitle,
-} from "@/registry/optics/blocks/finished-block";
-import { Button } from "@/registry/optics/button";
-import generatedProps from "@/registry/optics/dist/blocks/finished-block.json";
-import componentCode from "@/registry/optics/dist/blocks/finished-block.tsx.txt";
-import utilsCode from "@/registry/optics/dist/lib/utils.ts.txt";
-import componentCss from "@/registry/optics/dist/styles/finished-block.css.txt";
+} from "@/registry/cone-labs/blocks/finished-block";
+import { Button } from "@/registry/cone-labs/button";
+import generatedProps from "@/registry/cone-labs/dist/blocks/finished-block.json";
+import componentCode from "@/registry/cone-labs/dist/blocks/finished-block.tsx.txt";
+import utilsCode from "@/registry/cone-labs/dist/lib/utils.ts.txt";
+import componentCss from "@/registry/cone-labs/dist/styles/finished-block.css.txt";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/blocks/finished-block.tsx",
+		path: "@/components/cone-labs/blocks/finished-block.tsx",
 		code: componentCode,
 	},
 	{
@@ -112,7 +112,7 @@ const demoImportsAndSetup = `import {
 	FinishedBlockItem,
 	FinishedBlockList,
 	FinishedBlockTitle,
-} from "@/components/optics/blocks/finished-block";
+} from "@/components/cone-labs/blocks/finished-block";
 
 const rows = [
 	{

@@ -13,16 +13,16 @@ import {
 	AlertDialogIcon,
 	AlertDialogTitle,
 	AlertDialogTrigger,
-} from "@/registry/optics/alert-dialog";
-import { Button, buttonVariants } from "@/registry/optics/button";
-import generatedProps from "@/registry/optics/dist/alert-dialog.json";
-import componentCode from "@/registry/optics/dist/alert-dialog.tsx.txt";
+} from "@/registry/cone-labs/alert-dialog";
+import { Button, buttonVariants } from "@/registry/cone-labs/button";
+import generatedProps from "@/registry/cone-labs/dist/alert-dialog.json";
+import componentCode from "@/registry/cone-labs/dist/alert-dialog.tsx.txt";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/alert-dialog.tsx",
+		path: "@/components/cone-labs/alert-dialog.tsx",
 		code: componentCode,
 	},
 ];
@@ -62,8 +62,8 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogIcon, AlertDialogTitle, AlertDialogTrigger } from "@/components/optics/alert-dialog";
-import { Button, buttonVariants } from "@/components/optics/button";
+		imports: `import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogIcon, AlertDialogTitle, AlertDialogTrigger } from "@/components/cone-labs/alert-dialog";
+import { Button, buttonVariants } from "@/components/cone-labs/button";
 import { TriangleAlert } from "lucide-react";`,
 		filename: "alert-dialog.tsx",
 	},

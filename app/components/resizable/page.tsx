@@ -1,14 +1,18 @@
 "use client";
 import type { ManualFile } from "@/components/installation-guide";
-import generatedProps from "@/registry/optics/dist/resizable.json";
-import componentCode from "@/registry/optics/dist/resizable.tsx.txt";
-import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/registry/optics/resizable";
+import generatedProps from "@/registry/cone-labs/dist/resizable.json";
+import componentCode from "@/registry/cone-labs/dist/resizable.tsx.txt";
+import {
+	ResizableHandle,
+	ResizablePanel,
+	ResizablePanelGroup,
+} from "@/registry/cone-labs/resizable";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/resizable.tsx",
+		path: "@/components/cone-labs/resizable.tsx",
 		code: componentCode,
 	},
 ];
@@ -38,7 +42,7 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/optics/resizable";`,
+		imports: `import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/cone-labs/resizable";`,
 		filename: "resizable.tsx",
 	},
 	installation: {

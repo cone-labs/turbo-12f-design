@@ -1,15 +1,15 @@
 "use client";
 
 import type { ManualFile } from "@/components/installation-guide";
-import { Calendar } from "@/registry/optics/calendar";
-import generatedProps from "@/registry/optics/dist/calendar.json";
-import componentCode from "@/registry/optics/dist/calendar.tsx.txt";
+import { Calendar } from "@/registry/cone-labs/calendar";
+import generatedProps from "@/registry/cone-labs/dist/calendar.json";
+import componentCode from "@/registry/cone-labs/dist/calendar.tsx.txt";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/calendar.tsx",
+		path: "@/components/cone-labs/calendar.tsx",
 		code: componentCode,
 	},
 ];
@@ -25,7 +25,7 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { Calendar } from "@/components/optics/calendar";`,
+		imports: `import { Calendar } from "@/components/cone-labs/calendar";`,
 		filename: "calendar.tsx",
 	},
 	installation: {

@@ -11,15 +11,15 @@ import {
 	BreadcrumbList,
 	BreadcrumbPage,
 	BreadcrumbSeparator,
-} from "@/registry/optics/breadcrumb";
-import generatedProps from "@/registry/optics/dist/breadcrumb.json";
-import componentCode from "@/registry/optics/dist/breadcrumb.tsx.txt";
+} from "@/registry/cone-labs/breadcrumb";
+import generatedProps from "@/registry/cone-labs/dist/breadcrumb.json";
+import componentCode from "@/registry/cone-labs/dist/breadcrumb.tsx.txt";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/breadcrumb.tsx",
+		path: "@/components/cone-labs/breadcrumb.tsx",
 		code: componentCode,
 	},
 ];
@@ -73,7 +73,7 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { Breadcrumb, BreadcrumbEllipsis, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/optics/breadcrumb";
+		imports: `import { Breadcrumb, BreadcrumbEllipsis, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/cone-labs/breadcrumb";
 import { Slash } from "lucide-react";
 import Link from "next/link";`,
 		filename: "breadcrumb.tsx",

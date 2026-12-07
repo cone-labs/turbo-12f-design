@@ -1,7 +1,7 @@
 "use client";
 import type { ManualFile } from "@/components/installation-guide";
-import generatedProps from "@/registry/optics/dist/multi-select.json";
-import componentCode from "@/registry/optics/dist/multi-select.tsx.txt";
+import generatedProps from "@/registry/cone-labs/dist/multi-select.json";
+import componentCode from "@/registry/cone-labs/dist/multi-select.tsx.txt";
 import {
 	Select,
 	SelectContent,
@@ -10,14 +10,14 @@ import {
 	SelectLabel,
 	SelectTrigger,
 	SelectValue,
-} from "@/registry/optics/multi-select";
-import { Label } from "@/registry/optics/label";
+} from "@/registry/cone-labs/multi-select";
+import { Label } from "@/registry/cone-labs/label";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/multi-select.tsx",
+		path: "@/components/cone-labs/multi-select.tsx",
 		code: componentCode,
 	},
 ];
@@ -69,7 +69,7 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/optics/multi-select";`,
+		imports: `import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/cone-labs/multi-select";`,
 		filename: "multi-select.tsx",
 	},
 	installation: {

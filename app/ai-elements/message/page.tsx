@@ -14,13 +14,13 @@ import {
 	AIMessageBranchPrevious,
 	AIMessageContent,
 	AIMessageCopyButton,
-} from "@/registry/optics/ai-elements/message";
-import generatedProps from "@/registry/optics/dist/ai-elements/message.json";
-import componentCode from "@/registry/optics/dist/ai-elements/message.tsx.txt";
+} from "@/registry/cone-labs/ai-elements/message";
+import generatedProps from "@/registry/cone-labs/dist/ai-elements/message.json";
+import componentCode from "@/registry/cone-labs/dist/ai-elements/message.tsx.txt";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/ai-elements/message.tsx",
+		path: "@/components/cone-labs/ai-elements/message.tsx",
 		code: componentCode,
 	},
 ];
@@ -79,7 +79,7 @@ function MessageDemo() {
 			</AIMessage>
 
 			<AIMessage from="assistant">
-				<AIMessageContent header="Optics Assistant">
+				<AIMessageContent header="turbo-12f Assistant">
 					<AIMessageBranch branch={branchIndex} onBranchChange={setBranchIndex}>
 						{RESPONSE_DRAFTS.map((draft) => (
 							<div key={draft.id} className="space-y-2 text-sm leading-relaxed">
@@ -133,7 +133,7 @@ import {
 	AIMessageBranchPrevious,
 	AIMessageContent,
 	AIMessageCopyButton,
-} from "@/components/optics/ai-elements/message";
+} from "@/components/cone-labs/ai-elements/message";
 
 interface ResponseDraft {
 	id: string;
@@ -189,7 +189,7 @@ function MessageDemo() {
 			</AIMessage>
 
 			<AIMessage from="assistant">
-				<AIMessageContent header="Optics Assistant">
+				<AIMessageContent header="turbo-12f Assistant">
 					<AIMessageBranch branch={branchIndex} onBranchChange={setBranchIndex}>
 						{RESPONSE_DRAFTS.map((draft) => (
 							<div key={draft.id} className="space-y-2 text-sm leading-relaxed">

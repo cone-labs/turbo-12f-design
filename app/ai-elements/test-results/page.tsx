@@ -12,15 +12,15 @@ import {
 	TestResultsHeader,
 	TestResultsSummary,
 	TestSuite,
-} from "@/registry/optics/ai-elements/test-results";
-import type { TestResultsSummaryData } from "@/registry/optics/ai-elements/test-results";
-import { Button } from "@/registry/optics/button";
-import generatedProps from "@/registry/optics/dist/ai-elements/test-results.json";
-import componentCode from "@/registry/optics/dist/ai-elements/test-results.tsx.txt";
+} from "@/registry/cone-labs/ai-elements/test-results";
+import type { TestResultsSummaryData } from "@/registry/cone-labs/ai-elements/test-results";
+import { Button } from "@/registry/cone-labs/button";
+import generatedProps from "@/registry/cone-labs/dist/ai-elements/test-results.json";
+import componentCode from "@/registry/cone-labs/dist/ai-elements/test-results.tsx.txt";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/ai-elements/test-results.tsx",
+		path: "@/components/cone-labs/ai-elements/test-results.tsx",
 		code: componentCode,
 	},
 ];
@@ -144,8 +144,8 @@ import {
 	TestResultsSummary,
 	type TestResultsSummaryData,
 	TestSuite,
-} from "@/components/optics/ai-elements/test-results";
-import { Button } from "@/components/optics/button";
+} from "@/components/cone-labs/ai-elements/test-results";
+import { Button } from "@/components/cone-labs/button";
 
 type SuiteFilter = "all" | "failed";
 

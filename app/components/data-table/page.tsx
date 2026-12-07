@@ -1,8 +1,8 @@
 "use client";
 import type { ColumnDef } from "@tanstack/react-table";
-import { DataTable } from "@/registry/optics/data-table";
-import generatedProps from "@/registry/optics/dist/data-table.json";
-import componentCode from "@/registry/optics/dist/data-table.tsx.txt";
+import { DataTable } from "@/registry/cone-labs/data-table";
+import generatedProps from "@/registry/cone-labs/dist/data-table.json";
+import componentCode from "@/registry/cone-labs/dist/data-table.tsx.txt";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
@@ -15,7 +15,7 @@ type Payment = {
 
 const componentFiles = [
 	{
-		path: "@/components/optics/data-table.tsx",
+		path: "@/components/cone-labs/data-table.tsx",
 		code: componentCode,
 	},
 ];
@@ -68,7 +68,7 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { DataTable } from "@/components/optics/data-table";
+		imports: `import { DataTable } from "@/components/cone-labs/data-table";
 import type { ColumnDef } from "@tanstack/react-table";
 
 type Payment = {

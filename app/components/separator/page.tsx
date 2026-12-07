@@ -1,14 +1,14 @@
 "use client";
 import type { ManualFile } from "@/components/installation-guide";
-import generatedProps from "@/registry/optics/dist/separator.json";
-import componentCode from "@/registry/optics/dist/separator.tsx.txt";
-import { Separator } from "@/registry/optics/separator";
+import generatedProps from "@/registry/cone-labs/dist/separator.json";
+import componentCode from "@/registry/cone-labs/dist/separator.tsx.txt";
+import { Separator } from "@/registry/cone-labs/separator";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/separator.tsx",
+		path: "@/components/cone-labs/separator.tsx",
 		code: componentCode,
 	},
 ];
@@ -45,7 +45,7 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { Separator } from "@/components/optics/separator";`,
+		imports: `import { Separator } from "@/components/cone-labs/separator";`,
 		filename: "separator.tsx",
 	},
 	installation: {

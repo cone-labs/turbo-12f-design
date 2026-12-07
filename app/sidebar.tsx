@@ -6,10 +6,10 @@ import { useCallback, useEffect, useRef } from "react";
 import type { NavLinkGroup } from "@/app/layout-content";
 import { ForesightLink as Link } from "@/components/link";
 import { cn } from "@/lib/utils";
-import { Badge } from "@/registry/optics/badge";
-import { Button } from "@/registry/optics/button";
-import { ScrollArea } from "@/registry/optics/scroll-area";
-import { SheetClose } from "@/registry/optics/sheet";
+import { Badge } from "@/registry/cone-labs/badge";
+import { Button } from "@/registry/cone-labs/button";
+import { ScrollArea } from "@/registry/cone-labs/scroll-area";
+import { SheetClose } from "@/registry/cone-labs/sheet";
 
 export interface SidebarProps {
 	links: Array<NavLinkGroup>;

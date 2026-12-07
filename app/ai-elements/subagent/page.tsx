@@ -11,15 +11,15 @@ import {
 	SubagentHeader,
 	SubagentResult,
 	SubagentToolCall,
-} from "@/registry/optics/ai-elements/subagent";
-import type { SubagentStatus } from "@/registry/optics/ai-elements/subagent";
-import { Button } from "@/registry/optics/button";
-import generatedProps from "@/registry/optics/dist/ai-elements/subagent.json";
-import componentCode from "@/registry/optics/dist/ai-elements/subagent.tsx.txt";
+} from "@/registry/cone-labs/ai-elements/subagent";
+import type { SubagentStatus } from "@/registry/cone-labs/ai-elements/subagent";
+import { Button } from "@/registry/cone-labs/button";
+import generatedProps from "@/registry/cone-labs/dist/ai-elements/subagent.json";
+import componentCode from "@/registry/cone-labs/dist/ai-elements/subagent.tsx.txt";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/ai-elements/subagent.tsx",
+		path: "@/components/cone-labs/ai-elements/subagent.tsx",
 		code: componentCode,
 	},
 ];
@@ -93,7 +93,7 @@ function SubagentDemo() {
 						<SubagentToolCall
 							name="search_files"
 							status="completed"
-							summary="Matched 14 files in components/optics"
+							summary="Matched 14 files in components/cone-labs"
 						/>
 						<SubagentToolCall
 							name="read_file"
@@ -144,8 +144,8 @@ import {
 	SubagentResult,
 	type SubagentStatus,
 	SubagentToolCall,
-} from "@/components/optics/ai-elements/subagent";
-import { Button } from "@/components/optics/button";
+} from "@/components/cone-labs/ai-elements/subagent";
+import { Button } from "@/components/cone-labs/button";
 
 const STATUS_OPTIONS: { value: SubagentStatus; label: string }[] = [
 	{ value: "running", label: "Running" },
@@ -216,7 +216,7 @@ function SubagentDemo() {
 						<SubagentToolCall
 							name="search_files"
 							status="completed"
-							summary="Matched 14 files in components/optics"
+							summary="Matched 14 files in components/cone-labs"
 						/>
 						<SubagentToolCall
 							name="read_file"

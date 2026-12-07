@@ -1,7 +1,7 @@
 "use client";
 import type { ManualFile } from "@/components/installation-guide";
-import generatedProps from "@/registry/optics/dist/table.json";
-import componentCode from "@/registry/optics/dist/table.tsx.txt";
+import generatedProps from "@/registry/cone-labs/dist/table.json";
+import componentCode from "@/registry/cone-labs/dist/table.tsx.txt";
 import {
 	Table,
 	TableBody,
@@ -9,13 +9,13 @@ import {
 	TableHead,
 	TableHeader,
 	TableRow,
-} from "@/registry/optics/table";
+} from "@/registry/cone-labs/table";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/table.tsx",
+		path: "@/components/cone-labs/table.tsx",
 		code: componentCode,
 	},
 ];
@@ -58,7 +58,7 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/optics/table";`,
+		imports: `import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/cone-labs/table";`,
 		filename: "table.tsx",
 	},
 	installation: {

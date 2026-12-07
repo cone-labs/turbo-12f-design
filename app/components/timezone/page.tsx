@@ -1,15 +1,15 @@
 "use client";
 import type { ManualFile } from "@/components/installation-guide";
-import { Button } from "@/registry/optics/button";
-import generatedProps from "@/registry/optics/dist/timezone.json";
-import componentCode from "@/registry/optics/dist/timezone.tsx.txt";
-import { Timezone } from "@/registry/optics/timezone";
+import { Button } from "@/registry/cone-labs/button";
+import generatedProps from "@/registry/cone-labs/dist/timezone.json";
+import componentCode from "@/registry/cone-labs/dist/timezone.tsx.txt";
+import { Timezone } from "@/registry/cone-labs/timezone";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/timezone.tsx",
+		path: "@/components/cone-labs/timezone.tsx",
 		code: componentCode,
 	},
 ];
@@ -30,8 +30,8 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { Timezone } from "@/components/optics/timezone";
-import { Button } from "@/components/optics/button";`,
+		imports: `import { Timezone } from "@/components/cone-labs/timezone";
+import { Button } from "@/components/cone-labs/button";`,
 		filename: "timezone.tsx",
 	},
 	installation: {

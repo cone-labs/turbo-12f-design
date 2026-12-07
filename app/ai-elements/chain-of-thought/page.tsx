@@ -11,15 +11,15 @@ import {
 	ChainOfThoughtSearchResult,
 	ChainOfThoughtSearchResults,
 	ChainOfThoughtStep,
-} from "@/registry/optics/ai-elements/chain-of-thought";
-import type { ChainOfThoughtStatus } from "@/registry/optics/ai-elements/chain-of-thought";
-import { Button } from "@/registry/optics/button";
-import generatedProps from "@/registry/optics/dist/ai-elements/chain-of-thought.json";
-import componentCode from "@/registry/optics/dist/ai-elements/chain-of-thought.tsx.txt";
+} from "@/registry/cone-labs/ai-elements/chain-of-thought";
+import type { ChainOfThoughtStatus } from "@/registry/cone-labs/ai-elements/chain-of-thought";
+import { Button } from "@/registry/cone-labs/button";
+import generatedProps from "@/registry/cone-labs/dist/ai-elements/chain-of-thought.json";
+import componentCode from "@/registry/cone-labs/dist/ai-elements/chain-of-thought.tsx.txt";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/ai-elements/chain-of-thought.tsx",
+		path: "@/components/cone-labs/ai-elements/chain-of-thought.tsx",
 		code: componentCode,
 	},
 ];
@@ -136,8 +136,8 @@ import {
 	ChainOfThoughtSearchResults,
 	ChainOfThoughtStep,
 	type ChainOfThoughtStatus,
-} from "@/components/optics/ai-elements/chain-of-thought";
-import { Button } from "@/components/optics/button";
+} from "@/components/cone-labs/ai-elements/chain-of-thought";
+import { Button } from "@/components/cone-labs/button";
 
 interface ResearchStep {
 	id: string;

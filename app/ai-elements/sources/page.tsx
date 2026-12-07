@@ -8,13 +8,13 @@ import {
 	Sources,
 	SourcesContent,
 	SourcesTrigger,
-} from "@/registry/optics/ai-elements/sources";
-import generatedProps from "@/registry/optics/dist/ai-elements/sources.json";
-import componentCode from "@/registry/optics/dist/ai-elements/sources.tsx.txt";
+} from "@/registry/cone-labs/ai-elements/sources";
+import generatedProps from "@/registry/cone-labs/dist/ai-elements/sources.json";
+import componentCode from "@/registry/cone-labs/dist/ai-elements/sources.tsx.txt";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/ai-elements/sources.tsx",
+		path: "@/components/cone-labs/ai-elements/sources.tsx",
 		code: componentCode,
 	},
 ];
@@ -70,7 +70,7 @@ const demoImports = `import {
 	Sources,
 	SourcesContent,
 	SourcesTrigger,
-} from "@/components/optics/ai-elements/sources";
+} from "@/components/cone-labs/ai-elements/sources";
 
 interface SourceEntry {
 	title: string;

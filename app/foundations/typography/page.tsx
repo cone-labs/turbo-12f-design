@@ -237,11 +237,12 @@ export default function Page() {
 			<DocSection id="install" title="Use the fonts">
 				<Prose>
 					<p>
-						Install <Code>geist</Code>, <Code>@fontsource-variable/noto-sans</Code> and{" "}
+						With the npm package, import <Code>@cone-labs/design/fonts.css</Code>. Otherwise install{" "}
+						<Code>geist</Code>, <Code>@fontsource-variable/noto-sans</Code> and{" "}
 						<Code>@fontsource-variable/noto-sans-mono</Code>, then copy <Code>app/fonts.css</Code>{" "}
 						from this repository. It declares the <Code>@font-face</Code> rules and the Nerd Font
 						subset. The families are mapped to <Code>font-sans</Code> and <Code>font-mono</Code> in{" "}
-						<Code>app/globals.css</Code>.
+						<Code>app/design-system.css</Code>.
 					</p>
 				</Prose>
 			</DocSection>

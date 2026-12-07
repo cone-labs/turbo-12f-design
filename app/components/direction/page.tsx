@@ -3,15 +3,15 @@ import { ArrowRight } from "lucide-react";
 import { useState } from "react";
 import type { ManualFile } from "@/components/installation-guide";
 import type { ComponentPropsGroup } from "@/components/props-table";
-import { Button } from "@/registry/optics/button";
-import { DirectionProvider, useDirection } from "@/registry/optics/direction";
-import componentCode from "@/registry/optics/dist/direction.tsx.txt";
+import { Button } from "@/registry/cone-labs/button";
+import { DirectionProvider, useDirection } from "@/registry/cone-labs/direction";
+import componentCode from "@/registry/cone-labs/dist/direction.tsx.txt";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/direction.tsx",
+		path: "@/components/cone-labs/direction.tsx",
 		code: componentCode,
 	},
 ];
@@ -100,8 +100,8 @@ const componentConfig: ComponentConfigData = {
 		children: <DirectionDemo />,
 		imports: `import { useState } from "react";
 import { ArrowRight } from "lucide-react";
-import { Button } from "@/components/optics/button";
-import { DirectionProvider, useDirection } from "@/components/optics/direction";
+import { Button } from "@/components/cone-labs/button";
+import { DirectionProvider, useDirection } from "@/components/cone-labs/direction";
 
 function DirectionReadout() {
 	const direction = useDirection();

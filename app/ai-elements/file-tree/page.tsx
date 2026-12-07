@@ -3,13 +3,13 @@ import { useState } from "react";
 import { ComponentConfig } from "@/app/components/layout";
 import type { ComponentConfigData } from "@/app/components/layout";
 import type { ManualFile } from "@/components/installation-guide";
-import { FileTree, FileTreeFile, FileTreeFolder } from "@/registry/optics/ai-elements/file-tree";
-import generatedProps from "@/registry/optics/dist/ai-elements/file-tree.json";
-import componentCode from "@/registry/optics/dist/ai-elements/file-tree.tsx.txt";
+import { FileTree, FileTreeFile, FileTreeFolder } from "@/registry/cone-labs/ai-elements/file-tree";
+import generatedProps from "@/registry/cone-labs/dist/ai-elements/file-tree.json";
+import componentCode from "@/registry/cone-labs/dist/ai-elements/file-tree.tsx.txt";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/ai-elements/file-tree.tsx",
+		path: "@/components/cone-labs/ai-elements/file-tree.tsx",
 		code: componentCode,
 	},
 ];
@@ -30,7 +30,7 @@ function FileTreeDemo() {
 					</FileTreeFolder>
 					<FileTreeFile name="layout-content.tsx" status="modified" />
 				</FileTreeFolder>
-				<FileTreeFolder name="registry/optics" path="registry/optics" defaultOpen>
+				<FileTreeFolder name="registry/cone-labs" path="registry/cone-labs" defaultOpen>
 					<FileTreeFolder name="ai-elements" defaultOpen>
 						<FileTreeFile name="file-tree.tsx" status="added" />
 						<FileTreeFile name="model-selector.tsx" status="modified" />
@@ -51,7 +51,7 @@ function FileTreeDemo() {
 FileTreeDemo.displayName = "FileTreeDemo";
 
 const demoImportsAndSetup = `import { useState } from "react";
-import { FileTree, FileTreeFile, FileTreeFolder } from "@/components/optics/ai-elements/file-tree";
+import { FileTree, FileTreeFile, FileTreeFolder } from "@/components/cone-labs/ai-elements/file-tree";
 
 function FileTreeDemo() {
 	const [selectedPath, setSelectedPath] = useState("app/ai-elements/file-tree/page.tsx");
@@ -69,7 +69,7 @@ function FileTreeDemo() {
 					</FileTreeFolder>
 					<FileTreeFile name="layout-content.tsx" status="modified" />
 				</FileTreeFolder>
-				<FileTreeFolder name="registry/optics" path="registry/optics" defaultOpen>
+				<FileTreeFolder name="registry/cone-labs" path="registry/cone-labs" defaultOpen>
 					<FileTreeFolder name="ai-elements" defaultOpen>
 						<FileTreeFile name="file-tree.tsx" status="added" />
 						<FileTreeFile name="model-selector.tsx" status="modified" />

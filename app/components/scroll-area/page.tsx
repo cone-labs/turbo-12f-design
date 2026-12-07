@@ -1,24 +1,24 @@
 "use client";
 import type { ManualFile } from "@/components/installation-guide";
 import type { ComponentPropsGroup } from "@/components/props-table";
-import useHasPrimaryTouchCode from "@/registry/optics/dist/hooks/use-has-primary-touch.ts.txt";
-import utilsCode from "@/registry/optics/dist/lib/utils.ts.txt";
-import componentCode from "@/registry/optics/dist/scroll-area.tsx.txt";
-import { ScrollArea } from "@/registry/optics/scroll-area";
+import useHasPrimaryTouchCode from "@/registry/cone-labs/dist/hooks/use-has-primary-touch.ts.txt";
+import utilsCode from "@/registry/cone-labs/dist/lib/utils.ts.txt";
+import componentCode from "@/registry/cone-labs/dist/scroll-area.tsx.txt";
+import { ScrollArea } from "@/registry/cone-labs/scroll-area";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
 const componentFiles: Array<ManualFile> = [
 	{
-		path: "@/components/optics/scroll-area.tsx",
+		path: "@/components/cone-labs/scroll-area.tsx",
 		code: componentCode,
 	},
 	{
-		path: "@/components/optics/lib/utils.ts",
+		path: "@/components/cone-labs/lib/utils.ts",
 		code: utilsCode,
 	},
 	{
-		path: "@/components/optics/hooks/use-has-primary-touch.ts",
+		path: "@/components/cone-labs/hooks/use-has-primary-touch.ts",
 		code: useHasPrimaryTouchCode,
 	},
 ];
@@ -83,7 +83,7 @@ const componentConfig: ComponentConfigData = {
 	},
 	content: {
 		children: demoComponent,
-		imports: `import { ScrollArea } from "@/components/optics/scroll-area";`,
+		imports: `import { ScrollArea } from "@/components/cone-labs/scroll-area";`,
 		filename: "scroll-area.tsx",
 	},
 	installation: {
