@@ -27,7 +27,14 @@
 					"type": "registry:component",
 					"target": "components/cone-labs/accordion.tsx"
 				}
-			]
+			],
+			"css": {
+				"@property --mask-stop": {
+					"syntax": "\"<percentage>\"",
+					"inherits": "false",
+					"initial-value": "0%"
+				}
+			}
 		},
 		{
 			"name": "alert-dialog",

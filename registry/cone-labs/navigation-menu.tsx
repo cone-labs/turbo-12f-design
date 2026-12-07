@@ -127,12 +127,12 @@ function NavigationMenuPositioner({
 				align={align}
 				alignOffset={alignOffset}
 				className={cn(
-					"transition-[top,left,right,bottom] spring-spatial-default motion-reduce:transition-none data-[side=bottom]:before:top-[-10px] data-[side=bottom]:before:right-0 data-[side=bottom]:before:left-0 isolate z-50 h-[var(--positioner-height)] w-[var(--positioner-width)] max-w-[var(--available-width)] data-[instant]:transition-none",
+					"transition-[top,left,right,bottom] spring-effects-default motion-reduce:transition-none data-[side=bottom]:before:top-[-10px] data-[side=bottom]:before:right-0 data-[side=bottom]:before:left-0 isolate z-50 h-[var(--positioner-height)] w-[var(--positioner-width)] max-w-[var(--available-width)] data-[instant]:transition-none",
 					className,
 				)}
 				{...props}
 			>
-				<NavigationMenuPrimitive.Popup className="bg-popover text-popover-foreground ring-foreground/10 rounded-xl shadow ring-1 transition-[opacity,scale,width,height] spring-spatial-default motion-reduce:transition-[opacity] outline-none data-[ending-style]:scale-97 data-[ending-style]:opacity-0 data-[ending-style]:spring-spatial-fast data-[starting-style]:scale-97 data-[starting-style]:opacity-0 xs:w-(--popup-width) relative h-(--popup-height) w-(--popup-width) origin-(--transform-origin)">
+				<NavigationMenuPrimitive.Popup className="bg-popover text-popover-foreground ring-foreground/10 rounded-xl shadow ring-1 transition-[opacity,scale,width,height] spring-effects-default motion-reduce:transition-[opacity] outline-none data-[ending-style]:scale-97 data-[ending-style]:opacity-0 data-[ending-style]:spring-effects-fast data-[starting-style]:scale-97 data-[starting-style]:opacity-0 xs:w-(--popup-width) relative h-(--popup-height) w-(--popup-width) origin-(--transform-origin)">
 					<NavigationMenuPrimitive.Viewport className="relative size-full overflow-hidden" />
 				</NavigationMenuPrimitive.Popup>
 			</NavigationMenuPrimitive.Positioner>

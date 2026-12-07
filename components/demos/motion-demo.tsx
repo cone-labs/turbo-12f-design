@@ -72,13 +72,14 @@ export function MotionDemo() {
 							<span className="font-mono">{spring.name}</span>
 							<span className="text-muted-foreground">{spring.use}</span>
 						</p>
-						<div className="relative h-8 rounded-md bg-muted">
+						<div className="@container relative h-8 rounded-md bg-muted">
 							<span
 								aria-hidden
 								className={cn(
-									"absolute top-1 size-6 rounded-sm bg-foreground transition-[inset-inline-start]",
+									"absolute top-1 inset-s-1 size-6 rounded-sm bg-foreground transition-transform",
 									spring.className,
-									on ? "inset-s-[calc(100%-1.75rem)]" : "inset-s-1",
+									// 100cqw is the track's width; the square travels it less its own size and the insets.
+									on && "translate-x-[calc(100cqw-2rem)] rtl:-translate-x-[calc(100cqw-2rem)]",
 								)}
 							/>
 						</div>

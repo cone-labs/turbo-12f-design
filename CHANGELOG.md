@@ -11,6 +11,21 @@ date and bumps `version` in `package.json` and `packages/design/package.json` to
 
 ## Unreleased
 
+## 0.3.1 (2026-12-07)
+
+### Added
+
+- The home page shows both install paths, the `@cone-labs` shadcn registry and the `@cone-labs/design` npm package.
+
+### Changed
+
+- Transitions of layout properties (sidebar width and position, accordion, collapsible and code block height,
+  scroll-area fades, navigation menu size and position) use the effects spring of their speed instead of a spatial
+  one: no overshoot and about half the layout passes. `check:design` rejects a spatial spring on a layout property.
+- The accordion's `--mask-stop` is registered with `inherits: false`, so animating it no longer restyles everything
+  inside the panel on every frame.
+- README restructured around installing and developing the design system.
+
 ## 0.3.0 (2026-12-07)
 
 ### Added

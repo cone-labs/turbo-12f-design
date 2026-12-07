@@ -14,6 +14,8 @@
  *    resolve `@/registry/cone-labs/...`
  *  - hand-picked easing and duration (ease-out, duration-150, motion's `ease: [...]`): motion uses the springs, the
  *    spring-* utilities in CSS and spring() from lib/motion in motion/react
+ *  - a spatial spring on a layout property (width, height, top, margin, grid-template-rows, ...): its overshoot and
+ *    longer settle re-lay out the page for longer; layout transitions use the effects spring of the same speed
  *
  * A line (or the line after a `design-check: allow <reason>` comment) can opt out on purpose.
  * Run: bun scripts/check-design.ts
@@ -141,6 +143,13 @@ const rules: Array<{
 		id: "motion-transition",
 		message: "Hand-picked motion/react timing; pass spring(name, reducedMotion) from lib/motion",
 		test: /\bease:\s*\[|type:\s*"spring",\s*(?:duration|bounce)/,
+		allowlisted: (file) => !/^(registry\/cone-labs|app|components)\//.test(file),
+	},
+	{
+		id: "spring-layout",
+		message:
+			"Spatial spring on a layout property; use spring-effects-<speed> (no overshoot, shorter), or move it with transform",
+		test: /^(?=.*\bspring-spatial-).*transition-\[[^\]]*\b(?:width|height|top|left|right|bottom|margin|padding|inset[\w-]*|grid-template[\w-]*)\b/,
 		allowlisted: (file) => !/^(registry\/cone-labs|app|components)\//.test(file),
 	},
 ];

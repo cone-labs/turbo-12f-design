@@ -211,7 +211,7 @@ function Sidebar({
 			<div
 				data-slot="sidebar-gap"
 				className={cn(
-					"motion-safe:transition-[width] spring-spatial-default group-data-[instant-toggle]/sidebar-wrapper:transition-none! relative w-(--sidebar-width) bg-transparent",
+					"motion-safe:transition-[width] spring-effects-default group-data-[instant-toggle]/sidebar-wrapper:transition-none! relative w-(--sidebar-width) bg-transparent",
 					"group-data-[state=collapsed]:w-0",
 					"group-data-[collapsible=offExamples]:w-0",
 					"group-data-[side=right]:rotate-180",
@@ -223,7 +223,7 @@ function Sidebar({
 			<div
 				data-slot="sidebar-container"
 				className={cn(
-					"fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) motion-safe:transition-[left,right,width] spring-spatial-default group-data-[instant-toggle]/sidebar-wrapper:transition-none! md:flex",
+					"fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) motion-safe:transition-[left,right,width] spring-effects-default group-data-[instant-toggle]/sidebar-wrapper:transition-none! md:flex",
 					side === "left"
 						? // design-check: allow placement follows the physical `side` prop
 							"left-0 group-data-[collapsible=offExamples]:left-[calc(var(--sidebar-width)*-1)]"
@@ -399,7 +399,7 @@ function SidebarGroupLabel({
 		props: mergeProps<"div">(
 			{
 				className: cn(
-					"text-sidebar-foreground/70 ring-sidebar-ring h-8 rounded-md px-2 text-xs transition-opacity motion-safe:transition-[margin,opacity] spring-spatial-default group-data-[instant-toggle]/sidebar-wrapper:transition-none! group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 focus-visible:ring-2 [&>svg]:size-4 flex shrink-0 items-center outline-hidden [&>svg]:shrink-0",
+					"text-sidebar-foreground/70 ring-sidebar-ring h-8 rounded-md px-2 text-xs transition-opacity motion-safe:transition-[margin,opacity] spring-effects-default group-data-[instant-toggle]/sidebar-wrapper:transition-none! group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 focus-visible:ring-2 [&>svg]:size-4 flex shrink-0 items-center outline-hidden [&>svg]:shrink-0",
 					className,
 				),
 			},
