@@ -1702,7 +1702,7 @@ export default function Page() {
 								<ul className="list-disc ps-4 space-y-2 text-sm">
 									<li>Make all functionality available from keyboard</li>
 									<li>Give users enough time to read and use content</li>
-									<li>Don't use content that causes seizures</li>
+									<li>Don’t use content that causes seizures</li>
 									<li>Help users navigate and find content</li>
 								</ul>
 							</CardContent>

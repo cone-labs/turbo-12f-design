@@ -76,7 +76,7 @@ const demoComponent = (
 						heading="Last step"
 						content={
 							<p className="text-sm text-muted-foreground">
-								This is the last step of the tour. Press "Finish" to complete the tour.
+								This is the last step of the tour. Press “Finish” to complete the tour.
 							</p>
 						}
 					>

@@ -504,7 +504,7 @@ export default function Page() {
 				<p className="text-muted-foreground text-20 font-normal! text-pretty">
 					Next.js 16 introduces significant performance improvements with React Compiler, better
 					Server Components support, and new caching strategies. This guide covers best practices to
-					maximize your application's performance.
+					maximize your application’s performance.
 				</p>
 			</div>
 
@@ -542,7 +542,7 @@ export default function Page() {
 						In Next.js 16, all components are Server Components by default. They run on the server,
 						reduce client bundle size, and improve initial performance. Only use{" "}
 						<Badge variant="outline" className="text-xs font-mono">
-							"use client"
+							&quot;use client&quot;
 						</Badge>{" "}
 						when you need interactivity.
 					</p>
@@ -1204,7 +1204,7 @@ export default function Page() {
 						/>
 					</div>
 					<p className="text-muted-foreground text-sm lg:leading-7">
-						Reduce bundle sizes by importing only what's needed, using tree shaking, and analyzing
+						Reduce bundle sizes by importing only what’s needed, using tree shaking, and analyzing
 						bundle sizes with tools like bundle-analyzer.
 					</p>
 					<Card className="pt-0 pb-0 bg-background">
@@ -1409,7 +1409,7 @@ export default function Page() {
 							</CardHeader>
 							<CardContent>
 								<ul className="list-disc ps-4 space-y-2 text-sm">
-									<li>Import only what's needed</li>
+									<li>Import only what’s needed</li>
 									<li>Use dynamic imports for heavy code</li>
 									<li>Analyze bundles regularly</li>
 									<li>Leverage tree shaking</li>

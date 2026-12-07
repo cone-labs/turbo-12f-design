@@ -65,7 +65,7 @@ export default function Page() {
 							term: "Deep link lands inside",
 							detail: (
 								<>
-									Opening a URL inside a conversation shows that conversation's panel, derived from
+									Opening a URL inside a conversation shows that conversation’s panel, derived from
 									the path. <Code>Back</Code> still works.
 								</>
 							),

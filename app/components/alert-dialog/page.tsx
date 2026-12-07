@@ -39,7 +39,7 @@ const demoComponent = (
 					<AlertDialogTitle>Delete your account?</AlertDialogTitle>
 				</AlertDialogIcon>
 				<AlertDialogDescription>
-					Your projects, files and billing history will be permanently deleted. You can't undo this.
+					Your projects, files and billing history will be permanently deleted. You can’t undo this.
 				</AlertDialogDescription>
 			</AlertDialogHeader>
 			<AlertDialogFooter>

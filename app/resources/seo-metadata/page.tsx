@@ -287,7 +287,7 @@ export default function Page() {
 				<h1 className="text-40 font-semibold text-balance">SEO & Metadata</h1>
 				<p className="text-muted-foreground text-20 font-normal! text-pretty">
 					Next.js includes a Metadata API that allows you to define metadata to improve your
-					application's SEO. This guide includes ready-to-copy examples for your Next.js project.
+					application’s SEO. This guide includes ready-to-copy examples for your Next.js project.
 				</p>
 			</div>
 

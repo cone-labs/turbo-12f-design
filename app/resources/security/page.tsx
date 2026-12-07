@@ -1691,7 +1691,7 @@ export default function Page() {
 					</div>
 					<p className="text-muted-foreground text-sm lg:leading-7">
 						Disable source maps in production to prevent exposing your original source code. Source
-						maps reveal your application's internal structure and logic, making it easier for
+						maps reveal your application’s internal structure and logic, making it easier for
 						attackers to find vulnerabilities.
 					</p>
 					<Card className="pt-0 pb-0 bg-background">

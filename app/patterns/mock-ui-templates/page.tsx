@@ -232,7 +232,7 @@ export default function Page() {
 				title="Type"
 				description={
 					<>
-						Measured on the factory's own screens. Tokens come from{" "}
+						Measured on the factory’s own screens. Tokens come from{" "}
 						<Link
 							href="/foundations/colour#download"
 							className="text-primary underline underline-offset-3"

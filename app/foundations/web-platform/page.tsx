@@ -23,7 +23,7 @@ export default function Page() {
 						<Code>font-size-adjust</Code>) ship only as progressive enhancement, behind{" "}
 						<Code>@supports</Code> or a feature check, with the page complete without them. No
 						polyfill loads unconditionally. Before building a UI pattern, search the guidance:{" "}
-						<Code>npx -y modern-web-guidance@latest search "&lt;capability&gt;"</Code>.
+						<Code>npx -y modern-web-guidance@latest search &quot;&lt;capability&gt;&quot;</Code>.
 					</p>
 				</Prose>
 			</DocSection>

@@ -30,7 +30,7 @@ const demoComponent = (
 		<DrawerContent>
 			<DrawerHeader>
 				<DrawerTitle>Change email</DrawerTitle>
-				<DrawerDescription>We'll send a confirmation link to the new address.</DrawerDescription>
+				<DrawerDescription>We’ll send a confirmation link to the new address.</DrawerDescription>
 			</DrawerHeader>
 			<div className="p-4 pb-0">
 				<div className="space-y-4">

@@ -29,7 +29,7 @@ const demoComponent = (
 			</EmptyMedia>
 			<EmptyTitle>No projects yet</EmptyTitle>
 			<EmptyDescription>
-				You haven't created any projects yet. Get started by creating your first project.
+				You haven’t created any projects yet. Get started by creating your first project.
 			</EmptyDescription>
 		</EmptyHeader>
 		<EmptyContent>

@@ -149,7 +149,7 @@ export default function Home() {
 							<span className="sr-only"> (opens in a new tab)</span>
 						</Link>{" "}
 						by Agustín Mayol, MIT licensed, with its components restyled for turbo-12f. The theme
-						lives in <Code>app/tokens.css</Code>, which is a copy of the product's single token
+						lives in <Code>app/tokens.css</Code>, which is a copy of the product’s single token
 						file.
 					</p>
 				</DocSection>

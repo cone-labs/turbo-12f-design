@@ -278,7 +278,7 @@ export default function Page() {
 							<li>The R1C2 brand mark.</li>
 						</ol>
 						<p className="text-muted-foreground">
-							Nothing else is orchid: not icons, headings, charts' first series by default, badges
+							Nothing else is orchid: not icons, headings, charts’ first series by default, badges
 							or decoration.
 						</p>
 					</Prose>
@@ -533,10 +533,10 @@ export default function Page() {
 				<Prose>
 					<p>
 						In a Tailwind v4 project, import <Code>tokens.css</Code> after{" "}
-						<Code>@import "tailwindcss"</Code> and map the variables with <Code>@theme inline</Code>
-						, as this site does in <Code>app/globals.css</Code>. Put <Code>class="dark"</Code> on{" "}
-						<Code>html</Code> for the dark palette; <Code>tokens.css</Code> sets the matching{" "}
-						<Code>color-scheme</Code> itself.
+						<Code>@import &quot;tailwindcss&quot;</Code> and map the variables with{" "}
+						<Code>@theme inline</Code>, as this site does in <Code>app/globals.css</Code>. Put{" "}
+						<Code>class=&quot;dark&quot;</Code> on <Code>html</Code> for the dark palette;{" "}
+						<Code>tokens.css</Code> sets the matching <Code>color-scheme</Code> itself.
 					</p>
 				</Prose>
 			</DocSection>
