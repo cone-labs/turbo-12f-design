@@ -208,17 +208,17 @@ export function toast<TData = unknown>(toastConfig: ToastOptions<TData> = {}): s
 						}
 					}
 				})
-				.catch((err: unknown) => {
+				.catch((error_: unknown) => {
 					const currentState = promiseStates.get(id);
 					if (currentState) {
 						currentState.isTransitioning = true;
 						setTimeout(() => {
 							currentState.state = "error";
-							currentState.result = err;
+							currentState.result = error_;
 							currentState.isTransitioning = false;
 							window.dispatchEvent(
 								new CustomEvent<PromiseStateUpdateDetail>("promise-state-update", {
-									detail: { toastId: id, state: "error", result: err },
+									detail: { toastId: id, state: "error", result: error_ },
 								}),
 							);
 						}, 150);

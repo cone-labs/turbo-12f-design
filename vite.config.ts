@@ -70,7 +70,6 @@ export default defineConfig({
 			"typescript/no-unsafe-type-assertion": "off",
 			"typescript/switch-exhaustiveness-check": "off",
 			"typescript/unbound-method": "off",
-			"unicorn/catch-error-name": "off",
 			"unicorn/consistent-function-scoping": "off",
 			"unicorn/prefer-import-meta-properties": "off",
 			"unicorn/prefer-set-has": "off",
