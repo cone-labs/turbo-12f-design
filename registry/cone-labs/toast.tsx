@@ -120,7 +120,7 @@ function Toast({
 				// select-none stays: the toast is a swipe-to-dismiss surface.
 				"group/toast pointer-events-auto absolute inset-e-0 bottom-0 z-[calc(1000-var(--toast-index))] w-full origin-bottom rounded-2xl border bg-popover text-popover-foreground shadow-lg outline-none select-none focus-visible:border-ring",
 				"[--gap:0.75rem] [--height:var(--toast-frontmost-height,var(--toast-height))] [--offset-y:calc(var(--toast-offset-y)*-1+calc(var(--toast-index)*var(--gap)*-1)+var(--toast-swipe-movement-y))] [--peek:0.75rem] [--scale:calc(max(0,1-(var(--toast-index)*0.1)))] [--shrink:calc(1-var(--scale))]",
-				"h-(--height) [transform:translateX(var(--toast-swipe-movement-x))_translateY(calc(var(--toast-swipe-movement-y)-(var(--toast-index)*var(--peek))-(var(--shrink)*var(--height))))_scale(var(--scale))] motion-safe:[transition:transform_250ms_ease-out,opacity_250ms_ease-out,height_150ms_ease-out] motion-reduce:[transition:opacity_150ms_ease-out]",
+				"h-(--height) [transform:translateX(var(--toast-swipe-movement-x))_translateY(calc(var(--toast-swipe-movement-y)-(var(--toast-index)*var(--peek))-(var(--shrink)*var(--height))))_scale(var(--scale))] motion-safe:[transition:transform_var(--motion-spatial-default-duration)_var(--motion-spatial-default),opacity_var(--motion-effects-default-duration)_var(--motion-effects-default),height_var(--motion-spatial-fast-duration)_var(--motion-spatial-fast)] motion-reduce:[transition:opacity_var(--motion-effects-default-duration)_var(--motion-effects-default)]",
 				"after:absolute after:top-full after:inset-s-0 after:h-[calc(var(--gap)+1px)] after:w-full after:content-['']",
 				"data-expanded:h-(--toast-height) data-expanded:[transform:translateX(var(--toast-swipe-movement-x))_translateY(var(--offset-y))]",
 				// Enter and exit slide only when motion is allowed; under reduced motion they fade in place.
@@ -151,7 +151,7 @@ function ToastContent({
 		<ToastPrimitive.Content
 			data-slot="toast-content"
 			className={cn(
-				"flex h-full items-center gap-3 overflow-hidden p-4 transition-opacity duration-250 ease-out data-behind:opacity-0 data-expanded:opacity-100",
+				"flex h-full items-center gap-3 overflow-hidden p-4 transition-opacity spring-effects-default data-behind:opacity-0 data-expanded:opacity-100",
 				className,
 			)}
 			{...props}

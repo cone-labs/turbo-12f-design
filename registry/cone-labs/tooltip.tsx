@@ -95,7 +95,7 @@ function TooltipContent({
 					data-slot="tooltip-content"
 					className={cn(
 						// Tooltips are swept past many times a day: a fade only, no zoom or slide.
-						"data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 duration-150 data-closed:duration-100 ease-out relative z-50 w-fit max-w-[min(20rem,calc(100vw-1.5rem))] rounded-md border border-border bg-background px-3 py-1.5 text-xs/relaxed text-foreground shadow-md text-start whitespace-normal [overflow-wrap:anywhere] **:data-[slot=kbd]:rounded-md dark:bg-sidebar",
+						"data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 spring-effects-fast relative z-50 w-fit max-w-[min(20rem,calc(100vw-1.5rem))] rounded-md border border-border bg-background px-3 py-1.5 text-xs/relaxed text-foreground shadow-md text-start whitespace-normal [overflow-wrap:anywhere] **:data-[slot=kbd]:rounded-md dark:bg-sidebar",
 						className,
 					)}
 					{...props}

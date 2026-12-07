@@ -22,7 +22,7 @@ export function ConversationLayoutDemo() {
 			</div>
 			<div
 				className={cn(
-					"grid min-h-72 gap-0 p-3 motion-reduce:transition-none @4xl:transition-[grid-template-columns] @4xl:duration-250 @4xl:ease-out",
+					"grid min-h-72 gap-0 p-3 motion-reduce:transition-none @4xl:transition-[grid-template-columns] @4xl:spring-spatial-default",
 					open ? "@4xl:grid-cols-[0px_calc(100%-14rem)_14rem]" : "@4xl:grid-cols-[15%_70%_15%]",
 				)}
 			>

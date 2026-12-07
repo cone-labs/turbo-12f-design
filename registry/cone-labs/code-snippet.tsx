@@ -94,7 +94,7 @@ export const SnippetCopyButton = ({
 			<div className="relative">
 				<div
 					className={cn(
-						"absolute inset-0 flex items-center justify-center transition-[transform,opacity,filter] motion-reduce:transition-opacity duration-150 ease-out",
+						"absolute inset-0 flex items-center justify-center transition-[transform,opacity,filter] motion-reduce:transition-opacity spring-spatial-fast",
 						isCopied
 							? "scale-100 opacity-100 blur-0"
 							: "motion-safe:blur-xs motion-safe:scale-[0.25] opacity-0",
@@ -104,7 +104,7 @@ export const SnippetCopyButton = ({
 				</div>
 				<div
 					className={cn(
-						"transition-[transform,opacity,filter] motion-reduce:transition-opacity duration-150 ease-out",
+						"transition-[transform,opacity,filter] motion-reduce:transition-opacity spring-spatial-fast",
 						isCopied
 							? "motion-safe:blur-xs motion-safe:scale-[0.25] opacity-0"
 							: "scale-100 opacity-100 blur-0",

@@ -5,6 +5,7 @@ import * as React from "react";
 
 import { Slot } from "@/registry/cone-labs/helpers/primitives/animate/slot";
 import { useAutoHeight } from "@/registry/cone-labs/hooks/use-auto-height";
+import { spring } from "@/registry/cone-labs/lib/motion";
 
 export type AutoHeightProps = Omit<HTMLMotionProps<"div">, "children"> & {
 	children?: React.ReactNode;
@@ -13,10 +14,12 @@ export type AutoHeightProps = Omit<HTMLMotionProps<"div">, "children"> & {
 	render?: React.ReactElement<{ children?: React.ReactNode }>;
 };
 
+const heightSpring: Transition = spring("spatial-default");
+
 function AutoHeight({
 	children,
 	deps = [],
-	transition = { type: "spring", duration: 0.4, bounce: 0 },
+	transition = heightSpring,
 	style,
 	animate,
 	render,

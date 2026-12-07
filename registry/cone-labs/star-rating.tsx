@@ -90,7 +90,7 @@ export function StarRating({
 						aria-label={`${star} of ${totalStars} stars`}
 						tabIndex={star === tabStop ? 0 : -1}
 						className={cn(
-							"relative rounded-sm transition-[color,transform] duration-150 ease-out motion-safe:active:scale-[0.97]",
+							"relative rounded-sm transition-[color,transform] spring-spatial-fast motion-safe:active:scale-[0.97]",
 							// Filled stars are solid primary; empty ones are an outline, so state isn't colour alone.
 							filled ? "text-primary" : "text-input",
 							disabled && "cursor-not-allowed",
@@ -105,7 +105,7 @@ export function StarRating({
 							aria-hidden
 							className={cn(
 								starSizes[size],
-								"stroke-[1.5px] transition-[fill] duration-150",
+								"stroke-[1.5px] transition-[fill] spring-effects-fast",
 								filled ? "fill-current" : "fill-transparent",
 							)}
 						/>

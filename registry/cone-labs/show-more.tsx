@@ -1,4 +1,5 @@
 "use client";
+import { spring } from "@/registry/cone-labs/lib/motion";
 import { cn } from "@/registry/cone-labs/lib/utils";
 import { ChevronDown } from "lucide-react";
 import { Separator } from "@/registry/cone-labs/separator";
@@ -47,7 +48,7 @@ function ShowMoreButton({ isOpen }: { isOpen: boolean }) {
 				<ChevronDown
 					aria-hidden="true"
 					className={cn(
-						"text-muted-foreground pointer-events-none size-4 shrink-0 translate-y-0.5 -mt-0.5 motion-safe:transition-transform motion-safe:duration-250 motion-safe:ease-out",
+						"text-muted-foreground pointer-events-none size-4 shrink-0 translate-y-0.5 -mt-0.5 motion-safe:transition-transform motion-safe:spring-spatial-default",
 						isOpen ? "rotate-180" : "rotate-0",
 					)}
 				/>
@@ -123,7 +124,7 @@ function ShowMoreContent({
 						initial={{ opacity: 0 }}
 						animate={{ opacity: 1 }}
 						exit={{ opacity: 0 }}
-						transition={{ duration: 0.25, ease: [0.23, 1, 0.32, 1] }}
+						transition={spring("effects-default")}
 						className={cn(
 							"pointer-events-none absolute inset-x-0 bottom-6.75",
 							isOpen ? "z-[9]" : "z-[5]",

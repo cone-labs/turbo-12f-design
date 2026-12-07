@@ -19,6 +19,8 @@ The visual language is **Obsidian + Plum + Electric Orchid**, with a dark and a 
 
 `app/tokens.css` is a copy of the product's single token file (`design/tokens/tokens.css` in the turbo-12f repository). `public/tokens/` carries `tokens.css`, `tokens.json`, `tokens.ts` and `tokens.go` for download. Change a colour in the product's `tokens.json` and regenerate; do not edit colours in this site's own stylesheet. `app/design-system.css` maps the variables into Tailwind v4 and defines the racing utilities (`kerb`, `kerb-danger`, `racing-line`, `track-dots`, `chequered`); the site and the npm package both use it.
 
+Motion tokens are the exception: the Material 3 Expressive spring table in `registry/cone-labs/lib/motion.ts` is their source. `bun scripts/motion-tokens.ts` writes the `--motion-*` block of both `tokens.css` copies, the `motion` group of `tokens.json`, the `spring-*` utilities in `app/design-system.css` and the `motion` registry item; `check:design` fails when any of them is stale. Copy the block back into the product's token file when it changes.
+
 ## Brand files
 
 `public/brand/` holds the production kit (SVG, PNG, 2048px marks, 3840px logotypes, social cards, wallpapers) and `turbo-12f-brand-kit.zip`. They are copies of `assets/brand/final/` and `assets/brand/wallpapers/` in the product repository. The favicon, app icon and OG image are made from the same mark.

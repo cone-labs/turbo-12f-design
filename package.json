@@ -12,7 +12,7 @@
 		"lint": "vp lint --deny-warnings",
 		"format": "vp fmt",
 		"check": "vp check --deny-warnings && bun run check:design",
-		"check:design": "bun scripts/check-design.ts && bun scripts/check-registry.ts",
+		"check:design": "bun scripts/check-design.ts && bun scripts/check-registry.ts && bun scripts/motion-tokens.ts --check",
 		"registry:build": "shadcn build",
 		"sync:sources": "bun scripts/sync-source-files.ts",
 		"extract-props": "bun scripts/extract-props.ts",

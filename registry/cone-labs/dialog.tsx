@@ -47,18 +47,8 @@ const cssAnimationPresets = {
 	],
 };
 
-// Enters and exits ease out; nothing bounces. Panels enter in 250ms and exit in 150ms (see /foundations/motion).
-const cssTransitionPresets = {
-	outExpo: `duration-250 data-ending-style:duration-150 ease-[cubic-bezier(0.19,1,0.22,1)]`,
-	quickOut: `duration-250 data-ending-style:duration-150 ease-out`,
-	snappyOut: `duration-250 data-ending-style:duration-150 ease-[cubic-bezier(0.19,1,0.22,1)]`,
-	out: `duration-250 data-ending-style:duration-150 ease-[cubic-bezier(0,0,0.58,1)]`,
-	outQuad: `duration-250 data-ending-style:duration-150 ease-[cubic-bezier(0.25,0.46,0.45,0.94)]`,
-	outCubic: `duration-250 data-ending-style:duration-150 ease-[cubic-bezier(0.215,0.61,0.355,1)]`,
-	outQuart: `duration-250 data-ending-style:duration-150 ease-[cubic-bezier(0.165,0.84,0.44,1)]`,
-	outQuint: `duration-250 data-ending-style:duration-150 ease-out`,
-	outCirc: `duration-250 data-ending-style:duration-150 ease-[cubic-bezier(0.075,0.82,0.165,1)]`,
-};
+// Panels enter on spring-spatial-default and exit on spring-spatial-fast (see /foundations/motion).
+const cssTransition = `spring-spatial-default data-ending-style:spring-spatial-fast`;
 
 interface DialogContextValue {
 	modal: boolean | "trap-focus";
@@ -107,7 +97,7 @@ function DialogBackdrop({
 				<div
 					key="dialog-backdrop"
 					className={cn(
-						"fixed inset-0 bg-(--color-fd-overlay) backdrop-blur-sm z-50 overflow-hidden overscroll-contain transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0 supports-[-webkit-touch-callout:none]:absolute",
+						"fixed inset-0 bg-(--color-fd-overlay) backdrop-blur-sm z-50 overflow-hidden overscroll-contain transition-opacity spring-effects-default data-ending-style:opacity-0 data-starting-style:opacity-0 supports-[-webkit-touch-callout:none]:absolute",
 						className,
 					)}
 				/>
@@ -120,7 +110,6 @@ function DialogBackdrop({
 function DialogPopup({
 	className = "",
 	animationPreset = "scale",
-	transitionPreset = "outQuint",
 	children = null,
 	reduceMotion = false,
 	showCloseButton = true,
@@ -129,7 +118,6 @@ function DialogPopup({
 }: Omit<React.ComponentProps<typeof DialogPrimitive.Popup>, "className"> & {
 	className?: string;
 	animationPreset?: keyof typeof cssAnimationPresets;
-	transitionPreset?: keyof typeof cssTransitionPresets;
 	reduceMotion?: boolean;
 	showCloseButton?: boolean;
 	containerClassName?: string;
@@ -148,17 +136,7 @@ function DialogPopup({
 		return cssAnimationPresets.scale;
 	}, [animationPreset, reduceMotion]);
 
-	const cssTransitionConfig = useMemo(() => {
-		if (reduceMotion) {
-			return "none";
-		}
-
-		if (transitionPreset) {
-			return cssTransitionPresets[transitionPreset];
-		}
-
-		return cssTransitionPresets.outQuint;
-	}, [transitionPreset, reduceMotion]);
+	const cssTransitionConfig = reduceMotion ? "none" : cssTransition;
 
 	return (
 		<DialogPortal>

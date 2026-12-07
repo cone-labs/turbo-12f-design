@@ -32,7 +32,7 @@ function ItemSeparator({ className = "", ...props }: React.ComponentProps<typeof
 }
 
 const itemVariants = cva(
-	"[a]:hover:bg-muted rounded-md border text-xs/relaxed w-full group/item focus-visible:border-ring flex items-center flex-wrap outline-none transition-colors duration-150 ease-out [a]:transition-colors",
+	"[a]:hover:bg-muted rounded-md border text-xs/relaxed w-full group/item focus-visible:border-ring flex items-center flex-wrap outline-none transition-colors spring-effects-fast [a]:transition-colors",
 	{
 		variants: {
 			variant: {

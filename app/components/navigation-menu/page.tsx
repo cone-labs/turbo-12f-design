@@ -97,7 +97,7 @@ export default function Page() {
 									render={
 										<Link
 											href="/"
-											className="from-muted/50 to-muted flex h-full w-full flex-col justify-end rounded-md bg-gradient-to-b p-4 no-underline outline-none transition-shadow duration-200 select-none focus:shadow-md md:p-6"
+											className="from-muted/50 to-muted flex h-full w-full flex-col justify-end rounded-md bg-gradient-to-b p-4 no-underline outline-none transition-shadow spring-effects-fast select-none focus:shadow-md md:p-6"
 										>
 											<div className="mb-2 text-lg font-medium sm:mt-4">shadcn/ui</div>
 											<p className="text-muted-foreground text-sm leading-tight">

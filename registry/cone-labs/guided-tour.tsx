@@ -92,7 +92,7 @@ const GuidedTourOverlay = React.forwardRef<HTMLDivElement, React.ComponentPropsW
 			<div
 				ref={ref}
 				className={cn(
-					"fixed inset-0 z-[100] bg-(--color-fd-overlay) animate-in fade-in-0 ease-out",
+					"fixed inset-0 z-[100] bg-(--color-fd-overlay) animate-in fade-in-0 spring-effects-default",
 					className,
 				)}
 				{...props}
@@ -354,7 +354,7 @@ function GuidedTourContent({
 			sideOffset={sideOffset}
 			positionerClassName="z-[102]"
 			className={cn(
-				"w-[min(20rem,calc(100vw-1.5rem))] rounded-lg border bg-popover p-4 text-popover-foreground shadow-md outline-hidden data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-97 data-open:zoom-in-97 ease-out",
+				"w-[min(20rem,calc(100vw-1.5rem))] rounded-lg border bg-popover p-4 text-popover-foreground shadow-md outline-hidden data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-97 data-open:zoom-in-97 spring-spatial-fast",
 				className,
 			)}
 			data-slot="guided-tour-content"

@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
 import { ForesightLink as Link } from "@/components/link";
 import { cn } from "@/lib/utils";
+import { spring } from "@/registry/cone-labs/lib/motion";
 import {
 	Accordion,
 	AccordionContent,
@@ -96,7 +97,7 @@ function AnimatedIcon() {
 			>
 				<motion.div
 					animate={{ scale: reduce ? 1 : isLiked ? 1.1 : 1 }}
-					transition={{ type: "spring", duration: 0.25, bounce: 0 }}
+					transition={spring("spatial-fast", reduce ?? false)}
 				>
 					<Heart
 						className={cn(
@@ -120,11 +121,7 @@ function AnimatedIcon() {
 						initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.25, filter: "blur(4px)" }}
 						animate={reduce ? { opacity: 1 } : { opacity: 1, scale: 1, filter: "blur(0px)" }}
 						exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.25, filter: "blur(4px)" }}
-						transition={{
-							type: "spring",
-							duration: 0.25,
-							bounce: 0,
-						}}
+						transition={spring("spatial-fast", reduce ?? false)}
 					>
 						{isCopied ? (
 							<Check className="size-5.5" />
@@ -182,7 +179,7 @@ function ProgressIndicator() {
 						className="racing-line h-full w-full rounded-full origin-left rtl:origin-right"
 						initial={{ scaleX: 0 }}
 						animate={{ scaleX: progress / 100 }}
-						transition={reduce ? { duration: 0 } : { duration: 0.25, ease: "easeOut" }}
+						transition={reduce ? { duration: 0 } : spring("spatial-default")}
 					/>
 				</div>
 			</div>
@@ -224,8 +221,8 @@ const iconAnimationCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 		code: `import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { Heart, Copy, Check } from 'lucide-react';
 import { useState } from 'react';
+import { spring } from '@/registry/cone-labs/lib/motion';
 
-const spring = { type: 'spring', duration: 0.25, bounce: 0 };
 
 function AnimatedIcon() {
   const [isLiked, setIsLiked] = useState(false);
@@ -245,7 +242,7 @@ function AnimatedIcon() {
       >
         <motion.div
           animate={{ scale: reduce ? 1 : isLiked ? 1.1 : 1 }}
-          transition={spring}
+          transition={spring('spatial-fast', reduce)}
         >
           <Heart className={isLiked ? "fill-danger" : ""} />
         </motion.div>
@@ -261,7 +258,7 @@ function AnimatedIcon() {
             initial={hidden}
             animate={shown}
             exit={hidden}
-            transition={spring}
+            transition={spring('spatial-fast', reduce)}
           >
             {isCopied ? <Check /> : <Copy />}
           </motion.div>
@@ -306,7 +303,7 @@ function LayoutAnimation() {
               initial={hidden}
               animate={{ opacity: 1, scale: 1 }}
               exit={hidden}
-              transition={{ type: 'spring', duration: 0.25, bounce: 0 }}
+              transition={spring('spatial-default', reduce)}
               className="p-4 bg-muted rounded"
             >
               Item {item}
@@ -325,17 +322,17 @@ const cssAnimationCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "css",
 		filename: "css-animations.css",
-		code: `/* Feedback: 150ms. Movement: 250ms. Both ease-out. */
+		code: `/* Colour and opacity use an effects spring, movement a spatial spring (tokens.css). */
 .transition-smooth {
   transition-property: opacity, translate, scale;
-  transition-duration: 250ms;
-  transition-timing-function: ease-out;
+  transition-duration: var(--motion-spatial-default-duration);
+  transition-timing-function: var(--motion-spatial-default);
 }
 
 /* Hover lift: only on devices that hover, only when motion is welcome */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .hover-lift {
-    transition: translate 150ms ease-out;
+    transition: translate var(--motion-spatial-fast-duration) var(--motion-spatial-fast);
   }
 
   .hover-lift:hover {
@@ -350,12 +347,12 @@ const cssAnimationCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 }
 
 .animate-pulse {
-  animation: pulse 2s ease-out infinite;
+  animation: pulse 2s linear infinite;
 }
 
 /* Stagger: fade for everyone, add movement only when motion is welcome */
 .stagger-item {
-  animation: fadeIn 250ms ease-out both;
+  animation: fadeIn var(--motion-effects-default-duration) var(--motion-effects-default) both;
 }
 
 .stagger-item:nth-child(1) { animation-delay: 0ms; }
@@ -764,11 +761,17 @@ export default function Page() {
 							<CardContent className="text-sm space-y-2">
 								<p className="flex items-start gap-2">
 									<CheckCircle className="h-4 w-4 mt-0.5 flex-shrink-0" />
-									<span>Use 150ms for feedback and 250ms for movement</span>
+									<span>
+										Use effects springs for colour and opacity, spatial springs for movement and
+										size
+									</span>
 								</p>
 								<p className="flex items-start gap-2">
 									<CheckCircle className="h-4 w-4 mt-0.5 flex-shrink-0" />
-									<span>Use ease-out, or springs with no bounce, so motion settles quickly</span>
+									<span>
+										Effects springs never bounce; spatial springs overshoot a little, so keep them
+										for movement
+									</span>
 								</p>
 								<p className="flex items-start gap-2">
 									<CheckCircle className="h-4 w-4 mt-0.5 flex-shrink-0" />

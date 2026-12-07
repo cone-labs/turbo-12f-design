@@ -12,6 +12,8 @@
  *  - physical left/right utilities in the component library (use ms-, pe-, text-start, inset-s-...)
  *  - registry sources importing app code (`@/lib/...`, `@/hooks/...`): the shadcn registry and the npm package only
  *    resolve `@/registry/cone-labs/...`
+ *  - hand-picked easing and duration (ease-out, duration-150, motion's `ease: [...]`): motion uses the springs, the
+ *    spring-* utilities in CSS and spring() from lib/motion in motion/react
  *
  * A line (or the line after a `design-check: allow <reason>` comment) can opt out on purpose.
  * Run: bun scripts/check-design.ts
@@ -126,6 +128,20 @@ const rules: Array<{
 			"Registry source imports app code; move it into registry/cone-labs/ and import @/registry/cone-labs/..., so the shadcn registry and @cone-labs/design both ship it",
 		test: /(?:from\s+|import\s*\(\s*)["']@\/(?!registry\/cone-labs\/)/,
 		allowlisted: (file) => !file.startsWith("registry/cone-labs/"),
+	},
+	{
+		id: "motion-curve",
+		message:
+			"Hand-picked easing or duration; use a spring utility (spring-effects-fast for colour and opacity, spring-spatial-default for movement, ...)",
+		// duration-0 is "no transition", not a curve. ease-linear stays for constant-speed loops.
+		test: /(?<![\w-])(?:[^\s"'`]*:)?(?:ease-(?:out|in|in-out|drawer)|duration-(?!0(?!\d))\d+)(?![\w-])/,
+		allowlisted: (file) => !/^(registry\/cone-labs|app|components)\//.test(file),
+	},
+	{
+		id: "motion-transition",
+		message: "Hand-picked motion/react timing; pass spring(name, reducedMotion) from lib/motion",
+		test: /\bease:\s*\[|type:\s*"spring",\s*(?:duration|bounce)/,
+		allowlisted: (file) => !/^(registry\/cone-labs|app|components)\//.test(file),
 	},
 ];
 

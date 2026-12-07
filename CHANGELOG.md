@@ -16,6 +16,11 @@ date and bumps `version` in `package.json` and `packages/design/package.json` to
 - npm package `@cone-labs/design`: every registry component, AI element and block as its own entry point, with
   `styles.css` (tokens, theme, racing utilities) and optional `fonts.css`.
 - Registry items `use-hydrated` and `use-mobile`; `sidebar` now installs `use-mobile` instead of expecting it.
+- Material 3 Expressive motion: six springs (spatial and effects at fast, default and slow) as `--motion-*` tokens,
+  `spring-*` utilities and `spring()` for motion/react, shipped as the `motion` registry item and in
+  `@cone-labs/design`. Every component uses them; a transition without one uses `effects-fast`.
+- Pause animations button in the header and the `motion-pause` registry item (`MotionPauseToggle`,
+  `motionPauseScript`).
 
 ### Changed
 
@@ -23,6 +28,15 @@ date and bumps `version` in `package.json` and `packages/design/package.json` to
   Components install into `components/cone-labs/`. Add `"@cone-labs": "https://design.turbo-12f.ggff.net/r/{name}.json"`
   under `registries` in `components.json`.
 - The installation page covers both the shadcn CLI and npm.
+- The kerb runs without end instead of four laps. It pauses while the pointer or focus is on it or its row, and with
+  Pause animations (WCAG 2.2.2).
+
+### Removed
+
+- `--motion-ease-out`, `--motion-ease-in-out` and `--motion-ease-drawer`, and the `ease-out`, `ease-in-out` and
+  `ease-drawer` overrides that mapped to them. Use a `spring-*` utility.
+- `DialogPopup`'s `transitionPreset` prop: every dialog enters on `spring-spatial-default` and leaves on
+  `spring-spatial-fast`.
 
 ### Fixed
 

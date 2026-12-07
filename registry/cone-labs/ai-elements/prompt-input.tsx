@@ -409,7 +409,7 @@ export type PromptInputAttachmentsProps = Omit<
 // A newly added file fades and settles in so it reads as the result of the attach action. Entry only: removal stays
 // instant. Reduced motion keeps the fade and drops the scale.
 const attachmentGroupClassName =
-	"w-full *:data-[slot=attachment]:transition-[color,background-color,border-color,opacity,scale] *:data-[slot=attachment]:duration-150 *:data-[slot=attachment]:ease-out *:data-[slot=attachment]:starting:opacity-0 *:data-[slot=attachment]:motion-safe:starting:scale-97";
+	"w-full *:data-[slot=attachment]:transition-[color,background-color,border-color,opacity,scale] *:data-[slot=attachment]:spring-spatial-fast *:data-[slot=attachment]:starting:opacity-0 *:data-[slot=attachment]:motion-safe:starting:scale-97";
 
 function PromptInputAttachments({
 	className = "",

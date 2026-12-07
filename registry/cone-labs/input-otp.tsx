@@ -57,7 +57,7 @@ function InputOTPSlot({
 			data-active={isActive}
 			className={cn(
 				// aria-invalid sits on the real <input> inside the container (FormControl puts it there), so slots read it through the group.
-				"bg-input/20 dark:bg-input/30 border-input data-[active=true]:border-ring data-[active=true]:ring-ring/30 group-has-[input[aria-invalid=true]]/otp:border-destructive group-has-[input[aria-invalid=true]]/otp:data-[active=true]:ring-destructive/20 dark:group-has-[input[aria-invalid=true]]/otp:data-[active=true]:ring-destructive/40 size-7 border-y border-e text-xs/relaxed transition-[color,background-color,border-color,box-shadow] duration-150 outline-none first:rounded-s-md first:border-s last:rounded-e-md data-[active=true]:ring-[2px] relative flex items-center justify-center data-[active=true]:z-10 cursor-default",
+				"bg-input/20 dark:bg-input/30 border-input data-[active=true]:border-ring data-[active=true]:ring-ring/30 group-has-[input[aria-invalid=true]]/otp:border-destructive group-has-[input[aria-invalid=true]]/otp:data-[active=true]:ring-destructive/20 dark:group-has-[input[aria-invalid=true]]/otp:data-[active=true]:ring-destructive/40 size-7 border-y border-e text-xs/relaxed transition-[color,background-color,border-color,box-shadow] spring-effects-fast outline-none first:rounded-s-md first:border-s last:rounded-e-md data-[active=true]:ring-[2px] relative flex items-center justify-center data-[active=true]:z-10 cursor-default",
 				className,
 			)}
 			{...props}
@@ -65,7 +65,7 @@ function InputOTPSlot({
 			{char}
 			{hasFakeCaret && (
 				<div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-					<div className="animate-caret-blink duration-1000 bg-foreground h-4 w-px" />
+					<div className="animate-caret-blink bg-foreground h-4 w-px" />
 				</div>
 			)}
 		</div>

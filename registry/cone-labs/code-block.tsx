@@ -96,6 +96,7 @@ import {
 } from "@/registry/cone-labs/select";
 import { toast } from "@/registry/cone-labs/sonner";
 import { ScrollArea, ScrollBar } from "@/registry/cone-labs/scroll-area";
+import { spring } from "@/registry/cone-labs/lib/motion";
 import { cn } from "@/registry/cone-labs/lib/utils";
 
 const filenameIconMap: Record<string, ComponentType<{ className?: string }>> = {
@@ -567,7 +568,7 @@ export const CodeBlockCopyButton = ({
 			<div className="relative">
 				<div
 					className={cn(
-						"absolute inset-0 flex items-center justify-center transition-[transform,opacity,filter] motion-reduce:transition-opacity duration-150 ease-out",
+						"absolute inset-0 flex items-center justify-center transition-[transform,opacity,filter] motion-reduce:transition-opacity spring-spatial-fast",
 						isCopied
 							? "scale-100 opacity-100 blur-0"
 							: "motion-safe:blur-xs motion-safe:scale-[0.25] opacity-0",
@@ -578,7 +579,7 @@ export const CodeBlockCopyButton = ({
 				<div
 					className={cn(
 						// Copying resolves in a few milliseconds; a spinner would only flash, so the copy icon stays.
-						"transition-[transform,opacity,filter] motion-reduce:transition-opacity duration-150 ease-out",
+						"transition-[transform,opacity,filter] motion-reduce:transition-opacity spring-spatial-fast",
 						isCopied
 							? "motion-safe:blur-xs motion-safe:scale-[0.25] opacity-0"
 							: "scale-100 opacity-100 blur-0",
@@ -780,9 +781,7 @@ export const CodeBlockContent = ({
 	const collapsedHeight = 240;
 	const reduceMotion = useReducedMotion();
 
-	const transition: Transition = reduceMotion
-		? { duration: 0 }
-		: { type: "spring", duration: 0.25, bounce: 0 };
+	const transition: Transition = reduceMotion ? { duration: 0 } : spring("spatial-default");
 
 	const shouldCollapse = hasMoreThan10Lines && (fullHeight ? fullHeight > collapsedHeight : true);
 	const targetHeight: number | "auto" = !isReady
@@ -834,7 +833,7 @@ export const CodeBlockContent = ({
 						initial={{ opacity: 0 }}
 						animate={{ opacity: 1 }}
 						exit={{ opacity: 0 }}
-						transition={{ duration: 0.15, ease: [0.23, 1, 0.32, 1] }}
+						transition={spring("effects-fast")}
 						className="absolute bottom-0 inset-s-0 inset-e-0 flex items-center justify-center bg-gradient-to-t from-card via-card/95 to-transparent pb-4 pt-12 pointer-events-none z-30"
 						style={{ width: "100%" }}
 					>
@@ -842,7 +841,7 @@ export const CodeBlockContent = ({
 							variant="ghost"
 							size="sm"
 							onClick={() => setIsExpanded(true)}
-							className="z-10 text-muted-foreground hover:bg-transparent hover:text-foreground transition-colors duration-150 ease-out pointer-events-auto"
+							className="z-10 text-muted-foreground hover:bg-transparent hover:text-foreground transition-colors spring-effects-fast pointer-events-auto"
 						>
 							Show all lines
 						</Button>
@@ -855,7 +854,7 @@ export const CodeBlockContent = ({
 						variant="ghost"
 						size="sm"
 						onClick={() => setIsExpanded(false)}
-						className="text-muted-foreground hover:bg-transparent hover:text-foreground transition-colors duration-150 ease-out"
+						className="text-muted-foreground hover:bg-transparent hover:text-foreground transition-colors spring-effects-fast"
 					>
 						Show fewer lines
 					</Button>

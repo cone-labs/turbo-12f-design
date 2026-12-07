@@ -257,7 +257,7 @@ function Timezone({
 									</div>
 									<p
 										className={cn(
-											"tabular-nums font-mono text-foreground transition-opacity duration-150",
+											"tabular-nums font-mono text-foreground transition-opacity spring-effects-fast",
 											copied && isExiting ? "opacity-0" : "opacity-100",
 										)}
 									>

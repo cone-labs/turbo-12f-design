@@ -620,9 +620,11 @@ const reducedMotionCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 
 /* Keep color and opacity changes; drop the slide */
 .panel {
-  transition: opacity 150ms;
+  transition: opacity var(--motion-effects-fast-duration) var(--motion-effects-fast);
   @media (prefers-reduced-motion: no-preference) {
-    transition: opacity 150ms, translate 150ms;
+    transition:
+      opacity var(--motion-effects-fast-duration) var(--motion-effects-fast),
+      translate var(--motion-spatial-default-duration) var(--motion-spatial-default);
   }
 }
 

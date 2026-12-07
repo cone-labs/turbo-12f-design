@@ -212,7 +212,7 @@ function ConfirmationRejected({ children = null }: ConfirmationRejectedProps) {
 	return <ConfirmationOutcome>{children}</ConfirmationOutcome>;
 }
 
-// The request and its actions unmount in one frame; the outcome fades in over 150ms so the swap reads as a change
+// The request and its actions unmount in one frame; the outcome fades in on spring-effects-fast so the swap reads as a change
 // of state, not a jump. Opacity only, so it stays under reduced motion. A card loaded already decided renders as is.
 function ConfirmationOutcome({ children }: { children: React.ReactNode }) {
 	const { decidedLive } = useConfirmationContext();
@@ -222,7 +222,7 @@ function ConfirmationOutcome({ children }: { children: React.ReactNode }) {
 	return (
 		<div
 			data-slot="confirmation-outcome"
-			className="flex flex-col gap-2 transition-opacity duration-150 ease-out starting:opacity-0"
+			className="flex flex-col gap-2 transition-opacity spring-effects-fast starting:opacity-0"
 		>
 			{children}
 		</div>

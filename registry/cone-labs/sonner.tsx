@@ -328,14 +328,25 @@ function useToastBounce(toastId: string | undefined) {
 				return;
 			}
 			const from = getComputedStyle(element).transform;
+			// Swell on the effects spring, settle back on the spatial spring (tokens.css), which overshoots slightly.
+			const tokens = getComputedStyle(document.documentElement);
+			const swellMs = Number.parseFloat(tokens.getPropertyValue("--motion-effects-fast-duration"));
+			const settleMs = Number.parseFloat(tokens.getPropertyValue("--motion-spatial-fast-duration"));
 			animation?.cancel();
 			animation = element.animate(
 				[
-					{ transform: from === "none" ? "scale(1)" : from },
-					{ transform: "scale(1.05)" },
+					{
+						transform: from === "none" ? "scale(1)" : from,
+						easing: tokens.getPropertyValue("--motion-effects-fast"),
+					},
+					{
+						transform: "scale(1.05)",
+						offset: swellMs / (swellMs + settleMs),
+						easing: tokens.getPropertyValue("--motion-spatial-fast"),
+					},
 					{ transform: "scale(1)" },
 				],
-				{ duration: 400, easing: "ease-in-out" },
+				{ duration: swellMs + settleMs },
 			);
 		};
 
@@ -459,7 +470,7 @@ function Toast(props: ToastProps) {
 						>
 							<div
 								className={cn(
-									"p-1 rounded-full squircle-none flex items-center justify-center shadow-md transition-[background-color,box-shadow] duration-150 ease-out",
+									"p-1 rounded-full squircle-none flex items-center justify-center shadow-md transition-[background-color,box-shadow] spring-effects-fast",
 									toastType.bgColor,
 									toastType.useSpinner && "shadow-none",
 								)}
@@ -468,13 +479,13 @@ function Toast(props: ToastProps) {
 									<Spinner
 										size="size-4"
 										aria-hidden="true"
-										className={cn("transition-colors duration-150 ease-out", toastType.iconColor)}
+										className={cn("transition-colors spring-effects-fast", toastType.iconColor)}
 									/>
 								) : (
 									<IconComponent
 										aria-hidden="true"
 										className={cn(
-											"size-4 transition-colors duration-150 ease-out",
+											"size-4 transition-colors spring-effects-fast",
 											toastType.iconColor,
 										)}
 									/>
@@ -482,7 +493,7 @@ function Toast(props: ToastProps) {
 							</div>
 							<h2
 								className={cn(
-									"text-sm font-medium transition-colors duration-150 ease-out",
+									"text-sm font-medium transition-colors spring-effects-fast",
 									toastType.iconColor,
 									!description && "text-sm !text-foreground",
 								)}

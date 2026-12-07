@@ -214,8 +214,13 @@ export default function Page() {
 								"Stripes run at the brand slant (-63.435deg). They are drawn in a 12x24px tile that repeats without seams at any size; the loop moves one tile height.",
 						},
 						{
+							term: "Running",
+							detail:
+								"The stripes run downward for as long as the kerb is on screen. They stop while the pointer or keyboard focus is on the kerb or its row, and everywhere when the header's Pause animations button is on (WCAG 2.2.2).",
+						},
+						{
 							term: "Reduced motion",
-							detail: "The global rule stops the kerb from running. The stripe stays.",
+							detail: "The kerb does not run at all. The stripe stays.",
 						},
 						{
 							term: "Colour",

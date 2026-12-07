@@ -3,10 +3,12 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { Transition } from "motion/react";
 import * as React from "react";
 
+import { spring } from "@/registry/cone-labs/lib/motion";
 import { cn } from "@/registry/cone-labs/lib/utils";
 
 /** Stable so hooks that depend on the transition do not re-run on every render. */
 const INSTANT: Transition = { duration: 0 };
+const highlightSpring: Transition = spring("spatial-default");
 
 export type HighlightMode = "children" | "parent";
 
@@ -80,7 +82,7 @@ function Highlight<T extends string = string>({ ref, ...props }: HighlightProps<
 		onValueChange,
 		className,
 		style,
-		transition: transitionProp = { type: "spring", duration: 0.3, bounce: 0 },
+		transition: transitionProp = highlightSpring,
 		hover = false,
 		click = true,
 		enabled = true,

@@ -109,6 +109,16 @@ for (const item of items) {
 				}
 			}
 		}
+		// spring-* utilities and their tokens arrive with the motion item's css and cssVars.
+		if (
+			item.name !== "motion" &&
+			!listed.has("motion") &&
+			/\bspring-(?:spatial|effects)-/.test(source)
+		) {
+			problems.push(
+				`${item.name}: uses spring-* utilities; add motion.json to registryDependencies`,
+			);
+		}
 	}
 }
 

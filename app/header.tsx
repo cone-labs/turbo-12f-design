@@ -26,6 +26,7 @@ import {
 	SheetTrigger,
 } from "@/registry/cone-labs/sheet";
 import { toast } from "@/registry/cone-labs/sonner";
+import { MotionPauseToggle } from "@/registry/cone-labs/motion-pause";
 import { ThemeSwitcher } from "@/registry/cone-labs/theme-switcher";
 import type { ThemeSwitcherValue } from "@/registry/cone-labs/theme-switcher";
 import { CommandDialogComponent } from "./command-dialog";
@@ -222,6 +223,8 @@ export function Header({ links }: { links: Array<NavLinkGroup> }) {
 							</Link>
 						}
 					/>
+
+					<MotionPauseToggle size="lg" />
 
 					<ThemeSwitcher
 						ref={(node) => {

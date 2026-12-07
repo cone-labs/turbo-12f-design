@@ -8,6 +8,7 @@ import { ChevronDownIcon } from "lucide-react";
 
 import { getStrictContext } from "@/registry/cone-labs/lib/get-strict-context";
 import { useControlledState } from "@/registry/cone-labs/hooks/use-controlled-state";
+import { spring } from "@/registry/cone-labs/lib/motion";
 import { cn } from "@/registry/cone-labs/lib/utils";
 
 type AccordionContextType = {
@@ -21,6 +22,12 @@ type AccordionContextType = {
 type AccordionItemContextType = {
 	isOpen: boolean;
 	setIsOpen: React.Dispatch<React.SetStateAction<boolean>>;
+};
+
+// Height, travel and the mask move on the spatial spring; opacity never bounces.
+const panelSpring: Transition = {
+	...spring("spatial-default"),
+	opacity: spring("effects-default"),
 };
 
 const [AccordionProvider, useAccordion] =
@@ -99,7 +106,7 @@ type PrimitiveAccordionPanelProps = Omit<HTMLMotionProps<"div">, "children"> &
 	};
 
 function PrimitiveAccordionPanel({
-	transition = { duration: 0.25, ease: [0.23, 1, 0.32, 1] },
+	transition = panelSpring,
 	hiddenUntilFound,
 	keepRendered = false,
 	...props
@@ -109,7 +116,7 @@ function PrimitiveAccordionPanel({
 	const reduceMotion = useReducedMotion();
 	const offset = reduceMotion ? 0 : 20;
 	const panelTransition: Transition = reduceMotion
-		? { duration: 0, opacity: { duration: 0.15, ease: [0.23, 1, 0.32, 1] } }
+		? { duration: 0, opacity: spring("effects-fast") }
 		: transition;
 
 	return (
@@ -219,7 +226,7 @@ function AccordionTrigger({
 			>
 				{children}
 				{showArrow && (
-					<ChevronDownIcon className="text-muted-foreground pointer-events-none size-4 shrink-0 translate-y-0.5 motion-safe:transition-transform motion-safe:duration-150 ease-out" />
+					<ChevronDownIcon className="text-muted-foreground pointer-events-none size-4 shrink-0 translate-y-0.5 motion-safe:transition-transform motion-safe:spring-spatial-fast" />
 				)}
 			</PrimitiveAccordionTrigger>
 		</PrimitiveAccordionHeader>

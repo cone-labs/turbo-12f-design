@@ -7,7 +7,7 @@
 - [Colour](/foundations/colour): Obsidian, plum and electric orchid tokens in dark and light, with contrast ratios and downloads.
 - [Typography](/foundations/typography): Geist Sans and Geist Mono, Noto fallbacks, no serif.
 - [Spacing and radius](/foundations/spacing): One spacing scale and one radius.
-- [Motion](/foundations/motion): Two durations and reduced motion.
+- [Motion](/foundations/motion): Material 3 Expressive springs (spatial and effects, fast, default and slow), pausing loops, reduced motion.
 - [Racing cues](/foundations/racing): kerb, kerb-danger, racing-line, track-dots and chequered, one meaning each.
 - [Iconography](/foundations/iconography): Lucide line icons.
 - [Web platform](/foundations/web-platform): browser policy, focus, targets, tooltips, tables, motion and forced colours.

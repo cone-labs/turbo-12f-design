@@ -10,6 +10,7 @@
 			"description": "A vertically stacked set of interactive headings that each reveal a section of content.",
 			"registryDependencies": [
 				"https://design.turbo-12f.ggff.net/r/get-strict-context.json",
+				"https://design.turbo-12f.ggff.net/r/motion.json",
 				"https://design.turbo-12f.ggff.net/r/use-controlled-state.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
@@ -35,6 +36,7 @@
 			"description": "A modal dialog that interrupts the user with important content and expects a response.",
 			"registryDependencies": [
 				"https://design.turbo-12f.ggff.net/r/button.json",
+				"https://design.turbo-12f.ggff.net/r/motion.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
 			"dependencies": [
@@ -220,6 +222,7 @@
 			"title": "Button",
 			"description": "Displays a button or a component that looks like a button.",
 			"registryDependencies": [
+				"https://design.turbo-12f.ggff.net/r/motion.json",
 				"https://design.turbo-12f.ggff.net/r/spinner.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
@@ -322,8 +325,9 @@
 			"title": "Checkbox",
 			"description": "A control that allows the user to toggle between checked and unchecked states.",
 			"registryDependencies": [
-				"https://design.turbo-12f.ggff.net/r/utils.json",
-				"https://design.turbo-12f.ggff.net/r/button.json"
+				"https://design.turbo-12f.ggff.net/r/button.json",
+				"https://design.turbo-12f.ggff.net/r/motion.json",
+				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
 			"dependencies": [
 				"@base-ui/react@^1.9.0",
@@ -346,9 +350,10 @@
 			"description": "A syntax-highlighted code block component with copy functionality.",
 			"registryDependencies": [
 				"https://design.turbo-12f.ggff.net/r/button.json",
+				"https://design.turbo-12f.ggff.net/r/motion.json",
+				"https://design.turbo-12f.ggff.net/r/scroll-area.json",
 				"https://design.turbo-12f.ggff.net/r/select.json",
 				"https://design.turbo-12f.ggff.net/r/sonner.json",
-				"https://design.turbo-12f.ggff.net/r/scroll-area.json",
 				"https://design.turbo-12f.ggff.net/r/use-controlled-state.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
@@ -377,6 +382,7 @@
 			"description": "A code snippet component with tabs and copy functionality.",
 			"registryDependencies": [
 				"https://design.turbo-12f.ggff.net/r/button.json",
+				"https://design.turbo-12f.ggff.net/r/motion.json",
 				"https://design.turbo-12f.ggff.net/r/scroll-area.json",
 				"https://design.turbo-12f.ggff.net/r/sonner.json",
 				"https://design.turbo-12f.ggff.net/r/tabs.json",
@@ -401,7 +407,10 @@
 			"type": "registry:component",
 			"title": "Collapsible",
 			"description": "An interactive component which expands/collapses a panel.",
-			"registryDependencies": ["https://design.turbo-12f.ggff.net/r/utils.json"],
+			"registryDependencies": [
+				"https://design.turbo-12f.ggff.net/r/motion.json",
+				"https://design.turbo-12f.ggff.net/r/utils.json"
+			],
 			"dependencies": ["@base-ui/react@^1.9.0", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
@@ -464,7 +473,10 @@
 			"type": "registry:component",
 			"title": "Context Menu",
 			"description": "Displays a menu to the user triggered by a right click or a long press.",
-			"registryDependencies": ["https://design.turbo-12f.ggff.net/r/utils.json"],
+			"registryDependencies": [
+				"https://design.turbo-12f.ggff.net/r/motion.json",
+				"https://design.turbo-12f.ggff.net/r/utils.json"
+			],
 			"dependencies": [
 				"@base-ui/react@^1.9.0",
 				"lucide-react@^1.78.0",
@@ -531,6 +543,7 @@
 			"description": "A window overlaid on either the primary window or another dialog window.",
 			"registryDependencies": [
 				"https://design.turbo-12f.ggff.net/r/button.json",
+				"https://design.turbo-12f.ggff.net/r/motion.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
 			"dependencies": [
@@ -567,7 +580,10 @@
 			"type": "registry:component",
 			"title": "Drawer",
 			"description": "A drawer component built with Vaul.",
-			"registryDependencies": ["https://design.turbo-12f.ggff.net/r/utils.json"],
+			"registryDependencies": [
+				"https://design.turbo-12f.ggff.net/r/motion.json",
+				"https://design.turbo-12f.ggff.net/r/utils.json"
+			],
 			"dependencies": ["vaul-base@^1.0.0", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
@@ -582,7 +598,10 @@
 			"type": "registry:component",
 			"title": "Dropdown Menu",
 			"description": "Displays a menu to the user — such as a set of actions or functions — triggered by a button.",
-			"registryDependencies": ["https://design.turbo-12f.ggff.net/r/utils.json"],
+			"registryDependencies": [
+				"https://design.turbo-12f.ggff.net/r/motion.json",
+				"https://design.turbo-12f.ggff.net/r/utils.json"
+			],
 			"dependencies": [
 				"@base-ui/react@^1.9.0",
 				"lucide-react@^1.78.0",
@@ -674,6 +693,7 @@
 			"description": "A guided tour component for onboarding users.",
 			"registryDependencies": [
 				"https://design.turbo-12f.ggff.net/r/button.json",
+				"https://design.turbo-12f.ggff.net/r/motion.json",
 				"https://design.turbo-12f.ggff.net/r/popover.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
@@ -696,7 +716,10 @@
 			"type": "registry:component",
 			"title": "Hover Card",
 			"description": "For sighted users to preview content available behind a link.",
-			"registryDependencies": ["https://design.turbo-12f.ggff.net/r/utils.json"],
+			"registryDependencies": [
+				"https://design.turbo-12f.ggff.net/r/motion.json",
+				"https://design.turbo-12f.ggff.net/r/utils.json"
+			],
 			"dependencies": ["@base-ui/react@^1.9.0", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
@@ -731,7 +754,10 @@
 			"type": "registry:component",
 			"title": "Input OTP",
 			"description": "Accessible one-time password component with copy paste support.",
-			"registryDependencies": ["https://design.turbo-12f.ggff.net/r/utils.json"],
+			"registryDependencies": [
+				"https://design.turbo-12f.ggff.net/r/motion.json",
+				"https://design.turbo-12f.ggff.net/r/utils.json"
+			],
 			"dependencies": [
 				"input-otp@^1.5.0",
 				"lucide-react@^1.78.0",
@@ -775,6 +801,7 @@
 			"title": "Item",
 			"description": "A flexible item component for displaying content.",
 			"registryDependencies": [
+				"https://design.turbo-12f.ggff.net/r/motion.json",
 				"https://design.turbo-12f.ggff.net/r/separator.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
@@ -797,7 +824,10 @@
 			"type": "registry:component",
 			"title": "KBD",
 			"description": "Keyboard key component for displaying keyboard shortcuts.",
-			"registryDependencies": ["https://design.turbo-12f.ggff.net/r/utils.json"],
+			"registryDependencies": [
+				"https://design.turbo-12f.ggff.net/r/motion.json",
+				"https://design.turbo-12f.ggff.net/r/utils.json"
+			],
 			"dependencies": [
 				"react-hotkeys-hook@^5.4.0",
 				"class-variance-authority@^0.7.1",
@@ -892,6 +922,7 @@
 			"description": "Scrollable message viewport with sticky-to-bottom tracking and scroll-to-latest control.",
 			"registryDependencies": [
 				"https://design.turbo-12f.ggff.net/r/button.json",
+				"https://design.turbo-12f.ggff.net/r/motion.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
 			"dependencies": [
@@ -914,9 +945,10 @@
 			"title": "Multi Select",
 			"description": "A select component for allowing multiple selections.",
 			"registryDependencies": [
-				"https://design.turbo-12f.ggff.net/r/button.json",
 				"https://design.turbo-12f.ggff.net/r/badge.json",
+				"https://design.turbo-12f.ggff.net/r/button.json",
 				"https://design.turbo-12f.ggff.net/r/checkbox.json",
+				"https://design.turbo-12f.ggff.net/r/motion.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
 			"dependencies": [
@@ -955,6 +987,7 @@
 			"description": "A collection of links for navigating websites.",
 			"registryDependencies": [
 				"https://design.turbo-12f.ggff.net/r/button.json",
+				"https://design.turbo-12f.ggff.net/r/motion.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
 			"dependencies": [
@@ -995,7 +1028,10 @@
 			"type": "registry:component",
 			"title": "Popover",
 			"description": "Displays rich content in a portal, triggered by a button.",
-			"registryDependencies": ["https://design.turbo-12f.ggff.net/r/utils.json"],
+			"registryDependencies": [
+				"https://design.turbo-12f.ggff.net/r/motion.json",
+				"https://design.turbo-12f.ggff.net/r/utils.json"
+			],
 			"dependencies": ["@base-ui/react@^1.9.0", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
@@ -1086,7 +1122,10 @@
 			"type": "registry:component",
 			"title": "Scroll Area",
 			"description": "Augments native scroll functionality for custom, cross-browser styling.",
-			"registryDependencies": ["https://design.turbo-12f.ggff.net/r/utils.json"],
+			"registryDependencies": [
+				"https://design.turbo-12f.ggff.net/r/motion.json",
+				"https://design.turbo-12f.ggff.net/r/utils.json"
+			],
 			"dependencies": ["clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
@@ -1103,6 +1142,7 @@
 			"description": "Displays a list of options for the user to pick from.",
 			"registryDependencies": [
 				"https://design.turbo-12f.ggff.net/r/button.json",
+				"https://design.turbo-12f.ggff.net/r/motion.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
 			"dependencies": [
@@ -1139,7 +1179,10 @@
 			"type": "registry:component",
 			"title": "Sheet",
 			"description": "Extends the Dialog component to display content that complements the main content.",
-			"registryDependencies": ["https://design.turbo-12f.ggff.net/r/utils.json"],
+			"registryDependencies": [
+				"https://design.turbo-12f.ggff.net/r/motion.json",
+				"https://design.turbo-12f.ggff.net/r/utils.json"
+			],
 			"dependencies": [
 				"@base-ui/react@^1.9.0",
 				"lucide-react@^1.78.0",
@@ -1161,9 +1204,10 @@
 			"title": "Show More",
 			"description": "A component that shows/hides additional content with smooth animations.",
 			"registryDependencies": [
-				"https://design.turbo-12f.ggff.net/r/separator.json",
-				"https://design.turbo-12f.ggff.net/r/button.json",
 				"https://design.turbo-12f.ggff.net/r/accordion.json",
+				"https://design.turbo-12f.ggff.net/r/button.json",
+				"https://design.turbo-12f.ggff.net/r/motion.json",
+				"https://design.turbo-12f.ggff.net/r/separator.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
 			"dependencies": [
@@ -1188,6 +1232,7 @@
 			"registryDependencies": [
 				"https://design.turbo-12f.ggff.net/r/button.json",
 				"https://design.turbo-12f.ggff.net/r/input.json",
+				"https://design.turbo-12f.ggff.net/r/motion.json",
 				"https://design.turbo-12f.ggff.net/r/separator.json",
 				"https://design.turbo-12f.ggff.net/r/sheet.json",
 				"https://design.turbo-12f.ggff.net/r/skeleton.json",
@@ -1232,6 +1277,7 @@
 			"description": "An input where the user selects a value from within a given range.",
 			"registryDependencies": [
 				"https://design.turbo-12f.ggff.net/r/button.json",
+				"https://design.turbo-12f.ggff.net/r/motion.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
 			"dependencies": ["@base-ui/react@^1.9.0", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
@@ -1250,6 +1296,7 @@
 			"description": "Toast component built with Sonner.",
 			"registryDependencies": [
 				"https://design.turbo-12f.ggff.net/r/button.json",
+				"https://design.turbo-12f.ggff.net/r/motion.json",
 				"https://design.turbo-12f.ggff.net/r/spinner.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
@@ -1290,6 +1337,7 @@
 			"description": "An interactive star rating component.",
 			"registryDependencies": [
 				"https://design.turbo-12f.ggff.net/r/direction.json",
+				"https://design.turbo-12f.ggff.net/r/motion.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
 			"dependencies": [
@@ -1313,6 +1361,7 @@
 			"description": "A control that allows the user to toggle between checked and unchecked states.",
 			"registryDependencies": [
 				"https://design.turbo-12f.ggff.net/r/button.json",
+				"https://design.turbo-12f.ggff.net/r/motion.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
 			"dependencies": ["@base-ui/react@^1.9.0", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
@@ -1345,8 +1394,9 @@
 			"title": "Tabs",
 			"description": "A set of layered sections of content—known as tab panels.",
 			"registryDependencies": [
-				"https://design.turbo-12f.ggff.net/r/highlight.json",
 				"https://design.turbo-12f.ggff.net/r/get-strict-context.json",
+				"https://design.turbo-12f.ggff.net/r/highlight.json",
+				"https://design.turbo-12f.ggff.net/r/motion.json",
 				"https://design.turbo-12f.ggff.net/r/use-controlled-state.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
@@ -1389,6 +1439,7 @@
 			"title": "Theme Switcher",
 			"description": "A theme switcher component for toggling between themes.",
 			"registryDependencies": [
+				"https://design.turbo-12f.ggff.net/r/motion.json",
 				"https://design.turbo-12f.ggff.net/r/use-controlled-state.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
@@ -1413,6 +1464,7 @@
 			"description": "A component for displaying and converting timezones.",
 			"registryDependencies": [
 				"https://design.turbo-12f.ggff.net/r/button.json",
+				"https://design.turbo-12f.ggff.net/r/motion.json",
 				"https://design.turbo-12f.ggff.net/r/popover.json",
 				"https://design.turbo-12f.ggff.net/r/tooltip.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
@@ -1433,6 +1485,7 @@
 			"description": "Accessible notification toast manager, viewport, and dismissible message cards.",
 			"registryDependencies": [
 				"https://design.turbo-12f.ggff.net/r/button.json",
+				"https://design.turbo-12f.ggff.net/r/motion.json",
 				"https://design.turbo-12f.ggff.net/r/spinner.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
@@ -1473,7 +1526,10 @@
 			"type": "registry:component",
 			"title": "Toggle",
 			"description": "A two-state button that can be either on or off.",
-			"registryDependencies": ["https://design.turbo-12f.ggff.net/r/utils.json"],
+			"registryDependencies": [
+				"https://design.turbo-12f.ggff.net/r/motion.json",
+				"https://design.turbo-12f.ggff.net/r/utils.json"
+			],
 			"dependencies": [
 				"@base-ui/react@^1.9.0",
 				"class-variance-authority@^0.7.1",
@@ -1495,6 +1551,7 @@
 			"description": "A popup that displays information related to an element.",
 			"registryDependencies": [
 				"https://design.turbo-12f.ggff.net/r/button.json",
+				"https://design.turbo-12f.ggff.net/r/motion.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
 			"dependencies": ["@base-ui/react@^1.9.0", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
@@ -1590,6 +1647,7 @@
 			"registryDependencies": [
 				"https://design.turbo-12f.ggff.net/r/badge.json",
 				"https://design.turbo-12f.ggff.net/r/button.json",
+				"https://design.turbo-12f.ggff.net/r/motion.json",
 				"https://design.turbo-12f.ggff.net/r/trace.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
@@ -1733,6 +1791,7 @@
 			"registryDependencies": [
 				"https://design.turbo-12f.ggff.net/r/attachment.json",
 				"https://design.turbo-12f.ggff.net/r/input-group.json",
+				"https://design.turbo-12f.ggff.net/r/motion.json",
 				"https://design.turbo-12f.ggff.net/r/utils.json"
 			],
 			"dependencies": ["lucide-react@^1.78.0", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
@@ -1999,6 +2058,109 @@
 			]
 		},
 		{
+			"name": "motion",
+			"type": "registry:lib",
+			"title": "Motion",
+			"description": "Material 3 Expressive springs: spring-* utilities for CSS transitions and spring() for motion/react.",
+			"registryDependencies": [],
+			"dependencies": ["motion@^12.43.0"],
+			"files": [
+				{
+					"path": "registry/cone-labs/lib/motion.ts",
+					"type": "registry:lib",
+					"target": "lib/motion.ts"
+				}
+			],
+			"cssVars": {
+				"theme": {
+					"default-transition-duration": "var(--motion-effects-fast-duration)",
+					"default-transition-timing-function": "var(--motion-effects-fast)"
+				},
+				"light": {
+					"motion-spatial-fast": "linear(0, 0.005 1%, 0.011 1.5%, 0.029 2.5%, 0.07 4%, 0.124 5.5%, 0.187 7%, 0.257 8.5%, 0.533 14%, 0.651 16.5%, 0.758 19%, 0.85 21.5%, 0.926 24%, 0.986 26.5%, 1.031 29%, 1.063 31.5%, 1.079 33.5%, 1.09 35.5%, 1.094 37.5%, 1.094 39.5%, 1.081 44.5%, 1.02 58.5%, 1.007 62.5%, 0.998 67%, 0.993 72%, 0.991 78%, 1)",
+					"motion-spatial-fast-duration": "360ms",
+					"motion-spatial-default": "linear(0, 0.008 1.5%, 0.028 3%, 0.059 4.5%, 0.098 6%, 0.143 7.5%, 0.193 9%, 0.441 16%, 0.541 19%, 0.632 22%, 0.712 25%, 0.781 28%, 0.846 31.5%, 0.891 34.5%, 0.932 38%, 0.962 41.5%, 0.986 45.5%, 1.003 50%, 1.012 55%, 1.015 64.5%, 1)",
+					"motion-spatial-default-duration": "435ms",
+					"motion-spatial-slow": "linear(0, 0.008 1.5%, 0.028 3%, 0.059 4.5%, 0.098 6%, 0.143 7.5%, 0.192 9%, 0.44 16%, 0.54 19%, 0.632 22%, 0.712 25%, 0.78 28%, 0.846 31.5%, 0.891 34.5%, 0.932 38%, 0.962 41.5%, 0.986 45.5%, 1.002 50%, 1.012 55%, 1.015 65%, 1)",
+					"motion-spatial-slow-duration": "599ms",
+					"motion-effects-fast": "linear(0, 0.004 1%, 0.023 2.5%, 0.042 3.5%, 0.079 5%, 0.154 7.5%, 0.371 14%, 0.466 17%, 0.565 20.5%, 0.639 23.5%, 0.702 26.5%, 0.764 30%, 0.815 33.5%, 0.861 37.5%, 0.9 42%, 0.931 47%, 0.954 52.5%, 0.971 58.5%, 0.983 65.5%, 0.991 73.5%, 1)",
+					"motion-effects-fast-duration": "150ms",
+					"motion-effects-default": "linear(0, 0.004 1%, 0.023 2.5%, 0.042 3.5%, 0.079 5%, 0.153 7.5%, 0.371 14%, 0.466 17%, 0.565 20.5%, 0.638 23.5%, 0.702 26.5%, 0.764 30%, 0.815 33.5%, 0.86 37.5%, 0.899 42%, 0.931 47%, 0.954 52.5%, 0.971 58.5%, 0.983 65.5%, 0.991 73.5%, 1)",
+					"motion-effects-default-duration": "231ms",
+					"motion-effects-slow": "linear(0, 0.004 1%, 0.023 2.5%, 0.042 3.5%, 0.079 5%, 0.154 7.5%, 0.371 14%, 0.466 17%, 0.565 20.5%, 0.639 23.5%, 0.702 26.5%, 0.765 30%, 0.815 33.5%, 0.861 37.5%, 0.9 42%, 0.931 47%, 0.954 52.5%, 0.971 58.5%, 0.983 65.5%, 0.991 73.5%, 1)",
+					"motion-effects-slow-duration": "327ms"
+				}
+			},
+			"css": {
+				"@utility spring-spatial-fast": {
+					"--tw-ease": "var(--motion-spatial-fast)",
+					"--tw-duration": "var(--motion-spatial-fast-duration)",
+					"transition-timing-function": "var(--tw-ease)",
+					"transition-duration": "var(--tw-duration)",
+					"@media (prefers-reduced-motion: reduce)": {
+						"--tw-ease": "var(--motion-effects-fast)",
+						"--tw-duration": "var(--motion-effects-fast-duration)"
+					}
+				},
+				"@utility spring-spatial-default": {
+					"--tw-ease": "var(--motion-spatial-default)",
+					"--tw-duration": "var(--motion-spatial-default-duration)",
+					"transition-timing-function": "var(--tw-ease)",
+					"transition-duration": "var(--tw-duration)",
+					"@media (prefers-reduced-motion: reduce)": {
+						"--tw-ease": "var(--motion-effects-default)",
+						"--tw-duration": "var(--motion-effects-default-duration)"
+					}
+				},
+				"@utility spring-spatial-slow": {
+					"--tw-ease": "var(--motion-spatial-slow)",
+					"--tw-duration": "var(--motion-spatial-slow-duration)",
+					"transition-timing-function": "var(--tw-ease)",
+					"transition-duration": "var(--tw-duration)",
+					"@media (prefers-reduced-motion: reduce)": {
+						"--tw-ease": "var(--motion-effects-slow)",
+						"--tw-duration": "var(--motion-effects-slow-duration)"
+					}
+				},
+				"@utility spring-effects-fast": {
+					"--tw-ease": "var(--motion-effects-fast)",
+					"--tw-duration": "var(--motion-effects-fast-duration)",
+					"transition-timing-function": "var(--tw-ease)",
+					"transition-duration": "var(--tw-duration)"
+				},
+				"@utility spring-effects-default": {
+					"--tw-ease": "var(--motion-effects-default)",
+					"--tw-duration": "var(--motion-effects-default-duration)",
+					"transition-timing-function": "var(--tw-ease)",
+					"transition-duration": "var(--tw-duration)"
+				},
+				"@utility spring-effects-slow": {
+					"--tw-ease": "var(--motion-effects-slow)",
+					"--tw-duration": "var(--motion-effects-slow-duration)",
+					"transition-timing-function": "var(--tw-ease)",
+					"transition-duration": "var(--tw-duration)"
+				}
+			}
+		},
+		{
+			"name": "motion-pause",
+			"type": "registry:component",
+			"title": "Motion pause",
+			"description": "A toggle that pauses animations that run without end, such as the kerb (WCAG 2.2.2).",
+			"registryDependencies": [
+				"https://design.turbo-12f.ggff.net/r/motion.json",
+				"https://design.turbo-12f.ggff.net/r/toggle.json"
+			],
+			"dependencies": ["lucide-react@^1.78.0"],
+			"files": [
+				{
+					"path": "registry/cone-labs/motion-pause.tsx",
+					"type": "registry:component",
+					"target": "components/cone-labs/motion-pause.tsx"
+				}
+			]
+		},
+		{
 			"name": "utils",
 			"type": "registry:lib",
 			"title": "Utils",
@@ -2048,7 +2210,10 @@
 			"type": "registry:component",
 			"title": "Highlight",
 			"description": "Highlight effect component for tabs and other interactive elements.",
-			"registryDependencies": ["https://design.turbo-12f.ggff.net/r/utils.json"],
+			"registryDependencies": [
+				"https://design.turbo-12f.ggff.net/r/motion.json",
+				"https://design.turbo-12f.ggff.net/r/utils.json"
+			],
 			"dependencies": ["motion@^12.43.0", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [
 				{
@@ -2064,8 +2229,9 @@
 			"title": "Auto Height",
 			"description": "Auto height component for dynamic height animations.",
 			"registryDependencies": [
-				"https://design.turbo-12f.ggff.net/r/use-auto-height.json",
-				"https://design.turbo-12f.ggff.net/r/slot.json"
+				"https://design.turbo-12f.ggff.net/r/motion.json",
+				"https://design.turbo-12f.ggff.net/r/slot.json",
+				"https://design.turbo-12f.ggff.net/r/use-auto-height.json"
 			],
 			"dependencies": ["motion@^12.43.0", "clsx@^2.1.1", "tailwind-merge@^3.7.1"],
 			"files": [

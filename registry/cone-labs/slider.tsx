@@ -82,7 +82,7 @@ function Slider({
 								size: "icon-xs",
 								animation: "none",
 								className:
-									"rounded-full squircle-none transition-[color,background-color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
+									"rounded-full squircle-none transition-[color,background-color,border-color,box-shadow] spring-effects-fast motion-reduce:transition-none",
 							}),
 						)}
 					/>

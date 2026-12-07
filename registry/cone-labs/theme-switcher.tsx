@@ -6,6 +6,7 @@ import type { LucideIcon } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import type * as React from "react";
 import { useCallback, useEffect, useId, useRef, useState, forwardRef } from "react";
+import { spring } from "@/registry/cone-labs/lib/motion";
 import { cn } from "@/registry/cone-labs/lib/utils";
 
 export type ThemeSwitcherValue = "system" | "light" | "dark";
@@ -128,9 +129,7 @@ export const ThemeSwitcher = forwardRef<HTMLDivElement, ThemeSwitcherProps>(
 								<motion.div
 									className="absolute inset-0 rounded-full squircle-none bg-secondary"
 									layoutId={layoutId}
-									transition={
-										reduceMotion ? { duration: 0 } : { type: "spring", duration: 0.25, bounce: 0 }
-									}
+									transition={reduceMotion ? { duration: 0 } : spring("spatial-default")}
 								/>
 							)}
 							<Icon
