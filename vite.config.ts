@@ -43,9 +43,12 @@ export default defineConfig({
 			"nextjs/no-typos": "error",
 			"nextjs/no-unwanted-polyfillio": "error",
 
+			// Kept off: every use narrows DOM values (EventTarget to Node/Element/HTMLElement,
+			// Event to CustomEvent), where `instanceof` is the standard, type-safe check.
+			"@nkzw/no-instanceof": "off",
+
 			// Temporarily disabled during the @cloudflare/oxlint-config migration.
 			// Each rule is re-enabled with fixes, or kept off with a reason, in its own commit.
-			"@nkzw/no-instanceof": "off",
 			"import/no-namespace": "off",
 			"quality/no-chained-type-assertions": "off",
 			"quality/no-known-value-widening": "off",
