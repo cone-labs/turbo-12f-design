@@ -116,7 +116,7 @@ function ShowMoreContent({
 						<Separator decoration />
 					</div>
 				)}
-				<AnimatePresence initial={false} mode="wait">
+				<AnimatePresence initial={false}>
 					<motion.div
 						key={isOpen ? "open" : "closed"}
 						aria-hidden="true"
