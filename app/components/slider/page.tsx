@@ -29,7 +29,7 @@ function SliderDemo() {
 				<Slider
 					aria-labelledby="volume-label"
 					value={[volume]}
-					onValueChange={(next) => setVolume(Array.isArray(next) ? next[0] : next)}
+					onValueChange={(next) => setVolume(typeof next === "number" ? next : next[0])}
 					max={100}
 					step={1}
 				/>
