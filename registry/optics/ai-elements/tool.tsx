@@ -125,7 +125,9 @@ export type ToolHeaderProps = React.ComponentProps<typeof TraceCollapsibleTrigge
 };
 
 function formatToolType(type?: string): string | undefined {
-	if (!type) return undefined;
+	if (!type) {
+		return undefined;
+	}
 	return type.startsWith("tool-") ? type.slice(5) : type;
 }
 

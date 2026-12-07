@@ -79,7 +79,9 @@ const GuidedTourOverlay = React.forwardRef<HTMLDivElement, React.ComponentPropsW
 	({ className, ...props }, ref) => {
 		const { activeTour } = useGuidedTour();
 
-		if (!activeTour) return null;
+		if (!activeTour) {
+			return null;
+		}
 
 		return (
 			<div
@@ -129,7 +131,9 @@ function GuidedTourTrigger({
 			onClick(event);
 		}
 
-		if (event?.defaultPrevented) return;
+		if (event?.defaultPrevented) {
+			return;
+		}
 
 		const tourSteps = document.querySelectorAll(`[data-tour="${tourId}"][data-step]`);
 		const sortedSteps = Array.from(tourSteps).sort((a, b) => {
@@ -471,7 +475,9 @@ function GuidedTourPopover({
 	const isLastStep = currentStep === totalSteps - 1;
 	const isFirstStep = currentStep === 0;
 
-	if (!activeTour || !open || !currentElement) return null;
+	if (!activeTour || !open || !currentElement) {
+		return null;
+	}
 
 	return (
 		<Popover open={open} onOpenChange={(nextOpen: boolean) => setOpen(nextOpen)} {...props}>

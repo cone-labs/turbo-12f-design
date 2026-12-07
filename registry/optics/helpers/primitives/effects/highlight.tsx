@@ -107,14 +107,18 @@ function Highlight<T extends string = string>({ ref, ...props }: HighlightProps<
 	const safeSetActiveValue = React.useCallback(
 		(id: T | null) => {
 			setActiveValue((prev) => (prev === id ? prev : id));
-			if (id !== activeValue) onValueChange?.(id);
+			if (id !== activeValue) {
+				onValueChange?.(id);
+			}
 		},
 		[activeValue, onValueChange],
 	);
 
 	const safeSetBounds = React.useCallback(
 		(bounds: DOMRect) => {
-			if (!localRef.current) return;
+			if (!localRef.current) {
+				return;
+			}
 
 			const boundsOffset = boundsOffsetProp ?? {
 				top: 0,
@@ -155,23 +159,34 @@ function Highlight<T extends string = string>({ ref, ...props }: HighlightProps<
 	const [syncedProps, setSyncedProps] = React.useState({ value, defaultValue });
 	if (syncedProps.value !== value || syncedProps.defaultValue !== defaultValue) {
 		setSyncedProps({ value, defaultValue });
-		if (value !== undefined) setActiveValue(value);
-		else if (defaultValue !== undefined) setActiveValue(defaultValue);
+		if (value !== undefined) {
+			setActiveValue(value);
+		} else if (defaultValue !== undefined) {
+			setActiveValue(defaultValue);
+		}
 	}
 
 	const id = React.useId();
 
 	React.useEffect(() => {
-		if (mode !== "parent") return;
+		if (mode !== "parent") {
+			return;
+		}
 		const container = localRef.current;
-		if (!container) return;
+		if (!container) {
+			return;
+		}
 
 		const onScroll = () => {
-			if (!activeValue) return;
+			if (!activeValue) {
+				return;
+			}
 			const activeEl = container.querySelector(
 				`[data-value="${activeValue}"][data-highlight="true"]`,
 			);
-			if (activeEl) safeSetBounds(activeEl.getBoundingClientRect());
+			if (activeEl) {
+				safeSetBounds(activeEl.getBoundingClientRect());
+			}
 		};
 
 		container.addEventListener("scroll", onScroll, { passive: true });
@@ -364,14 +379,18 @@ function HighlightItem({
 	React.useImperativeHandle<HTMLElement | null, HTMLElement | null>(ref, () => localRef.current);
 
 	React.useEffect(() => {
-		if (mode !== "parent") return;
+		if (mode !== "parent") {
+			return;
+		}
 		let rafId = 0;
 		let previousBounds: DOMRect | null = null;
 		const shouldUpdateBounds =
 			forceUpdateBounds === true || (contextForceUpdateBounds && forceUpdateBounds !== false);
 
 		const updateBounds = () => {
-			if (!localRef.current) return;
+			if (!localRef.current) {
+				return;
+			}
 
 			const bounds = localRef.current.getBoundingClientRect();
 
@@ -400,7 +419,9 @@ function HighlightItem({
 			clearBounds();
 		}
 
-		if (shouldUpdateBounds) return () => cancelAnimationFrame(rafId);
+		if (shouldUpdateBounds) {
+			return () => cancelAnimationFrame(rafId);
+		}
 	}, [
 		mode,
 		isActive,
@@ -413,7 +434,9 @@ function HighlightItem({
 		contextForceUpdateBounds,
 	]);
 
-	if (!React.isValidElement(children)) return children;
+	if (!React.isValidElement(children)) {
+		return children;
+	}
 
 	const dataAttributes: Record<string, unknown> = {
 		"data-active": isActive ? "true" : "false",

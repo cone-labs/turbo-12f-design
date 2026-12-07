@@ -143,7 +143,9 @@ for (const sourceFile of sourceFiles) {
 	}
 
 	const filename = relativePath.split("/").pop();
-	if (!filename) continue;
+	if (!filename) {
+		continue;
+	}
 	const txtFile = join(distDir, `${filename}.txt`);
 	const originalContent = readFileSync(sourceFile, "utf-8");
 
@@ -170,7 +172,9 @@ function serializeCss(rules: CssRules, indent = ""): string {
 }
 
 for (const { name, css } of registry.items) {
-	if (!css) continue;
+	if (!css) {
+		continue;
+	}
 	const output = join(distPath, "styles", `${name}.css.txt`);
 	const content = serializeCss(css);
 	if (!existsSync(output) || readFileSync(output, "utf-8") !== content) {

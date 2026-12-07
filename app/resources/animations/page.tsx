@@ -144,7 +144,9 @@ function ProgressIndicator() {
 	const reduce = useReducedMotion();
 
 	useEffect(() => {
-		if (!running) return;
+		if (!running) {
+			return;
+		}
 		const interval = setInterval(() => {
 			setProgress((prev) => (prev >= 100 ? 0 : prev + 10));
 		}, 1000);

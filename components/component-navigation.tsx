@@ -25,12 +25,20 @@ export function ComponentNavigation() {
 		const items = currentSection.items.filter((item) => !item.disabled);
 		const currentIdx = items.findIndex((item) => item.href === currentPathname);
 
-		if (currentIdx === -1) return null;
-		if (direction === "previous" && currentIdx === 0) return null;
-		if (direction === "next" && currentIdx === items.length - 1) return null;
+		if (currentIdx === -1) {
+			return null;
+		}
+		if (direction === "previous" && currentIdx === 0) {
+			return null;
+		}
+		if (direction === "next" && currentIdx === items.length - 1) {
+			return null;
+		}
 
 		const siblingIdx = direction === "previous" ? currentIdx - 1 : currentIdx + 1;
-		if (siblingIdx < 0 || siblingIdx >= items.length) return null;
+		if (siblingIdx < 0 || siblingIdx >= items.length) {
+			return null;
+		}
 
 		return items[siblingIdx] ?? null;
 	}

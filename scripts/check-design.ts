@@ -122,15 +122,22 @@ const rules: {
 
 function walk(dir: string, out: string[]): void {
 	for (const name of readdirSync(dir)) {
-		if (skipDirs.has(name)) continue;
+		if (skipDirs.has(name)) {
+			continue;
+		}
 		const path = join(dir, name);
-		if (statSync(path).isDirectory()) walk(path, out);
-		else if (extensions.some((e) => name.endsWith(e))) out.push(path);
+		if (statSync(path).isDirectory()) {
+			walk(path, out);
+		} else if (extensions.some((e) => name.endsWith(e))) {
+			out.push(path);
+		}
 	}
 }
 
 const files: string[] = [];
-for (const r of roots) walk(join(root, r), files);
+for (const r of roots) {
+	walk(join(root, r), files);
+}
 
 let violations = 0;
 for (const path of files.sort()) {
@@ -139,15 +146,21 @@ for (const path of files.sort()) {
 	lines.forEach((line, i) => {
 		const allowed =
 			/design-check:\s*allow/.test(line) || /design-check:\s*allow/.test(lines[i - 1] ?? "");
-		if (allowed) return;
+		if (allowed) {
+			return;
+		}
 		for (const rule of rules) {
-			if (rule.allowlisted?.(file)) continue;
+			if (rule.allowlisted?.(file)) {
+				continue;
+			}
 			const match = rule.skip
 				? [...line.matchAll(new RegExp(rule.test.source, `${rule.test.flags}g`))].find(
 						(m) => !rule.skip?.(m[0]),
 					)
 				: rule.test.exec(line);
-			if (!match) continue;
+			if (!match) {
+				continue;
+			}
 			violations += 1;
 			console.error(`${file}:${i + 1}  [${rule.id}] ${match[0]}  ${rule.message}`);
 		}

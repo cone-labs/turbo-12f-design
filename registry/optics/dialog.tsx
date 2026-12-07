@@ -137,7 +137,9 @@ function DialogPopup({
 	const { modal } = useDialog();
 
 	const cssAnimationConfig = useMemo(() => {
-		if (reduceMotion) return "none";
+		if (reduceMotion) {
+			return "none";
+		}
 
 		if (animationPreset) {
 			return cssAnimationPresets[animationPreset];
@@ -147,7 +149,9 @@ function DialogPopup({
 	}, [animationPreset, reduceMotion]);
 
 	const cssTransitionConfig = useMemo(() => {
-		if (reduceMotion) return "none";
+		if (reduceMotion) {
+			return "none";
+		}
 
 		if (transitionPreset) {
 			return cssTransitionPresets[transitionPreset];

@@ -58,7 +58,9 @@ function describeTime(
 	utcFormatter: Intl.DateTimeFormat,
 	relativeFormatter: Intl.RelativeTimeFormat,
 ): TimeDescription {
-	if (!timestamp || !userFormatter) return { user: "", utc: "", relative: "" };
+	if (!timestamp || !userFormatter) {
+		return { user: "", utc: "", relative: "" };
+	}
 
 	let date: Date;
 	if (typeof timestamp === "string") {
@@ -141,7 +143,9 @@ function Timezone({
 	);
 
 	React.useEffect(() => {
-		if (!isOpen) return;
+		if (!isOpen) {
+			return;
+		}
 		const interval = setInterval(() => setNow(Date.now()), ONE_SECOND);
 		return () => clearInterval(interval);
 	}, [isOpen]);
@@ -158,8 +162,9 @@ function Timezone({
 	}, []);
 
 	const handleOpenChange = (open: boolean) => {
-		if (open) setNow(Date.now());
-		else {
+		if (open) {
+			setNow(Date.now());
+		} else {
 			clearCopyTimers();
 			setCopyState(null);
 			setIsExiting(false);
@@ -169,7 +174,9 @@ function Timezone({
 
 	const copyToClipboard = React.useCallback(
 		async (text: string, row: CopiedButtonType) => {
-			if (!text || text === "Invalid date") return;
+			if (!text || text === "Invalid date") {
+				return;
+			}
 
 			clearCopyTimers();
 			setIsExiting(false);

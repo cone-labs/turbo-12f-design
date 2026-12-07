@@ -37,7 +37,9 @@ export function StarRating({
 	const dir = useDirection();
 
 	const handleRating = (star: number) => {
-		if (disabled) return;
+		if (disabled) {
+			return;
+		}
 		setRating(star);
 		onRate?.(star);
 	};
@@ -47,12 +49,18 @@ export function StarRating({
 		const forward = dir === "rtl" ? "ArrowLeft" : "ArrowRight";
 		const backward = dir === "rtl" ? "ArrowRight" : "ArrowLeft";
 		let next: number | null = null;
-		if (event.key === forward || event.key === "ArrowUp") next = star === totalStars ? 1 : star + 1;
-		else if (event.key === backward || event.key === "ArrowDown")
+		if (event.key === forward || event.key === "ArrowUp") {
+			next = star === totalStars ? 1 : star + 1;
+		} else if (event.key === backward || event.key === "ArrowDown") {
 			next = star === 1 ? totalStars : star - 1;
-		else if (event.key === "Home") next = 1;
-		else if (event.key === "End") next = totalStars;
-		if (next === null) return;
+		} else if (event.key === "Home") {
+			next = 1;
+		} else if (event.key === "End") {
+			next = totalStars;
+		}
+		if (next === null) {
+			return;
+		}
 		event.preventDefault();
 		handleRating(next);
 		starRefs.current[next - 1]?.focus();

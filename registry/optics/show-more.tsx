@@ -15,7 +15,9 @@ import { useMemo } from "react";
 import { motion, AnimatePresence } from "motion/react";
 
 const getColorVar = (color?: string): string => {
-	if (!color) return "var(--background)";
+	if (!color) {
+		return "var(--background)";
+	}
 	if (color.match(/\(|var\(|hsl\(|oklch\(|rgb\(|rgba\(|#[0-9a-fA-F]/)) {
 		return color;
 	}

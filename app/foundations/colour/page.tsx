@@ -180,7 +180,9 @@ function worstRatio(fg: string, grounds: string[]): number | null {
 }
 
 function Measure({ ratio, floor }: { ratio: number | null; floor: number }) {
-	if (ratio === null) return <span className="text-muted-foreground">–</span>;
+	if (ratio === null) {
+		return <span className="text-muted-foreground">–</span>;
+	}
 	return (
 		<span className="font-mono tabular-nums">
 			{ratio.toFixed(1)}:1{" "}
@@ -192,7 +194,9 @@ function Measure({ ratio, floor }: { ratio: number | null; floor: number }) {
 }
 
 function Ratio({ mode, row }: { mode: Mode; row: Row }) {
-	if (!row.against || !row.floor) return <span className="text-muted-foreground">–</span>;
+	if (!row.against || !row.floor) {
+		return <span className="text-muted-foreground">–</span>;
+	}
 	const ratio = worstRatio(
 		value(mode, row.key),
 		row.against.map((bg) => value(mode, bg)),

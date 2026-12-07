@@ -9,7 +9,9 @@ const EXCLUDED_PATHS: string[] = [];
 
 function getAppRoutes(dir: string, baseDir = ""): string[] {
 	let routes: string[] = [];
-	if (!fs.existsSync(dir)) return routes;
+	if (!fs.existsSync(dir)) {
+		return routes;
+	}
 
 	const items = fs.readdirSync(dir, { withFileTypes: true });
 
@@ -17,7 +19,9 @@ function getAppRoutes(dir: string, baseDir = ""): string[] {
 		const fullPath = path.join(dir, item.name);
 
 		if (item.isDirectory()) {
-			if (item.name.startsWith("_") || item.name === "api") continue;
+			if (item.name.startsWith("_") || item.name === "api") {
+				continue;
+			}
 
 			const isRouteGroup = item.name.startsWith("(") && item.name.endsWith(")");
 			const nextBaseDir = isRouteGroup ? baseDir : path.join(baseDir, item.name);
@@ -41,8 +45,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
 	const allPaths = getAppRoutes(appDir);
 
 	const uniquePaths = [...new Set(allPaths)].sort((a, b) => {
-		if (a === "/") return -1;
-		if (b === "/") return 1;
+		if (a === "/") {
+			return -1;
+		}
+		if (b === "/") {
+			return 1;
+		}
 		return a.localeCompare(b);
 	});
 

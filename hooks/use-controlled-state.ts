@@ -25,7 +25,9 @@ export function useControlledState<T, Rest extends unknown[] = unknown[]>(
 	const [previousValue, setPreviousValue] = React.useState(value);
 	if (value !== previousValue) {
 		setPreviousValue(value);
-		if (value !== undefined) setInternalState(value);
+		if (value !== undefined) {
+			setInternalState(value);
+		}
 	}
 
 	const setState = React.useCallback(

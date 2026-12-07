@@ -258,7 +258,9 @@ async function copyText(text: string): Promise<void> {
 	textarea.select();
 	const copied = document.execCommand("copy");
 	textarea.remove();
-	if (!copied) throw new Error("Unable to copy");
+	if (!copied) {
+		throw new Error("Unable to copy");
+	}
 }
 
 export type StackTraceCopyButtonProps = Omit<

@@ -491,7 +491,9 @@ export const CodeBlockCopyButton = ({
 	const code = data.find((item) => item.filename === value)?.code;
 
 	const copyToClipboard = async () => {
-		if (isLoading) return;
+		if (isLoading) {
+			return;
+		}
 
 		setIsLoading(true);
 
@@ -758,7 +760,9 @@ export const CodeBlockContent = ({
 	}, [children, themes, syntaxHighlighting, language]);
 
 	useLayoutEffect(() => {
-		if (!measureRef.current) return;
+		if (!measureRef.current) {
+			return;
+		}
 
 		const measureHeight = () => {
 			if (measureRef.current) {

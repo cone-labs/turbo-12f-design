@@ -55,8 +55,11 @@ function Confirmation({
 	const setRef = React.useCallback(
 		(node: HTMLDivElement | null) => {
 			rootRef.current = node;
-			if (typeof ref === "function") ref(node);
-			else if (ref) ref.current = node;
+			if (typeof ref === "function") {
+				ref(node);
+			} else if (ref) {
+				ref.current = node;
+			}
 		},
 		[ref],
 	);
@@ -66,7 +69,9 @@ function Confirmation({
 		const previous = previousStateRef.current;
 		previousStateRef.current = state;
 		const root = rootRef.current;
-		if (previous !== "approval-requested" || state === "approval-requested" || !root) return;
+		if (previous !== "approval-requested" || state === "approval-requested" || !root) {
+			return;
+		}
 		if (focusInsideRef.current && !root.contains(document.activeElement)) {
 			root.focus();
 		}

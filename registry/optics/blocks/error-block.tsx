@@ -298,7 +298,9 @@ function ErrorBlockCopyDetails({
 	} | null>(null);
 
 	React.useEffect(() => {
-		if (feedback?.outcome !== "copied") return;
+		if (feedback?.outcome !== "copied") {
+			return;
+		}
 		const timeout = setTimeout(() => setFeedback(null), 2000);
 		return () => clearTimeout(timeout);
 	}, [feedback]);

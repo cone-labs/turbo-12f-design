@@ -255,7 +255,9 @@ function FieldError({
 	const setHasError = field?.setHasError;
 	const hasContent = !!content;
 	React.useEffect(() => {
-		if (!setHasError || !hasContent) return;
+		if (!setHasError || !hasContent) {
+			return;
+		}
 		setHasError(true);
 		return () => setHasError(false);
 	}, [setHasError, hasContent]);

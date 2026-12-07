@@ -54,7 +54,9 @@ export const SnippetCopyButton = ({
 	const [isCopied, setIsCopied] = useState(false);
 
 	const copyToClipboard = async () => {
-		if (typeof window === "undefined" || !value) return;
+		if (typeof window === "undefined" || !value) {
+			return;
+		}
 
 		try {
 			if (navigator.clipboard?.writeText) {
@@ -68,7 +70,9 @@ export const SnippetCopyButton = ({
 				textArea.select();
 				const copied = document.execCommand("copy");
 				document.body.removeChild(textArea);
-				if (!copied) throw new Error("execCommand('copy') returned false");
+				if (!copied) {
+					throw new Error("execCommand('copy') returned false");
+				}
 			}
 			setIsCopied(true);
 			onCopy?.();

@@ -65,7 +65,9 @@ export function DrillDemo() {
 	// The pressed button goes inert with its panel, so hand focus to the panel now in view.
 	useEffect(() => {
 		const target = focusTarget.current;
-		if (target === null) return;
+		if (target === null) {
+			return;
+		}
 		const panel = panelRefs.current[current];
 		const button =
 			(target && panel?.querySelector<HTMLElement>(`[data-to="${target}"]`)) ||
@@ -83,7 +85,9 @@ export function DrillDemo() {
 						["--drill-x" as string]: `${(level * 100) / shown.length}%`,
 					}}
 					onTransitionEnd={(e) => {
-						if (e.target === e.currentTarget) setShown(path);
+						if (e.target === e.currentTarget) {
+							setShown(path);
+						}
 					}}
 				>
 					{shown.map((id) => {
@@ -130,7 +134,9 @@ export function DrillDemo() {
 													const next = [...path, row.to];
 													setPath(next);
 													setShown(next);
-												} else setActive(`${panel.id}:${row.label}`);
+												} else {
+													setActive(`${panel.id}:${row.label}`);
+												}
 											}}
 											className={cn(
 												"relative flex min-h-9 items-center gap-2.5 rounded-md px-2.5 text-start text-sm outline-none hover:bg-sidebar-accent focus-visible:ring-2 focus-visible:ring-sidebar-ring",

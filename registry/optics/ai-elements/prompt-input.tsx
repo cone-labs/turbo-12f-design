@@ -420,7 +420,9 @@ function PromptInputAttachments({
 	// The removed button unmounts; move focus to the next remove button, or the textarea when none remain.
 	React.useLayoutEffect(() => {
 		const index = pendingFocusRef.current;
-		if (index === null) return;
+		if (index === null) {
+			return;
+		}
 		pendingFocusRef.current = null;
 		const buttons = groupRef.current?.querySelectorAll<HTMLElement>(
 			'[data-slot="prompt-input-attachment-remove"]',

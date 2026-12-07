@@ -138,9 +138,15 @@ const genericPropNames = new Set([
 ]);
 
 function isGenericProp(name = ""): boolean {
-	if (!name) return false;
-	if (genericPropNames.has(name)) return true;
-	if (name.startsWith("aria-") || name.startsWith("data-")) return true;
+	if (!name) {
+		return false;
+	}
+	if (genericPropNames.has(name)) {
+		return true;
+	}
+	if (name.startsWith("aria-") || name.startsWith("data-")) {
+		return true;
+	}
 	return false;
 }
 
@@ -157,7 +163,9 @@ const baseUIPackage = JSON.parse(readFileSync(baseUIPackageJsonPath, "utf-8")) a
 const baseUIDir = dirname(baseUIPackageJsonPath);
 
 function simplifyType(type: string): string {
-	if (!type || type === "unknown") return "unknown";
+	if (!type || type === "unknown") {
+		return "unknown";
+	}
 
 	let simplified = type
 		.replace(/\s*\|\s*undefined/g, "")
@@ -175,7 +183,9 @@ function simplifyType(type: string): string {
 }
 
 function validateTypeSyntax(type: string): boolean {
-	if (!type) return false;
+	if (!type) {
+		return false;
+	}
 
 	let parens = 0;
 	let braces = 0;
@@ -198,12 +208,24 @@ function validateTypeSyntax(type: string): boolean {
 		}
 
 		if (!inString) {
-			if (char === "(") parens++;
-			if (char === ")") parens--;
-			if (char === "{") braces++;
-			if (char === "}") braces--;
-			if (char === "[") brackets++;
-			if (char === "]") brackets--;
+			if (char === "(") {
+				parens++;
+			}
+			if (char === ")") {
+				parens--;
+			}
+			if (char === "{") {
+				braces++;
+			}
+			if (char === "}") {
+				braces--;
+			}
+			if (char === "[") {
+				brackets++;
+			}
+			if (char === "]") {
+				brackets--;
+			}
 		}
 	}
 
@@ -215,7 +237,9 @@ function validateTypeSyntax(type: string): boolean {
 }
 
 function shortenLongType(type: string): string {
-	if (!type) return type;
+	if (!type) {
+		return type;
+	}
 
 	if (!validateTypeSyntax(type)) {
 		type = type.replace(/\)+$/, "");
@@ -243,7 +267,9 @@ function shortenLongType(type: string): string {
 		return "HTMLElement | RefObject<HTMLElement>";
 	}
 
-	if (type.length < 70) return type;
+	if (type.length < 70) {
+		return type;
+	}
 
 	if (type.includes("boolean | void | HTMLElement)")) {
 		return "boolean | HTMLElement";
@@ -302,7 +328,9 @@ function shortenLongType(type: string): string {
 			return relevantParts.join(" | ");
 		}
 		const firstSimple = parts.find((p) => p.length < 40 && !p.includes("<"));
-		if (firstSimple) return firstSimple;
+		if (firstSimple) {
+			return firstSimple;
+		}
 	}
 
 	if (type.includes("&") && type.length > 70) {
@@ -344,7 +372,9 @@ function shortenLongType(type: string): string {
 }
 
 function formatType(type: string): string {
-	if (!type) return "unknown";
+	if (!type) {
+		return "unknown";
+	}
 
 	let formatted = type.replace(/\s+/g, " ").replace(/\n/g, " ").trim();
 	formatted = formatted.replace(/\s*&\s*/g, " & ");
@@ -368,9 +398,13 @@ function formatType(type: string): string {
 }
 
 function cleanDefaultValueText(rawText: string | undefined): string | undefined {
-	if (!rawText) return undefined;
+	if (!rawText) {
+		return undefined;
+	}
 	const text = rawText.trim();
-	if (!text) return undefined;
+	if (!text) {
+		return undefined;
+	}
 
 	if (
 		(text.startsWith('"') && text.endsWith('"')) ||
@@ -379,15 +413,23 @@ function cleanDefaultValueText(rawText: string | undefined): string | undefined 
 		const inner = text.slice(1, -1);
 		return inner.length > 30 ? `${inner.substring(0, 27)}...` : inner;
 	}
-	if (text === "true" || text === "false" || text === "null") return text;
-	if (/^-?\d+(\.\d+)?$/.test(text)) return text;
-	if (text.startsWith("{")) return "{ ... }";
+	if (text === "true" || text === "false" || text === "null") {
+		return text;
+	}
+	if (/^-?\d+(\.\d+)?$/.test(text)) {
+		return text;
+	}
+	if (text.startsWith("{")) {
+		return "{ ... }";
+	}
 	return text.length > 30 ? `${text.substring(0, 27)}...` : text;
 }
 
 function extractDefaultValue(param: ParameterDeclaration): string | undefined {
 	const initializer = param.getInitializer();
-	if (!initializer) return undefined;
+	if (!initializer) {
+		return undefined;
+	}
 	return cleanDefaultValueText(initializer.getText());
 }
 
@@ -399,19 +441,25 @@ function resolveBaseUITypesPath(moduleSpecifier: string): string | undefined {
 		exportEntry?.require?.types ||
 		(subpath === "." ? baseUIPackage.types : undefined);
 
-	if (!typePath) return undefined;
+	if (!typePath) {
+		return undefined;
+	}
 
 	return join(baseUIDir, typePath);
 }
 
 function isReactDefaultPropDeclaration(declaration?: Node): boolean {
-	if (!declaration) return false;
+	if (!declaration) {
+		return false;
+	}
 	const filePath = declaration.getSourceFile().getFilePath();
 	return filePath.includes(`${pathSeparator}@types${pathSeparator}react`);
 }
 
 function hasFilePathInType(typeText = ""): boolean {
-	if (!typeText) return false;
+	if (!typeText) {
+		return false;
+	}
 	return (
 		typeText.includes("node_modules") ||
 		/import\(["'][^"']*[\\/][^"']*["']\)/.test(typeText) ||
@@ -423,7 +471,9 @@ function hasFilePathInType(typeText = ""): boolean {
 }
 
 function isFromComponentOrBaseUI(declaration?: Node, onlyBaseUI = false): boolean {
-	if (!declaration) return false;
+	if (!declaration) {
+		return false;
+	}
 	const filePath = declaration.getSourceFile().getFilePath();
 
 	if (filePath.includes(`${pathSeparator}@base-ui${pathSeparator}react`)) {
@@ -458,7 +508,9 @@ function extractSymbolDescription(symbol: TsMorphSymbol): string | undefined {
 				const docs = decl.getJsDocs();
 				if (docs.length > 0) {
 					const comment = docs[0].getComment()?.toString().trim();
-					if (comment) return comment;
+					if (comment) {
+						return comment;
+					}
 				}
 			}
 		}
@@ -497,7 +549,9 @@ function extractPropsFromType(
 			return acc;
 		}
 
-		if (isGenericProp(name)) return acc;
+		if (isGenericProp(name)) {
+			return acc;
+		}
 
 		const declaration = symbol.getDeclarations()?.[0];
 
@@ -557,7 +611,9 @@ function extractPropsFromType(
 function extractBaseUIProps(moduleSpecifier: string, exportedName: string): ExtractedProp[] {
 	const cacheKey = `${moduleSpecifier}::${exportedName}`;
 	const cached = baseUIPropsCache.get(cacheKey);
-	if (cached) return cached;
+	if (cached) {
+		return cached;
+	}
 
 	const typesPath = resolveBaseUITypesPath(moduleSpecifier);
 	if (!typesPath || !existsSync(typesPath)) {
@@ -572,7 +628,9 @@ function extractBaseUIProps(moduleSpecifier: string, exportedName: string): Extr
 	const props: ExtractedProp[] = [];
 
 	exported.forEach((declarations, name) => {
-		if (!name.endsWith("Props")) return;
+		if (!name.endsWith("Props")) {
+			return;
+		}
 
 		declarations.forEach((declaration) => {
 			const type = declaration.getType();
@@ -586,7 +644,9 @@ function extractBaseUIProps(moduleSpecifier: string, exportedName: string): Extr
 
 function getBaseUIImports(relativePath: string) {
 	const fullPath = join(rootDir, relativePath);
-	if (!existsSync(fullPath)) return [];
+	if (!existsSync(fullPath)) {
+		return [];
+	}
 
 	const content = readFileSync(fullPath, "utf-8");
 	const imports: Array<{ moduleSpecifier: string; exportedName: string }> = [];
@@ -661,10 +721,14 @@ function getComponentParameters(
 	}
 
 	const varDecl = sourceFile.getVariableDeclaration(componentName);
-	if (!varDecl) return [];
+	if (!varDecl) {
+		return [];
+	}
 
 	const init = varDecl.getInitializer();
-	if (!init) return [];
+	if (!init) {
+		return [];
+	}
 
 	if (Node.isArrowFunction(init) || Node.isFunctionExpression(init)) {
 		return init.getParameters();
@@ -682,11 +746,21 @@ function getComponentParameters(
 }
 
 function inferTypeFromDefault(defaultValue?: string): string {
-	if (!defaultValue) return "unknown";
-	if (defaultValue === "true" || defaultValue === "false") return "boolean";
-	if (defaultValue === "null") return "React.ReactNode";
-	if (/^-?\d+(\.\d+)?$/.test(defaultValue)) return "number";
-	if (defaultValue.startsWith("{")) return "object";
+	if (!defaultValue) {
+		return "unknown";
+	}
+	if (defaultValue === "true" || defaultValue === "false") {
+		return "boolean";
+	}
+	if (defaultValue === "null") {
+		return "React.ReactNode";
+	}
+	if (/^-?\d+(\.\d+)?$/.test(defaultValue)) {
+		return "number";
+	}
+	if (defaultValue.startsWith("{")) {
+		return "object";
+	}
 	return "string";
 }
 
@@ -722,9 +796,13 @@ function extractComponentPropsTS(
 			const bindingPattern = firstParam.getNameNode();
 			if (Node.isObjectBindingPattern(bindingPattern)) {
 				for (const element of bindingPattern.getElements()) {
-					if (element.getDotDotDotToken()) continue;
+					if (element.getDotDotDotToken()) {
+						continue;
+					}
 					const propName = (element.getPropertyNameNode() ?? element.getNameNode()).getText();
-					if (!propName || isGenericProp(propName)) continue;
+					if (!propName || isGenericProp(propName)) {
+						continue;
+					}
 
 					const rawDefault = element.getInitializer()?.getText();
 					const defaultValue = cleanDefaultValueText(rawDefault);
@@ -743,7 +821,9 @@ function extractComponentPropsTS(
 					}
 					if (typeText === "unknown" || typeText === "any") {
 						const inferred = inferTypeFromDefault(defaultValue);
-						if (inferred !== "unknown") typeText = inferred;
+						if (inferred !== "unknown") {
+							typeText = inferred;
+						}
 					}
 
 					const isOptional = Boolean(propSymbol?.isOptional()) || rawDefault !== undefined;
@@ -765,7 +845,9 @@ function extractComponentPropsTS(
 				onlyBaseUI: false,
 			});
 			for (const prop of typeProps) {
-				if (isGenericProp(prop.name)) continue;
+				if (isGenericProp(prop.name)) {
+					continue;
+				}
 				const existing = propsMap.get(prop.name);
 				if (!existing) {
 					propsMap.set(prop.name, prop);
@@ -793,7 +875,9 @@ function extractComponentPropsTS(
 				const typeNode = param.getTypeNode();
 				const rawType = typeNode ? typeNode.getText() : param.getType().getText();
 				const type = formatType(rawType);
-				if (hasFilePathInType(type)) return;
+				if (hasFilePathInType(type)) {
+					return;
+				}
 				const defaultValue = extractDefaultValue(param);
 				const isOptional = param.hasQuestionToken() || defaultValue !== undefined;
 
@@ -955,10 +1039,18 @@ function extractComponentPropsJS(
 				}
 
 				if (!inStr) {
-					if (char === "{") braceDepth++;
-					if (char === "}") braceDepth--;
-					if (char === "(") parenDepth++;
-					if (char === ")") parenDepth--;
+					if (char === "{") {
+						braceDepth++;
+					}
+					if (char === "}") {
+						braceDepth--;
+					}
+					if (char === "(") {
+						parenDepth++;
+					}
+					if (char === ")") {
+						parenDepth--;
+					}
 					if (char === "," && braceDepth === 0 && parenDepth === 0) {
 						params.push(currentParam.trim());
 						currentParam = "";
@@ -1070,8 +1162,12 @@ function getExportedComponents(filePath: string): string[] {
 	}
 
 	while ((match = exportRegex.exec(content)) !== null) {
-		if (match[1]) components.push(match[1]);
-		if (match[2]) components.push(match[2]);
+		if (match[1]) {
+			components.push(match[1]);
+		}
+		if (match[2]) {
+			components.push(match[2]);
+		}
 	}
 
 	return [...new Set(components.filter((c) => /^[A-Z]/.test(c)))];

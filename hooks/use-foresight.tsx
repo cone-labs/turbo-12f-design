@@ -19,7 +19,9 @@ export default function useForesight<T extends HTMLElement>(
 	const onPredicted = useEffectEvent(callback);
 
 	useEffect(() => {
-		if (!element) return;
+		if (!element) {
+			return;
+		}
 
 		ForesightManager.instance.register({
 			element,

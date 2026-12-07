@@ -17,7 +17,9 @@ import { Spinner } from "@/registry/optics/spinner";
 // Base UI dismisses every toast after 5s by default. Errors and toasts with an action stay
 // until dismissed (WCAG 2.2.1), matching sonner.tsx. An explicit `timeout` still wins.
 function withPersistence<T extends ToastManagerUpdateOptions<object>>(options: T): T {
-	if (options.timeout !== undefined) return options;
+	if (options.timeout !== undefined) {
+		return options;
+	}
 	return options.type === "error" || options.actionProps ? { ...options, timeout: 0 } : options;
 }
 

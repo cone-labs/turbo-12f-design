@@ -5,7 +5,9 @@ import { useHydrated } from "@/hooks/use-hydrated";
 const MOBILE_BREAKPOINT = 1024;
 
 function getSnapshot(): boolean | null {
-	if (typeof window === "undefined") return null;
+	if (typeof window === "undefined") {
+		return null;
+	}
 	return window.innerWidth < MOBILE_BREAKPOINT;
 }
 
@@ -14,7 +16,9 @@ function getServerSnapshot(): boolean | null {
 }
 
 function subscribe(callback: () => void): () => void {
-	if (typeof window === "undefined") return () => {};
+	if (typeof window === "undefined") {
+		return () => {};
+	}
 
 	const mql = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT - 1}px)`);
 	let resizeTimeout: ReturnType<typeof setTimeout> | undefined;
@@ -24,7 +28,9 @@ function subscribe(callback: () => void): () => void {
 	};
 
 	const resizeHandler = () => {
-		if (resizeTimeout) clearTimeout(resizeTimeout);
+		if (resizeTimeout) {
+			clearTimeout(resizeTimeout);
+		}
 		resizeTimeout = setTimeout(notify, 50);
 	};
 
@@ -38,7 +44,9 @@ function subscribe(callback: () => void): () => void {
 		return () => {
 			mql.removeEventListener("change", mediaHandler);
 			window.removeEventListener("resize", resizeHandler);
-			if (resizeTimeout) clearTimeout(resizeTimeout);
+			if (resizeTimeout) {
+				clearTimeout(resizeTimeout);
+			}
 		};
 	}
 
@@ -47,7 +55,9 @@ function subscribe(callback: () => void): () => void {
 	return () => {
 		mql.removeListener(mediaHandler);
 		window.removeEventListener("resize", resizeHandler);
-		if (resizeTimeout) clearTimeout(resizeTimeout);
+		if (resizeTimeout) {
+			clearTimeout(resizeTimeout);
+		}
 	};
 }
 

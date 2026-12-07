@@ -184,13 +184,27 @@ export function InstallationGuide({
 
 								{(() => {
 									const getLanguageFromPath = (path: string): string => {
-										if (path.endsWith(".mdc")) return "markdown";
-										if (path.endsWith(".jsx")) return "jsx";
-										if (path.endsWith(".tsx")) return "tsx";
-										if (path.endsWith(".js")) return "javascript";
-										if (path.endsWith(".ts")) return "typescript";
-										if (path.endsWith(".css")) return "css";
-										if (path.endsWith(".json")) return "json";
+										if (path.endsWith(".mdc")) {
+											return "markdown";
+										}
+										if (path.endsWith(".jsx")) {
+											return "jsx";
+										}
+										if (path.endsWith(".tsx")) {
+											return "tsx";
+										}
+										if (path.endsWith(".js")) {
+											return "javascript";
+										}
+										if (path.endsWith(".ts")) {
+											return "typescript";
+										}
+										if (path.endsWith(".css")) {
+											return "css";
+										}
+										if (path.endsWith(".json")) {
+											return "json";
+										}
 										return "tsx";
 									};
 

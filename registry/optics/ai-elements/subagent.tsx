@@ -67,8 +67,12 @@ export type SubagentHeaderProps = React.ComponentProps<typeof TraceCollapsibleTr
 function getSubagentTraceStatus(
 	status: SubagentStatus,
 ): React.ComponentProps<typeof TraceLine>["status"] {
-	if (status === "running") return "running";
-	if (status === "error") return "error";
+	if (status === "running") {
+		return "running";
+	}
+	if (status === "error") {
+		return "error";
+	}
 	return "completed";
 }
 

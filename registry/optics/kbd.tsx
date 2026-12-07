@@ -18,9 +18,15 @@ import {
  * Extrae texto de children de React
  */
 function extractTextFromChildren(children: unknown): string {
-	if (!children) return "";
-	if (typeof children === "string") return children;
-	if (typeof children === "number") return String(children);
+	if (!children) {
+		return "";
+	}
+	if (typeof children === "string") {
+		return children;
+	}
+	if (typeof children === "number") {
+		return String(children);
+	}
 	if (Array.isArray(children)) {
 		return children
 			.map((child) => extractTextFromChildren(child))
@@ -46,7 +52,9 @@ function extractTextFromChildren(children: unknown): string {
  * Normaliza un string de hotkey al formato que react-hotkeys-hook espera
  */
 function normalizeHotkeyString(str: string): string | null {
-	if (!str) return null;
+	if (!str) {
+		return null;
+	}
 	let normalized = str.trim().toLowerCase();
 	normalized = normalized
 		.replace(/⌘|cmd|command|meta/gi, "mod")
@@ -106,7 +114,9 @@ const kbdInnerVariants = cva(
  * Verifica si las teclas del evento coinciden con el hotkey
  */
 function matchesHotkey(hotkey: string, event: KeyboardEvent): boolean {
-	if (!hotkey || !event) return false;
+	if (!hotkey || !event) {
+		return false;
+	}
 
 	const parts = hotkey.split("+");
 	const lastPart = parts[parts.length - 1].toLowerCase();
@@ -180,16 +190,24 @@ function Kbd({
 
 	// Parsear hotkey
 	const hotkey = useMemo(() => {
-		if (!useHotkey) return null;
-		if (hotkeyProp) return normalizeHotkeyString(hotkeyProp);
+		if (!useHotkey) {
+			return null;
+		}
+		if (hotkeyProp) {
+			return normalizeHotkeyString(hotkeyProp);
+		}
 		const text = extractTextFromChildren(props.children);
 		return text ? normalizeHotkeyString(text) : null;
 	}, [useHotkey, hotkeyProp, props.children]);
 
 	// Detectar si es compuesto
 	const isCompound = useMemo(() => {
-		if (hotkey?.includes("+")) return true;
-		if (hotkeyProp && typeof hotkeyProp === "string" && hotkeyProp.includes("+")) return true;
+		if (hotkey?.includes("+")) {
+			return true;
+		}
+		if (hotkeyProp && typeof hotkeyProp === "string" && hotkeyProp.includes("+")) {
+			return true;
+		}
 		const text = extractTextFromChildren(props.children);
 		return text?.includes("+") || (Array.isArray(props.children) && props.children.length > 1);
 	}, [hotkey, hotkeyProp, props.children]);
@@ -217,7 +235,9 @@ function Kbd({
 
 	// Manejar animación con keydown/keyup
 	useEffect(() => {
-		if (!useHotkey || !hotkey || !animate) return;
+		if (!useHotkey || !hotkey || !animate) {
+			return;
+		}
 
 		const parts = hotkey.split("+");
 		const lastPart = parts[parts.length - 1].toLowerCase();

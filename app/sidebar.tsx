@@ -46,13 +46,17 @@ export function ListItems({ links, scrollHeight, isMobile, onLinkClick }: ListIt
 
 	const scrollToActiveItem = useCallback(() => {
 		const activeItemRef = itemRefs.current[pathname];
-		if (!activeItemRef || !scrollAreaRef.current) return;
+		if (!activeItemRef || !scrollAreaRef.current) {
+			return;
+		}
 
 		const scrollElement =
 			scrollAreaRef.current.querySelector<HTMLElement>('[data-slot="scroll-area-viewport"]') ||
 			scrollAreaRef.current;
 
-		if (!scrollElement) return;
+		if (!scrollElement) {
+			return;
+		}
 
 		const activeElementRect = activeItemRef.getBoundingClientRect();
 		const scrollElementRect = scrollElement.getBoundingClientRect();
@@ -76,7 +80,9 @@ export function ListItems({ links, scrollHeight, isMobile, onLinkClick }: ListIt
 		});
 		return () => {
 			cancelAnimationFrame(rafId);
-			if (timeoutId) clearTimeout(timeoutId);
+			if (timeoutId) {
+				clearTimeout(timeoutId);
+			}
 		};
 	}, [pathname, scrollToActiveItem]);
 

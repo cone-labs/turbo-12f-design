@@ -35,7 +35,9 @@ function Checkbox({
 	const [previousChecked, setPreviousChecked] = React.useState(checked);
 	if (checked !== previousChecked) {
 		setPreviousChecked(checked);
-		if (checked !== undefined) setIsChecked(checked);
+		if (checked !== undefined) {
+			setIsChecked(checked);
+		}
 	}
 
 	const handleCheckedChange = (

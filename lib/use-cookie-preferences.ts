@@ -66,11 +66,15 @@ export function useCookiePreferences(
 
 	// Persist the choice (and the defaults, once) to the cookies after hydration.
 	useEffect(() => {
-		if (mounted) setCookie("preferred-package-manager", value);
+		if (mounted) {
+			setCookie("preferred-package-manager", value);
+		}
 	}, [value, mounted]);
 
 	useEffect(() => {
-		if (mounted) setCookie("preferred-installation-tab", installationTab);
+		if (mounted) {
+			setCookie("preferred-installation-tab", installationTab);
+		}
 	}, [installationTab, mounted]);
 
 	const handleTabChange = useCallback((newTab: string) => {

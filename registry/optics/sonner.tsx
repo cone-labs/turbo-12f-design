@@ -140,7 +140,9 @@ const ERROR_TITLE = "Unable to finish that";
 const ERROR_RECOVERY = "Check your connection and try again.";
 
 function getErrorMessage(err: unknown): string {
-	if (err instanceof Error) return err.message || ERROR_RECOVERY;
+	if (err instanceof Error) {
+		return err.message || ERROR_RECOVERY;
+	}
 	if (
 		typeof err === "object" &&
 		err !== null &&
@@ -207,7 +209,9 @@ export function toast<TData = unknown>(toastConfig: ToastOptions<TData> = {}): s
 							);
 						}, 150);
 						// The toast stays open while loading; a plain success then closes on the usual timer.
-						if (!button) setTimeout(() => sonnerToast.dismiss(promiseToastId), duration);
+						if (!button) {
+							setTimeout(() => sonnerToast.dismiss(promiseToastId), duration);
+						}
 					}
 				})
 				.catch((err: unknown) => {

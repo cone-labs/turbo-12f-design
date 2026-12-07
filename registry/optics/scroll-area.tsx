@@ -39,7 +39,9 @@ const ScrollArea = React.forwardRef<HTMLDivElement, ScrollAreaProps>(
 
 		const checkScrollability = React.useCallback(() => {
 			const element = viewportRef.current;
-			if (!element) return;
+			if (!element) {
+				return;
+			}
 
 			const { scrollTop, scrollLeft, scrollWidth, clientWidth, scrollHeight, clientHeight } =
 				element;
@@ -55,10 +57,14 @@ const ScrollArea = React.forwardRef<HTMLDivElement, ScrollAreaProps>(
 		}, []);
 
 		React.useEffect(() => {
-			if (typeof window === "undefined") return;
+			if (typeof window === "undefined") {
+				return;
+			}
 
 			const element = viewportRef.current;
-			if (!element) return;
+			if (!element) {
+				return;
+			}
 
 			const controller = new AbortController();
 			const { signal } = controller;

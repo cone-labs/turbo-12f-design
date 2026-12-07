@@ -69,11 +69,17 @@ export const ThemeSwitcher = forwardRef<HTMLDivElement, ThemeSwitcherProps>(
 			const forward = isRtl ? "ArrowLeft" : "ArrowRight";
 			const backward = isRtl ? "ArrowRight" : "ArrowLeft";
 			let next: number;
-			if (event.key === forward || event.key === "ArrowDown") next = index + 1;
-			else if (event.key === backward || event.key === "ArrowUp") next = index - 1;
-			else if (event.key === "Home") next = 0;
-			else if (event.key === "End") next = themes.length - 1;
-			else return;
+			if (event.key === forward || event.key === "ArrowDown") {
+				next = index + 1;
+			} else if (event.key === backward || event.key === "ArrowUp") {
+				next = index - 1;
+			} else if (event.key === "Home") {
+				next = 0;
+			} else if (event.key === "End") {
+				next = themes.length - 1;
+			} else {
+				return;
+			}
 			event.preventDefault();
 			next = (next + themes.length) % themes.length;
 			handleThemeClick(themes[next].key);

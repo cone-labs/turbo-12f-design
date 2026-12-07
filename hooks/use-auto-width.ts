@@ -19,7 +19,9 @@ export function useAutoWidth<T extends HTMLElement = HTMLDivElement>(
 
 	const measure = React.useCallback(() => {
 		const el = ref.current;
-		if (!el) return 0;
+		if (!el) {
+			return 0;
+		}
 
 		const base = el.getBoundingClientRect().width || 0;
 
@@ -64,7 +66,9 @@ export function useAutoWidth<T extends HTMLElement = HTMLDivElement>(
 
 	React.useLayoutEffect(() => {
 		const el = ref.current;
-		if (!el) return;
+		if (!el) {
+			return;
+		}
 
 		roRef.current?.disconnect();
 

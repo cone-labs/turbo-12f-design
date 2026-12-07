@@ -65,7 +65,9 @@ function Carousel({
 	const [canScrollNext, setCanScrollNext] = React.useState(false);
 
 	const onSelect = React.useCallback((emblaApi: CarouselApi) => {
-		if (!emblaApi) return;
+		if (!emblaApi) {
+			return;
+		}
 		setCanScrollPrev(emblaApi.canScrollPrev());
 		setCanScrollNext(emblaApi.canScrollNext());
 	}, []);
@@ -111,14 +113,18 @@ function Carousel({
 	);
 
 	React.useEffect(() => {
-		if (!api || !setApi) return;
+		if (!api || !setApi) {
+			return;
+		}
 		// Hands the parent the Embla instance once the external carousel exists; Embla is the system being synced.
 		// eslint-disable-next-line react-hooks/set-state-in-effect
 		setApi(api);
 	}, [api, setApi]);
 
 	React.useEffect(() => {
-		if (!api) return;
+		if (!api) {
+			return;
+		}
 		// Reads Embla's current scroll state once the instance exists, then follows its events; Embla is the
 		// external system being synced.
 		// eslint-disable-next-line react-hooks/set-state-in-effect
@@ -132,13 +138,17 @@ function Carousel({
 	}, [api, onSelect]);
 
 	React.useEffect(() => {
-		if (!api) return;
+		if (!api) {
+			return;
+		}
 		// Give each slide its position ("2 of 5") unless the consumer named it.
 		const labelSlides = (emblaApi: NonNullable<CarouselApi>) => {
 			const nodes = emblaApi.slideNodes();
 			const formatter = new Intl.NumberFormat(undefined);
 			nodes.forEach((node, index) => {
-				if (node.hasAttribute("aria-label") && !node.hasAttribute("data-auto-label")) return;
+				if (node.hasAttribute("aria-label") && !node.hasAttribute("data-auto-label")) {
+					return;
+				}
 				node.setAttribute("data-auto-label", "");
 				node.setAttribute(
 					"aria-label",

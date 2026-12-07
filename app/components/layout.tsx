@@ -73,7 +73,9 @@ export function ComponentConfig({
 }
 
 function getElementDisplayName(type: unknown): string {
-	if (typeof type === "string") return type;
+	if (typeof type === "string") {
+		return type;
+	}
 	if (typeof type === "function" || (typeof type === "object" && type !== null)) {
 		const typed = type as {
 			displayName?: string;
@@ -119,7 +121,9 @@ function LayoutContent({ config }: { config: ComponentConfigData }) {
 	}
 
 	const generatedCode = useMemo<CodeBlockData[] | null>(() => {
-		if (!contentData?.children) return null;
+		if (!contentData?.children) {
+			return null;
+		}
 
 		const childrenJSX = reactElementToJSXString(contentData.children, {
 			showDefaultProps: false,
@@ -257,7 +261,9 @@ function LayoutContent({ config }: { config: ComponentConfigData }) {
 }
 
 function generateInstallDeps(depsString: string): PackageManagerCommand[] {
-	if (!depsString) return [];
+	if (!depsString) {
+		return [];
+	}
 
 	const deps = depsString.trim().split(/\s+/);
 	const depsList = deps.join(" ");

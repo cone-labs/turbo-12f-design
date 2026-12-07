@@ -172,8 +172,12 @@ function TestResultsContent({ className = "", children, ...props }: TestResultsC
 }
 
 function getTestTraceStatus(status: TestStatus): React.ComponentProps<typeof TraceLine>["status"] {
-	if (status === "failed") return "error";
-	if (status === "skipped") return "skipped";
+	if (status === "failed") {
+		return "error";
+	}
+	if (status === "skipped") {
+		return "skipped";
+	}
 	return "completed";
 }
 
