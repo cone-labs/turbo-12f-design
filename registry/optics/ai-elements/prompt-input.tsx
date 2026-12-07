@@ -40,8 +40,8 @@ interface PromptInputAttachmentEntry {
 interface PromptInputContextValue {
 	text: string;
 	setText: (value: string) => void;
-	attachments: PromptInputAttachmentEntry[];
-	addFiles: (files: File[]) => void;
+	attachments: Array<PromptInputAttachmentEntry>;
+	addFiles: (files: Array<File>) => void;
 	removeFile: (index: number) => void;
 	clearFiles: () => void;
 	openFileDialog: () => void;
@@ -93,9 +93,9 @@ export type PromptInputProps = Omit<React.ComponentProps<"form">, "onSubmit"> & 
 	value?: string;
 	defaultValue?: string;
 	onValueChange?: (value: string) => void;
-	files?: File[];
-	onFilesChange?: (files: File[]) => void;
-	onSubmitMessage?: (text: string, files: File[]) => void;
+	files?: Array<File>;
+	onFilesChange?: (files: Array<File>) => void;
+	onSubmitMessage?: (text: string, files: Array<File>) => void;
 	onSubmit?: React.ComponentProps<"form">["onSubmit"];
 	accept?: string;
 	multiple?: boolean;
@@ -123,7 +123,7 @@ function PromptInput({
 }: PromptInputProps) {
 	const [internalText, setInternalText] = React.useState(defaultValue);
 	const [internalAttachments, setInternalAttachments] = React.useState<
-		PromptInputAttachmentEntry[]
+		Array<PromptInputAttachmentEntry>
 	>([]);
 	const fileInputRef = React.useRef<HTMLInputElement>(null);
 	const [announcedStatus, setAnnouncedStatus] = React.useState(status);
@@ -137,7 +137,7 @@ function PromptInput({
 	const text = isTextControlled ? value : internalText;
 
 	const isFilesControlled = filesProp !== undefined;
-	const attachments = React.useMemo<PromptInputAttachmentEntry[]>(
+	const attachments = React.useMemo<Array<PromptInputAttachmentEntry>>(
 		() =>
 			isFilesControlled
 				? filesProp.map((file, index) => ({
@@ -159,7 +159,7 @@ function PromptInput({
 	);
 
 	const addFiles = React.useCallback(
-		(incoming: File[]) => {
+		(incoming: Array<File>) => {
 			if (incoming.length === 0) {
 				return;
 			}
@@ -510,7 +510,7 @@ function PromptInputAttachments({
 export type PromptInputAttachButtonProps = React.ComponentProps<typeof InputGroupButton> & {
 	accept?: string;
 	multiple?: boolean;
-	onFilesSelected?: (files: File[]) => void;
+	onFilesSelected?: (files: Array<File>) => void;
 };
 
 function PromptInputAttachButton({

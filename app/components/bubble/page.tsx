@@ -7,7 +7,7 @@ import componentCode from "@/registry/optics/dist/bubble.tsx.txt";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/bubble.tsx",
 		code: componentCode,

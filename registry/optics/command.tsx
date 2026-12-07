@@ -20,7 +20,7 @@ interface CommandContextValue {
 	setActiveElement: (el: HTMLElement | null) => void;
 	autoFocusInput: boolean;
 	shouldFilter: boolean;
-	filter?: (value: string, search: string, keywords?: string[]) => number;
+	filter?: (value: string, search: string, keywords?: Array<string>) => number;
 	listId: string;
 	hasResults: boolean;
 }
@@ -57,7 +57,7 @@ function formatResultCount(count: number): string {
 	return `${new Intl.NumberFormat(undefined).format(count)} ${noun}`;
 }
 
-function defaultCommandFilter(value: string, search: string, keywords?: string[]): number {
+function defaultCommandFilter(value: string, search: string, keywords?: Array<string>): number {
 	const normalizedSearch = search.trim().toLowerCase();
 	if (!normalizedSearch) {
 		return 1;
@@ -69,7 +69,7 @@ function defaultCommandFilter(value: string, search: string, keywords?: string[]
 
 export type CommandProps = Omit<React.ComponentProps<"div">, "onChange"> & {
 	shouldFilter?: boolean;
-	filter?: (value: string, search: string, keywords?: string[]) => number;
+	filter?: (value: string, search: string, keywords?: Array<string>) => number;
 	loop?: boolean;
 };
 
@@ -89,7 +89,7 @@ function Command({
 	const listId = React.useId();
 	const [resultCount, setResultCount] = React.useState(0);
 
-	const getEnabledItems = React.useCallback((): HTMLElement[] => {
+	const getEnabledItems = React.useCallback((): Array<HTMLElement> => {
 		if (!rootRef.current) {
 			return [];
 		}
@@ -420,7 +420,7 @@ function CommandSeparator({ className = "", ...props }: CommandSeparatorProps) {
 export type CommandItemProps = Omit<React.ComponentProps<"div">, "onSelect"> & {
 	disabled?: boolean;
 	value?: string;
-	keywords?: string[];
+	keywords?: Array<string>;
 	onSelect?: (value: string) => void;
 };
 

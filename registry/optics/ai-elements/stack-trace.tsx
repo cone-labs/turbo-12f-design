@@ -30,7 +30,7 @@ interface ParsedStackTrace {
 	errorHeader: string;
 	errorType: string | null;
 	errorMessage: string;
-	frames: StackTraceFrameData[];
+	frames: Array<StackTraceFrameData>;
 }
 
 interface StackTraceContextValue extends ParsedStackTrace {
@@ -421,8 +421,8 @@ export type StackTraceHeaderProps = React.ComponentProps<"div">;
 
 function StackTraceHeader({ className = "", children, ...props }: StackTraceHeaderProps) {
 	const childArray = React.Children.toArray(children);
-	const triggerChildren: React.ReactNode[] = [];
-	const actionChildren: React.ReactNode[] = [];
+	const triggerChildren: Array<React.ReactNode> = [];
+	const actionChildren: Array<React.ReactNode> = [];
 
 	for (const child of childArray) {
 		if (

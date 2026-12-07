@@ -6,7 +6,7 @@ import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/registry
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/resizable.tsx",
 		code: componentCode,

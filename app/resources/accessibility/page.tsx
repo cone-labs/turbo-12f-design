@@ -29,7 +29,7 @@ import {
 import type { CodeBlockData } from "@/registry/optics/code-block";
 import { Separator } from "@/registry/optics/separator";
 
-const semanticHTMLCode: [CodeBlockData, ...CodeBlockData[]] = [
+const semanticHTMLCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "jsx",
 		filename: "app/components/Layout.jsx",
@@ -59,7 +59,7 @@ const semanticHTMLCode: [CodeBlockData, ...CodeBlockData[]] = [
 	},
 ];
 
-const skipLinkCode: [CodeBlockData, ...CodeBlockData[]] = [
+const skipLinkCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "jsx",
 		filename: "app/components/SkipLink.jsx",
@@ -91,7 +91,7 @@ export default function RootLayout({ children }) {
 	},
 ];
 
-const accessibleButtonCode: [CodeBlockData, ...CodeBlockData[]] = [
+const accessibleButtonCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "jsx",
 		filename: "app/components/Button.jsx",
@@ -134,7 +134,7 @@ export function IconButton({ icon: Icon, label, onClick }) {
 	},
 ];
 
-const accessibleFormCode: [CodeBlockData, ...CodeBlockData[]] = [
+const accessibleFormCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "jsx",
 		filename: "app/components/Form.jsx",
@@ -192,7 +192,7 @@ export function AccessibleForm() {
 	},
 ];
 
-const accessibleImagesCode: [CodeBlockData, ...CodeBlockData[]] = [
+const accessibleImagesCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "jsx",
 		filename: "app/components/Images.jsx",
@@ -243,7 +243,7 @@ export function ChartImage() {
 	},
 ];
 
-const ariaLiveRegionCode: [CodeBlockData, ...CodeBlockData[]] = [
+const ariaLiveRegionCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "jsx",
 		filename: "app/components/Notifications.jsx",
@@ -286,7 +286,7 @@ export function NotificationSystem() {
 	},
 ];
 
-const keyboardNavigationCode: [CodeBlockData, ...CodeBlockData[]] = [
+const keyboardNavigationCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "jsx",
 		filename: "app/components/Menu.jsx",
@@ -379,7 +379,7 @@ export function KeyboardMenu() {
 	},
 ];
 
-const focusManagementCode: [CodeBlockData, ...CodeBlockData[]] = [
+const focusManagementCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "jsx",
 		filename: "app/components/Modal.jsx",
@@ -472,7 +472,7 @@ export function AccessibleModal({ isOpen, onClose, title, children }) {
 	},
 ];
 
-const colorContrastCode: [CodeBlockData, ...CodeBlockData[]] = [
+const colorContrastCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "css",
 		filename: "app/globals.css",
@@ -504,7 +504,7 @@ const colorContrastCode: [CodeBlockData, ...CodeBlockData[]] = [
 	},
 ];
 
-const responsiveA11yCode: [CodeBlockData, ...CodeBlockData[]] = [
+const responsiveA11yCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "jsx",
 		filename: "app/components/ResponsiveNav.jsx",
@@ -553,7 +553,7 @@ export function ResponsiveNav() {
 	},
 ];
 
-const accessibleDataTableCode: [CodeBlockData, ...CodeBlockData[]] = [
+const accessibleDataTableCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "jsx",
 		filename: "app/components/DataTable.jsx",
@@ -585,7 +585,7 @@ const accessibleDataTableCode: [CodeBlockData, ...CodeBlockData[]] = [
 	},
 ];
 
-const nextConfigA11yCode: [CodeBlockData, ...CodeBlockData[]] = [
+const nextConfigA11yCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "js",
 		filename: "next.config.js",
@@ -607,7 +607,7 @@ module.exports = nextConfig;`,
 	},
 ];
 
-const reducedMotionCode: [CodeBlockData, ...CodeBlockData[]] = [
+const reducedMotionCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "css",
 		filename: "app/globals.css",

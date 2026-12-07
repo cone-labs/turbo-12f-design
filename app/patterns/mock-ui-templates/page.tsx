@@ -161,7 +161,7 @@ const avoid = [
 	"Two primary buttons on one screen; the primary action repeated in the header and again below the list.",
 ];
 
-function SimpleTable({ head, rows }: { head: string[]; rows: string[][] }) {
+function SimpleTable({ head, rows }: { head: Array<string>; rows: Array<Array<string>> }) {
 	return (
 		<div
 			role="region"

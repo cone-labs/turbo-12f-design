@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 		"The turbo-12f symbol, logotype and app icon in SVG and PNG, for dark and light backgrounds.",
 };
 
-function FileList({ items }: { items: DownloadItem[] }) {
+function FileList({ items }: { items: Array<DownloadItem> }) {
 	return (
 		<ul className="grid gap-x-8 sm:grid-cols-2">
 			{items.map((item) => (

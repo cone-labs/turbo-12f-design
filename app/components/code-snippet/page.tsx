@@ -15,7 +15,7 @@ import componentCode from "@/registry/optics/dist/code-snippet.tsx.txt";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/code-snippet.tsx",
 		code: componentCode,
@@ -27,7 +27,7 @@ interface SnippetCommand {
 	code: string;
 }
 
-const commandsExample: SnippetCommand[] = [
+const commandsExample: Array<SnippetCommand> = [
 	{
 		label: "npm",
 		code: "npm install package",
@@ -64,7 +64,7 @@ const demoComponent = (
 	</Snippet>
 );
 
-const propsData: ComponentPropsGroup[] = [
+const propsData: Array<ComponentPropsGroup> = [
 	{
 		component: "<SnippetCopyButton />",
 		props: [

@@ -33,14 +33,14 @@ interface Row {
 	css: string;
 	role: string;
 	/** Grounds the token is measured on; the worst ratio is shown. */
-	against?: TokenKey[];
+	against?: Array<TokenKey>;
 	/** 4.5 for text (WCAG 1.4.3), 3 for control edges and the scrollbar thumb (WCAG 1.4.11). */
 	floor?: number;
 }
 
-const surfaces: TokenKey[] = ["background", "card", "muted"];
+const surfaces: Array<TokenKey> = ["background", "card", "muted"];
 
-const groups: { title: string; description: string; rows: Row[] }[] = [
+const groups: Array<{ title: string; description: string; rows: Array<Row> }> = [
 	{
 		title: "Surfaces",
 		description: "Plum-tinted neutrals. Each step up is one level of elevation.",
@@ -174,7 +174,7 @@ function Swatch({ mode, token }: { mode: Mode; token: TokenKey }) {
 	);
 }
 
-function worstRatio(fg: string, grounds: string[]): number | null {
+function worstRatio(fg: string, grounds: Array<string>): number | null {
 	const ratios = grounds.filter(isHex).map((bg) => contrast(fg, bg));
 	return isHex(fg) && ratios.length > 0 ? Math.min(...ratios) : null;
 }

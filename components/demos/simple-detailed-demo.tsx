@@ -6,7 +6,7 @@ import { Button } from "@/registry/optics/button";
 
 type View = "simple" | "detailed";
 
-const views: { id: View; label: string }[] = [
+const views: Array<{ id: View; label: string }> = [
 	{ id: "simple", label: "Simple" },
 	{ id: "detailed", label: "Detailed" },
 ];

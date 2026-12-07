@@ -16,7 +16,7 @@ import {
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/navigation-menu.tsx",
 		code: componentCode,
@@ -46,7 +46,7 @@ function ListItem({ title, children, href, ...props }: ListItemProps) {
 	);
 }
 
-const components: { title: string; href: string; description: string }[] = [
+const components: Array<{ title: string; href: string; description: string }> = [
 	{
 		title: "Alert Dialog",
 		href: "/docs/primitives/alert-dialog",

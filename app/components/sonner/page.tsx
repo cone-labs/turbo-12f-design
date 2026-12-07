@@ -7,14 +7,14 @@ import { Toaster, toast } from "@/registry/optics/sonner";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/sonner.tsx",
 		code: componentCode,
 	},
 ];
 
-const propsData: ComponentPropsGroup[] = [
+const propsData: Array<ComponentPropsGroup> = [
 	{
 		component: "toast()",
 		props: [

@@ -6,7 +6,7 @@ import { Spinner } from "@/registry/optics/spinner";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/spinner.tsx",
 		code: componentCode,

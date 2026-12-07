@@ -7,7 +7,7 @@ export interface PackageManagerCommand {
 	code: string;
 }
 
-function generateCommands(componentName: string): PackageManagerCommand[] {
+function generateCommands(componentName: string): Array<PackageManagerCommand> {
 	const registryPrefix = process.env.NEXT_PUBLIC_REGISTRY_PREFIX || "@optics";
 
 	return [
@@ -43,7 +43,7 @@ function useCookie(name: string): string | null {
 
 export function useCookiePreferences(
 	componentName: string,
-	_installDeps: PackageManagerCommand[] = [],
+	_installDeps: Array<PackageManagerCommand> = [],
 ) {
 	const commands = useMemo(() => generateCommands(componentName), [componentName]);
 	const mounted = useHydrated();

@@ -6,7 +6,7 @@ import { StarRating } from "@/registry/optics/star-rating";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/star-rating.tsx",
 		code: componentCode,

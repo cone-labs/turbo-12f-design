@@ -62,7 +62,7 @@ export interface InlineCitationCardTriggerProps extends Omit<
 	React.ComponentProps<typeof PopoverTrigger>,
 	"children"
 > {
-	sources?: string[];
+	sources?: Array<string>;
 	label?: React.ReactNode;
 	children?: React.ReactNode;
 }
@@ -185,7 +185,7 @@ export interface InlineCitationCardBodyProps extends React.ComponentProps<typeof
 	sources?: Array<string | InlineCitationSourceItem>;
 }
 
-function groupChildSlides(children: React.ReactNode): React.ReactNode[][] {
+function groupChildSlides(children: React.ReactNode): Array<Array<React.ReactNode>> {
 	const nodes = React.Children.toArray(children);
 	const sourceCount = nodes.filter(
 		(node) => React.isValidElement(node) && node.type === InlineCitationSource,
@@ -195,8 +195,8 @@ function groupChildSlides(children: React.ReactNode): React.ReactNode[][] {
 		return [nodes];
 	}
 
-	const slides: React.ReactNode[][] = [];
-	let currentSlide: React.ReactNode[] = [];
+	const slides: Array<Array<React.ReactNode>> = [];
+	let currentSlide: Array<React.ReactNode> = [];
 
 	for (const node of nodes) {
 		if (React.isValidElement(node) && node.type === InlineCitationSource) {
@@ -223,7 +223,7 @@ function InlineCitationCardBody({
 }: InlineCitationCardBodyProps) {
 	const [currentIndex, setCurrentIndex] = React.useState(0);
 
-	const dataSlides: React.ReactNode[] | null =
+	const dataSlides: Array<React.ReactNode> | null =
 		sources && sources.length > 0
 			? sources.map((rawSource, index) => {
 					const source: InlineCitationSourceItem =

@@ -18,7 +18,7 @@ import utilsCode from "@/registry/optics/dist/lib/utils.ts.txt";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/code-block.tsx",
 		code: componentCode,
@@ -29,7 +29,7 @@ const componentFiles: ManualFile[] = [
 	},
 ];
 
-const propsData: ComponentPropsGroup[] = [
+const propsData: Array<ComponentPropsGroup> = [
 	{
 		component: "<CodeBlock />",
 		props: [
@@ -223,7 +223,7 @@ const demoData = [
 		filename: "example.js",
 		code: `console.log("Hello World!");`,
 	},
-] satisfies CodeBlockData[];
+] satisfies Array<CodeBlockData>;
 
 const demoComponent = (
 	<div className="w-full">

@@ -19,7 +19,7 @@ import componentCode from "@/registry/optics/dist/blocks/finished-block.tsx.txt"
 import utilsCode from "@/registry/optics/dist/lib/utils.ts.txt";
 import componentCss from "@/registry/optics/dist/styles/finished-block.css.txt";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/blocks/finished-block.tsx",
 		code: componentCode,

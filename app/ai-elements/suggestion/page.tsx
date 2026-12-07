@@ -16,7 +16,7 @@ import { Button } from "@/registry/optics/button";
 import generatedProps from "@/registry/optics/dist/ai-elements/suggestion.json";
 import componentCode from "@/registry/optics/dist/ai-elements/suggestion.tsx.txt";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/ai-elements/suggestion.tsx",
 		code: componentCode,
@@ -34,7 +34,7 @@ const SUGGESTIONS = [
 
 function SuggestionDemo() {
 	const [prompt, setPrompt] = useState("");
-	const [submitted, setSubmitted] = useState<string[]>([]);
+	const [submitted, setSubmitted] = useState<Array<string>>([]);
 
 	function handleSubmit(text: string) {
 		setSubmitted((prev) => [...prev, text]);

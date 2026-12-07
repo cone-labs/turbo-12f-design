@@ -9,7 +9,7 @@ import componentCode from "@/registry/optics/dist/button.tsx.txt";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/button.tsx",
 		code: componentCode,

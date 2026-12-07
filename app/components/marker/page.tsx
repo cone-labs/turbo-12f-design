@@ -7,7 +7,7 @@ import { Marker, MarkerContent, MarkerIcon } from "@/registry/optics/marker";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/marker.tsx",
 		code: componentCode,

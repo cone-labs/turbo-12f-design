@@ -7,7 +7,7 @@ import { Textarea } from "@/registry/optics/textarea";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/textarea.tsx",
 		code: componentCode,

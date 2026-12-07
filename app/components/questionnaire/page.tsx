@@ -24,7 +24,7 @@ import {
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/questionnaire.tsx",
 		code: componentCode,
@@ -33,7 +33,7 @@ const componentFiles: ManualFile[] = [
 
 interface SubmittedAnswers {
 	role: string;
-	features: string[];
+	features: Array<string>;
 	workspace: string;
 }
 

@@ -33,7 +33,7 @@ export function StarRating({
 }: StarRatingProps) {
 	const [rating, setRating] = React.useState(defaultValue);
 	const [hover, setHover] = React.useState(0);
-	const starRefs = React.useRef<(HTMLButtonElement | null)[]>([]);
+	const starRefs = React.useRef<Array<HTMLButtonElement | null>>([]);
 	const dir = useDirection();
 
 	const handleRating = (star: number) => {

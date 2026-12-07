@@ -11,7 +11,7 @@ const ONE_HOUR = 60 * ONE_MINUTE;
 const ONE_DAY = 24 * ONE_HOUR;
 
 /** The largest unit that fits, so the relative time reads as one locale-correct phrase. */
-const RELATIVE_UNITS: [Intl.RelativeTimeFormatUnit, number][] = [
+const RELATIVE_UNITS: Array<[Intl.RelativeTimeFormatUnit, number]> = [
 	["year", 365 * ONE_DAY],
 	["month", 30 * ONE_DAY],
 	["day", ONE_DAY],
@@ -204,7 +204,7 @@ function Timezone({
 		};
 	}, [clearCopyTimers]);
 
-	const rows: { id: CopiedButtonType; label: string; value: string }[] = [
+	const rows: Array<{ id: CopiedButtonType; label: string; value: string }> = [
 		{ id: "user", label: userTimezone || "Loading…", value: formattedUserTime },
 		{ id: "utc", label: "UTC", value: formattedUtcTime },
 		{ id: "relative", label: "Relative", value: relativeTime },

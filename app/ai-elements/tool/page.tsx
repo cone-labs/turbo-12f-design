@@ -16,7 +16,7 @@ import { Button } from "@/registry/optics/button";
 import generatedProps from "@/registry/optics/dist/ai-elements/tool.json";
 import componentCode from "@/registry/optics/dist/ai-elements/tool.tsx.txt";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/ai-elements/tool.tsx",
 		code: componentCode,
@@ -28,7 +28,7 @@ const LIFECYCLE_STATES = [
 	"approval-requested",
 	"output-available",
 	"output-error",
-] as const satisfies readonly ToolState[];
+] as const satisfies ReadonlyArray<ToolState>;
 
 type LifecycleState = (typeof LIFECYCLE_STATES)[number];
 

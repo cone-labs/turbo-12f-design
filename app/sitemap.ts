@@ -5,10 +5,10 @@ import { site } from "@/lib/site";
 
 const baseUrl = site.url;
 
-const EXCLUDED_PATHS: string[] = [];
+const EXCLUDED_PATHS: Array<string> = [];
 
-function getAppRoutes(dir: string, baseDir = ""): string[] {
-	let routes: string[] = [];
+function getAppRoutes(dir: string, baseDir = ""): Array<string> {
+	let routes: Array<string> = [];
 	if (!fs.existsSync(dir)) {
 		return routes;
 	}

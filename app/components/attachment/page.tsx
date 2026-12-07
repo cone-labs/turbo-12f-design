@@ -17,7 +17,7 @@ import componentCode from "@/registry/optics/dist/attachment.tsx.txt";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/attachment.tsx",
 		code: componentCode,

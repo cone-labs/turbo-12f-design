@@ -19,7 +19,7 @@ export type SlotProps<T extends HTMLElement = HTMLElement> = {
 	children?: React.ReactNode;
 } & DOMMotionProps<T>;
 
-function mergeRefs<T>(...refs: (React.Ref<T> | undefined)[]): React.RefCallback<T> {
+function mergeRefs<T>(...refs: Array<React.Ref<T> | undefined>): React.RefCallback<T> {
 	return (node) => {
 		refs.forEach((ref) => {
 			if (!ref) {

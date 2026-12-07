@@ -17,7 +17,7 @@ import { Button } from "@/registry/optics/button";
 import generatedProps from "@/registry/optics/dist/ai-elements/plan.json";
 import componentCode from "@/registry/optics/dist/ai-elements/plan.tsx.txt";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/ai-elements/plan.tsx",
 		code: componentCode,
@@ -30,7 +30,7 @@ interface PlanStepItem {
 	duration: string;
 }
 
-const PLAN_STEPS: PlanStepItem[] = [
+const PLAN_STEPS: Array<PlanStepItem> = [
 	{
 		id: "audit",
 		title: "Inspect registry schemas and exports",

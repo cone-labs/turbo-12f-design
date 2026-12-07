@@ -20,7 +20,7 @@ const componentFiles = [
 	},
 ];
 
-const paymentData: Payment[] = [
+const paymentData: Array<Payment> = [
 	{
 		id: "m5gr84i9",
 		amount: 316,
@@ -41,7 +41,7 @@ const paymentData: Payment[] = [
 	},
 ];
 
-const columns: ColumnDef<Payment>[] = [
+const columns: Array<ColumnDef<Payment>> = [
 	{
 		accessorKey: "email",
 		header: "Email",

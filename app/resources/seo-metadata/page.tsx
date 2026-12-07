@@ -27,7 +27,7 @@ import {
 import type { CodeBlockData } from "@/registry/optics/code-block";
 import { Separator } from "@/registry/optics/separator";
 
-const completeMetadataCode: [CodeBlockData, ...CodeBlockData[]] = [
+const completeMetadataCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "jsx",
 		filename: "app/layout.js",
@@ -103,7 +103,7 @@ const completeMetadataCode: [CodeBlockData, ...CodeBlockData[]] = [
 	},
 ];
 
-const dynamicMetadataCode: [CodeBlockData, ...CodeBlockData[]] = [
+const dynamicMetadataCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "jsx",
 		filename: "app/blog/[slug]/page.js",
@@ -146,7 +146,7 @@ export default function BlogPost({ params }) {
 	},
 ];
 
-const sitemapCode: [CodeBlockData, ...CodeBlockData[]] = [
+const sitemapCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "jsx",
 		filename: "app/sitemap.js",
@@ -175,7 +175,7 @@ const sitemapCode: [CodeBlockData, ...CodeBlockData[]] = [
 	},
 ];
 
-const robotsTxtCode: [CodeBlockData, ...CodeBlockData[]] = [
+const robotsTxtCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "jsx",
 		filename: "app/robots.js",
@@ -192,7 +192,7 @@ const robotsTxtCode: [CodeBlockData, ...CodeBlockData[]] = [
 	},
 ];
 
-const ogImageCode: [CodeBlockData, ...CodeBlockData[]] = [
+const ogImageCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "jsx",
 		filename: "app/opengraph-image.tsx",
@@ -232,7 +232,7 @@ export default async function Image() {
 	},
 ];
 
-const ogImageDynamicCode: [CodeBlockData, ...CodeBlockData[]] = [
+const ogImageDynamicCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "jsx",
 		filename: "app/blog/[slug]/opengraph-image.tsx",

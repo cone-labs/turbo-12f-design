@@ -4,7 +4,12 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
-type Panel = { id: string; title: string; rows: { label: string; to?: string }[]; parent?: string };
+type Panel = {
+	id: string;
+	title: string;
+	rows: Array<{ label: string; to?: string }>;
+	parent?: string;
+};
 
 const panels: Record<string, Panel> = {
 	root: {
@@ -52,9 +57,9 @@ const depth: Record<string, number> = {
 
 /** The sidebar's drill-in: a row with a caret opens its own panel in place of the list; Back returns one step. */
 export function DrillDemo() {
-	const [path, setPath] = useState<string[]>(["root"]);
+	const [path, setPath] = useState<Array<string>>(["root"]);
 	/** Panels kept mounted so Back can slide out before the deeper one is removed. */
-	const [shown, setShown] = useState<string[]>(["root"]);
+	const [shown, setShown] = useState<Array<string>>(["root"]);
 	const [active, setActive] = useState("Overview");
 	const current = path[path.length - 1];
 	const level = path.length - 1;

@@ -6,7 +6,7 @@ import { Separator } from "@/registry/optics/separator";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/separator.tsx",
 		code: componentCode,

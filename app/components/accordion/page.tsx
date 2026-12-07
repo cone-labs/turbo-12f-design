@@ -15,7 +15,7 @@ import utilsCode from "@/registry/optics/dist/lib/utils.ts.txt";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/accordion.tsx",
 		code: componentCode,

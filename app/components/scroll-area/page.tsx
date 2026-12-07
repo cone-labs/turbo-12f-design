@@ -8,7 +8,7 @@ import { ScrollArea } from "@/registry/optics/scroll-area";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/scroll-area.tsx",
 		code: componentCode,
@@ -23,7 +23,7 @@ const componentFiles: ManualFile[] = [
 	},
 ];
 
-const propsData: ComponentPropsGroup[] = [
+const propsData: Array<ComponentPropsGroup> = [
 	{
 		component: "<ScrollArea />",
 		props: [

@@ -7,7 +7,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/registry/optics/popov
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/popover.tsx",
 		code: componentCode,

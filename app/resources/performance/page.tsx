@@ -34,7 +34,7 @@ import {
 import type { CodeBlockData } from "@/registry/optics/code-block";
 import { Separator } from "@/registry/optics/separator";
 
-const serverComponentsCode: [CodeBlockData, ...CodeBlockData[]] = [
+const serverComponentsCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "jsx",
 		filename: "app/products/page.jsx",
@@ -70,7 +70,7 @@ async function ProductsList({ products }) {
 	},
 ];
 
-const clientComponentsCode: [CodeBlockData, ...CodeBlockData[]] = [
+const clientComponentsCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "jsx",
 		filename: "app/components/InteractiveButton.jsx",
@@ -96,7 +96,7 @@ export function InteractiveButton() {
 	},
 ];
 
-const dynamicImportsCode: [CodeBlockData, ...CodeBlockData[]] = [
+const dynamicImportsCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "jsx",
 		filename: "app/components/HeavyComponent.jsx",
@@ -132,7 +132,7 @@ export default function Dashboard() {
 	},
 ];
 
-const reactCompilerCode: [CodeBlockData, ...CodeBlockData[]] = [
+const reactCompilerCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "js",
 		filename: "next.config.ts",
@@ -185,7 +185,7 @@ export function ProductList({ products, filter }) {
 	},
 ];
 
-const cacheCode: [CodeBlockData, ...CodeBlockData[]] = [
+const cacheCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "jsx",
 		filename: "app/products/page.jsx",
@@ -239,7 +239,7 @@ export async function POST(request) {
 	},
 ];
 
-const fetchCacheCode: [CodeBlockData, ...CodeBlockData[]] = [
+const fetchCacheCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "jsx",
 		filename: "app/data/page.jsx",
@@ -279,7 +279,7 @@ export default async function DataPage() {
 	},
 ];
 
-const loadingFilesCode: [CodeBlockData, ...CodeBlockData[]] = [
+const loadingFilesCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "jsx",
 		filename: "app/dashboard/page.jsx",
@@ -352,7 +352,7 @@ export default function Loading() {
 	},
 ];
 
-const imageOptimizationCode: [CodeBlockData, ...CodeBlockData[]] = [
+const imageOptimizationCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "jsx",
 		filename: "app/components/ProductImage.jsx",
@@ -401,7 +401,7 @@ export function HeroImage({ src, alt }) {
 	},
 ];
 
-const bundleOptimizationCode: [CodeBlockData, ...CodeBlockData[]] = [
+const bundleOptimizationCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "jsx",
 		filename: "app/components/IconButton.jsx",
@@ -443,7 +443,7 @@ export default nextConfig;`,
 	},
 ];
 
-const partialPrerenderingCode: [CodeBlockData, ...CodeBlockData[]] = [
+const partialPrerenderingCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "jsx",
 		filename: "app/products/[id]/page.jsx",

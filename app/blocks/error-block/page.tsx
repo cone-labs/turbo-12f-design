@@ -28,7 +28,7 @@ import buttonCode from "@/registry/optics/dist/button.tsx.txt";
 import utilsCode from "@/registry/optics/dist/lib/utils.ts.txt";
 import componentCss from "@/registry/optics/dist/styles/error-block.css.txt";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/blocks/error-block.tsx",
 		code: componentCode,

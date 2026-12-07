@@ -17,7 +17,7 @@ import { Button } from "@/registry/optics/button";
 import generatedProps from "@/registry/optics/dist/ai-elements/chain-of-thought.json";
 import componentCode from "@/registry/optics/dist/ai-elements/chain-of-thought.tsx.txt";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/ai-elements/chain-of-thought.tsx",
 		code: componentCode,
@@ -28,10 +28,10 @@ interface ResearchStep {
 	id: string;
 	label: string;
 	description: string;
-	results?: string[];
+	results?: Array<string>;
 }
 
-const RESEARCH_STEPS: ResearchStep[] = [
+const RESEARCH_STEPS: Array<ResearchStep> = [
 	{
 		id: "search",
 		label: "Searching workspace for navigation and layout tokens",

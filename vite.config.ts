@@ -59,7 +59,6 @@ export default defineConfig({
 			"quality/no-unsafe-dictionary-type": "off",
 			"react/button-has-type": "off",
 			"react/no-unescaped-entities": "off",
-			"typescript/array-type": "off",
 			"typescript/no-explicit-any": "off",
 			"typescript/no-floating-promises": "off",
 			"typescript/no-import-type-side-effects": "off",

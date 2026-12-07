@@ -19,12 +19,12 @@ type CssRules = { [name: string]: string | CssRules };
 
 interface RegistryItem {
 	name: string;
-	files: RegistryFile[];
+	files: Array<RegistryFile>;
 	css?: CssRules;
 }
 
 interface Registry {
-	items: RegistryItem[];
+	items: Array<RegistryItem>;
 }
 
 const __filename = fileURLToPath(import.meta.url);
@@ -99,8 +99,8 @@ function fixImports(content: string): string {
 	});
 }
 
-function getAllSourceFiles(dir: string): string[] {
-	const files: string[] = [];
+function getAllSourceFiles(dir: string): Array<string> {
+	const files: Array<string> = [];
 	const items = readdirSync(dir);
 
 	for (const item of items) {

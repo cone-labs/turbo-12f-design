@@ -16,7 +16,7 @@ import {
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/message-scroller.tsx",
 		code: componentCode,
@@ -29,7 +29,7 @@ interface DemoMessage {
 	text: string;
 }
 
-const initialMessages: DemoMessage[] = [
+const initialMessages: Array<DemoMessage> = [
 	{
 		id: "msg-1",
 		sender: "Assistant",
@@ -68,7 +68,7 @@ const initialMessages: DemoMessage[] = [
 ];
 
 export default function Page() {
-	const [messages, setMessages] = useState<DemoMessage[]>(initialMessages);
+	const [messages, setMessages] = useState<Array<DemoMessage>>(initialMessages);
 
 	function handleAddMessage() {
 		setMessages((prev) => [

@@ -22,7 +22,7 @@ interface ExtractedProp {
 
 interface ComponentPropsEntry {
 	component: string;
-	props: ExtractedProp[];
+	props: Array<ExtractedProp>;
 }
 
 interface BaseUIPackageJson {
@@ -149,7 +149,7 @@ const project = new Project({
 });
 
 const baseUISourceCache = new Map<string, SourceFile>();
-const baseUIPropsCache = new Map<string, ExtractedProp[]>();
+const baseUIPropsCache = new Map<string, Array<ExtractedProp>>();
 const baseUIPackageJsonPath = require.resolve("@base-ui/react/package.json", {
 	paths: [rootDir],
 });
@@ -525,8 +525,8 @@ function extractSymbolDescription(symbol: TsMorphSymbol): string | undefined {
 function extractPropsFromType(
 	type: Type,
 	{ onlyBaseUI = false }: { onlyBaseUI?: boolean } = {},
-): ExtractedProp[] {
-	return type.getProperties().reduce<ExtractedProp[]>((acc, symbol) => {
+): Array<ExtractedProp> {
+	return type.getProperties().reduce<Array<ExtractedProp>>((acc, symbol) => {
 		const name = symbol.getName();
 		const cleanName = name.replace(/\\n/g, " ").replace(/\n/g, " ").replace(/\s+/g, " ").trim();
 
@@ -602,7 +602,7 @@ function extractPropsFromType(
 	}, []);
 }
 
-function extractBaseUIProps(moduleSpecifier: string, exportedName: string): ExtractedProp[] {
+function extractBaseUIProps(moduleSpecifier: string, exportedName: string): Array<ExtractedProp> {
 	const cacheKey = `${moduleSpecifier}::${exportedName}`;
 	const cached = baseUIPropsCache.get(cacheKey);
 	if (cached) {
@@ -619,7 +619,7 @@ function extractBaseUIProps(moduleSpecifier: string, exportedName: string): Extr
 	baseUISourceCache.set(typesPath, sourceFile);
 
 	const exported = sourceFile.getExportedDeclarations();
-	const props: ExtractedProp[] = [];
+	const props: Array<ExtractedProp> = [];
 
 	exported.forEach((declarations, name) => {
 		if (!name.endsWith("Props")) {
@@ -669,9 +669,9 @@ function getBaseUIImports(relativePath: string) {
 }
 
 function mergeProps(
-	localProps: ExtractedProp[] = [],
-	externalProps: ExtractedProp[] = [],
-): ExtractedProp[] {
+	localProps: Array<ExtractedProp> = [],
+	externalProps: Array<ExtractedProp> = [],
+): Array<ExtractedProp> {
 	const merged = new Map<string, ExtractedProp>();
 
 	localProps.forEach((prop) => {
@@ -708,7 +708,7 @@ function mergeProps(
 function getComponentParameters(
 	sourceFile: SourceFile,
 	componentName: string,
-): ParameterDeclaration[] {
+): Array<ParameterDeclaration> {
 	const fn = sourceFile.getFunction(componentName);
 	if (fn) {
 		return fn.getParameters();
@@ -760,8 +760,8 @@ function inferTypeFromDefault(defaultValue?: string): string {
 
 function extractComponentPropsTS(
 	filePath: string,
-	componentNames: string[],
-): ComponentPropsEntry[] {
+	componentNames: Array<string>,
+): Array<ComponentPropsEntry> {
 	const fullPath = join(rootDir, filePath);
 
 	if (!existsSync(fullPath)) {
@@ -770,7 +770,7 @@ function extractComponentPropsTS(
 	}
 
 	const sourceFile = project.getSourceFile(fullPath) || project.addSourceFileAtPath(fullPath);
-	const results: ComponentPropsEntry[] = [];
+	const results: Array<ComponentPropsEntry> = [];
 
 	componentNames.forEach((componentName) => {
 		const parameters = getComponentParameters(sourceFile, componentName);
@@ -897,8 +897,8 @@ function extractComponentPropsTS(
 
 function extractComponentPropsJS(
 	filePath: string,
-	componentNames: string[],
-): ComponentPropsEntry[] {
+	componentNames: Array<string>,
+): Array<ComponentPropsEntry> {
 	const fullPath = join(rootDir, filePath);
 
 	if (!existsSync(fullPath)) {
@@ -906,7 +906,7 @@ function extractComponentPropsJS(
 	}
 
 	const content = readFileSync(fullPath, "utf-8");
-	const results: ComponentPropsEntry[] = [];
+	const results: Array<ComponentPropsEntry> = [];
 
 	componentNames.forEach((componentName) => {
 		const functionStartRegex = new RegExp(
@@ -961,7 +961,7 @@ function extractComponentPropsJS(
 		}
 
 		paramsText = paramsText.trim();
-		const props: ExtractedProp[] = [];
+		const props: Array<ExtractedProp> = [];
 
 		if (paramsText === "props" || paramsText.startsWith("...")) {
 			return;
@@ -1011,7 +1011,7 @@ function extractComponentPropsJS(
 		}
 
 		if (paramsContent) {
-			const params: string[] = [];
+			const params: Array<string> = [];
 			let currentParam = "";
 			let braceDepth = 0;
 			let parenDepth = 0;
@@ -1133,7 +1133,7 @@ function extractComponentPropsJS(
 	return results;
 }
 
-function getExportedComponents(filePath: string): string[] {
+function getExportedComponents(filePath: string): Array<string> {
 	const fullPath = join(rootDir, filePath);
 
 	if (!existsSync(fullPath)) {
@@ -1141,7 +1141,7 @@ function getExportedComponents(filePath: string): string[] {
 	}
 
 	const content = readFileSync(fullPath, "utf-8");
-	const components: string[] = [];
+	const components: Array<string> = [];
 
 	const exportRegex = /export\s+(?:function\s+(\w+)|const\s+(\w+)\s*=|{\s*([^}]+)\s*})/g;
 	let match: RegExpExecArray | null;
@@ -1170,7 +1170,7 @@ function getExportedComponents(filePath: string): string[] {
 function generatePropsForComponent(
 	componentName: string,
 	componentPath: string,
-	componentNames: string[],
+	componentNames: Array<string>,
 ): void {
 	const propsData =
 		componentPath.endsWith(".tsx") || componentPath.endsWith(".ts")
@@ -1215,7 +1215,7 @@ function generatePropsForComponent(
 
 	const outputPath = join(distDir, `${sourceFileName}.json`);
 
-	const finalResults = mergedResults.reduce<ComponentPropsEntry[]>((acc, item) => {
+	const finalResults = mergedResults.reduce<Array<ComponentPropsEntry>>((acc, item) => {
 		const filteredProps = item.props.filter((prop) => !isGenericProp(prop.name));
 
 		if (filteredProps.length > 0) {
@@ -1232,7 +1232,7 @@ function generatePropsForComponent(
 	console.log(`[props] Generated ${outputPath}`);
 }
 
-function getAllSourceFiles(dir: string, fileList: string[] = []): string[] {
+function getAllSourceFiles(dir: string, fileList: Array<string> = []): Array<string> {
 	const files = readdirSync(dir, { withFileTypes: true });
 
 	files.forEach((file) => {

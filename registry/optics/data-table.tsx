@@ -31,8 +31,8 @@ interface DataTableProps<TData, TValue> extends Omit<
 	Partial<TableOptions<TData>>,
 	"data" | "columns" | "getCoreRowModel"
 > {
-	columns: ColumnDef<TData, TValue>[];
-	data: TData[];
+	columns: Array<ColumnDef<TData, TValue>>;
+	data: Array<TData>;
 	getCoreRowModel?: TableOptions<TData>["getCoreRowModel"];
 }
 

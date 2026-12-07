@@ -18,7 +18,7 @@ import {
 import generatedProps from "@/registry/optics/dist/ai-elements/message.json";
 import componentCode from "@/registry/optics/dist/ai-elements/message.tsx.txt";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/ai-elements/message.tsx",
 		code: componentCode,
@@ -27,11 +27,11 @@ const componentFiles: ManualFile[] = [
 
 interface ResponseDraft {
 	id: string;
-	paragraphs: string[];
+	paragraphs: Array<string>;
 	plainText: string;
 }
 
-const RESPONSE_DRAFTS: ResponseDraft[] = [
+const RESPONSE_DRAFTS: Array<ResponseDraft> = [
 	{
 		id: "draft-union",
 		paragraphs: [

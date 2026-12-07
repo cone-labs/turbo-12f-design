@@ -7,7 +7,7 @@ import { FileTree, FileTreeFile, FileTreeFolder } from "@/registry/optics/ai-ele
 import generatedProps from "@/registry/optics/dist/ai-elements/file-tree.json";
 import componentCode from "@/registry/optics/dist/ai-elements/file-tree.tsx.txt";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/ai-elements/file-tree.tsx",
 		code: componentCode,

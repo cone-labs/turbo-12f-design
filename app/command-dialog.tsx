@@ -18,7 +18,7 @@ import { DialogFooter } from "@/registry/optics/dialog";
 import { Kbd } from "@/registry/optics/kbd";
 
 export interface CommandDialogComponentProps {
-	links: NavLinkGroup[];
+	links: Array<NavLinkGroup>;
 	/** Applied to the full-width search trigger shown from `lg` up. */
 	className?: string;
 }

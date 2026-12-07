@@ -21,11 +21,11 @@ interface MultiSelectContextValue {
 	/** Items seen so far, in render order. Items mount with the popup, so this fills on first open. */
 	items: ReadonlyMap<string, MultiSelectItemRecord>;
 	registerItem: (value: string, record: MultiSelectItemRecord) => void;
-	value: readonly string[];
-	setValue: (next: string[], eventDetails?: SelectPrimitive.Root.ChangeEventDetails) => void;
+	value: ReadonlyArray<string>;
+	setValue: (next: Array<string>, eventDetails?: SelectPrimitive.Root.ChangeEventDetails) => void;
 }
 
-const EMPTY_VALUE: readonly string[] = [];
+const EMPTY_VALUE: ReadonlyArray<string> = [];
 
 const MultiSelectContext = React.createContext<MultiSelectContextValue>({
 	items: new Map(),
@@ -39,9 +39,12 @@ export type MultiSelectProps = Omit<
 	"multiple" | "onValueChange"
 > & {
 	/** `eventDetails` is absent when the change comes from the "Select all" or "Clear" buttons. */
-	onValueChange?: (value: string[], eventDetails?: SelectPrimitive.Root.ChangeEventDetails) => void;
+	onValueChange?: (
+		value: Array<string>,
+		eventDetails?: SelectPrimitive.Root.ChangeEventDetails,
+	) => void;
 	/** Called with every known option and whether it is selected. */
-	onValuesChange?: (values: MultiSelectOptionState[]) => void;
+	onValuesChange?: (values: Array<MultiSelectOptionState>) => void;
 };
 
 function Select({
@@ -55,7 +58,7 @@ function Select({
 	const [items, setItems] = React.useState<ReadonlyMap<string, MultiSelectItemRecord>>(
 		() => new Map(),
 	);
-	const [uncontrolledValue, setUncontrolledValue] = React.useState<readonly string[]>(
+	const [uncontrolledValue, setUncontrolledValue] = React.useState<ReadonlyArray<string>>(
 		defaultValue ?? EMPTY_VALUE,
 	);
 	const isControlled = valueProp !== undefined;
@@ -74,7 +77,7 @@ function Select({
 	}, []);
 
 	const setValue = React.useCallback(
-		(next: string[], eventDetails?: SelectPrimitive.Root.ChangeEventDetails) => {
+		(next: Array<string>, eventDetails?: SelectPrimitive.Root.ChangeEventDetails) => {
 			if (!isControlled) {
 				setUncontrolledValue(next);
 			}

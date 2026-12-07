@@ -106,7 +106,7 @@ export type AvatarStackItem = {
 };
 
 export type AvatarStackProps = Omit<AvatarImageProps, "src"> & {
-	data?: AvatarStackItem[];
+	data?: Array<AvatarStackItem>;
 };
 
 function AvatarStack({ data = [], width = 50, height = 50, alt = "", ...props }: AvatarStackProps) {

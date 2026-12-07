@@ -21,7 +21,7 @@ import generatedProps from "@/registry/optics/dist/ai-elements/chat.json";
 import componentCode from "@/registry/optics/dist/ai-elements/chat.tsx.txt";
 import { Trace, TraceDescription, TraceIcon, TraceLine, TraceTitle } from "@/registry/optics/trace";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/ai-elements/chat.tsx",
 		code: componentCode,
@@ -36,7 +36,7 @@ interface ChatEntry {
 	traceDuration?: string;
 }
 
-const INITIAL_TURNS: ChatEntry[] = [
+const INITIAL_TURNS: Array<ChatEntry> = [
 	{
 		id: "turn-1",
 		from: "user",
@@ -75,7 +75,7 @@ const INITIAL_TURNS: ChatEntry[] = [
 	},
 ];
 
-const FOLLOW_UP_REPLIES: Omit<ChatEntry, "id">[] = [
+const FOLLOW_UP_REPLIES: Array<Omit<ChatEntry, "id">> = [
 	{
 		from: "user",
 		text: "Let's test appending another reply to verify sticky scrolling.",
@@ -95,7 +95,7 @@ const FOLLOW_UP_REPLIES: Omit<ChatEntry, "id">[] = [
 ];
 
 function ChatDemo() {
-	const [turns, setTurns] = useState<ChatEntry[]>(INITIAL_TURNS);
+	const [turns, setTurns] = useState<Array<ChatEntry>>(INITIAL_TURNS);
 	const [replyIndex, setReplyIndex] = useState(0);
 
 	function handleSimulateReply() {

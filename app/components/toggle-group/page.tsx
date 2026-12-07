@@ -7,7 +7,7 @@ import { ToggleGroup, ToggleGroupItem } from "@/registry/optics/toggle-group";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/toggle-group.tsx",
 		code: componentCode,

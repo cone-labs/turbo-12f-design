@@ -12,7 +12,7 @@ import { ScrollArea } from "@/registry/optics/scroll-area";
 import { SheetClose } from "@/registry/optics/sheet";
 
 export interface SidebarProps {
-	links: NavLinkGroup[];
+	links: Array<NavLinkGroup>;
 	maxHeight?: number;
 	width?: string;
 }
@@ -32,7 +32,7 @@ export function Sidebar({ links, maxHeight = 0, width = "17.5rem" }: SidebarProp
 }
 
 export interface ListItemsProps {
-	links: NavLinkGroup[];
+	links: Array<NavLinkGroup>;
 	scrollHeight?: string;
 	sidebarMaxHeight?: string;
 	isMobile?: boolean | null;

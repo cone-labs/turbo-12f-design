@@ -35,8 +35,8 @@ export interface InstallationGuideProps {
 	value: string;
 	setValue: (value: string) => void;
 	componentName: string;
-	installDeps?: PackageManagerCommand[];
-	manualFiles?: ManualFile[];
+	installDeps?: Array<PackageManagerCommand>;
+	manualFiles?: Array<ManualFile>;
 	installationTab: string;
 	handleTabChange: (tab: string) => void;
 	className?: string;

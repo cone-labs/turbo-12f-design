@@ -8,7 +8,7 @@ import componentCode from "@/registry/optics/dist/aspect-ratio.tsx.txt";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/aspect-ratio.tsx",
 		code: componentCode,

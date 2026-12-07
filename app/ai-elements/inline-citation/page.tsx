@@ -14,7 +14,7 @@ import {
 import generatedProps from "@/registry/optics/dist/ai-elements/inline-citation.json";
 import componentCode from "@/registry/optics/dist/ai-elements/inline-citation.tsx.txt";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/ai-elements/inline-citation.tsx",
 		code: componentCode,

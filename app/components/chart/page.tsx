@@ -15,7 +15,7 @@ import componentCode from "@/registry/optics/dist/chart.tsx.txt";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/chart.tsx",
 		code: componentCode,
@@ -28,7 +28,7 @@ interface ChartDataPoint {
 	sales: number;
 }
 
-const data: ChartDataPoint[] = [
+const data: Array<ChartDataPoint> = [
 	{ month: "Jan", visitors: 1200, sales: 900 },
 	{ month: "Feb", visitors: 1500, sales: 1100 },
 	{ month: "Mar", visitors: 1800, sales: 1400 },

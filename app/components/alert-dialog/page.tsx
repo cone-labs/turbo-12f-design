@@ -20,7 +20,7 @@ import componentCode from "@/registry/optics/dist/alert-dialog.tsx.txt";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/alert-dialog.tsx",
 		code: componentCode,

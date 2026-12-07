@@ -17,7 +17,7 @@ import { Tabs, TabsContent, TabsContents, TabsList, TabsTrigger } from "@/regist
 
 const domain = new URL(site.url).host;
 
-const componentsJsonCode: [CodeBlockData, ...CodeBlockData[]] = [
+const componentsJsonCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "json",
 		filename: "components.json",
@@ -29,7 +29,7 @@ const componentsJsonCode: [CodeBlockData, ...CodeBlockData[]] = [
 	},
 ];
 
-const cursorCode: [CodeBlockData, ...CodeBlockData[]] = [
+const cursorCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "json",
 		filename: ".cursor/mcp.json",
@@ -44,7 +44,7 @@ const cursorCode: [CodeBlockData, ...CodeBlockData[]] = [
 	},
 ];
 
-const vscodeCode: [CodeBlockData, ...CodeBlockData[]] = [
+const vscodeCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "json",
 		filename: ".vscode/mcp.json",
@@ -59,7 +59,7 @@ const vscodeCode: [CodeBlockData, ...CodeBlockData[]] = [
 	},
 ];
 
-const claudeCode: [CodeBlockData, ...CodeBlockData[]] = [
+const claudeCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "json",
 		filename: ".mcp.json",

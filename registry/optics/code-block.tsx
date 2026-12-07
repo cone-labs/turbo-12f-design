@@ -295,7 +295,7 @@ export type CodeBlockData = {
 type CodeBlockContextValue = {
 	value: string | undefined;
 	onValueChange: ((value: string) => void) | undefined;
-	data: CodeBlockData[];
+	data: Array<CodeBlockData>;
 };
 
 const CodeBlockContext = createContext<CodeBlockContextValue>({
@@ -308,7 +308,7 @@ export type CodeBlockProps = Omit<ComponentProps<"div">, "defaultValue"> & {
 	value?: string;
 	onValueChange?: (value: string) => void;
 	defaultValue?: string;
-	data?: CodeBlockData[];
+	data?: Array<CodeBlockData>;
 };
 
 export const CodeBlock = ({

@@ -33,7 +33,7 @@ export interface ModelOption {
 
 export interface ModelProvider {
 	name: string;
-	models: ModelOption[];
+	models: Array<ModelOption>;
 }
 
 export interface EffortOption {
@@ -43,7 +43,7 @@ export interface EffortOption {
 	disabled?: boolean;
 }
 
-const DEFAULT_PROVIDERS: ModelProvider[] = [
+const DEFAULT_PROVIDERS: Array<ModelProvider> = [
 	{
 		name: "OpenAI",
 		models: [
@@ -60,15 +60,15 @@ const DEFAULT_PROVIDERS: ModelProvider[] = [
 	},
 ];
 
-const DEFAULT_EFFORTS: EffortOption[] = [
+const DEFAULT_EFFORTS: Array<EffortOption> = [
 	{ id: "low", name: "Low" },
 	{ id: "medium", name: "Medium" },
 	{ id: "high", name: "High" },
 ];
 
 interface ModelSelectorContextValue {
-	providers: ModelProvider[];
-	efforts: EffortOption[];
+	providers: Array<ModelProvider>;
+	efforts: Array<EffortOption>;
 	model: string;
 	setModel: (modelId: string) => void;
 	effort: string;
@@ -78,12 +78,15 @@ interface ModelSelectorContextValue {
 const ModelSelectorContext = React.createContext<ModelSelectorContextValue | null>(null);
 const ComposerGroupContext = React.createContext(false);
 
-function normalizeProviders(providers?: ModelProvider[], models?: ModelOption[]): ModelProvider[] {
+function normalizeProviders(
+	providers?: Array<ModelProvider>,
+	models?: Array<ModelOption>,
+): Array<ModelProvider> {
 	if (providers !== undefined) {
 		return providers;
 	}
 	if (models !== undefined) {
-		const grouped = new Map<string, ModelOption[]>();
+		const grouped = new Map<string, Array<ModelOption>>();
 		for (const item of models) {
 			const key = item.provider ?? "";
 			const list = grouped.get(key) ?? [];
@@ -98,7 +101,7 @@ function normalizeProviders(providers?: ModelProvider[], models?: ModelOption[])
 	return DEFAULT_PROVIDERS;
 }
 
-function getFirstModelId(providers: ModelProvider[]): string {
+function getFirstModelId(providers: Array<ModelProvider>): string {
 	for (const provider of providers) {
 		if (provider.models.length > 0) {
 			return provider.models[0].id;
@@ -108,12 +111,12 @@ function getFirstModelId(providers: ModelProvider[]): string {
 }
 
 export interface ModelSelectorProps extends React.ComponentProps<"div"> {
-	providers?: ModelProvider[];
-	models?: ModelOption[];
+	providers?: Array<ModelProvider>;
+	models?: Array<ModelOption>;
 	model?: string;
 	defaultModel?: string;
 	onModelChange?: (modelId: string) => void;
-	efforts?: EffortOption[];
+	efforts?: Array<EffortOption>;
 	effort?: string;
 	defaultEffort?: string;
 	onEffortChange?: (effortId: string) => void;
@@ -189,8 +192,8 @@ function ModelSelector({
 }
 
 export interface ModelSelectorMenuProps {
-	providers?: ModelProvider[];
-	models?: ModelOption[];
+	providers?: Array<ModelProvider>;
+	models?: Array<ModelOption>;
 	value?: string;
 	defaultValue?: string;
 	onValueChange?: (modelId: string) => void;
@@ -326,7 +329,7 @@ function ModelSelectorMenu({
 }
 
 export interface ModelEffortMenuProps {
-	efforts?: EffortOption[];
+	efforts?: Array<EffortOption>;
 	value?: string;
 	defaultValue?: string;
 	onValueChange?: (effortId: string) => void;
@@ -464,12 +467,12 @@ export interface ModelSelectorComposerProps extends Omit<React.ComponentProps<"f
 	onValueChange?: (value: string) => void;
 	onSubmit?: (payload: ModelSelectorSubmitPayload) => void | Promise<void>;
 	placeholder?: string;
-	providers?: ModelProvider[];
-	models?: ModelOption[];
+	providers?: Array<ModelProvider>;
+	models?: Array<ModelOption>;
 	model?: string;
 	defaultModel?: string;
 	onModelChange?: (modelId: string) => void;
-	efforts?: EffortOption[];
+	efforts?: Array<EffortOption>;
 	effort?: string;
 	defaultEffort?: string;
 	onEffortChange?: (effortId: string) => void;

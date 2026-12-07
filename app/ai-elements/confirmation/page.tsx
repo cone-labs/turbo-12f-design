@@ -18,7 +18,7 @@ import { Button } from "@/registry/optics/button";
 import generatedProps from "@/registry/optics/dist/ai-elements/confirmation.json";
 import componentCode from "@/registry/optics/dist/ai-elements/confirmation.tsx.txt";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/ai-elements/confirmation.tsx",
 		code: componentCode,

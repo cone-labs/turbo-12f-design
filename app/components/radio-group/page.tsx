@@ -7,7 +7,7 @@ import { RadioGroup, RadioGroupItem } from "@/registry/optics/radio-group";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/radio-group.tsx",
 		code: componentCode,

@@ -17,7 +17,7 @@ import { Button } from "@/registry/optics/button";
 import generatedProps from "@/registry/optics/dist/ai-elements/context.json";
 import componentCode from "@/registry/optics/dist/ai-elements/context.tsx.txt";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/ai-elements/context.tsx",
 		code: componentCode,
@@ -41,7 +41,7 @@ interface ContextPreset {
 
 const MAX_TOKENS = 200_000;
 
-const PRESETS: ContextPreset[] = [
+const PRESETS: Array<ContextPreset> = [
 	{
 		id: "24",
 		label: "24%",

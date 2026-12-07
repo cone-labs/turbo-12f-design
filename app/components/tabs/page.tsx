@@ -23,7 +23,7 @@ import { Tabs, TabsContent, TabsContents, TabsList, TabsTrigger } from "@/regist
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/tabs.tsx",
 		code: componentCode,

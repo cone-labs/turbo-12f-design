@@ -174,8 +174,8 @@ function AIMessageBranch({
 	const [uncontrolledBranch, setUncontrolledBranch] = React.useState(defaultBranch);
 
 	const nodes = React.Children.toArray(children);
-	const branches: React.ReactNode[] = [];
-	const controls: React.ReactNode[] = [];
+	const branches: Array<React.ReactNode> = [];
+	const controls: Array<React.ReactNode> = [];
 
 	for (const node of nodes) {
 		if (isBranchControlElement(node)) {

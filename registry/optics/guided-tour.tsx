@@ -12,8 +12,8 @@ interface GuidedTourContextValue {
 	setActiveTour: React.Dispatch<React.SetStateAction<string | null>>;
 	currentStep: number;
 	setCurrentStep: React.Dispatch<React.SetStateAction<number>>;
-	steps: unknown[];
-	setSteps: React.Dispatch<React.SetStateAction<unknown[]>>;
+	steps: Array<unknown>;
+	setSteps: React.Dispatch<React.SetStateAction<Array<unknown>>>;
 	totalSteps: number;
 	setTotalSteps: React.Dispatch<React.SetStateAction<number>>;
 }
@@ -47,7 +47,7 @@ function scrollStepIntoView(element: Element) {
 function GuidedTourProvider({ children = null }: { children?: React.ReactNode }) {
 	const [activeTour, setActiveTour] = React.useState<string | null>(null);
 	const [currentStep, setCurrentStep] = React.useState(0);
-	const [steps, setSteps] = React.useState<unknown[]>([]);
+	const [steps, setSteps] = React.useState<Array<unknown>>([]);
 	const [totalSteps, setTotalSteps] = React.useState(0);
 
 	const contextValue = React.useMemo(

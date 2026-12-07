@@ -7,7 +7,7 @@ import { Skeleton } from "@/registry/optics/skeleton";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/skeleton.tsx",
 		code: componentCode,

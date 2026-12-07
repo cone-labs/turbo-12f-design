@@ -29,7 +29,7 @@ import {
 import type { CodeBlockData } from "@/registry/optics/code-block";
 import { Separator } from "@/registry/optics/separator";
 
-const cspProxyCode: [CodeBlockData, ...CodeBlockData[]] = [
+const cspProxyCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "js",
 		filename: "proxy.js",
@@ -83,7 +83,7 @@ export const config = {
 	},
 ];
 
-const envVariablesCode: [CodeBlockData, ...CodeBlockData[]] = [
+const envVariablesCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "bash",
 		filename: ".env.local",
@@ -132,7 +132,7 @@ module.exports = nextConfig;`,
 	},
 ];
 
-const authProxyCode: [CodeBlockData, ...CodeBlockData[]] = [
+const authProxyCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "js",
 		filename: "proxy.js - Authentication",
@@ -178,7 +178,7 @@ export const config = {
 	},
 ];
 
-const sanitizationCode: [CodeBlockData, ...CodeBlockData[]] = [
+const sanitizationCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "jsx",
 		filename: "app/api/posts/route.js",
@@ -235,7 +235,7 @@ export async function POST(request) {
 	},
 ];
 
-const rateLimitingCode: [CodeBlockData, ...CodeBlockData[]] = [
+const rateLimitingCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "js",
 		filename: "lib/rate-limit.js",
@@ -292,7 +292,7 @@ export async function GET(request) {
 	},
 ];
 
-const vercelSecurityCode: [CodeBlockData, ...CodeBlockData[]] = [
+const vercelSecurityCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "bash",
 		filename: "Terminal",
@@ -352,7 +352,7 @@ vercel logs <deployment-url>
 	},
 ];
 
-const csrfProtectionCode: [CodeBlockData, ...CodeBlockData[]] = [
+const csrfProtectionCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "js",
 		filename: "app/api/csrf/route.js",
@@ -404,7 +404,7 @@ export const config = {
 	},
 ];
 
-const dependencySecurityCode: [CodeBlockData, ...CodeBlockData[]] = [
+const dependencySecurityCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "json",
 		filename: "package.json",
@@ -457,7 +457,7 @@ npx snyk test
 	},
 ];
 
-const secureCookiesCode: [CodeBlockData, ...CodeBlockData[]] = [
+const secureCookiesCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "js",
 		filename: "app/api/set-cookie/route.js",
@@ -514,7 +514,7 @@ export async function getSession() {
 	},
 ];
 
-const sqlInjectionPreventionCode: [CodeBlockData, ...CodeBlockData[]] = [
+const sqlInjectionPreventionCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "js",
 		filename: "app/api/users/route.js",
@@ -561,7 +561,7 @@ export async function POST(request) {
 	},
 ];
 
-const securityHeadersCode: [CodeBlockData, ...CodeBlockData[]] = [
+const securityHeadersCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "js",
 		filename: "next.config.js",
@@ -621,7 +621,7 @@ module.exports = nextConfig;`,
 	},
 ];
 
-const serverActionsSecurityCode: [CodeBlockData, ...CodeBlockData[]] = [
+const serverActionsSecurityCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "js",
 		filename: "app/actions/user.js",
@@ -674,7 +674,7 @@ export async function updateProfile(formData) {
 	},
 ];
 
-const sourceMapsSecurityCode: [CodeBlockData, ...CodeBlockData[]] = [
+const sourceMapsSecurityCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "js",
 		filename: "next.config.js",

@@ -35,7 +35,7 @@ import { useSidebarWidth } from "./sidebar-width-provider";
 // design-check: allow the copied logo is a standalone SVG file, so it carries the exact brand colour
 const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120" width="240" height="120" fill="none"><path fill="#FF96FF" d="${TURBO_MARK_PATH}"/></svg>`;
 
-export function Header({ links }: { links: NavLinkGroup[] }) {
+export function Header({ links }: { links: Array<NavLinkGroup> }) {
 	const [themeSwitch, setThemeSwitch] = useStoredThemeSwitch("system");
 	const { theme, setTheme, resolvedTheme, systemTheme } = useTheme();
 	const checkTheme = () => {

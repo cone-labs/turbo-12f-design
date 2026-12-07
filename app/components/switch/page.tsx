@@ -7,7 +7,7 @@ import { Switch } from "@/registry/optics/switch";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/switch.tsx",
 		code: componentCode,

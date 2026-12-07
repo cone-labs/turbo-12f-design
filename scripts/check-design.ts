@@ -41,14 +41,14 @@ const paletteNames =
 const colourUtilities =
 	"bg|text|border|ring|ring-offset|from|to|via|fill|stroke|outline|decoration|shadow|accent|caret|divide|placeholder|inset-shadow|drop-shadow";
 
-const rules: {
+const rules: Array<{
 	id: string;
 	message: string;
 	test: RegExp;
 	allowlisted?: (file: string) => boolean;
 	/** A match that is fine on purpose; the rule then looks at the next match on the line. */
 	skip?: (match: string) => boolean;
-}[] = [
+}> = [
 	{
 		id: "palette",
 		message:
@@ -120,7 +120,7 @@ const rules: {
 	},
 ];
 
-function walk(dir: string, out: string[]): void {
+function walk(dir: string, out: Array<string>): void {
 	for (const name of readdirSync(dir)) {
 		if (skipDirs.has(name)) {
 			continue;
@@ -134,7 +134,7 @@ function walk(dir: string, out: string[]): void {
 	}
 }
 
-const files: string[] = [];
+const files: Array<string> = [];
 for (const r of roots) {
 	walk(join(root, r), files);
 }

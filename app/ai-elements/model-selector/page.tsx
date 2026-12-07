@@ -17,14 +17,14 @@ import type {
 import generatedProps from "@/registry/optics/dist/ai-elements/model-selector.json";
 import componentCode from "@/registry/optics/dist/ai-elements/model-selector.tsx.txt";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/ai-elements/model-selector.tsx",
 		code: componentCode,
 	},
 ];
 
-const PROVIDERS: ModelProvider[] = [
+const PROVIDERS: Array<ModelProvider> = [
 	{
 		name: "OpenAI",
 		models: [
@@ -48,7 +48,7 @@ const PROVIDERS: ModelProvider[] = [
 	},
 ];
 
-const EFFORTS: EffortOption[] = [
+const EFFORTS: Array<EffortOption> = [
 	{ id: "low", name: "Low", description: "Fast responses" },
 	{ id: "medium", name: "Medium", description: "Balanced depth" },
 	{ id: "high", name: "High", description: "Extended thinking" },

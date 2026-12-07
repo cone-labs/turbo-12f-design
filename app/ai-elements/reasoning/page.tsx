@@ -13,7 +13,7 @@ import { Button } from "@/registry/optics/button";
 import generatedProps from "@/registry/optics/dist/ai-elements/reasoning.json";
 import componentCode from "@/registry/optics/dist/ai-elements/reasoning.tsx.txt";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/ai-elements/reasoning.tsx",
 		code: componentCode,

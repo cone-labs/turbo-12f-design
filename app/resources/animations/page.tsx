@@ -190,7 +190,7 @@ function ProgressIndicator() {
 	);
 }
 
-const numberFlowCode: [CodeBlockData, ...CodeBlockData[]] = [
+const numberFlowCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "jsx",
 		filename: "number-flow-counter.jsx",
@@ -217,7 +217,7 @@ function AnimatedCounter() {
 	},
 ];
 
-const iconAnimationCode: [CodeBlockData, ...CodeBlockData[]] = [
+const iconAnimationCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "jsx",
 		filename: "animated-icon.jsx",
@@ -273,7 +273,7 @@ function AnimatedIcon() {
 	},
 ];
 
-const layoutAnimationCode: [CodeBlockData, ...CodeBlockData[]] = [
+const layoutAnimationCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "jsx",
 		filename: "layout-animation.jsx",
@@ -321,7 +321,7 @@ function LayoutAnimation() {
 	},
 ];
 
-const cssAnimationCode: [CodeBlockData, ...CodeBlockData[]] = [
+const cssAnimationCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "css",
 		filename: "css-animations.css",

@@ -17,10 +17,10 @@ export interface NavLinkItem {
 
 export interface NavLinkGroup {
 	name: string;
-	items: NavLinkItem[];
+	items: Array<NavLinkItem>;
 }
 
-export const links: NavLinkGroup[] = [
+export const links: Array<NavLinkGroup> = [
 	{
 		name: "Start",
 		items: [

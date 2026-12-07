@@ -54,7 +54,7 @@ interface McpGuide {
 	docsUrl: string;
 }
 
-const cursorRules: CursorRule[] = [
+const cursorRules: Array<CursorRule> = [
 	{
 		name: "cursor-rule-general",
 		title: "General",
@@ -106,7 +106,7 @@ const cursorRules: CursorRule[] = [
 	},
 ];
 
-const mcps: McpGuide[] = [
+const mcps: Array<McpGuide> = [
 	{
 		name: "shadcn",
 		title: "shadcn/ui MCP",
@@ -213,7 +213,7 @@ export function CursorRulesContent() {
 			<DocSection title="Cursor rules">
 				<div className="grid items-start gap-6 sm:grid-cols-2">
 					{cursorRules.map((rule) => {
-						const manualFiles: ManualFile[] = [
+						const manualFiles: Array<ManualFile> = [
 							{
 								path: rule.path,
 								code: rule.code,

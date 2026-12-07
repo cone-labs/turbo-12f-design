@@ -17,14 +17,14 @@ import { Button } from "@/registry/optics/button";
 import generatedProps from "@/registry/optics/dist/ai-elements/subagent.json";
 import componentCode from "@/registry/optics/dist/ai-elements/subagent.tsx.txt";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/ai-elements/subagent.tsx",
 		code: componentCode,
 	},
 ];
 
-const STATUS_OPTIONS: { value: SubagentStatus; label: string }[] = [
+const STATUS_OPTIONS: Array<{ value: SubagentStatus; label: string }> = [
 	{ value: "running", label: "Running" },
 	{ value: "completed", label: "Completed" },
 	{ value: "error", label: "Error" },

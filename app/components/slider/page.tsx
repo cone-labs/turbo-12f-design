@@ -8,7 +8,7 @@ import { Slider } from "@/registry/optics/slider";
 import { ComponentConfig } from "../layout";
 import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/slider.tsx",
 		code: componentCode,
@@ -17,7 +17,7 @@ const componentFiles: ManualFile[] = [
 
 function SliderDemo() {
 	const [volume, setVolume] = useState(50);
-	const [range, setRange] = useState<number[]>([25, 75]);
+	const [range, setRange] = useState<Array<number>>([25, 75]);
 
 	return (
 		<div className="w-full flex flex-col items-center gap-8">

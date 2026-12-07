@@ -22,11 +22,11 @@ export interface PropDefinition {
 
 export interface ComponentPropsGroup {
 	component: string;
-	props: PropDefinition[];
+	props: Array<PropDefinition>;
 }
 
 export type PropsTableProps = React.ComponentProps<"div"> & {
-	data: ComponentPropsGroup[] | string;
+	data: Array<ComponentPropsGroup> | string;
 };
 
 const renderPropsTableItem = (item: ComponentPropsGroup) => (

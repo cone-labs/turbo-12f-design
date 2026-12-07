@@ -16,7 +16,7 @@ import { Button } from "@/registry/optics/button";
 import generatedProps from "@/registry/optics/dist/ai-elements/checkpoint.json";
 import componentCode from "@/registry/optics/dist/ai-elements/checkpoint.tsx.txt";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/ai-elements/checkpoint.tsx",
 		code: componentCode,
@@ -29,7 +29,7 @@ interface ConversationTurn {
 	text: string;
 }
 
-const TURNS_BEFORE_CHECKPOINT: ConversationTurn[] = [
+const TURNS_BEFORE_CHECKPOINT: Array<ConversationTurn> = [
 	{
 		id: "turn-1",
 		from: "user",
@@ -42,7 +42,7 @@ const TURNS_BEFORE_CHECKPOINT: ConversationTurn[] = [
 	},
 ];
 
-const TURNS_AFTER_CHECKPOINT: ConversationTurn[] = [
+const TURNS_AFTER_CHECKPOINT: Array<ConversationTurn> = [
 	{
 		id: "turn-3",
 		from: "user",

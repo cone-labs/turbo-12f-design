@@ -130,7 +130,7 @@ export function FactList({
 	rows,
 	className,
 }: {
-	rows: { term: ReactNode; detail: ReactNode }[];
+	rows: Array<{ term: ReactNode; detail: ReactNode }>;
 	className?: string;
 }) {
 	return (

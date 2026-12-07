@@ -9,7 +9,7 @@ interface BlockEntry {
 	description: string;
 }
 
-const BLOCKS: BlockEntry[] = [
+const BLOCKS: Array<BlockEntry> = [
 	{
 		name: "Error Block",
 		href: "/blocks/error-block",

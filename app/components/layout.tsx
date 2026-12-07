@@ -42,21 +42,21 @@ export interface ComponentConfigContent {
 	imports?: string;
 	filename?: string;
 	code?: string;
-	additionalCodeFiles?: CodeBlockData[];
+	additionalCodeFiles?: Array<CodeBlockData>;
 }
 
 export interface ComponentConfigInstallation {
 	componentName: string;
 	dependencies?: string;
-	installDeps?: PackageManagerCommand[];
-	manualFiles?: ManualFile[];
+	installDeps?: Array<PackageManagerCommand>;
+	manualFiles?: Array<ManualFile>;
 }
 
 export interface ComponentConfigData {
 	header?: ComponentConfigHeader;
 	content?: ComponentConfigContent;
 	installation?: ComponentConfigInstallation;
-	props?: ComponentPropsGroup[] | string;
+	props?: Array<ComponentPropsGroup> | string;
 }
 
 const ComponentConfigContext = createContext<ComponentConfigData | null>(null);
@@ -124,7 +124,7 @@ function LayoutContent({ config }: { config: ComponentConfigData }) {
 		);
 	}
 
-	const generatedCode = useMemo<CodeBlockData[] | null>(() => {
+	const generatedCode = useMemo<Array<CodeBlockData> | null>(() => {
 		if (!contentData?.children) {
 			return null;
 		}
@@ -264,7 +264,7 @@ function LayoutContent({ config }: { config: ComponentConfigData }) {
 	);
 }
 
-function generateInstallDeps(depsString: string): PackageManagerCommand[] {
+function generateInstallDeps(depsString: string): Array<PackageManagerCommand> {
 	if (!depsString) {
 		return [];
 	}
@@ -315,8 +315,8 @@ function InstallationGuideWrapper({
 	manualFiles,
 }: {
 	componentName: string;
-	installDeps: PackageManagerCommand[];
-	manualFiles: ManualFile[];
+	installDeps: Array<PackageManagerCommand>;
+	manualFiles: Array<ManualFile>;
 }) {
 	const { value, setValue, installationTab, handleTabChange } = useCookiePreferences(
 		componentName,
