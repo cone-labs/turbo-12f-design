@@ -80,7 +80,6 @@ export default defineConfig({
 			"unicorn/prefer-set-has": "off",
 			"unicorn/prefer-string-raw": "off",
 			"unicorn/prefer-string-slice": "off",
-			"unicorn/text-encoding-identifier-case": "off",
 		},
 		overrides: [
 			// Temporary: the inherited TypeScript override re-enables this rule.

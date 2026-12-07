@@ -35,7 +35,7 @@ const registryJsonPath = join(__dirname, "..", "registry.json");
 
 const EXTENSIONS = [".tsx", ".ts", ".mdc"];
 
-const registry = JSON.parse(readFileSync(registryJsonPath, "utf-8")) as Registry;
+const registry = JSON.parse(readFileSync(registryJsonPath, "utf8")) as Registry;
 
 function createPathMap() {
 	const pathMap = new Map<string, string>();
@@ -147,12 +147,12 @@ for (const sourceFile of sourceFiles) {
 		continue;
 	}
 	const txtFile = join(distDir, `${filename}.txt`);
-	const originalContent = readFileSync(sourceFile, "utf-8");
+	const originalContent = readFileSync(sourceFile, "utf8");
 
 	const fixedContent = fixImports(originalContent);
 
-	if (!existsSync(txtFile) || readFileSync(txtFile, "utf-8") !== fixedContent) {
-		writeFileSync(txtFile, fixedContent, "utf-8");
+	if (!existsSync(txtFile) || readFileSync(txtFile, "utf8") !== fixedContent) {
+		writeFileSync(txtFile, fixedContent, "utf8");
 		const relativeTxtPath = relative(distPath, txtFile);
 		console.log(`[sync] Updated ${relativePath} -> dist/${relativeTxtPath}`);
 		syncedCount++;
@@ -177,8 +177,8 @@ for (const { name, css } of registry.items) {
 	}
 	const output = join(distPath, "styles", `${name}.css.txt`);
 	const content = serializeCss(css);
-	if (!existsSync(output) || readFileSync(output, "utf-8") !== content) {
+	if (!existsSync(output) || readFileSync(output, "utf8") !== content) {
 		mkdirSync(dirname(output), { recursive: true });
-		writeFileSync(output, content, "utf-8");
+		writeFileSync(output, content, "utf8");
 	}
 }

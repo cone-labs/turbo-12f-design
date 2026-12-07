@@ -153,7 +153,7 @@ const baseUIPropsCache = new Map<string, Array<ExtractedProp>>();
 const baseUIPackageJsonPath = require.resolve("@base-ui/react/package.json", {
 	paths: [rootDir],
 });
-const baseUIPackage = JSON.parse(readFileSync(baseUIPackageJsonPath, "utf-8")) as BaseUIPackageJson;
+const baseUIPackage = JSON.parse(readFileSync(baseUIPackageJsonPath, "utf8")) as BaseUIPackageJson;
 const baseUIDir = dirname(baseUIPackageJsonPath);
 
 function simplifyType(type: string): string {
@@ -646,7 +646,7 @@ function getBaseUIImports(relativePath: string) {
 		return [];
 	}
 
-	const content = readFileSync(fullPath, "utf-8");
+	const content = readFileSync(fullPath, "utf8");
 	const imports: Array<{ moduleSpecifier: string; exportedName: string }> = [];
 	const importRegex = /import\s+{([^}]+)}\s+from\s+["'](@base-ui\/react[^"']*)["']/g;
 	let match: RegExpExecArray | null;
@@ -909,7 +909,7 @@ function extractComponentPropsJS(
 		return [];
 	}
 
-	const content = readFileSync(fullPath, "utf-8");
+	const content = readFileSync(fullPath, "utf8");
 	const results: Array<ComponentPropsEntry> = [];
 
 	componentNames.forEach((componentName) => {
@@ -1144,7 +1144,7 @@ function getExportedComponents(filePath: string): Array<string> {
 		return [];
 	}
 
-	const content = readFileSync(fullPath, "utf-8");
+	const content = readFileSync(fullPath, "utf8");
 	const components: Array<string> = [];
 
 	const exportRegex = /export\s+(?:function\s+(\w+)|const\s+(\w+)\s*=|{\s*([^}]+)\s*})/g;
@@ -1232,7 +1232,7 @@ function generatePropsForComponent(
 		return acc;
 	}, []);
 
-	writeFileSync(outputPath, JSON.stringify(finalResults, null, 2), "utf-8");
+	writeFileSync(outputPath, JSON.stringify(finalResults, null, 2), "utf8");
 	console.log(`[props] Generated ${outputPath}`);
 }
 
