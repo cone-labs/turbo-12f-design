@@ -200,10 +200,7 @@ function ChartTooltipContent({
 						const key = `${nameKey || item.name || item.dataKey || "value"}`;
 						const itemConfig = getPayloadConfigFromPayload(config, item, key);
 						// Recharts types the data row as `any`; read `fill` only when it is a string.
-						const row: unknown = item.payload;
-						const rowFill =
-							typeof row === "object" && row !== null ? getStringProperty(row, "fill") : undefined;
-						const indicatorColor = color || rowFill || item.color;
+						const indicatorColor = color || getStringProperty(item.payload, "fill") || item.color;
 						const indicatorStyle: React.CSSProperties & {
 							"--color-bg": string | undefined;
 							"--color-border": string | undefined;
@@ -371,8 +368,11 @@ function LegendSwatch({
 	);
 }
 
-function getStringProperty(obj: object, key: string): string | undefined {
-	const entry = Object.entries(obj).find(([entryKey]) => entryKey === key);
+function getStringProperty(value: unknown, key: string): string | undefined {
+	if (typeof value !== "object" || value === null) {
+		return undefined;
+	}
+	const entry = Object.entries(value).find(([entryKey]) => entryKey === key);
 	return typeof entry?.[1] === "string" ? entry[1] : undefined;
 }
 
@@ -381,15 +381,10 @@ function getPayloadConfigFromPayload(config: ChartConfig, payload: unknown, key:
 		return undefined;
 	}
 
-	const payloadPayload =
-		"payload" in payload && typeof payload.payload === "object" && payload.payload !== null
-			? payload.payload
-			: undefined;
-
 	let configLabelKey = key;
 
 	const directValue = getStringProperty(payload, key);
-	const nestedValue = payloadPayload ? getStringProperty(payloadPayload, key) : undefined;
+	const nestedValue = "payload" in payload ? getStringProperty(payload.payload, key) : undefined;
 
 	if (directValue !== undefined) {
 		configLabelKey = directValue;

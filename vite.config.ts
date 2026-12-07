@@ -49,7 +49,6 @@ export default defineConfig({
 			"import/no-namespace": "off",
 			"quality/no-chained-type-assertions": "off",
 			"quality/no-known-value-widening": "off",
-			"quality/no-object-parameters": "off",
 			"quality/no-unsafe-dictionary-type": "off",
 			"typescript/no-unsafe-type-assertion": "off",
 		},
