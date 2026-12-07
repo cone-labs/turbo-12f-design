@@ -56,7 +56,7 @@ const cssTransitionPresets = {
 	outQuad: `duration-250 data-ending-style:duration-150 ease-[cubic-bezier(0.25,0.46,0.45,0.94)]`,
 	outCubic: `duration-250 data-ending-style:duration-150 ease-[cubic-bezier(0.215,0.61,0.355,1)]`,
 	outQuart: `duration-250 data-ending-style:duration-150 ease-[cubic-bezier(0.165,0.84,0.44,1)]`,
-	outQuint: `duration-250 data-ending-style:duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]`,
+	outQuint: `duration-250 data-ending-style:duration-150 ease-out`,
 	outCirc: `duration-250 data-ending-style:duration-150 ease-[cubic-bezier(0.075,0.82,0.165,1)]`,
 };
 
@@ -120,7 +120,7 @@ function DialogBackdrop({
 function DialogPopup({
 	className = "",
 	animationPreset = "scale",
-	transitionPreset = "outCubic",
+	transitionPreset = "outQuint",
 	children = null,
 	reduceMotion = false,
 	showCloseButton = true,
@@ -157,7 +157,7 @@ function DialogPopup({
 			return cssTransitionPresets[transitionPreset];
 		}
 
-		return cssTransitionPresets.snappyOut;
+		return cssTransitionPresets.outQuint;
 	}, [transitionPreset, reduceMotion]);
 
 	return (

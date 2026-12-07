@@ -123,7 +123,7 @@ function ShowMoreContent({
 						initial={{ opacity: 0 }}
 						animate={{ opacity: 1 }}
 						exit={{ opacity: 0 }}
-						transition={{ duration: 0.25, ease: "easeOut" }}
+						transition={{ duration: 0.25, ease: [0.23, 1, 0.32, 1] }}
 						className={cn(
 							"pointer-events-none absolute inset-x-0 bottom-6.75",
 							isOpen ? "z-[9]" : "z-[5]",

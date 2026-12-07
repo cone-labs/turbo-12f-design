@@ -99,7 +99,7 @@ type PrimitiveAccordionPanelProps = Omit<HTMLMotionProps<"div">, "children"> &
 	};
 
 function PrimitiveAccordionPanel({
-	transition = { duration: 0.25, ease: "easeOut" },
+	transition = { duration: 0.25, ease: [0.23, 1, 0.32, 1] },
 	hiddenUntilFound,
 	keepRendered = false,
 	...props
@@ -109,7 +109,7 @@ function PrimitiveAccordionPanel({
 	const reduceMotion = useReducedMotion();
 	const offset = reduceMotion ? 0 : 20;
 	const panelTransition: Transition = reduceMotion
-		? { duration: 0, opacity: { duration: 0.15, ease: "easeOut" } }
+		? { duration: 0, opacity: { duration: 0.15, ease: [0.23, 1, 0.32, 1] } }
 		: transition;
 
 	return (

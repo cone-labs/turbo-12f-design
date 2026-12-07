@@ -834,7 +834,7 @@ export const CodeBlockContent = ({
 						initial={{ opacity: 0 }}
 						animate={{ opacity: 1 }}
 						exit={{ opacity: 0 }}
-						transition={{ duration: 0.15, ease: "easeOut" }}
+						transition={{ duration: 0.15, ease: [0.23, 1, 0.32, 1] }}
 						className="absolute bottom-0 inset-s-0 inset-e-0 flex items-center justify-center bg-gradient-to-t from-card via-card/95 to-transparent pb-4 pt-12 pointer-events-none z-30"
 						style={{ width: "100%" }}
 					>

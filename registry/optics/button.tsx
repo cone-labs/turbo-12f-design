@@ -49,12 +49,12 @@ const buttonVariants = cva(
 			},
 			animation: {
 				// Tailwind v4's `active:scale-*` sets the `scale` property, not `transform`; list it or the press snaps.
-				all: "active:scale-[0.97] duration-150 [transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,scale,filter,backdrop-filter,outline-color,--tw-gradient-from,--tw-gradient-to] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]",
+				all: "active:scale-[0.97] duration-150 [transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,scale,filter,backdrop-filter,outline-color,--tw-gradient-from,--tw-gradient-to] ease-out",
 				colors:
-					"duration-150 [transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-to] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]",
+					"duration-150 [transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-to] ease-out",
 				none: "",
 				"only-scale":
-					"active:scale-[0.97] duration-150 [transition-property:transform,scale] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]",
+					"active:scale-[0.97] duration-150 [transition-property:transform,scale] ease-out",
 			},
 		},
 		defaultVariants: {

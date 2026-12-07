@@ -43,6 +43,11 @@ export default function Page() {
 								"Popovers and menus enter from 0.97, modals from 0.98, with opacity. Exits are shorter than enters.",
 						},
 						{
+							term: <Code>--motion-ease-out</Code>,
+							detail:
+								"cubic-bezier(0.23, 1, 0.32, 1), the ease-out utility: every enter, exit and press. Movement across the screen uses --motion-ease-in-out (0.77, 0, 0.175, 1); sheets and drawers use --motion-ease-drawer (0.32, 0.72, 0, 1).",
+						},
+						{
 							term: "Loops",
 							detail:
 								"Only for work in progress: a spinner, a pulsing live dot, the kerb stripe running. A loop that means nothing is removed.",
