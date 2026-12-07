@@ -529,7 +529,7 @@ function extractPropsFromType(
 	return type.getProperties().reduce<Array<ExtractedProp>>((acc, symbol) => {
 		const name = symbol.getName();
 		const cleanName = name
-			.replaceAll("\\n", " ")
+			.replaceAll(String.raw`\n`, " ")
 			.replaceAll("\n", " ")
 			.replaceAll(/\s+/g, " ")
 			.trim();
@@ -679,7 +679,10 @@ function mergeProps(
 	const merged = new Map<string, ExtractedProp>();
 
 	localProps.forEach((prop) => {
-		const cleanName = prop.name.replaceAll(/\s+/g, " ").replaceAll("\\n", " ").trim();
+		const cleanName = prop.name
+			.replaceAll(/\s+/g, " ")
+			.replaceAll(String.raw`\n`, " ")
+			.trim();
 		if (
 			cleanName.includes("{") ||
 			cleanName.includes("}") ||
