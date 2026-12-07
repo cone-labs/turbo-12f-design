@@ -47,7 +47,6 @@ export default defineConfig({
 			// Each rule is re-enabled with fixes, or kept off with a reason, in its own commit.
 			"@nkzw/no-instanceof": "off",
 			"no-console": "off",
-			"no-promise-executor-return": "off",
 			"import/no-namespace": "off",
 			"quality/no-array-filter-map": "off",
 			"quality/no-chained-type-assertions": "off",

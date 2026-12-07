@@ -121,7 +121,9 @@ const demoComponent = (
 			onClick={() =>
 				toast({
 					type: "promise",
-					promise: new Promise((resolve) => setTimeout(resolve, 2000)),
+					promise: new Promise((resolve) => {
+						setTimeout(resolve, 2000);
+					}),
 					loading: "Saving…",
 					success: "Saved",
 					error: "Unable to save. Try again.",
