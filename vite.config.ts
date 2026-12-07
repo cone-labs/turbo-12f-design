@@ -55,7 +55,6 @@ export default defineConfig({
 			"quality/no-unsafe-dictionary-type": "off",
 			"react/no-unescaped-entities": "off",
 			"typescript/no-explicit-any": "off",
-			"typescript/no-unsafe-return": "off",
 			"typescript/no-unsafe-type-assertion": "off",
 		},
 	},

@@ -27,7 +27,13 @@ function Slider({
 	...props
 }: SliderProps) {
 	const _values = React.useMemo(
-		() => (Array.isArray(value) ? value : Array.isArray(defaultValue) ? defaultValue : [min, max]),
+		// `typeof` keeps readonly arrays typed; Array.isArray widens them to `any[]`.
+		() =>
+			typeof value === "object"
+				? value
+				: typeof defaultValue === "object"
+					? defaultValue
+					: [min, max],
 		[value, defaultValue, min, max],
 	);
 
