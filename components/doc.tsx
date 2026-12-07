@@ -15,16 +15,16 @@ export function DocPage({
 	eyebrow?: string;
 }) {
 	return (
-		<main className="flex flex-col flex-1 bg-background">
+		<main id="main" tabIndex={-1} className="flex flex-col flex-1 bg-background">
 			<header className="flex flex-col gap-3 p-6 lg:p-12 pb-8">
 				{eyebrow && <p className="text-sm text-muted-foreground">{eyebrow}</p>}
-				<h1 className="text-40 font-semibold text-balance">{title}</h1>
+				<h1 className="text-32 font-semibold text-balance">{title}</h1>
 				{description && (
-					<p className="text-muted-foreground text-lg max-w-[68ch] text-pretty">{description}</p>
+					<p className="text-muted-foreground text-20 max-w-[68ch] text-pretty">{description}</p>
 				)}
 			</header>
 			<div className="turbo-plum-divider mx-6 lg:mx-12" aria-hidden />
-			<div className="flex flex-col gap-16 p-6 lg:p-12 min-w-0">{children}</div>
+			<div className="flex flex-col gap-12 p-6 lg:p-12 min-w-0">{children}</div>
 		</main>
 	);
 }
@@ -43,7 +43,7 @@ export function DocSection({
 	className?: string;
 }) {
 	return (
-		<section id={id} className={cn("flex flex-col gap-5 scroll-mt-24 min-w-0", className)}>
+		<section id={id} className={cn("flex flex-col gap-4 scroll-mt-24 min-w-0", className)}>
 			<div className="flex flex-col gap-2">
 				<h2 className="text-24 font-semibold">{title}</h2>
 				{description && (
@@ -60,7 +60,7 @@ export function Prose({ children, className }: { children: ReactNode; className?
 	return (
 		<div
 			className={cn(
-				"flex flex-col gap-3 max-w-[68ch] text-pretty [&_a]:text-primary [&_a]:underline [&_a]:underline-offset-3 [&_code]:font-mono [&_code]:text-[0.85em] [&_code]:bg-muted [&_code]:rounded-md [&_code]:px-1.5 [&_code]:py-0.5 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:flex [&_ul]:flex-col [&_ul]:gap-1.5 [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:flex [&_ol]:flex-col [&_ol]:gap-1.5",
+				"flex flex-col gap-3 max-w-[68ch] text-pretty [&_a]:text-primary [&_a]:underline [&_a]:underline-offset-3 [&_code]:font-mono [&_code]:text-[0.85em] [&_code]:bg-muted [&_code]:rounded-md [&_code]:px-1.5 [&_code]:py-0.5 [&_ul]:list-disc [&_ul]:ps-5 [&_ul]:flex [&_ul]:flex-col [&_ul]:gap-1.5 [&_ol]:list-decimal [&_ol]:ps-5 [&_ol]:flex [&_ol]:flex-col [&_ol]:gap-1.5",
 				className,
 			)}
 		>

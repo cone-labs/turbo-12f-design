@@ -42,9 +42,11 @@ export function ComponentNavigation() {
 	const onlyNext = Boolean(next && !previous);
 
 	return (
-		<div
+		<nav
+			aria-label="Pager"
 			className={cn(
-				"w-full flex items-center gap-4 p-4 pt-8 pb-4",
+				// Wraps so two long page names never push the row past a 320px viewport.
+				"w-full flex flex-wrap items-center gap-4 p-4 pt-8 pb-4",
 				hasBoth && "justify-between",
 				onlyPrevious && "justify-start",
 				onlyNext && "justify-end",
@@ -57,7 +59,8 @@ export function ComponentNavigation() {
 					nativeButton={false}
 					render={
 						<Link href={previous.href || "#"}>
-							<ArrowLeft />
+							<ArrowLeft className="rtl:rotate-180" aria-hidden />
+							<span className="sr-only">Previous: </span>
 							{previous.name || "Previous"}
 						</Link>
 					}
@@ -71,12 +74,13 @@ export function ComponentNavigation() {
 					nativeButton={false}
 					render={
 						<Link href={next.href || "#"}>
+							<span className="sr-only">Next: </span>
 							{next.name || "Next"}
-							<ArrowRight />
+							<ArrowRight className="rtl:rotate-180" aria-hidden />
 						</Link>
 					}
 				/>
 			)}
-		</div>
+		</nav>
 	);
 }

@@ -20,7 +20,7 @@ const sections = [
 		body: "How pages are laid out: widths, Simple and Detailed, action next to information, urgent first, empty states, the sidebar, the conversation and the mock UI templates.",
 		links: [
 			{ name: "Page widths", href: "/patterns/page-widths" },
-			{ name: "Simple and Detailed", href: "/patterns/simple-detailed" },
+			{ name: "Simple and detailed", href: "/patterns/simple-detailed" },
 			{ name: "Mock UI templates", href: "/patterns/mock-ui-templates" },
 		],
 	},
@@ -46,7 +46,7 @@ const sections = [
 
 export default function Home() {
 	return (
-		<main className="flex flex-col flex-1 bg-background">
+		<main id="main" tabIndex={-1} className="flex flex-col flex-1 bg-background">
 			<header className="flex flex-col gap-6 p-6 lg:p-12 lg:pb-16">
 				<BrandMark className="h-8" title={null} />
 				<div className="flex flex-col gap-3">
@@ -77,7 +77,7 @@ export default function Home() {
 			</header>
 			<div className="turbo-plum-divider mx-6 lg:mx-12" aria-hidden />
 
-			<div className="flex flex-col gap-16 p-6 lg:p-12">
+			<div className="flex flex-col gap-12 p-6 lg:p-12">
 				<DocSection id="contents" title="What is here">
 					<ul className="flex flex-col divide-y border-y">
 						{sections.map((section) => (
@@ -85,7 +85,7 @@ export default function Home() {
 								key={section.title}
 								className="grid gap-x-8 gap-y-3 py-5 md:grid-cols-[12rem_minmax(0,1fr)_auto]"
 							>
-								<h2 className="font-semibold">{section.title}</h2>
+								<h3 className="font-semibold">{section.title}</h3>
 								<p className="text-muted-foreground text-pretty max-w-[68ch]">{section.body}</p>
 								<ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm md:flex-col md:items-end">
 									{section.links.map((link) => (
@@ -124,7 +124,7 @@ export default function Home() {
 						].map(([title, body], i) => (
 							<li
 								key={title}
-								className="grid gap-x-6 gap-y-1 py-3.5 sm:grid-cols-[2rem_minmax(0,18rem)_1fr]"
+								className="grid gap-x-6 gap-y-1 py-3 sm:grid-cols-[2rem_minmax(0,18rem)_1fr]"
 							>
 								<span className="font-mono text-sm tabular-nums text-muted-foreground">
 									{i + 1}
@@ -146,6 +146,7 @@ export default function Home() {
 							rel="noopener noreferrer"
 						>
 							Optics
+							<span className="sr-only"> (opens in a new tab)</span>
 						</Link>{" "}
 						by Agustín Mayol, MIT licensed, with its components restyled for turbo-12f. The theme
 						lives in <Code>app/tokens.css</Code>, which is a copy of the product's single token

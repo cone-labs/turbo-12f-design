@@ -21,24 +21,35 @@ function Preview({ asset, wide }: { asset: BrandAsset; wide: boolean }) {
 			{/* eslint-disable-next-line @next/next/no-img-element */}
 			<img
 				src={asset.preview}
-				alt={asset.name}
+				alt=""
 				className={cn("object-contain", wide ? "h-12 w-auto max-w-[85%]" : "size-14")}
 			/>
 		</div>
 	);
 }
 
-function DownloadLink({ href, label, size }: { href: string; label: string; size: string }) {
+function DownloadLink({
+	href,
+	label,
+	size,
+	assetName,
+}: {
+	href: string;
+	label: string;
+	size: string;
+	assetName: string;
+}) {
 	return (
 		<Button
 			variant="outline"
 			size="sm"
 			nativeButton={false}
 			render={
-				<a href={href} download aria-label={`Download ${label}, ${size}`}>
+				<a href={href} download>
 					<Download aria-hidden />
 					{label}
 					<span className="font-mono tabular-nums text-muted-foreground">{size}</span>
+					<span className="sr-only">, {assetName}</span>
 				</a>
 			}
 		/>
@@ -65,9 +76,22 @@ export function AssetTable({ group }: { group: AssetGroup }) {
 						<p className="text-pretty">{useOnLabel[asset.useOn ?? asset.previewOn]}</p>
 					</div>
 					<div className="flex flex-wrap items-center gap-2">
-						{asset.svg && <DownloadLink href={asset.svg.href} label="SVG" size={asset.svg.size} />}
+						{asset.svg && (
+							<DownloadLink
+								href={asset.svg.href}
+								label="SVG"
+								size={asset.svg.size}
+								assetName={asset.name}
+							/>
+						)}
 						{asset.png?.map((png) => (
-							<DownloadLink key={png.href} href={png.href} label="PNG" size={png.size} />
+							<DownloadLink
+								key={png.href}
+								href={png.href}
+								label="PNG"
+								size={png.size}
+								assetName={asset.name}
+							/>
 						))}
 					</div>
 				</li>

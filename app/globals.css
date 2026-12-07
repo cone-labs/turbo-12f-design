@@ -209,13 +209,17 @@
 		@apply border-border;
 	}
 	:root {
-		font-synthesis: none;
+		/* Geist ships every weight, so only a faux bold is unwanted; style synthesis stays on because no italic
+		   face is loaded and <em> would otherwise render upright. */
+		font-synthesis-weight: none;
 		text-rendering: optimizeLegibility;
 		-moz-osx-font-smoothing: grayscale;
 	}
 	/* color-scheme, accent-color and scrollbar-color come from tokens.css, next to the colours they match. */
 	html {
 		overscroll-behavior: none;
+		/* Keeps focused controls clear of the sticky 64px header. */
+		scroll-padding-block-start: 4rem;
 		@media (prefers-reduced-motion: no-preference) {
 			scroll-behavior: smooth;
 		}
@@ -378,7 +382,7 @@
 	content: "";
 	position: absolute;
 	inset-block: 0.5rem;
-	left: 0;
+	inset-inline-start: 0;
 	width: 2px;
 	border-radius: 9999px;
 	background: var(--sidebar-primary);
@@ -403,7 +407,8 @@
 /* Racing motif (DESIGN.md §5). Each utility means one thing; use it only for that meaning. */
 
 /* Kerb: the edge of something that needs a person now (decision, sign-off, failed gate). The stripes run
-   downward in a loop. They are drawn in a 12x24px tile: at the brand slant (-63.435deg, dx/dy = 0.5) both tile
+   downward for four laps, under five seconds, then stop: moving content that runs longer needs a pause control
+   (WCAG 2.2.2). They are drawn in a 12x24px tile: at the brand slant (-63.435deg, dx/dy = 0.5) both tile
    sides project onto exactly one 10.733px stripe period, so the tile repeats without seams at any element size,
    and moving it by one tile height (24px) loops without a jump. Under reduced motion the stripes stay still. */
 @layer components {
@@ -432,7 +437,7 @@
 		);
 		background-size: var(--kerb-tile-width) var(--kerb-tile-height);
 		@media (prefers-reduced-motion: no-preference) {
-			animation: kerb-run 1.1s linear infinite;
+			animation: kerb-run 1.1s linear 4;
 		}
 	}
 }
@@ -450,7 +455,7 @@
 		);
 		background-size: var(--kerb-tile-width) var(--kerb-tile-height);
 		@media (prefers-reduced-motion: no-preference) {
-			animation: kerb-run 0.8s linear infinite;
+			animation: kerb-run 0.8s linear 4;
 		}
 	}
 }

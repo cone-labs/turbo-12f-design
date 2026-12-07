@@ -15,7 +15,7 @@
 ## Patterns
 
 - [Page widths](/patterns/page-widths)
-- [Simple and Detailed](/patterns/simple-detailed)
+- [Simple and detailed](/patterns/simple-detailed)
 - [Information design](/patterns/information-design)
 - [Action next to info](/patterns/action-next-to-info)
 - [Urgent first](/patterns/urgent-first)
@@ -32,7 +32,7 @@
 
 ## Resources
 
-- [SEO & Metadata](/resources/seo-metadata)
+- [SEO and metadata](/resources/seo-metadata)
 - [Performance](/resources/performance)
 - [Accessibility](/resources/accessibility)
 - [Animations](/resources/animations)
@@ -41,8 +41,8 @@
 ## Blocks
 
 - [Overview](/blocks): Composed product sections built from Optics primitives and racing cues.
-- [Error Block](/blocks/error-block): Unified error block with a danger kerb, next steps, recovery actions, and copyable technical details.
-- [Finished Block](/blocks/finished-block): Framed section for completed work with a two-row chequered-line strip and checkered-flag header.
+- [Error block](/blocks/error-block): Unified error block with a danger kerb, next steps, recovery actions, and copyable technical details.
+- [Finished block](/blocks/finished-block): Framed section for completed work with a two-row chequered-line strip and checkered-flag header.
 
 ## Components
 

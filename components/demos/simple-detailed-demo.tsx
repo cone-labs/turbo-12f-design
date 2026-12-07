@@ -39,7 +39,6 @@ export function SimpleDetailedDemo() {
 							variant={view === v.id ? "selected" : "ghost"}
 							aria-pressed={view === v.id}
 							onClick={() => setView(v.id)}
-							className="h-7"
 						>
 							{v.label}
 						</Button>

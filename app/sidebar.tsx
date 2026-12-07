@@ -22,12 +22,12 @@ export function Sidebar({ links, maxHeight = 0, width = "17.5rem" }: SidebarProp
 		maxHeight > 0 ? `min(${maxHeight}px, calc(100dvh - 4rem))` : "calc(100dvh - 4rem)";
 
 	return (
-		<aside
-			className="hidden lg:block col-span-3 border-r h-full fixed top-16 max-h-[calc(100dvh-4rem)]"
+		<div
+			className="hidden lg:block col-span-3 border-e h-full fixed top-16 max-h-[calc(100dvh-4rem)]"
 			style={{ width }}
 		>
 			<ListItems links={links} scrollHeight={scrollHeight} />
-		</aside>
+		</div>
 	);
 }
 
@@ -66,7 +66,6 @@ export function ListItems({ links, scrollHeight, isMobile, onLinkClick }: ListIt
 
 		scrollElement.scrollTo({
 			top: Math.max(0, scrollTop),
-			behavior: "smooth",
 		});
 	}, [pathname]);
 
@@ -88,10 +87,15 @@ export function ListItems({ links, scrollHeight, isMobile, onLinkClick }: ListIt
 			style={scrollHeight ? { height: scrollHeight } : undefined}
 			maskColor="from-background"
 		>
-			<div className="w-full h-full flex flex-col gap-10 py-8 lg:p-4 max-w-xs lg:max-w-none">
+			<nav
+				aria-label="Documentation"
+				className="w-full h-full flex flex-col gap-10 py-8 lg:p-4 max-w-xs lg:max-w-none"
+			>
 				{links.map((group) => (
 					<div key={group.name} className={cn("flex flex-col gap-2")}>
-						<h2 className="font-semibold px-2 text-base lg:text-sm">{group.name}</h2>
+						{group.name && (
+							<h2 className="font-semibold px-2 text-base lg:text-sm">{group.name}</h2>
+						)}
 						{group.items.map((item) => {
 							const itemButton = (
 								<Button
@@ -104,12 +108,13 @@ export function ListItems({ links, scrollHeight, isMobile, onLinkClick }: ListIt
 									size="lg"
 									variant="ghost"
 									nativeButton={false}
-									className="group w-full text-sm lg:text-xs pr-2 justify-between font-medium data-[active=true]:bg-sidebar-accent/80 data-[active=true]:lg:bg-sidebar-accent text-foreground lg:text-muted-foreground data-[active=true]:text-foreground transition-transform"
+									className="group w-full text-sm lg:text-xs pe-2 justify-between font-medium data-[active=true]:bg-sidebar-accent/80 data-[active=true]:lg:bg-sidebar-accent text-foreground lg:text-muted-foreground data-[active=true]:text-foreground transition-transform relative data-[active=true]:before:absolute data-[active=true]:before:inset-y-2 data-[active=true]:before:inset-s-0 data-[active=true]:before:w-0.5 data-[active=true]:before:rounded-full data-[active=true]:before:bg-sidebar-primary"
 									aria-disabled={item.disabled || undefined}
 									data-active={item.href === pathname}
 									render={
 										<Link
 											href={item.href}
+											aria-current={item.href === pathname ? "page" : undefined}
 											rel="noopener noreferrer"
 											target={item.href.includes("https://") ? "_blank" : "_self"}
 											aria-disabled={item.disabled || undefined}
@@ -123,12 +128,12 @@ export function ListItems({ links, scrollHeight, isMobile, onLinkClick }: ListIt
 										>
 											<div className="flex flex-row items-center justify-start gap-2">
 												{item.name}
-												{item.href.includes("https://") && <ArrowUpRight className="-ml-1" />}
+												{item.href.includes("https://") && <ArrowUpRight className="-ms-1" />}
 											</div>
 											{item.disabled && (
 												<Badge
 													variant="outline"
-													className="squircle-none !text-[0.625rem] group-hover:bg-muted group-hover:border-muted-foreground/25 transition-none!"
+													className="squircle-none group-hover:bg-muted group-hover:border-muted-foreground/25 transition-none!"
 												>
 													Soon
 												</Badge>
@@ -136,8 +141,8 @@ export function ListItems({ links, scrollHeight, isMobile, onLinkClick }: ListIt
 											{item.logo && (
 												<Image
 													src={item.logo}
-													alt={item.name}
-													className={cn("size-4 mr-0.5", item.logoDark && "dark:hidden")}
+													alt=""
+													className={cn("size-4 me-0.5", item.logoDark && "dark:hidden")}
 													width={16}
 													height={16}
 												/>
@@ -145,8 +150,8 @@ export function ListItems({ links, scrollHeight, isMobile, onLinkClick }: ListIt
 											{item.logoDark && (
 												<Image
 													src={item.logoDark}
-													alt={item.name}
-													className="size-4 mr-0.5 hidden dark:block"
+													alt=""
+													className="size-4 me-0.5 hidden dark:block"
 													width={16}
 													height={16}
 												/>
@@ -164,7 +169,7 @@ export function ListItems({ links, scrollHeight, isMobile, onLinkClick }: ListIt
 						})}
 					</div>
 				))}
-			</div>
+			</nav>
 		</ScrollArea>
 	);
 }

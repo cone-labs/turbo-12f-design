@@ -123,7 +123,7 @@ export function InstallationGuide({
 									<SnippetTabsContent
 										key={command.label}
 										value={command.label}
-										className="w-full flex items-center justify-between gap-8 py-2 pr-2"
+										className="w-full flex items-center justify-between gap-8 py-2 pe-2"
 										textClassName="text-[0.8125rem]"
 									>
 										{command.code}
@@ -164,7 +164,7 @@ export function InstallationGuide({
 											<SnippetTabsContent
 												key={command.label}
 												value={command.label}
-												className="w-full flex items-center justify-between gap-8 py-2 pr-2"
+												className="w-full flex items-center justify-between gap-8 py-2 pe-2"
 												textClassName="text-[0.8125rem]"
 											>
 												{command.code}

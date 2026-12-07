@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
 type Panel = { id: string; title: string; rows: { label: string; to?: string }[]; parent?: string };
@@ -58,15 +58,29 @@ export function DrillDemo() {
 	const [active, setActive] = useState("Overview");
 	const current = path[path.length - 1];
 	const level = path.length - 1;
+	const panelRefs = useRef<Record<string, HTMLDivElement | null>>({});
+	/** The row to refocus after Back; null until the first move so the initial render keeps focus. */
+	const focusTarget = useRef<string | null>(null);
+
+	// The pressed button goes inert with its panel, so hand focus to the panel now in view.
+	useEffect(() => {
+		const target = focusTarget.current;
+		if (target === null) return;
+		const panel = panelRefs.current[current];
+		const button =
+			(target && panel?.querySelector<HTMLElement>(`[data-to="${target}"]`)) ||
+			panel?.querySelector<HTMLElement>("button");
+		button?.focus();
+	}, [current]);
 
 	return (
 		<div className="grid min-h-[17rem] md:grid-cols-[16rem_1fr]">
-			<div className="relative overflow-hidden border-b bg-sidebar md:border-b-0 md:border-r">
+			<div className="relative overflow-hidden border-b bg-sidebar md:border-b-0 md:border-e">
 				<div
-					className="flex h-full motion-reduce:transition-none transition-transform duration-250 ease-out"
+					className="flex h-full motion-reduce:transition-none transition-transform duration-250 ease-out [transform:translateX(calc(-1*var(--drill-x)))] rtl:[transform:translateX(var(--drill-x))]"
 					style={{
 						width: `${shown.length * 100}%`,
-						transform: `translateX(-${(level * 100) / shown.length}%)`,
+						["--drill-x" as string]: `${(level * 100) / shown.length}%`,
 					}}
 					onTransitionEnd={(e) => {
 						if (e.target === e.currentTarget) setShown(path);
@@ -77,6 +91,9 @@ export function DrillDemo() {
 						return (
 							<div
 								key={id}
+								ref={(el) => {
+									panelRefs.current[id] = el;
+								}}
 								className="flex flex-col gap-1 p-2"
 								style={{ width: `${100 / shown.length}%` }}
 								aria-hidden={id !== current}
@@ -85,10 +102,13 @@ export function DrillDemo() {
 								{panel.parent ? (
 									<button
 										type="button"
-										onClick={() => setPath((p) => p.slice(0, -1))}
-										className="flex h-9 items-center gap-2 rounded-md px-2.5 text-sm text-muted-foreground outline-none hover:bg-sidebar-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring"
+										onClick={() => {
+											focusTarget.current = current;
+											setPath((p) => p.slice(0, -1));
+										}}
+										className="flex min-h-9 items-center gap-2 rounded-md px-2.5 text-sm text-muted-foreground outline-none hover:bg-sidebar-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring"
 									>
-										<ChevronLeft className="size-4" aria-hidden />
+										<ChevronLeft className="size-4 rtl:rotate-180" aria-hidden />
 										Back
 										<span className="sr-only">to {panels[panel.parent].title}</span>
 									</button>
@@ -103,15 +123,17 @@ export function DrillDemo() {
 											type="button"
 											key={row.label}
 											data-active={here || undefined}
+											data-to={row.to}
 											onClick={() => {
 												if (row.to) {
+													focusTarget.current = "";
 													const next = [...path, row.to];
 													setPath(next);
 													setShown(next);
 												} else setActive(`${panel.id}:${row.label}`);
 											}}
 											className={cn(
-												"relative flex h-9 items-center gap-2.5 rounded-md px-2.5 text-left text-sm outline-none hover:bg-sidebar-accent focus-visible:ring-2 focus-visible:ring-sidebar-ring",
+												"relative flex min-h-9 items-center gap-2.5 rounded-md px-2.5 text-start text-sm outline-none hover:bg-sidebar-accent focus-visible:ring-2 focus-visible:ring-sidebar-ring",
 												here
 													? "bg-sidebar-accent font-medium"
 													: "text-muted-foreground hover:text-foreground",
@@ -119,12 +141,14 @@ export function DrillDemo() {
 										>
 											{here && (
 												<span
-													className="absolute inset-y-2 left-0 w-0.5 rounded-full bg-sidebar-primary"
+													className="absolute inset-y-2 inset-s-0 w-0.5 rounded-full bg-sidebar-primary"
 													aria-hidden
 												/>
 											)}
 											<span className="flex-1">{row.label}</span>
-											{row.to && <ChevronRight className="size-3.5 shrink-0" aria-hidden />}
+											{row.to && (
+												<ChevronRight className="size-3.5 shrink-0 rtl:rotate-180" aria-hidden />
+											)}
 										</button>
 									);
 								})}
@@ -138,7 +162,7 @@ export function DrillDemo() {
 				<p className="text-24 font-semibold">{panels[current].title}</p>
 				<p className="text-sm text-muted-foreground">
 					Depth <span className="font-mono tabular-nums">{depth[current]}</span>. The panel slides
-					toward the right when you go deeper and back when you return.
+					toward the trailing edge when you go deeper and back when you return.
 				</p>
 			</div>
 		</div>
