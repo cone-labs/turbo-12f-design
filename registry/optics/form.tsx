@@ -12,7 +12,7 @@ interface SlotProps extends React.HTMLAttributes<HTMLElement> {
 }
 
 const Slot = ({ children, ...props }: SlotProps) => {
-	if (React.isValidElement<React.HTMLAttributes<HTMLElement> & Record<string, unknown>>(children)) {
+	if (React.isValidElement<SlotProps>(children)) {
 		return React.cloneElement(children, {
 			...props,
 			...children.props,

@@ -50,9 +50,14 @@ export default defineConfig({
 			// Temporarily disabled during the @cloudflare/oxlint-config migration.
 			// Each rule is re-enabled with fixes, or kept off with a reason, in its own commit.
 			"quality/no-known-value-widening": "off",
-			"quality/no-unsafe-dictionary-type": "off",
 		},
 		overrides: [
+			{
+				// GuidedTour clones arbitrary children with `data-tour`/`data-step` attributes, which
+				// React's element prop types can only accept through an open props record.
+				files: ["registry/optics/guided-tour.tsx"],
+				rules: { "quality/no-unsafe-dictionary-type": "off" },
+			},
 			{
 				// Vendored polymorphic primitives (Slot, Highlight) clone arbitrary children and merge
 				// their props; React's element types can't express that without assertions.
@@ -60,6 +65,7 @@ export default defineConfig({
 				rules: {
 					"typescript/no-unsafe-type-assertion": "off",
 					"quality/no-chained-type-assertions": "off",
+					"quality/no-unsafe-dictionary-type": "off",
 				},
 			},
 			{
