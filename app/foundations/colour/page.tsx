@@ -175,7 +175,7 @@ function Swatch({ mode, token }: { mode: Mode; token: TokenKey }) {
 }
 
 function worstRatio(fg: string, grounds: Array<string>): number | null {
-	const ratios = grounds.filter(isHex).map((bg) => contrast(fg, bg));
+	const ratios = grounds.flatMap((bg) => (isHex(bg) ? [contrast(fg, bg)] : []));
 	return isHex(fg) && ratios.length > 0 ? Math.min(...ratios) : null;
 }
 
