@@ -48,9 +48,9 @@ const PRESETS: Array<ContextPreset> = [
 		usedTokens: 48_000,
 		usage: {
 			inputTokens: 32_400,
-			cachedInputTokens: 8_200,
-			reasoningTokens: 3_800,
-			outputTokens: 3_600,
+			cachedInputTokens: 8200,
+			reasoningTokens: 3800,
+			outputTokens: 3600,
 			totalTokens: 48_000,
 		},
 		costs: {

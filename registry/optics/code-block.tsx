@@ -532,7 +532,7 @@ export const CodeBlockCopyButton = ({
 			document.body.appendChild(textArea);
 
 			textArea.select();
-			textArea.setSelectionRange(0, 99999);
+			textArea.setSelectionRange(0, 99_999);
 
 			const successful = document.execCommand("copy");
 			document.body.removeChild(textArea);
