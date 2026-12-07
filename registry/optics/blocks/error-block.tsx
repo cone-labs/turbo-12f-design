@@ -322,7 +322,7 @@ function ErrorBlockCopyDetails({
 	const copied = feedback?.outcome === "copied";
 	return (
 		<div className="flex flex-wrap items-center gap-2">
-			<Button type="button" variant="outline" size="sm" onClick={copyDetails}>
+			<Button type="button" variant="outline" size="sm" onClick={() => void copyDetails()}>
 				{copied ? (
 					<Check aria-hidden="true" className="size-3.5 text-success" />
 				) : (

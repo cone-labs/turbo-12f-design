@@ -603,7 +603,7 @@ export const CodeBlockCopyButton = ({
 		"aria-label": "Copy code",
 		disabled: isLoading,
 		className: cn("shrink-0 z-50 pointer-events-auto selection-all", className),
-		onClick: copyToClipboard,
+		onClick: () => void copyToClipboard(),
 		children: buttonContent,
 	};
 

@@ -119,7 +119,7 @@ export const SnippetCopyButton = ({
 	const htmlDefaultProps: ComponentProps<"button"> = {
 		"aria-label": "Copy code",
 		className: cn("shrink-0"),
-		onClick: copyToClipboard,
+		onClick: () => void copyToClipboard(),
 		children: buttonContent,
 	};
 

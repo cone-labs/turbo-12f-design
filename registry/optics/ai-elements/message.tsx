@@ -382,7 +382,9 @@ function AIMessageCopyButton({
 		return () => clearTimeout(timer);
 	}, [copied, timeout]);
 
-	const handleClick: NonNullable<AIMessageCopyButtonProps["onClick"]> = async (event) => {
+	const handleClick = async (
+		event: Parameters<NonNullable<AIMessageCopyButtonProps["onClick"]>>[0],
+	) => {
 		onClick?.(event);
 		if (event.defaultPrevented || typeof window === "undefined" || !value) {
 			return;
@@ -408,7 +410,7 @@ function AIMessageCopyButton({
 				data-slot="ai-message-copy-button"
 				tooltip={resolvedTooltip}
 				label={resolvedLabel}
-				onClick={handleClick}
+				onClick={(event) => void handleClick(event)}
 				{...props}
 			>
 				{children ?? (copied ? <CheckIcon /> : <CopyIcon />)}

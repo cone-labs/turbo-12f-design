@@ -249,7 +249,7 @@ function Timezone({
 								size="sm"
 								className="font-normal"
 								animation="colors"
-								onClick={() => copyToClipboard(value, id)}
+								onClick={() => void copyToClipboard(value, id)}
 							>
 								<div className="w-full flex justify-start gap-2 text-xs">
 									<div className="text-start text-muted-foreground w-40 min-w-0 shrink whitespace-normal break-words">

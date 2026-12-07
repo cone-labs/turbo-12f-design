@@ -336,7 +336,7 @@ function StackTraceCopyButton({
 				size={size}
 				aria-label={copied ? "Copied stack trace" : "Copy stack trace"}
 				className={cn("text-muted-foreground hover:text-foreground", className)}
-				onClick={handleCopy}
+				onClick={(event) => void handleCopy(event)}
 				{...props}
 			>
 				{children ?? (copied ? <CheckIcon /> : <CopyIcon />)}

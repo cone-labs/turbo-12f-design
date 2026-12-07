@@ -240,7 +240,7 @@ function TerminalCopyButton({
 
 	const textToCopy = value ?? ctx?.output ?? "";
 
-	const handleClick: NonNullable<ButtonProps["onClick"]> = async (event) => {
+	const handleClick = async (event: Parameters<NonNullable<ButtonProps["onClick"]>>[0]) => {
 		onClick?.(event);
 		if (event.defaultPrevented || !textToCopy) {
 			return;
@@ -270,7 +270,7 @@ function TerminalCopyButton({
 				size={size}
 				aria-label={isCopied ? "Copied output" : "Copy output"}
 				className={cn("shrink-0 text-muted-foreground hover:text-foreground", className)}
-				onClick={handleClick}
+				onClick={(event) => void handleClick(event)}
 				{...props}
 			>
 				{isCopied ? <CheckIcon /> : <CopyIcon />}
