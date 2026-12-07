@@ -165,7 +165,8 @@ function LayoutContent({ config }: { config: ComponentConfigData }) {
 								render={
 									<Link href={headerData.href} target="_blank" rel="noopener noreferrer">
 										{headerData.hrefText}
-										<ArrowUpRight className="-ml-1" />
+										<ArrowUpRight className="-ms-1" />
+										<span className="sr-only"> (opens in a new tab)</span>
 									</Link>
 								}
 							/>
@@ -195,10 +196,10 @@ function LayoutContent({ config }: { config: ComponentConfigData }) {
 							<Accordion type="single" collapsible className="w-full">
 								<AccordionItem value="codeblock" className="rounded-b-xl">
 									<AccordionTrigger
-										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer [data-state=open]:border-b rounded-none"
+										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer rounded-none"
 										showArrow
 									>
-										Show Code
+										Show code
 									</AccordionTrigger>
 									<AccordionContent
 										className="border-b-0 border-x-0 border-t pb-0 shadow-none"
@@ -211,7 +212,7 @@ function LayoutContent({ config }: { config: ComponentConfigData }) {
 											onValueChange={setCurrentActiveCodeFile}
 											className="border-none rounded-none rounded-b-xl shadow-none group"
 										>
-											<CodeBlockHeader className="border-0 absolute right-0 z-10 group-hover:opacity-100 opacity-0 transition-opacity duration-150 ease-in-out bg-transparent">
+											<CodeBlockHeader className="border-0 absolute inset-e-0 z-10 bg-transparent">
 												<CodeBlockCopyButton />
 											</CodeBlockHeader>
 											<CodeBlockBody>
@@ -288,7 +289,11 @@ function ConfigReader() {
 
 export default function ComponentsLayout({ children }: { children: ReactNode }) {
 	return (
-		<main className="min-h-[calc(100vh-128px)] screen flex flex-col flex-1 gap-8 bg-background">
+		<main
+			id="main"
+			tabIndex={-1}
+			className="min-h-[calc(100vh-128px)] screen flex flex-col flex-1 gap-8 bg-background"
+		>
 			{children}
 		</main>
 	);

@@ -110,7 +110,8 @@ function PromptInputDemo() {
 			>
 				<PromptInputAttachments />
 				<PromptInputTextarea
-					placeholder="Ask the agent to inspect a file or draft a migration..."
+					aria-label="Message"
+					placeholder="Draft a migration for the users table"
 					submitOnEnter={status !== "streaming"}
 				/>
 				<PromptInputToolbar>
@@ -258,7 +259,8 @@ function PromptInputDemo() {
 			>
 				<PromptInputAttachments />
 				<PromptInputTextarea
-					placeholder="Ask the agent to inspect a file or draft a migration..."
+					aria-label="Message"
+					placeholder="Draft a migration for the users table"
 					submitOnEnter={status !== "streaming"}
 				/>
 				<PromptInputToolbar>

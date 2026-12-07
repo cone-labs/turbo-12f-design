@@ -16,7 +16,7 @@ const componentFiles: ManualFile[] = [
 const demoComponent = (
 	<Timezone
 		timestamp={Date.now() - 5 * 60 * 1000}
-		render={<Button variant="raised">Open Timezone</Button>}
+		render={<Button variant="raised">Open timezone</Button>}
 	/>
 );
 

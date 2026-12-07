@@ -47,6 +47,7 @@ function TestResultsDemo() {
 						type="button"
 						size="xs"
 						variant={filter === "all" ? "default" : "outline"}
+						aria-pressed={filter === "all"}
 						onClick={() => setFilter("all")}
 					>
 						All suites
@@ -55,6 +56,7 @@ function TestResultsDemo() {
 						type="button"
 						size="xs"
 						variant={filter === "failed" ? "default" : "outline"}
+						aria-pressed={filter === "failed"}
 						onClick={() => setFilter("failed")}
 					>
 						Failed only
@@ -167,6 +169,7 @@ function TestResultsDemo() {
 						type="button"
 						size="xs"
 						variant={filter === "all" ? "default" : "outline"}
+						aria-pressed={filter === "all"}
 						onClick={() => setFilter("all")}
 					>
 						All suites
@@ -175,6 +178,7 @@ function TestResultsDemo() {
 						type="button"
 						size="xs"
 						variant={filter === "failed" ? "default" : "outline"}
+						aria-pressed={filter === "failed"}
 						onClick={() => setFilter("failed")}
 					>
 						Failed only

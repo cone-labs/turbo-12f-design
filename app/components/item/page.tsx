@@ -30,7 +30,7 @@ const demoComponent = (
 				<Mail />
 			</ItemMedia>
 			<ItemContent>
-				<ItemTitle>New Message</ItemTitle>
+				<ItemTitle>New message</ItemTitle>
 				<ItemDescription>You have a new message from John Doe</ItemDescription>
 			</ItemContent>
 			<ItemActions>
@@ -43,7 +43,7 @@ const demoComponent = (
 				<Star />
 			</ItemMedia>
 			<ItemContent>
-				<ItemTitle>Featured Item</ItemTitle>
+				<ItemTitle>Featured item</ItemTitle>
 				<ItemDescription>This is a featured item with special content</ItemDescription>
 			</ItemContent>
 			<ItemActions>

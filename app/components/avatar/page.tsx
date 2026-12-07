@@ -1,6 +1,7 @@
 "use client";
 
 import type { ManualFile } from "@/components/installation-guide";
+import { Minus } from "lucide-react";
 import {
 	Avatar,
 	AvatarBadge,
@@ -50,7 +51,9 @@ const demoComponent = (
 				<Avatar title="Agus Mayol">
 					<AvatarImage src="https://github.com/agusmayol.png" alt="Agus Mayol" />
 					<AvatarFallback>AM</AvatarFallback>
-					<AvatarBadge aria-label="Online" />
+					<AvatarBadge className="bg-success">
+						<span className="sr-only">Online</span>
+					</AvatarBadge>
 				</Avatar>
 				<Avatar title="CLC Automation">
 					<AvatarImage src="https://github.com/clcautomation.png" alt="CLC Automation" />
@@ -59,10 +62,15 @@ const demoComponent = (
 				<Avatar title="Optics">
 					<AvatarImage src="/brand/turbo-12f-icon-dark.svg" alt="turbo-12f" />
 					<AvatarFallback>OP</AvatarFallback>
-					<AvatarBadge aria-label="Do not disturb" />
+					<AvatarBadge className="bg-muted-foreground">
+						<Minus />
+						<span className="sr-only">Do not disturb</span>
+					</AvatarBadge>
 				</Avatar>
 			</AvatarGroup>
-			<AvatarGroupCount aria-label="Three more people">+3</AvatarGroupCount>
+			<AvatarGroupCount>
+				+3<span className="sr-only"> more people</span>
+			</AvatarGroupCount>
 		</div>
 	</div>
 );

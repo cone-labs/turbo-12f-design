@@ -29,13 +29,13 @@ const demoComponent = (
 		<Button variant="destructive">Destructive</Button>
 		<Button variant="raised">Raised</Button>
 		<Button size="lg">Large</Button>
-		<Button size="icon-lg">
+		<Button size="icon-lg" aria-label="Add sparkle">
 			<Sparkle />
 		</Button>
-		<Button size="icon">
+		<Button size="icon" aria-label="Add sparkle">
 			<Sparkle />
 		</Button>
-		<Button size="icon-sm">
+		<Button size="icon-sm" aria-label="Add sparkle">
 			<Sparkle />
 		</Button>
 		<Button size="sm">Small</Button>
@@ -45,7 +45,7 @@ const demoComponent = (
 			render={
 				<Link href="#">
 					Link
-					<ArrowUpRight size={16} className="-ml-1" />
+					<ArrowUpRight size={16} className="-ms-1" />
 				</Link>
 			}
 		/>

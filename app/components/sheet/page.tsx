@@ -29,7 +29,7 @@ const demoComponent = (
 		<SheetTrigger
 			render={
 				<Button variant="raised" size="lg">
-					Open Sheet
+					Open sheet
 				</Button>
 			}
 		/>
@@ -42,13 +42,13 @@ const demoComponent = (
 			</SheetHeader>
 			<div className="grid gap-4 p-4">
 				<div className="grid grid-cols-4 items-center gap-4">
-					<Label htmlFor="name" className="text-right">
+					<Label htmlFor="name" className="text-end">
 						Name
 					</Label>
 					<Input id="name" defaultValue="Pedro Duarte" className="col-span-3" />
 				</div>
 				<div className="grid grid-cols-4 items-center gap-4">
-					<Label htmlFor="username" className="text-right">
+					<Label htmlFor="username" className="text-end">
 						Username
 					</Label>
 					<Input id="username" defaultValue="@peduarte" className="col-span-3" />

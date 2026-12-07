@@ -18,6 +18,7 @@ import {
 	type AIMessageFrom,
 } from "@/registry/optics/ai-elements/message";
 import { Button } from "@/registry/optics/button";
+import { toast } from "@/registry/optics/sonner";
 import generatedProps from "@/registry/optics/dist/ai-elements/chat.json";
 import componentCode from "@/registry/optics/dist/ai-elements/chat.tsx.txt";
 import { Trace, TraceDescription, TraceIcon, TraceLine, TraceTitle } from "@/registry/optics/trace";
@@ -112,7 +113,12 @@ function ChatDemo() {
 	}
 
 	function handleClearThread() {
+		const cleared = turns;
 		setTurns([]);
+		toast({
+			title: "Thread cleared",
+			button: { label: "Undo", onClick: () => setTurns(cleared) },
+		});
 	}
 
 	return (
@@ -190,6 +196,7 @@ import {
 } from "@/components/optics/ai-elements/chat";
 import { AIMessage, AIMessageContent, type AIMessageFrom } from "@/components/optics/ai-elements/message";
 import { Button } from "@/components/optics/button";
+import { toast } from "@/components/optics/sonner";
 import { Trace, TraceDescription, TraceIcon, TraceLine, TraceTitle } from "@/components/optics/trace";
 
 interface ChatEntry {
@@ -257,7 +264,12 @@ function ChatDemo() {
 	}
 
 	function handleClearThread() {
+		const cleared = turns;
 		setTurns([]);
+		toast({
+			title: "Thread cleared",
+			button: { label: "Undo", onClick: () => setTurns(cleared) },
+		});
 	}
 
 	return (

@@ -69,6 +69,7 @@ function SuggestionDemo() {
 						key={item}
 						suggestion={item}
 						variant={prompt === item ? "secondary" : "outline"}
+						aria-pressed={prompt === item}
 						onSelect={setPrompt}
 					/>
 				))}
@@ -80,13 +81,13 @@ function SuggestionDemo() {
 				onSubmitMessage={handleSubmit}
 				inputGroupClassName="rounded-xl bg-background dark:bg-background"
 			>
-				<PromptInputTextarea placeholder="Ask anything or pick a suggestion above..." />
+				<PromptInputTextarea aria-label="Message" placeholder="Explain this stack trace" />
 				<PromptInputToolbar>
 					<PromptInputTools>
 						<span className="px-2 text-xs text-muted-foreground">
 							{prompt.trim().length > 0
 								? "Press Enter or click Send to submit"
-								: "Click a suggestion to populate"}
+								: "Select a suggestion to fill the input"}
 						</span>
 					</PromptInputTools>
 					<PromptInputSubmit disabled={prompt.trim().length === 0} />
@@ -156,6 +157,7 @@ function SuggestionDemo() {
 						key={item}
 						suggestion={item}
 						variant={prompt === item ? "secondary" : "outline"}
+						aria-pressed={prompt === item}
 						onSelect={setPrompt}
 					/>
 				))}
@@ -167,13 +169,13 @@ function SuggestionDemo() {
 				onSubmitMessage={handleSubmit}
 				inputGroupClassName="rounded-xl bg-background dark:bg-background"
 			>
-				<PromptInputTextarea placeholder="Ask anything or pick a suggestion above..." />
+				<PromptInputTextarea aria-label="Message" placeholder="Explain this stack trace" />
 				<PromptInputToolbar>
 					<PromptInputTools>
 						<span className="px-2 text-xs text-muted-foreground">
 							{prompt.trim().length > 0
 								? "Press Enter or click Send to submit"
-								: "Click a suggestion to populate"}
+								: "Select a suggestion to fill the input"}
 						</span>
 					</PromptInputTools>
 					<PromptInputSubmit disabled={prompt.trim().length === 0} />

@@ -63,7 +63,7 @@ function ErrorBlockDemo() {
 		<div className="flex w-full max-w-xl flex-col gap-3">
 			<div className="flex items-center justify-between gap-2">
 				<span className="text-xs text-muted-foreground">
-					{statusNote ?? "Click Technical details to inspect and copy maintainer diagnostics."}
+					{statusNote ?? "Open Technical details to inspect and copy maintainer diagnostics."}
 				</span>
 				<Button
 					type="button"

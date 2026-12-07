@@ -23,37 +23,37 @@ const componentFiles = [
 
 const demoComponent = (
 	<Command className="rounded-lg border shadow-md max-w-md">
-		<CommandInput placeholder="Type a command or search..." />
+		<CommandInput aria-label="Search commands" placeholder="Calendar" />
 		<CommandList>
 			<CommandEmpty>No results found.</CommandEmpty>
 			<CommandGroup heading="Suggestions">
 				<CommandItem>
-					<Calendar className="mr-2 h-4 w-4" />
+					<Calendar className="me-2 h-4 w-4" />
 					<span>Calendar</span>
 				</CommandItem>
 				<CommandItem>
-					<Smile className="mr-2 h-4 w-4" />
-					<span>Search Emoji</span>
+					<Smile className="me-2 h-4 w-4" />
+					<span>Search emoji</span>
 				</CommandItem>
 				<CommandItem>
-					<Calculator className="mr-2 h-4 w-4" />
+					<Calculator className="me-2 h-4 w-4" />
 					<span>Calculator</span>
 				</CommandItem>
 			</CommandGroup>
 			<CommandSeparator />
 			<CommandGroup heading="Settings">
 				<CommandItem>
-					<User className="mr-2 h-4 w-4" />
+					<User className="me-2 h-4 w-4" />
 					<span>Profile</span>
 					<CommandShortcut>⌘P</CommandShortcut>
 				</CommandItem>
 				<CommandItem>
-					<CreditCard className="mr-2 h-4 w-4" />
+					<CreditCard className="me-2 h-4 w-4" />
 					<span>Billing</span>
 					<CommandShortcut>⌘B</CommandShortcut>
 				</CommandItem>
 				<CommandItem>
-					<Settings className="mr-2 h-4 w-4" />
+					<Settings className="me-2 h-4 w-4" />
 					<span>Settings</span>
 					<CommandShortcut>⌘S</CommandShortcut>
 				</CommandItem>

@@ -56,7 +56,8 @@ export default function Page() {
 
 				<div className="mt-2 text-center text-sm text-muted-foreground">
 					<p>
-						Showing {BLOCKS.length} {BLOCKS.length === 1 ? "block" : "blocks"}
+						Showing {BLOCKS.length.toLocaleString()}{" "}
+						{new Intl.PluralRules().select(BLOCKS.length) === "one" ? "block" : "blocks"}
 					</p>
 				</div>
 			</div>

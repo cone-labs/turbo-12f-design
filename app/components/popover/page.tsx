@@ -15,7 +15,7 @@ const componentFiles: ManualFile[] = [
 
 const demoComponent = (
 	<Popover>
-		<PopoverTrigger render={<Button variant="raised">Open Popover</Button>} />
+		<PopoverTrigger render={<Button variant="raised">Open popover</Button>} />
 		<PopoverContent>
 			<div className="space-y-2">
 				<h4 className="font-medium leading-none">Dimensions</h4>

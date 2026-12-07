@@ -15,7 +15,7 @@ const componentFiles: ManualFile[] = [
 ];
 
 const demoComponent = (
-	<div className="w-[450px]">
+	<div className="w-full max-w-[450px]">
 		<AspectRatio ratio={16 / 9} className="bg-muted">
 			<Image
 				src="/images/background-placeholder.jpeg"

@@ -24,13 +24,13 @@ const componentFiles: ManualFile[] = [
 ];
 
 const demoComponent = (
-	<div className="flex items-stretch justify-center gap-4">
-		<Card className="w-[350px]">
+	<div className="flex flex-wrap items-stretch justify-center gap-4">
+		<Card className="w-full max-w-[350px]">
 			<CardHeader>
 				<CardTitle>Notifications</CardTitle>
 				<CardDescription>You have 3 unread messages.</CardDescription>
 				<CardAction>
-					<Button size="icon-sm" variant="ghost">
+					<Button size="icon-sm" variant="ghost" aria-label="Open notifications">
 						<Bell />
 					</Button>
 				</CardAction>
@@ -43,12 +43,12 @@ const demoComponent = (
 			</CardFooter>
 		</Card>
 
-		<Card className="w-[350px]" decorations>
+		<Card className="w-full max-w-[350px]" decorations>
 			<CardHeader>
 				<CardTitle>Notifications</CardTitle>
 				<CardDescription>You have 3 unread messages.</CardDescription>
 				<CardAction>
-					<Button size="icon-sm" variant="ghost">
+					<Button size="icon-sm" variant="ghost" aria-label="Open notifications">
 						<Bell />
 					</Button>
 				</CardAction>

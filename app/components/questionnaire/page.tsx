@@ -75,7 +75,7 @@ function QuestionnaireDemo() {
 						</div>
 						<div className="flex items-center justify-between gap-4">
 							<dt className="text-muted-foreground">Focus areas</dt>
-							<dd className="text-right font-medium">
+							<dd className="text-end font-medium">
 								{submitted.features.length > 0 ? submitted.features.join(", ") : "Skipped"}
 							</dd>
 						</div>
@@ -228,7 +228,7 @@ function QuestionnaireDemo() {
 						</div>
 						<div className="flex items-center justify-between gap-4">
 							<dt className="text-muted-foreground">Focus areas</dt>
-							<dd className="text-right font-medium">
+							<dd className="text-end font-medium">
 								{submitted.features.length > 0 ? submitted.features.join(", ") : "Skipped"}
 							</dd>
 						</div>

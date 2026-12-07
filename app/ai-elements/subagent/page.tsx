@@ -72,6 +72,7 @@ function SubagentDemo() {
 							type="button"
 							size="xs"
 							variant={status === option.value ? "default" : "outline"}
+							aria-pressed={status === option.value}
 							onClick={() => handleSelectStatus(option.value)}
 						>
 							{option.label}
@@ -103,7 +104,7 @@ function SubagentDemo() {
 							status={status}
 							summary={
 								status === "running"
-									? "Checking barrel exports and prop types..."
+									? "Checking barrel exports and prop types…"
 									: status === "error"
 										? "Type mismatch in SubagentResult props"
 										: "All 5 exported symbols verified"
@@ -119,7 +120,7 @@ function SubagentDemo() {
 							}
 						>
 							{status === "running"
-								? "Streaming tool results from subagent..."
+								? "Streaming tool results from subagent…"
 								: status === "error"
 									? "Subagent stopped with 1 error while verifying component exports."
 									: "Verified trace primitives, collapsible state, and exported TypeScript types."}
@@ -194,6 +195,7 @@ function SubagentDemo() {
 							type="button"
 							size="xs"
 							variant={status === option.value ? "default" : "outline"}
+							aria-pressed={status === option.value}
 							onClick={() => handleSelectStatus(option.value)}
 						>
 							{option.label}
@@ -225,7 +227,7 @@ function SubagentDemo() {
 							status={status}
 							summary={
 								status === "running"
-									? "Checking barrel exports and prop types..."
+									? "Checking barrel exports and prop types…"
 									: status === "error"
 										? "Type mismatch in SubagentResult props"
 										: "All 5 exported symbols verified"
@@ -241,7 +243,7 @@ function SubagentDemo() {
 							}
 						>
 							{status === "running"
-								? "Streaming tool results from subagent..."
+								? "Streaming tool results from subagent…"
 								: status === "error"
 									? "Subagent stopped with 1 error while verifying component exports."
 									: "Verified trace primitives, collapsible state, and exported TypeScript types."}

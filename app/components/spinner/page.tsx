@@ -15,8 +15,8 @@ const componentFiles: ManualFile[] = [
 const demoComponent = (
 	<div className="flex items-center justify-center gap-4">
 		<Spinner />
-		<Spinner size="size-8" />
-		<Spinner size="size-12" />
+		<Spinner size="size-8" aria-hidden />
+		<Spinner size="size-12" aria-hidden />
 	</div>
 );
 

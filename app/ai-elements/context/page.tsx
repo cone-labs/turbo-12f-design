@@ -128,6 +128,7 @@ function ContextDemo() {
 						type="button"
 						size="sm"
 						variant={selectedId === preset.id ? "default" : "outline"}
+						aria-pressed={selectedId === preset.id}
 						onClick={() => setSelectedId(preset.id)}
 					>
 						{preset.label}
@@ -135,7 +136,7 @@ function ContextDemo() {
 				))}
 			</div>
 			<p className="text-xs text-muted-foreground">
-				Hover the ring gauge to inspect the token breakdown.
+				Hover or focus the ring gauge to inspect the token breakdown.
 			</p>
 		</div>
 	);
@@ -246,6 +247,7 @@ function ContextDemo() {
 						type="button"
 						size="sm"
 						variant={selectedId === preset.id ? "default" : "outline"}
+						aria-pressed={selectedId === preset.id}
 						onClick={() => setSelectedId(preset.id)}
 					>
 						{preset.label}
@@ -253,7 +255,7 @@ function ContextDemo() {
 				))}
 			</div>
 			<p className="text-xs text-muted-foreground">
-				Hover the ring gauge to inspect the token breakdown.
+				Hover or focus the ring gauge to inspect the token breakdown.
 			</p>
 		</div>
 	);

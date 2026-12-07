@@ -68,8 +68,8 @@ const demoComponent = (
 			onClick={() =>
 				toast({
 					type: "success",
-					title: "Success!",
-					description: "Your action was completed successfully.",
+					title: "Changes saved",
+					description: "Your profile is up to date.",
 				})
 			}
 		>
@@ -80,8 +80,12 @@ const demoComponent = (
 			onClick={() =>
 				toast({
 					type: "error",
-					title: "Error",
-					description: "Something went wrong.",
+					title: "Unable to save",
+					description: "Check your connection and try again.",
+					button: {
+						label: "Try again",
+						onClick: () => toast({ type: "success", title: "Changes saved" }),
+					},
 				})
 			}
 		>
@@ -104,8 +108,8 @@ const demoComponent = (
 			onClick={() =>
 				toast({
 					type: "warning",
-					title: "Warning",
-					description: "Please be careful.",
+					title: "Storage almost full",
+					description: "You've used 90% of 5 GB.",
 				})
 			}
 		>
@@ -117,9 +121,9 @@ const demoComponent = (
 				toast({
 					type: "promise",
 					promise: new Promise((resolve) => setTimeout(resolve, 2000)),
-					loading: "Loading...",
-					success: "Done!",
-					error: "Failed!",
+					loading: "Saving…",
+					success: "Saved",
+					error: "Unable to save. Try again.",
 				})
 			}
 		>

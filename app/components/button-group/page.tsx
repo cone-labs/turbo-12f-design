@@ -51,13 +51,13 @@ const demoComponent = (
 			<ButtonGroup>
 				<ButtonGroupText variant="raised">Actions</ButtonGroupText>
 				<ButtonGroupSeparator />
-				<Button variant="raised" animation="colors">
+				<Button variant="raised" animation="colors" aria-label="Copy">
 					<Copy />
 				</Button>
-				<Button variant="raised" animation="colors">
+				<Button variant="raised" animation="colors" aria-label="Download">
 					<Download />
 				</Button>
-				<Button variant="raised" animation="colors">
+				<Button variant="raised" animation="colors" aria-label="Share">
 					<Share2 />
 				</Button>
 			</ButtonGroup>

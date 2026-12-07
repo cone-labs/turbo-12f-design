@@ -48,7 +48,12 @@ const chartConfig = {
 } satisfies ChartConfig;
 
 const demoComponent = (
-	<ChartContainer config={chartConfig} className="w-full max-w-4xl">
+	<ChartContainer
+		config={chartConfig}
+		className="w-full max-w-4xl"
+		aria-label="Visitors and sales, January to June"
+		description="Visitors rose from 1,200 in January to 2,100 in June. Sales rose from 900 to 1,700 over the same months."
+	>
 		<LineChart data={data} margin={{ left: 8, right: 8 }}>
 			<CartesianGrid strokeDasharray="4 4" vertical={false} />
 			<XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={10} />
@@ -68,6 +73,9 @@ const demoComponent = (
 				dataKey="sales"
 				stroke="var(--color-sales)"
 				strokeWidth={2.5}
+				// A dashed stroke tells the series apart by shape, not hue alone; the legend swatch follows.
+				strokeDasharray="6 4"
+				legendType="plainline"
 				dot={false}
 				activeDot={{ r: 5 }}
 			/>

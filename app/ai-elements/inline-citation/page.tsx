@@ -103,7 +103,7 @@ const demoComponent = (
 			.
 		</p>
 		<p className="text-xs text-muted-foreground">
-			Hover any citation pill to inspect quotes and cycle through sources.
+			Hover or focus any citation pill to inspect quotes and cycle through sources.
 		</p>
 	</div>
 );

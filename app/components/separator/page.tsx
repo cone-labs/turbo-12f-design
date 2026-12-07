@@ -29,7 +29,7 @@ const demoComponent = (
 		<Separator decoration className="my-4" />
 
 		<div className="w-full">
-			<h4 className="text-sm font-medium">With Decorations</h4>
+			<h4 className="text-sm font-medium">With decorations</h4>
 			<Separator decoration className="my-4" />
 		</div>
 	</>

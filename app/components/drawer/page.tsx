@@ -25,22 +25,22 @@ const componentFiles = [
 
 const demoComponent = (
 	<Drawer>
-		<DrawerTrigger render={<Button variant="raised">Open Drawer</Button>} />
+		<DrawerTrigger render={<Button variant="raised">Change email</Button>} />
 		<DrawerContent>
 			<DrawerHeader>
-				<DrawerTitle>Are you absolutely sure?</DrawerTitle>
-				<DrawerDescription>This action cannot be undone.</DrawerDescription>
+				<DrawerTitle>Change email</DrawerTitle>
+				<DrawerDescription>We'll send a confirmation link to the new address.</DrawerDescription>
 			</DrawerHeader>
 			<div className="p-4 pb-0">
 				<div className="space-y-4">
 					<div className="grid gap-2">
 						<Label htmlFor="email">Email</Label>
-						<Input id="email" placeholder="name@example.com" />
+						<Input id="email" type="email" autoComplete="email" placeholder="name@example.com" />
 					</div>
 				</div>
 			</div>
 			<DrawerFooter>
-				<Button>Submit</Button>
+				<Button>Save email</Button>
 				<DrawerClose render={<Button variant="raised">Cancel</Button>} />
 			</DrawerFooter>
 		</DrawerContent>

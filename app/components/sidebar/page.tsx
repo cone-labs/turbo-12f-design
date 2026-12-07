@@ -44,7 +44,7 @@ const demoComponent = (
 							<span className="text-sm font-semibold truncate">Project</span>
 							<SidebarTrigger className="h-7 w-7" />
 						</div>
-						<Input placeholder="Search" className="h-8 text-xs" />
+						<Input aria-label="Search" placeholder="Search" className="h-8 text-base sm:text-xs" />
 					</SidebarHeader>
 					<SidebarContent>
 						<SidebarGroup>

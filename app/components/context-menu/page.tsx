@@ -30,7 +30,7 @@ const demoComponent = (
 		<ContextMenuTrigger>
 			<div className="bg-muted rounded-lg p-8 border border-dashed flex items-center justify-center">
 				<p className="text-muted-foreground text-sm select-none">
-					Right click here to see the context menu
+					Right-click or press Shift+F10 to open the menu
 				</p>
 			</div>
 		</ContextMenuTrigger>
@@ -48,19 +48,19 @@ const demoComponent = (
 				<ContextMenuShortcut>⌘R</ContextMenuShortcut>
 			</ContextMenuItem>
 			<ContextMenuSub>
-				<ContextMenuSubTrigger inset>More Tools</ContextMenuSubTrigger>
+				<ContextMenuSubTrigger inset>More tools</ContextMenuSubTrigger>
 				<ContextMenuSubContent className="w-44">
-					<ContextMenuItem>Save Page...</ContextMenuItem>
-					<ContextMenuItem>Create Shortcut...</ContextMenuItem>
-					<ContextMenuItem>Name Window...</ContextMenuItem>
+					<ContextMenuItem>Save page…</ContextMenuItem>
+					<ContextMenuItem>Create shortcut…</ContextMenuItem>
+					<ContextMenuItem>Name window…</ContextMenuItem>
 					<ContextMenuSeparator />
-					<ContextMenuItem>Developer Tools</ContextMenuItem>
+					<ContextMenuItem>Developer tools</ContextMenuItem>
 					<ContextMenuSeparator />
 					<ContextMenuItem variant="destructive">Delete</ContextMenuItem>
 				</ContextMenuSubContent>
 			</ContextMenuSub>
 			<ContextMenuSeparator />
-			<ContextMenuCheckboxItem checked>Show Bookmarks</ContextMenuCheckboxItem>
+			<ContextMenuCheckboxItem checked>Show bookmarks</ContextMenuCheckboxItem>
 			<ContextMenuCheckboxItem>Show Full URLs</ContextMenuCheckboxItem>
 			<ContextMenuSeparator />
 			<ContextMenuRadioGroup value="pedro">

@@ -23,7 +23,7 @@ const componentFiles: ManualFile[] = [
 const slides = [1, 2, 3, 4, 5];
 
 const demoComponent = (
-	<Carousel className="w-full max-w-xs">
+	<Carousel aria-label="Featured slides" className="w-full max-w-xs">
 		<CarouselContent>
 			{slides.map((slide) => (
 				<CarouselItem key={slide}>

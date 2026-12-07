@@ -75,6 +75,7 @@ function ToolDemo() {
 							type="button"
 							size="xs"
 							variant={lifecycleState === stateOption ? "default" : "outline"}
+							aria-pressed={lifecycleState === stateOption}
 							onClick={() => setLifecycleState(stateOption)}
 						>
 							{stateOption}
@@ -194,6 +195,7 @@ function ToolDemo() {
 							type="button"
 							size="xs"
 							variant={lifecycleState === stateOption ? "default" : "outline"}
+							aria-pressed={lifecycleState === stateOption}
 							onClick={() => setLifecycleState(stateOption)}
 						>
 							{stateOption}

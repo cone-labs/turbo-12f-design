@@ -83,7 +83,7 @@ function ChainOfThoughtDemo() {
 		<div className="flex w-full max-w-lg flex-col gap-4">
 			<ChainOfThought defaultOpen className="rounded-xl border bg-background p-4">
 				<ChainOfThoughtHeader status={isComplete ? "complete" : "active"}>
-					{isComplete ? "Researched in 4 steps" : "Researching implementation..."}
+					{isComplete ? "Researched in 4 steps" : "Researching implementation…"}
 				</ChainOfThoughtHeader>
 				<ChainOfThoughtContent>
 					{RESEARCH_STEPS.map((step, index) => {
@@ -198,7 +198,7 @@ function ChainOfThoughtDemo() {
 		<div className="flex w-full max-w-lg flex-col gap-4">
 			<ChainOfThought defaultOpen className="rounded-xl border bg-background p-4">
 				<ChainOfThoughtHeader status={isComplete ? "complete" : "active"}>
-					{isComplete ? "Researched in 4 steps" : "Researching implementation..."}
+					{isComplete ? "Researched in 4 steps" : "Researching implementation…"}
 				</ChainOfThoughtHeader>
 				<ChainOfThoughtContent>
 					{RESEARCH_STEPS.map((step, index) => {

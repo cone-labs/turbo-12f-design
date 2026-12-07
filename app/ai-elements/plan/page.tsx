@@ -115,7 +115,7 @@ function PlanDemo() {
 
 			<div className="flex items-center justify-between gap-3 border-t pt-3">
 				<span className="text-xs text-muted-foreground">
-					{isComplete ? "All steps completed" : "Click to test live step progress"}
+					{isComplete ? "All steps completed" : "Advance a step to test live progress"}
 				</span>
 				<Button type="button" variant="outline" size="sm" onClick={handleAdvanceStep}>
 					{isComplete ? "Reset progress" : "Advance step"}
@@ -232,7 +232,7 @@ function PlanDemo() {
 
 			<div className="flex items-center justify-between gap-3 border-t pt-3">
 				<span className="text-xs text-muted-foreground">
-					{isComplete ? "All steps completed" : "Click to test live step progress"}
+					{isComplete ? "All steps completed" : "Advance a step to test live progress"}
 				</span>
 				<Button type="button" variant="outline" size="sm" onClick={handleAdvanceStep}>
 					{isComplete ? "Reset progress" : "Advance step"}

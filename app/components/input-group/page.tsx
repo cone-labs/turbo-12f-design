@@ -20,7 +20,7 @@ const componentFiles = [
 const demoComponent = (
 	<div className="w-full max-w-sm">
 		<InputGroup variant="raised">
-			<InputGroupInput placeholder="Search..." />
+			<InputGroupInput aria-label="Search" placeholder="Button" />
 			<InputGroupAddon>
 				<Search className="size-4" />
 			</InputGroupAddon>

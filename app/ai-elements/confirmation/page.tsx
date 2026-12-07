@@ -37,28 +37,32 @@ function ConfirmationDemo() {
 			<Confirmation state={state} approval={approval}>
 				<ConfirmationTitle description=".next/cache">Clear build cache</ConfirmationTitle>
 				<ConfirmationRequest>
-					<p className="pl-6 text-xs leading-relaxed text-muted-foreground">
+					<p className="ps-6 text-xs leading-relaxed text-muted-foreground">
 						Removes compiled cache entries from{" "}
 						<code className="font-mono text-foreground">.next/cache</code> before running a clean
 						production build.
 					</p>
 				</ConfirmationRequest>
 				<ConfirmationAccepted>
-					<p className="pl-6 text-xs leading-relaxed text-muted-foreground">
+					<p className="ps-6 text-xs leading-relaxed text-muted-foreground">
 						Tool execution approved. Clearing cached build artifacts and starting compilation.
 					</p>
 				</ConfirmationAccepted>
 				<ConfirmationRejected>
-					<p className="pl-6 text-xs leading-relaxed text-destructive">
+					<p className="ps-6 text-xs leading-relaxed text-destructive">
 						Tool execution denied. Existing build cache files were left untouched.
 					</p>
 				</ConfirmationRejected>
 				<ConfirmationActions>
 					<ConfirmationAction intent="deny" onClick={() => setState("rejected")}>
-						Deny
+						Keep cache
 					</ConfirmationAction>
-					<ConfirmationAction intent="approve" onClick={() => setState("approved")}>
-						Approve
+					<ConfirmationAction
+						intent="approve"
+						variant="destructive"
+						onClick={() => setState("approved")}
+					>
+						Clear cache
 					</ConfirmationAction>
 				</ConfirmationActions>
 			</Confirmation>
@@ -107,27 +111,27 @@ function ConfirmationDemo() {
 			<Confirmation state={state} approval={approval}>
 				<ConfirmationTitle description=".next/cache">Clear build cache</ConfirmationTitle>
 				<ConfirmationRequest>
-					<p className="pl-6 text-xs leading-relaxed text-muted-foreground">
+					<p className="ps-6 text-xs leading-relaxed text-muted-foreground">
 						Removes compiled cache entries from <code className="font-mono text-foreground">.next/cache</code>{" "}
 						before running a clean production build.
 					</p>
 				</ConfirmationRequest>
 				<ConfirmationAccepted>
-					<p className="pl-6 text-xs leading-relaxed text-muted-foreground">
+					<p className="ps-6 text-xs leading-relaxed text-muted-foreground">
 						Tool execution approved. Clearing cached build artifacts and starting compilation.
 					</p>
 				</ConfirmationAccepted>
 				<ConfirmationRejected>
-					<p className="pl-6 text-xs leading-relaxed text-destructive">
+					<p className="ps-6 text-xs leading-relaxed text-destructive">
 						Tool execution denied. Existing build cache files were left untouched.
 					</p>
 				</ConfirmationRejected>
 				<ConfirmationActions>
 					<ConfirmationAction intent="deny" onClick={() => setState("rejected")}>
-						Deny
+						Keep cache
 					</ConfirmationAction>
-					<ConfirmationAction intent="approve" onClick={() => setState("approved")}>
-						Approve
+					<ConfirmationAction intent="approve" variant="destructive" onClick={() => setState("approved")}>
+						Clear cache
 					</ConfirmationAction>
 				</ConfirmationActions>
 			</Confirmation>

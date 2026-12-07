@@ -114,7 +114,7 @@ const demoComponent = (
 		<NativeSelect size="sm" aria-label="Select workflow status" defaultValue="in-progress">
 			<NativeSelectOptGroup label="Status">
 				<NativeSelectOption value="todo">Todo</NativeSelectOption>
-				<NativeSelectOption value="in-progress">In Progress</NativeSelectOption>
+				<NativeSelectOption value="in-progress">In progress</NativeSelectOption>
 				<NativeSelectOption value="done">Done</NativeSelectOption>
 			</NativeSelectOptGroup>
 		</NativeSelect>

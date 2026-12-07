@@ -44,7 +44,7 @@ const componentConfig: ComponentConfigData = {
 	header: {
 		title: "Show More",
 		description:
-			'An expandable content component that shows a "Show More" button when content exceeds a specified length or number of lines.',
+			'An expandable content component that shows a "Show more" button when content exceeds a specified length or number of lines.',
 		href: "https://ui.shadcn.com/docs/components/accordion",
 		hrefText: "shadcn/ui",
 	},

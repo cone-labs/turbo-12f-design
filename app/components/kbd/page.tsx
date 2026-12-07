@@ -24,7 +24,8 @@ const demoComponent = (
 		<div className="flex items-center gap-2">
 			<p className="text-sm">Or use</p>
 			<KbdGroup>
-				<Kbd useHotkey>⌘ + K</Kbd>
+				<Kbd useHotkey>⌘</Kbd>
+				<Kbd useHotkey>K</Kbd>
 			</KbdGroup>
 		</div>
 	</div>

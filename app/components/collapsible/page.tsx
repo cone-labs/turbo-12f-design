@@ -72,13 +72,13 @@ const propsData = [
 
 const demoComponent = (
 	<Collapsible defaultOpen={false} className="w-full max-w-md space-y-2">
-		<div className="flex items-center justify-between space-x-4 px-4">
+		<div className="flex items-center justify-between gap-4 px-4">
 			<h4 className="text-sm font-semibold">@agusmayol starred 3 repositories</h4>
 			<CollapsibleTrigger
 				render={
 					<Button variant="raised" size="icon">
 						<ChevronDown className="h-4 w-4" />
-						<span className="sr-only">Toggle</span>
+						<span className="sr-only">Show starred repositories</span>
 					</Button>
 				}
 			/>

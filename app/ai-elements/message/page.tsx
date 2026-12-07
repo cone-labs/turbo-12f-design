@@ -90,25 +90,25 @@ function MessageDemo() {
 						<AIMessageBranchPrevious />
 						<AIMessageBranchPage />
 						<AIMessageBranchNext />
-						<AIMessageActions className="ml-auto">
+						<AIMessageActions className="ms-auto">
 							<AIMessageCopyButton value={activeDraft.plainText} />
 							<AIMessageAction
-								tooltip={currentFeedback === "up" ? "Marked helpful" : "Helpful"}
-								label="Thumbs up"
+								tooltip="Mark helpful"
+								label="Mark helpful"
 								aria-pressed={currentFeedback === "up"}
-								className={currentFeedback === "up" ? "text-success" : undefined}
 								onClick={() => handleFeedback("up")}
 							>
-								<ThumbsUpIcon />
+								<ThumbsUpIcon className={currentFeedback === "up" ? "fill-current" : undefined} />
 							</AIMessageAction>
 							<AIMessageAction
-								tooltip={currentFeedback === "down" ? "Marked not helpful" : "Not helpful"}
-								label="Thumbs down"
+								tooltip="Mark not helpful"
+								label="Mark not helpful"
 								aria-pressed={currentFeedback === "down"}
-								className={currentFeedback === "down" ? "text-destructive" : undefined}
 								onClick={() => handleFeedback("down")}
 							>
-								<ThumbsDownIcon />
+								<ThumbsDownIcon
+									className={currentFeedback === "down" ? "fill-current" : undefined}
+								/>
 							</AIMessageAction>
 						</AIMessageActions>
 					</AIMessageBranch>
@@ -200,27 +200,23 @@ function MessageDemo() {
 						<AIMessageBranchPrevious />
 						<AIMessageBranchPage />
 						<AIMessageBranchNext />
-						<AIMessageActions className="ml-auto">
+						<AIMessageActions className="ms-auto">
 							<AIMessageCopyButton value={activeDraft.plainText} />
 							<AIMessageAction
-								tooltip={currentFeedback === "up" ? "Marked helpful" : "Helpful"}
-								label="Thumbs up"
+								tooltip="Mark helpful"
+								label="Mark helpful"
 								aria-pressed={currentFeedback === "up"}
-								className={
-									currentFeedback === "up" ? "text-success" : undefined
-								}
 								onClick={() => handleFeedback("up")}
 							>
-								<ThumbsUpIcon />
+								<ThumbsUpIcon className={currentFeedback === "up" ? "fill-current" : undefined} />
 							</AIMessageAction>
 							<AIMessageAction
-								tooltip={currentFeedback === "down" ? "Marked not helpful" : "Not helpful"}
-								label="Thumbs down"
+								tooltip="Mark not helpful"
+								label="Mark not helpful"
 								aria-pressed={currentFeedback === "down"}
-								className={currentFeedback === "down" ? "text-destructive" : undefined}
 								onClick={() => handleFeedback("down")}
 							>
-								<ThumbsDownIcon />
+								<ThumbsDownIcon className={currentFeedback === "down" ? "fill-current" : undefined} />
 							</AIMessageAction>
 						</AIMessageActions>
 					</AIMessageBranch>

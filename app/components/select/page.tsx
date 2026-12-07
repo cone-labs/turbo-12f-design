@@ -11,6 +11,7 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@/registry/optics/select";
+import { Label } from "@/registry/optics/label";
 import { ComponentConfig, type ComponentConfigData } from "../layout";
 
 const componentFiles: ManualFile[] = [
@@ -21,21 +22,28 @@ const componentFiles: ManualFile[] = [
 ];
 
 const demoComponent = (
-	<Select defaultValue="apple">
-		<SelectTrigger variant="raised">
-			<SelectValue placeholder="Select a fruit" />
-		</SelectTrigger>
-		<SelectContent>
-			<SelectGroup>
-				<SelectLabel>Fruits</SelectLabel>
-				<SelectItem value="apple">Apple</SelectItem>
-				<SelectItem value="banana">Banana</SelectItem>
-				<SelectItem value="blueberry">Blueberry</SelectItem>
-				<SelectItem value="grapes">Grapes</SelectItem>
-				<SelectItem value="pineapple">Pineapple</SelectItem>
-			</SelectGroup>
-		</SelectContent>
-	</Select>
+	<div className="flex flex-col gap-2">
+		<Label id="fruit-label">Fruit</Label>
+		<Select defaultValue="apple">
+			<SelectTrigger
+				variant="raised"
+				id="fruit-trigger"
+				aria-labelledby="fruit-label fruit-trigger"
+			>
+				<SelectValue placeholder="Select a fruit" />
+			</SelectTrigger>
+			<SelectContent>
+				<SelectGroup>
+					<SelectLabel>Fruits</SelectLabel>
+					<SelectItem value="apple">Apple</SelectItem>
+					<SelectItem value="banana">Banana</SelectItem>
+					<SelectItem value="blueberry">Blueberry</SelectItem>
+					<SelectItem value="grapes">Grapes</SelectItem>
+					<SelectItem value="pineapple">Pineapple</SelectItem>
+				</SelectGroup>
+			</SelectContent>
+		</Select>
+	</div>
 );
 
 const componentConfig: ComponentConfigData = {

@@ -19,7 +19,7 @@ const demoComponent = (
 			<StarRating />
 		</div>
 		<div className="flex flex-col items-center gap-2">
-			<p className="text-sm text-muted-foreground">With Value</p>
+			<p className="text-sm text-muted-foreground">With value</p>
 			<StarRating defaultValue={3} />
 		</div>
 		<div className="flex flex-col items-center gap-2">

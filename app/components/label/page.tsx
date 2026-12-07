@@ -16,7 +16,13 @@ const componentFiles: ManualFile[] = [
 const demoComponent = (
 	<div className="flex flex-col gap-2 max-w-sm">
 		<Label htmlFor="email">Email</Label>
-		<Input id="email" type="email" variant="raised" placeholder="Enter your email" />
+		<Input
+			id="email"
+			type="email"
+			variant="raised"
+			placeholder="name@example.com"
+			autoComplete="email"
+		/>
 	</div>
 );
 

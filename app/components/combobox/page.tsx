@@ -23,7 +23,7 @@ const frameworks = ["Next.js", "SvelteKit", "Nuxt.js", "Remix", "Astro"];
 
 const demoComponent = (
 	<Combobox items={frameworks}>
-		<ComboboxInput placeholder="Select a framework..." showClear className="w-64" />
+		<ComboboxInput aria-label="Framework" placeholder="Next.js" showClear className="w-64" />
 		<ComboboxContent>
 			<ComboboxEmpty>No frameworks found.</ComboboxEmpty>
 			<ComboboxList>
