@@ -150,7 +150,7 @@ function TerminalStatus({
 				className={cn("shrink-0", className)}
 				{...props}
 			>
-				<LoaderCircleIcon className="animate-spin" />
+				<LoaderCircleIcon className="motion-safe:animate-spin motion-reduce:animate-pulse" />
 				Running
 			</Badge>
 		);

@@ -30,7 +30,7 @@ type TraceStatus = "pending" | "running" | "completed" | "error" | "skipped";
 
 const traceStatusIcons: Record<TraceStatus, React.ReactNode> = {
 	pending: <CircleDashedIcon />,
-	running: <Loader2Icon className="animate-spin" />,
+	running: <Loader2Icon className="motion-safe:animate-spin motion-reduce:animate-pulse" />,
 	completed: <CircleCheckIcon />,
 	error: <CircleAlertIcon />,
 	skipped: <CircleSlashIcon />,

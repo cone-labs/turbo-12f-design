@@ -60,7 +60,7 @@ function Task({
 
 function TaskStatusIcon({ status }: { status: TaskStatus }) {
 	if (status === "running") {
-		return <LoaderCircleIcon className="animate-spin" />;
+		return <LoaderCircleIcon className="motion-safe:animate-spin motion-reduce:animate-pulse" />;
 	}
 	if (status === "error") {
 		return <CircleAlertIcon />;

@@ -639,7 +639,7 @@ function PromptInputSubmit({
 	let defaultAriaLabel = "Send";
 
 	if (resolvedStatus === "submitted") {
-		icon = <Loader2Icon className="animate-spin" />;
+		icon = <Loader2Icon className="motion-safe:animate-spin motion-reduce:animate-pulse" />;
 		defaultAriaLabel = "Sending";
 	} else if (resolvedStatus === "streaming") {
 		icon = <SquareIcon className="fill-current" />;

@@ -212,7 +212,9 @@ function getStepDefaultIcon(status: PlanStepStatus): React.ReactNode {
 		case "completed":
 			return <CircleCheckIcon className="text-success" />;
 		case "in-progress":
-			return <LoaderCircleIcon className="animate-spin text-foreground" />;
+			return (
+				<LoaderCircleIcon className="motion-safe:animate-spin motion-reduce:animate-pulse text-foreground" />
+			);
 		case "pending":
 			return <CircleIcon />;
 		case "error":

@@ -222,7 +222,7 @@ function QueueItemIndicator({
 				(isCompleted ? (
 					<CircleCheckIcon />
 				) : isRunning ? (
-					<LoaderCircleIcon className="animate-spin" />
+					<LoaderCircleIcon className="motion-safe:animate-spin motion-reduce:animate-pulse" />
 				) : (
 					<CircleIcon />
 				))}

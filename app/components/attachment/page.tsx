@@ -46,7 +46,7 @@ const demoComponent = (
 
 		<Attachment orientation="horizontal" state="uploading">
 			<AttachmentMedia variant="icon">
-				<Loader2 className="animate-spin" />
+				<Loader2 className="motion-safe:animate-spin motion-reduce:animate-pulse" />
 			</AttachmentMedia>
 			<AttachmentContent>
 				<AttachmentTitle>design-system.fig</AttachmentTitle>

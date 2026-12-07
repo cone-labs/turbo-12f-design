@@ -63,7 +63,7 @@ function mapTraceStatus(
 function renderStatusIcon(status?: ChainOfThoughtStatus, fallback?: React.ReactNode) {
 	switch (status) {
 		case "active":
-			return <LoaderCircleIcon className="animate-spin" />;
+			return <LoaderCircleIcon className="motion-safe:animate-spin motion-reduce:animate-pulse" />;
 		case "error":
 			return <CircleAlertIcon />;
 		case "pending":

@@ -108,7 +108,7 @@ function ToolStateBadgeIcon({ state }: { state: ToolState }) {
 	switch (state) {
 		case "input-streaming":
 		case "input-available":
-			return <LoaderCircleIcon className="animate-spin" />;
+			return <LoaderCircleIcon className="motion-safe:animate-spin motion-reduce:animate-pulse" />;
 		case "approval-requested":
 			return <ClockIcon />;
 		case "output-available":
