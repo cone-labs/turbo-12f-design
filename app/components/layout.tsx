@@ -56,7 +56,7 @@ export interface ComponentConfigData {
 	header?: ComponentConfigHeader;
 	content?: ComponentConfigContent;
 	installation?: ComponentConfigInstallation;
-	props?: Array<ComponentPropsGroup> | string;
+	props?: Array<ComponentPropsGroup>;
 }
 
 const ComponentConfigContext = createContext<ComponentConfigData | null>(null);

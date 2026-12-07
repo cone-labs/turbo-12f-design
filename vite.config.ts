@@ -46,7 +46,6 @@ export default defineConfig({
 			// Temporarily disabled during the @cloudflare/oxlint-config migration.
 			// Each rule is re-enabled with fixes, or kept off with a reason, in its own commit.
 			"@nkzw/no-instanceof": "off",
-			"no-console": "off",
 			"import/no-namespace": "off",
 			"quality/no-array-filter-map": "off",
 			"quality/no-chained-type-assertions": "off",
@@ -57,6 +56,11 @@ export default defineConfig({
 			"typescript/no-unsafe-type-assertion": "off",
 		},
 		overrides: [
+			{
+				// Generator and check scripts report progress and failures on the terminal.
+				files: ["scripts/**"],
+				rules: { "no-console": "off" },
+			},
 			{
 				// The toast manager wrappers mirror Base UI's `Data extends object = any` default so
 				// consumers keep untyped `toast.data` access; `object` would break existing reads.

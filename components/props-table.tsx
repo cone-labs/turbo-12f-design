@@ -26,7 +26,7 @@ export interface ComponentPropsGroup {
 }
 
 export type PropsTableProps = React.ComponentProps<"div"> & {
-	data: Array<ComponentPropsGroup> | string;
+	data: Array<ComponentPropsGroup>;
 };
 
 const renderPropsTableItem = (item: ComponentPropsGroup) => (
@@ -102,14 +102,7 @@ const renderPropsTableItem = (item: ComponentPropsGroup) => (
 );
 
 export const PropsTable = ({ data, className, ...props }: PropsTableProps) => {
-	if (typeof data === "string") {
-		console.warn(
-			"PropsTable: data should be an array or imported JSON. String paths not supported in runtime.",
-		);
-		return null;
-	}
-
-	if (!Array.isArray(data) || data.length === 0) {
+	if (data.length === 0) {
 		return null;
 	}
 

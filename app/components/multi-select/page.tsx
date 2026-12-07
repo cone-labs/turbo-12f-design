@@ -25,7 +25,7 @@ const componentFiles: Array<ManualFile> = [
 const demoComponent = (
 	<div className="flex flex-col gap-2">
 		<Label id="status-label">Status</Label>
-		<Select onValuesChange={(values) => console.log(values)}>
+		<Select>
 			<SelectTrigger
 				variant="raised"
 				id="status-trigger"

@@ -1,4 +1,5 @@
 "use client";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Button } from "@/registry/optics/button";
 import generatedProps from "@/registry/optics/dist/form.json";
@@ -28,6 +29,7 @@ const componentFiles = [
 ];
 
 export default function Page() {
+	const [submitted, setSubmitted] = useState<string | null>(null);
 	const form = useForm<FormValues>({
 		defaultValues: {
 			username: "",
@@ -35,7 +37,7 @@ export default function Page() {
 	});
 
 	function onSubmit(data: FormValues) {
-		console.log(data);
+		setSubmitted(data.username);
 	}
 
 	const demoComponent = (
@@ -61,6 +63,9 @@ export default function Page() {
 				<Button type="submit" variant="default">
 					Submit
 				</Button>
+				<p role="status" className="text-sm text-muted-foreground">
+					{submitted === null ? null : `Submitted “${submitted}”`}
+				</p>
 			</form>
 		</Form>
 	);
@@ -90,7 +95,7 @@ const form = useForm<FormValues>({
 });
 
 function onSubmit(data: FormValues) {
-	console.log(data);
+	// Send \`data\` to your server.
 }`,
 			filename: "form.tsx",
 		},

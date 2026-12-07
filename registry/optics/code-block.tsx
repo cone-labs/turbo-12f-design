@@ -751,7 +751,10 @@ export const CodeBlockContent = ({
 			return;
 		}
 
-		highlight(children, language, themes).then(setHtml).catch(console.error);
+		// If Shiki fails (e.g. an unknown language), keep showing the plain code.
+		highlight(children, language, themes)
+			.then(setHtml)
+			.catch(() => setHtml(null));
 	}, [children, themes, syntaxHighlighting, language]);
 
 	useLayoutEffect(() => {
