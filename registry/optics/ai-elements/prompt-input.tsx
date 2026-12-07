@@ -406,6 +406,11 @@ export type PromptInputAttachmentsProps = Omit<
 	children?: React.ReactNode | ((file: File, index: number) => React.ReactNode);
 };
 
+// A newly added file fades and settles in so it reads as the result of the attach action. Entry only: removal stays
+// instant. Reduced motion keeps the fade and drops the scale.
+const attachmentGroupClassName =
+	"w-full *:data-[slot=attachment]:transition-[color,background-color,border-color,opacity,scale] *:data-[slot=attachment]:duration-150 *:data-[slot=attachment]:ease-out *:data-[slot=attachment]:starting:opacity-0 *:data-[slot=attachment]:motion-safe:starting:scale-97";
+
 function PromptInputAttachments({
 	className = "",
 	children,
@@ -445,7 +450,7 @@ function PromptInputAttachments({
 				className={cn("w-full min-w-0", className)}
 				{...props}
 			>
-				<AttachmentGroup className="w-full">
+				<AttachmentGroup className={attachmentGroupClassName}>
 					{attachments.map((entry, index) => children(entry.file, index))}
 				</AttachmentGroup>
 			</InputGroupAddon>
@@ -460,7 +465,7 @@ function PromptInputAttachments({
 				className={cn("w-full min-w-0", className)}
 				{...props}
 			>
-				<AttachmentGroup className="w-full">{children}</AttachmentGroup>
+				<AttachmentGroup className={attachmentGroupClassName}>{children}</AttachmentGroup>
 			</InputGroupAddon>
 		);
 	}
@@ -476,7 +481,7 @@ function PromptInputAttachments({
 			className={cn("w-full min-w-0", className)}
 			{...props}
 		>
-			<AttachmentGroup ref={groupRef} className="w-full">
+			<AttachmentGroup ref={groupRef} className={attachmentGroupClassName}>
 				{attachments.map((entry, index) => (
 					<Attachment key={entry.id} size="sm">
 						<AttachmentMedia>

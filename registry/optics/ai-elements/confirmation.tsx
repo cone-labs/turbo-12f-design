@@ -19,6 +19,8 @@ export type ConfirmationApproval = {
 type ConfirmationContextValue = {
 	state: ConfirmationState;
 	approval?: ConfirmationApproval;
+	/** True once this card has shown a request, so a decision made here fades in; one loaded already decided does not. */
+	decidedLive: boolean;
 };
 
 const ConfirmationContext = React.createContext<ConfirmationContextValue | null>(null);
@@ -46,7 +48,15 @@ function Confirmation({
 	onBlur,
 	...props
 }: ConfirmationProps) {
-	const value = React.useMemo(() => ({ state, approval }), [state, approval]);
+	const [wasRequested, setWasRequested] = React.useState(state === "approval-requested");
+	if (state === "approval-requested" && !wasRequested) {
+		setWasRequested(true);
+	}
+	const decidedLive = wasRequested && state !== "approval-requested";
+	const value = React.useMemo(
+		() => ({ state, approval, decidedLive }),
+		[state, approval, decidedLive],
+	);
 	const rootRef = React.useRef<HTMLDivElement | null>(null);
 	// Removed elements fire no blur, so this stays true when the focused action unmounts.
 	const focusInsideRef = React.useRef(false);
@@ -181,7 +191,7 @@ function ConfirmationAccepted({ children = null }: ConfirmationAcceptedProps) {
 	if (state !== "approved") {
 		return null;
 	}
-	return <>{children}</>;
+	return <ConfirmationOutcome>{children}</ConfirmationOutcome>;
 }
 
 export type ConfirmationRejectedProps = {
@@ -193,7 +203,24 @@ function ConfirmationRejected({ children = null }: ConfirmationRejectedProps) {
 	if (state !== "rejected") {
 		return null;
 	}
-	return <>{children}</>;
+	return <ConfirmationOutcome>{children}</ConfirmationOutcome>;
+}
+
+// The request and its actions unmount in one frame; the outcome fades in over 150ms so the swap reads as a change
+// of state, not a jump. Opacity only, so it stays under reduced motion. A card loaded already decided renders as is.
+function ConfirmationOutcome({ children }: { children: React.ReactNode }) {
+	const { decidedLive } = useConfirmationContext();
+	if (!decidedLive) {
+		return <>{children}</>;
+	}
+	return (
+		<div
+			data-slot="confirmation-outcome"
+			className="flex flex-col gap-2 transition-opacity duration-150 ease-out starting:opacity-0"
+		>
+			{children}
+		</div>
+	);
 }
 
 export type ConfirmationActionsProps = React.ComponentProps<"div">;
