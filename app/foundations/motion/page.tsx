@@ -67,12 +67,11 @@ export default function Page() {
 							term: "Opt in",
 							detail: (
 								<>
-									Looping and spatial animations (<Code>kerb</Code>,{" "}
-									<Code>animate-zoom-subtle</Code>, the skeleton pulse) are declared inside{" "}
-									<Code>prefers-reduced-motion: no-preference</Code>, so reduced motion starts from
-									the still state. Entering and leaving elements keep their fade but lose the slide
-									and zoom, and smooth scrolling is turned off. There is no global duration
-									override.
+									Looping and spatial animations (<Code>kerb</Code>, the skeleton pulse) are
+									declared inside <Code>prefers-reduced-motion: no-preference</Code>, so reduced
+									motion starts from the still state. Entering and leaving elements keep their fade
+									but lose the slide and zoom, and smooth scrolling is turned off. There is no
+									global duration override.
 								</>
 							),
 						},

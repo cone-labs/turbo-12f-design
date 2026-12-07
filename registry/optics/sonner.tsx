@@ -307,6 +307,48 @@ interface PromiseToastProps {
 	duration?: number;
 }
 
+/** Pulses the toast when the same toast is requested again; a repeat restarts from the current scale. */
+function useToastBounce(toastId: string | undefined) {
+	const ref = React.useRef<HTMLDivElement>(null);
+
+	React.useEffect(() => {
+		let animation: Animation | undefined;
+
+		const handleBounce = (event: Event) => {
+			const element = ref.current;
+			if (
+				!element ||
+				!(event instanceof CustomEvent) ||
+				!isToastBounceDetail(event.detail) ||
+				event.detail.toastId !== toastId
+			) {
+				return;
+			}
+			if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+				return;
+			}
+			const from = getComputedStyle(element).transform;
+			animation?.cancel();
+			animation = element.animate(
+				[
+					{ transform: from === "none" ? "scale(1)" : from },
+					{ transform: "scale(1.05)" },
+					{ transform: "scale(1)" },
+				],
+				{ duration: 400, easing: "ease-in-out" },
+			);
+		};
+
+		window.addEventListener("toast-bounce", handleBounce);
+		return () => {
+			window.removeEventListener("toast-bounce", handleBounce);
+			animation?.cancel();
+		};
+	}, [toastId]);
+
+	return ref;
+}
+
 /** Promise toast component that handles promise state */
 function PromiseToast(props: PromiseToastProps) {
 	const { id, toastId, loading, success, error, button } = props;
@@ -314,27 +356,7 @@ function PromiseToast(props: PromiseToastProps) {
 	const [initial] = React.useState(() => promiseStates.get(toastId));
 	const [state, setState] = React.useState<PromiseStatus>(initial?.state ?? "loading");
 	const [result, setResult] = React.useState<unknown>(initial?.result ?? null);
-	const [isBouncing, setIsBouncing] = React.useState(false);
-
-	React.useEffect(() => {
-		const handleBounce = (event: Event) => {
-			if (
-				event instanceof CustomEvent &&
-				isToastBounceDetail(event.detail) &&
-				event.detail.toastId === toastId
-			) {
-				setIsBouncing(true);
-				setTimeout(() => {
-					setIsBouncing(false);
-				}, 400);
-			}
-		};
-
-		window.addEventListener("toast-bounce", handleBounce);
-		return () => {
-			window.removeEventListener("toast-bounce", handleBounce);
-		};
-	}, [toastId]);
+	const bounceRef = useToastBounce(toastId);
 
 	React.useEffect(() => {
 		const handleStateUpdate = (event: Event) => {
@@ -384,7 +406,7 @@ function PromiseToast(props: PromiseToastProps) {
 
 	const toastConfig = getToastConfig();
 	return (
-		<div className={cn(isBouncing && "animate-zoom-subtle")}>
+		<div ref={bounceRef}>
 			<Toast {...toastConfig} id={id} button={button} />
 		</div>
 	);
@@ -403,35 +425,15 @@ interface ToastProps {
 /** A fully custom toast that still maintains the animations and interactions. */
 function Toast(props: ToastProps) {
 	const { title, description, button, id, toastId, type = "info" } = props;
-	const [isBouncing, setIsBouncing] = React.useState(false);
 	const toastType = TOAST_TYPES[type] || TOAST_TYPES.info;
 	const IconComponent = toastType.icon;
-
-	React.useEffect(() => {
-		const handleBounce = (event: Event) => {
-			if (
-				event instanceof CustomEvent &&
-				isToastBounceDetail(event.detail) &&
-				event.detail.toastId === toastId
-			) {
-				setIsBouncing(true);
-				setTimeout(() => {
-					setIsBouncing(false);
-				}, 400);
-			}
-		};
-
-		window.addEventListener("toast-bounce", handleBounce);
-		return () => {
-			window.removeEventListener("toast-bounce", handleBounce);
-		};
-	}, [toastId]);
+	const bounceRef = useToastBounce(toastId);
 
 	return (
 		<div
+			ref={bounceRef}
 			className={cn(
 				"bg-muted z-50 grid w-full gap-4 rounded-2xl border p-1 shadow-lg sm:min-w-md sm:max-w-md",
-				isBouncing && "animate-zoom-subtle",
 				!description && "sm:min-w-sm sm:max-w-sm",
 			)}
 		>
