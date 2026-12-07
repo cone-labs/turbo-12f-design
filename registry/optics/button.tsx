@@ -48,12 +48,13 @@ const buttonVariants = cva(
 				"icon-lg": "size-9 [&_svg:not([class*='size-'])]:size-4",
 			},
 			animation: {
-				all: "active:scale-[0.97] duration-150 [transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,outline-color,--tw-gradient-from,--tw-gradient-to] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]",
+				// Tailwind v4's `active:scale-*` sets the `scale` property, not `transform`; list it or the press snaps.
+				all: "active:scale-[0.97] duration-150 [transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,scale,filter,backdrop-filter,outline-color,--tw-gradient-from,--tw-gradient-to] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]",
 				colors:
 					"duration-150 [transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-to] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]",
 				none: "",
 				"only-scale":
-					"active:scale-[0.97] duration-150 [transition-property:transform] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]",
+					"active:scale-[0.97] duration-150 [transition-property:transform,scale] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]",
 			},
 		},
 		defaultVariants: {

@@ -162,7 +162,8 @@ function DialogPopup({
 
 	return (
 		<DialogPortal>
-			{modal && <DialogBackdrop />}
+			{/* `reduceMotion` covers the backdrop too: a palette opened from a shortcut appears in one frame. */}
+			{modal && <DialogBackdrop className={reduceMotion ? "transition-none" : ""} />}
 			<div className="fixed inset-0 z-50">
 				<div className="flex h-dvh flex-col items-center justify-center-safe overflow-hidden overscroll-contain sm:overflow-y-auto sm:p-4">
 					<DialogPrimitive.Popup
