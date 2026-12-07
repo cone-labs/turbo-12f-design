@@ -582,7 +582,8 @@ function ModelSelectorComposer({
 		if (!canSend) {
 			return;
 		}
-		onSubmit?.({
+		// The consumer owns errors from an async onSubmit.
+		void onSubmit?.({
 			text: text.trim(),
 			model: resolvedModel,
 			effort: resolvedEffort,

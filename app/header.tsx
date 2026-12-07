@@ -77,7 +77,7 @@ export function Header({ links }: { links: Array<NavLinkGroup> }) {
 		const willBeDark = newTheme === "system" ? systemTheme === "dark" : newTheme === "dark";
 
 		if (isCurrentlyDark !== willBeDark) {
-			toggleSwitchTheme();
+			void toggleSwitchTheme();
 		}
 
 		setTheme(newTheme);

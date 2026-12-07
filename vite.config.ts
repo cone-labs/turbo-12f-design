@@ -55,20 +55,12 @@ export default defineConfig({
 			"quality/no-unsafe-dictionary-type": "off",
 			"react/no-unescaped-entities": "off",
 			"typescript/no-explicit-any": "off",
-			"typescript/no-floating-promises": "off",
 			"typescript/no-unsafe-argument": "off",
 			"typescript/no-unsafe-assignment": "off",
 			"typescript/no-unsafe-member-access": "off",
 			"typescript/no-unsafe-return": "off",
 			"typescript/no-unsafe-type-assertion": "off",
 		},
-		overrides: [
-			// Temporary: the inherited TypeScript override re-enables this rule.
-			{
-				files: ["**/*.{ts,tsx,mts,cts}"],
-				rules: { "typescript/no-floating-promises": "off" },
-			},
-		],
 	},
 	run: {
 		tasks: {
