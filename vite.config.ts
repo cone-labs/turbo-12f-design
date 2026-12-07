@@ -61,7 +61,6 @@ export default defineConfig({
 			"react/no-unescaped-entities": "off",
 			"typescript/no-explicit-any": "off",
 			"typescript/no-floating-promises": "off",
-			"typescript/no-import-type-side-effects": "off",
 			"typescript/no-misused-promises": "off",
 			"typescript/no-misused-spread": "off",
 			"typescript/no-unnecessary-type-assertion": "off",
