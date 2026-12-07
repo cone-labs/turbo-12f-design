@@ -2,7 +2,8 @@
 
 import { Bot, CircleDashed, FileText, Folder, LayoutGrid, SearchIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
-import * as React from "react";
+import { useState, useSyncExternalStore } from "react";
+import type { ComponentType } from "react";
 import type { NavLinkGroup } from "@/app/layout-content";
 import { cn } from "@/lib/utils";
 import { Button } from "@/registry/optics/button";
@@ -23,7 +24,7 @@ export interface CommandDialogComponentProps {
 	className?: string;
 }
 
-const groupIcons: Record<string, React.ComponentType> = {
+const groupIcons: Record<string, ComponentType> = {
 	"AI elements": Bot,
 	Collections: Folder,
 	Blocks: LayoutGrid,
@@ -34,10 +35,10 @@ const subscribeNoop = () => () => {};
 const isApplePlatform = () => /Mac|iPhone|iPad|iPod/.test(navigator.userAgent);
 
 export function CommandDialogComponent({ links, className }: CommandDialogComponentProps) {
-	const [open, setOpen] = React.useState(false);
+	const [open, setOpen] = useState(false);
 	const router = useRouter();
 	// ⌘ on Apple platforms, Ctrl elsewhere; the hotkey itself already maps `cmd` to both.
-	const isApple = React.useSyncExternalStore(subscribeNoop, isApplePlatform, () => true);
+	const isApple = useSyncExternalStore(subscribeNoop, isApplePlatform, () => true);
 
 	return (
 		<>

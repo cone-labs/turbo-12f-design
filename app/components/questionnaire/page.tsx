@@ -1,5 +1,6 @@
 "use client";
-import * as React from "react";
+import { useState } from "react";
+import type { FormEvent } from "react";
 import type { ManualFile } from "@/components/installation-guide";
 import { Button } from "@/registry/optics/button";
 import generatedProps from "@/registry/optics/dist/questionnaire.json";
@@ -43,9 +44,9 @@ function getFormValue(formData: FormData, key: string): string {
 }
 
 function QuestionnaireDemo() {
-	const [submitted, setSubmitted] = React.useState<SubmittedAnswers | null>(null);
+	const [submitted, setSubmitted] = useState<SubmittedAnswers | null>(null);
 
-	function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+	function handleSubmit(event: FormEvent<HTMLFormElement>) {
 		event.preventDefault();
 		const formData = new FormData(event.currentTarget);
 		const features = formData
@@ -196,9 +197,9 @@ function getFormValue(formData: FormData, key: string): string {
 }
 
 function QuestionnaireDemo() {
-	const [submitted, setSubmitted] = React.useState<SubmittedAnswers | null>(null);
+	const [submitted, setSubmitted] = useState<SubmittedAnswers | null>(null);
 
-	function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+	function handleSubmit(event: FormEvent<HTMLFormElement>) {
 		event.preventDefault();
 		const formData = new FormData(event.currentTarget);
 		const features = formData

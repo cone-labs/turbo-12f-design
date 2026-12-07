@@ -49,13 +49,24 @@ export default defineConfig({
 
 			// Temporarily disabled during the @cloudflare/oxlint-config migration.
 			// Each rule is re-enabled with fixes, or kept off with a reason, in its own commit.
-			"import/no-namespace": "off",
 			"quality/no-chained-type-assertions": "off",
 			"quality/no-known-value-widening": "off",
 			"quality/no-unsafe-dictionary-type": "off",
 			"typescript/no-unsafe-type-assertion": "off",
 		},
 		overrides: [
+			{
+				// Registry components follow the shadcn convention (`import * as React`, Recharts and
+				// resizable-panels namespaces) so they diff cleanly against upstream. The root hooks/lib
+				// files listed here are byte-identical copies of registry files and must stay so.
+				files: [
+					"registry/optics/**",
+					"hooks/use-auto-height.ts",
+					"hooks/use-controlled-state.ts",
+					"lib/get-strict-context.tsx",
+				],
+				rules: { "import/no-namespace": "off" },
+			},
 			{
 				// Generator and check scripts report progress and failures on the terminal.
 				files: ["scripts/**"],

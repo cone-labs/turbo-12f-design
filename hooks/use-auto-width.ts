@@ -1,5 +1,6 @@
 "use client";
-import * as React from "react";
+import { useCallback, useLayoutEffect, useRef, useState } from "react";
+import type { DependencyList } from "react";
 
 export interface UseAutoWidthOptions {
 	includeParentBox?: boolean;
@@ -7,17 +8,17 @@ export interface UseAutoWidthOptions {
 }
 
 export function useAutoWidth<T extends HTMLElement = HTMLDivElement>(
-	deps: React.DependencyList = [],
+	deps: DependencyList = [],
 	options: UseAutoWidthOptions = {
 		includeParentBox: true,
 		includeSelfBox: false,
 	},
 ) {
-	const ref = React.useRef<T | null>(null);
-	const roRef = React.useRef<ResizeObserver | null>(null);
-	const [width, setWidth] = React.useState(0);
+	const ref = useRef<T | null>(null);
+	const roRef = useRef<ResizeObserver | null>(null);
+	const [width, setWidth] = useState(0);
 
-	const measure = React.useCallback(() => {
+	const measure = useCallback(() => {
 		const el = ref.current;
 		if (!el) {
 			return 0;
@@ -66,7 +67,7 @@ export function useAutoWidth<T extends HTMLElement = HTMLDivElement>(
 	const depsKey = JSON.stringify(deps);
 	const { includeParentBox } = options;
 
-	React.useLayoutEffect(() => {
+	useLayoutEffect(() => {
 		const el = ref.current;
 		if (!el) {
 			return;

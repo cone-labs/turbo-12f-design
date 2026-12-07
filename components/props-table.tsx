@@ -1,5 +1,5 @@
 import { ALargeSmall, Binary } from "lucide-react";
-import type * as React from "react";
+import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/registry/optics/badge";
 import { ShowMore } from "@/registry/optics/show-more";
@@ -25,7 +25,7 @@ export interface ComponentPropsGroup {
 	props: Array<PropDefinition>;
 }
 
-export type PropsTableProps = React.ComponentProps<"div"> & {
+export type PropsTableProps = ComponentProps<"div"> & {
 	data: Array<ComponentPropsGroup>;
 };
 

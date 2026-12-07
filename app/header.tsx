@@ -1,7 +1,7 @@
 "use client";
 import { MenuIcon, XIcon } from "lucide-react";
 import { useTheme } from "next-themes";
-import * as React from "react";
+import { useEffect, useState } from "react";
 import { ThemeAnimationType, useModeAnimation } from "react-theme-switch-animation";
 import type { NavLinkGroup } from "@/app/layout-content";
 import { BrandMark, TURBO_MARK_PATH } from "@/components/brand-mark";
@@ -53,7 +53,7 @@ export function Header({ links }: { links: Array<NavLinkGroup> }) {
 		onDarkModeChange: () => {},
 	});
 	const mounted = useHydrated();
-	const [sheetOpen, setSheetOpen] = React.useState(false);
+	const [sheetOpen, setSheetOpen] = useState(false);
 	const isMobile = useIsMobile();
 	const { setSidebarWidth } = useSidebarWidth();
 	const { ref: mobileWidthRef, width: mobileWidth } = useAutoWidth<HTMLButtonElement>([isMobile], {
@@ -88,7 +88,7 @@ export function Header({ links }: { links: Array<NavLinkGroup> }) {
 		}, 200);
 	};
 
-	React.useEffect(() => {
+	useEffect(() => {
 		if (mounted && themeSwitch === "system") {
 			if (theme !== "system") {
 				setTheme("system");
@@ -96,7 +96,7 @@ export function Header({ links }: { links: Array<NavLinkGroup> }) {
 		}
 	}, [mounted, themeSwitch, theme, setTheme]);
 
-	React.useEffect(() => {
+	useEffect(() => {
 		const activeWidth = isMobile ? mobileWidth : desktopWidth;
 		if (activeWidth > 0) {
 			setSidebarWidth(activeWidth);

@@ -1,5 +1,5 @@
 "use client";
-import * as React from "react";
+import { useSyncExternalStore } from "react";
 import { useHydrated } from "@/hooks/use-hydrated";
 
 const MOBILE_BREAKPOINT = 1024;
@@ -62,7 +62,7 @@ function subscribe(callback: () => void): () => void {
 }
 
 export function useIsMobile(): boolean | null {
-	const isMobile = React.useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+	const isMobile = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
 	const hydrated = useHydrated();
 
