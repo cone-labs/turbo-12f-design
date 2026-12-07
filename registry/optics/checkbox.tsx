@@ -70,7 +70,7 @@ function Checkbox({
 			{/* Base UI renders the indicator when checked or indeterminate, so the glyph follows the state. */}
 			<CheckboxPrimitive.Indicator
 				data-slot="checkbox-indicator"
-				className="group/indicator [&>svg]:size-3.5 grid place-content-center text-current animate-in fade-in-0 duration-150"
+				className="group/indicator [&>svg]:size-3.5 grid place-content-center text-current animate-in fade-in-0 duration-150 ease-out"
 			>
 				<CheckIcon className="group-data-indeterminate/indicator:hidden" />
 				<MinusIcon className="hidden group-data-indeterminate/indicator:block" />
