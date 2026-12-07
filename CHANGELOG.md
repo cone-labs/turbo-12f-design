@@ -11,6 +11,8 @@ date and bumps `version` in `package.json` and `packages/design/package.json` to
 
 ## Unreleased
 
+## 0.3.0 (2026-12-07)
+
 ### Added
 
 - npm package `@cone-labs/design`: every registry component, AI element and block as its own entry point, with
