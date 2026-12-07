@@ -18,8 +18,6 @@ export default defineConfig({
 		],
 		// Carried forward from the previous config, which enabled the Next.js plugin.
 		plugins: [...(cloudflare.plugins ?? []), "nextjs"],
-		// Temporary: unused-directive reports are re-enabled in their own migration commit.
-		options: { ...cloudflare.options, reportUnusedDisableDirectives: "off" },
 		rules: {
 			"nextjs/google-font-display": "error",
 			"nextjs/google-font-preconnect": "error",
@@ -51,9 +49,6 @@ export default defineConfig({
 			// Kept off: every use narrows DOM values (EventTarget to Node/Element/HTMLElement,
 			// Event to CustomEvent), where `instanceof` is the standard, type-safe check.
 			"@nkzw/no-instanceof": "off",
-
-			// Temporarily disabled during the @cloudflare/oxlint-config migration.
-			// Each rule is re-enabled with fixes, or kept off with a reason, in its own commit.
 		},
 		overrides: [
 			{

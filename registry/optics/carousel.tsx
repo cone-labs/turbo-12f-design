@@ -119,7 +119,6 @@ function Carousel({
 			return;
 		}
 		// Hands the parent the Embla instance once the external carousel exists; Embla is the system being synced.
-		// eslint-disable-next-line react-hooks/set-state-in-effect
 		setApi(api);
 	}, [api, setApi]);
 
