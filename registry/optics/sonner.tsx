@@ -384,6 +384,7 @@ function PromiseToast(props: PromiseToastProps) {
 					title: error,
 					description: getErrorMessage(result),
 				};
+			case "loading":
 			default:
 				return {
 					type: "promise",

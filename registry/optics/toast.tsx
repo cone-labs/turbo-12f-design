@@ -246,6 +246,8 @@ function ToastIcon({ type }: { type: string | undefined }) {
 		case "loading":
 			icon = <Spinner size="size-4" aria-hidden="true" />;
 			break;
+		default:
+			break;
 	}
 
 	if (!icon) {
