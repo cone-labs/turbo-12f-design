@@ -7,9 +7,16 @@ number. Each version is a merge of `staging` into `main`, which deploys producti
 Add a line under `## Unreleased` in every pull request into `staging`. To release, run
 `bun run release <patch|minor|major|x.y.z>` on a branch from `staging`: it renames that section to the new version and
 date and bumps `version` in `package.json` and `packages/design/package.json` to match. Merge that pull request into
-`staging`, then `staging` into `main`, then publish the package with `bun run publish:design`.
+`staging`, then `staging` into `main`; the `Publish` workflow then publishes the package to npm.
 
 ## Unreleased
+
+## 0.3.2 (2026-12-07)
+
+### Added
+
+- `@cone-labs/design` publishes to npm on its own: the `Publish` workflow runs on every push to `main` and publishes
+  when npm doesn't have the version yet, through npm trusted publishing with provenance.
 
 ## 0.3.1 (2026-12-07)
 
