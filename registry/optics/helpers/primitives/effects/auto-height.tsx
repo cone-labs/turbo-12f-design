@@ -37,7 +37,7 @@ function AutoHeight({
 
 	if (render) {
 		return (
-			<Slot {...motionProps} {...(props as Record<string, unknown>)}>
+			<Slot {...motionProps} {...props}>
 				{React.cloneElement(render, {
 					children: (
 						<>

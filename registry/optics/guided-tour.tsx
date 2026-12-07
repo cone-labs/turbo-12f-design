@@ -34,7 +34,7 @@ function assignRef<T>(ref: React.Ref<T> | undefined, node: T | null) {
 	if (typeof ref === "function") {
 		ref(node);
 	} else if (ref && typeof ref === "object" && "current" in ref) {
-		(ref as React.RefObject<T | null>).current = node;
+		ref.current = node;
 	}
 }
 

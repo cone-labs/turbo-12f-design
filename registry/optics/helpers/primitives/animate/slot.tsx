@@ -28,7 +28,7 @@ function mergeRefs<T>(...refs: Array<React.Ref<T> | undefined>): React.RefCallba
 			if (typeof ref === "function") {
 				ref(node);
 			} else {
-				(ref as React.RefObject<T | null>).current = node;
+				ref.current = node;
 			}
 		});
 	};
@@ -41,10 +41,7 @@ function mergeProps<T extends HTMLElement>(
 	const merged: AnyProps = { ...childProps, ...slotProps };
 
 	if (childProps.className || slotProps.className) {
-		merged.className = cn(
-			childProps.className as string | undefined,
-			slotProps.className as string | undefined,
-		);
+		merged.className = cn(childProps.className as string | undefined, slotProps.className);
 	}
 
 	if (childProps.style || slotProps.style) {

@@ -93,7 +93,7 @@ function Confirmation({
 					onFocus?.(event);
 				}}
 				onBlur={(event) => {
-					if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+					if (!event.currentTarget.contains(event.relatedTarget)) {
 						focusInsideRef.current = false;
 					}
 					onBlur?.(event);
