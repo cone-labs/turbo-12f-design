@@ -7,42 +7,42 @@ import { ForesightLink as Link } from "@/components/link";
 import { cn } from "@/lib/utils";
 import { Button } from "@/registry/optics/button";
 
+function getSiblingComponent(
+	currentPathname: string,
+	direction: "previous" | "next" = "previous",
+): NavLinkItem | null {
+	const currentSection = links.find(
+		(section) =>
+			Array.isArray(section.items) && section.items.some((item) => item.href === currentPathname),
+	);
+
+	if (!currentSection || !Array.isArray(currentSection.items)) {
+		return null;
+	}
+
+	const items = currentSection.items.filter((item) => !item.disabled);
+	const currentIdx = items.findIndex((item) => item.href === currentPathname);
+
+	if (currentIdx === -1) {
+		return null;
+	}
+	if (direction === "previous" && currentIdx === 0) {
+		return null;
+	}
+	if (direction === "next" && currentIdx === items.length - 1) {
+		return null;
+	}
+
+	const siblingIdx = direction === "previous" ? currentIdx - 1 : currentIdx + 1;
+	if (siblingIdx < 0 || siblingIdx >= items.length) {
+		return null;
+	}
+
+	return items[siblingIdx] ?? null;
+}
+
 export function ComponentNavigation() {
 	const pathname = usePathname();
-
-	function getSiblingComponent(
-		currentPathname: string,
-		direction: "previous" | "next" = "previous",
-	): NavLinkItem | null {
-		const currentSection = links.find(
-			(section) =>
-				Array.isArray(section.items) && section.items.some((item) => item.href === currentPathname),
-		);
-
-		if (!currentSection || !Array.isArray(currentSection.items)) {
-			return null;
-		}
-
-		const items = currentSection.items.filter((item) => !item.disabled);
-		const currentIdx = items.findIndex((item) => item.href === currentPathname);
-
-		if (currentIdx === -1) {
-			return null;
-		}
-		if (direction === "previous" && currentIdx === 0) {
-			return null;
-		}
-		if (direction === "next" && currentIdx === items.length - 1) {
-			return null;
-		}
-
-		const siblingIdx = direction === "previous" ? currentIdx - 1 : currentIdx + 1;
-		if (siblingIdx < 0 || siblingIdx >= items.length) {
-			return null;
-		}
-
-		return items[siblingIdx] ?? null;
-	}
 
 	const previous = getSiblingComponent(pathname, "previous");
 	const next = getSiblingComponent(pathname, "next");

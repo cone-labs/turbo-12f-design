@@ -43,6 +43,55 @@ export interface InstallationGuideProps {
 	showUpdateImportPaths?: boolean;
 }
 
+const LANGUAGE_BY_EXTENSION: Array<[extension: string, language: string]> = [
+	[".mdc", "markdown"],
+	[".jsx", "jsx"],
+	[".tsx", "tsx"],
+	[".js", "javascript"],
+	[".ts", "typescript"],
+	[".css", "css"],
+	[".json", "json"],
+];
+
+function getLanguageFromPath(path: string): string {
+	return LANGUAGE_BY_EXTENSION.find(([extension]) => path.endsWith(extension))?.[1] ?? "tsx";
+}
+
+function ManualFileBlock({ file }: { file: ManualFile }) {
+	const language = file.language || getLanguageFromPath(file.path);
+	const codeBlockFile = { ...file, filename: file.filename || file.path, language };
+	return (
+		<div className="w-full flex flex-col gap-2 min-w-0">
+			<CodeBlock
+				data={[codeBlockFile]}
+				defaultValue={codeBlockFile.filename}
+				className="w-full min-w-0"
+			>
+				<CodeBlockHeader>
+					<CodeBlockFiles>
+						{(item) => (
+							<CodeBlockFilename key={item.filename} value={item.filename}>
+								{item.filename}
+							</CodeBlockFilename>
+						)}
+					</CodeBlockFiles>
+
+					<CodeBlockCopyButton variant="ghost" />
+				</CodeBlockHeader>
+				<CodeBlockBody>
+					{(item) => (
+						<CodeBlockItem key={item.filename} value={item.filename}>
+							<CodeBlockContent language={language} className="bg-sidebar text-[0.8125rem]">
+								{item.code}
+							</CodeBlockContent>
+						</CodeBlockItem>
+					)}
+				</CodeBlockBody>
+			</CodeBlock>
+		</div>
+	);
+}
+
 export function InstallationGuide({
 	value,
 	setValue,
@@ -182,95 +231,22 @@ export function InstallationGuide({
 									Copy and paste the following code into your project:
 								</p>
 
-								{(() => {
-									const getLanguageFromPath = (path: string): string => {
-										if (path.endsWith(".mdc")) {
-											return "markdown";
-										}
-										if (path.endsWith(".jsx")) {
-											return "jsx";
-										}
-										if (path.endsWith(".tsx")) {
-											return "tsx";
-										}
-										if (path.endsWith(".js")) {
-											return "javascript";
-										}
-										if (path.endsWith(".ts")) {
-											return "typescript";
-										}
-										if (path.endsWith(".css")) {
-											return "css";
-										}
-										if (path.endsWith(".json")) {
-											return "json";
-										}
-										return "tsx";
-									};
-
-									const renderCodeBlock = (file: ManualFile, index: number) => {
-										const language = file.language || getLanguageFromPath(file.path);
-										const filename = file.filename || file.path;
-										const codeBlockFile = {
-											...file,
-											filename,
-											language,
-										};
-										return (
-											<div key={file.path || index} className="w-full flex flex-col gap-2 min-w-0">
-												<CodeBlock
-													data={[codeBlockFile]}
-													defaultValue={codeBlockFile.filename}
-													className="w-full min-w-0"
-												>
-													<CodeBlockHeader>
-														<CodeBlockFiles>
-															{(item) => (
-																<CodeBlockFilename key={item.filename} value={item.filename}>
-																	{item.filename}
-																</CodeBlockFilename>
-															)}
-														</CodeBlockFiles>
-
-														<CodeBlockCopyButton variant="ghost" />
-													</CodeBlockHeader>
-													<CodeBlockBody>
-														{(item) => (
-															<CodeBlockItem key={item.filename} value={item.filename}>
-																<CodeBlockContent
-																	language={language}
-																	className="bg-sidebar text-[0.8125rem]"
-																>
-																	{item.code}
-																</CodeBlockContent>
-															</CodeBlockItem>
-														)}
-													</CodeBlockBody>
-												</CodeBlock>
+								{manualFiles.length === 1 ? (
+									<ManualFileBlock file={manualFiles[0]} />
+								) : (
+									<ShowMore
+										moreContent={
+											<div className="flex flex-col gap-8 mt-12">
+												{manualFiles.slice(1).map((file, index) => (
+													<ManualFileBlock key={file.path || index + 1} file={file} />
+												))}
 											</div>
-										);
-									};
-
-									if (manualFiles.length === 1) {
-										return renderCodeBlock(manualFiles[0], 0);
-									}
-
-									const firstFile = manualFiles[0];
-									const remainingFiles = manualFiles.slice(1);
-
-									return (
-										<ShowMore
-											moreContent={
-												<div className="flex flex-col gap-8 mt-12">
-													{remainingFiles.map((file, index) => renderCodeBlock(file, index + 1))}
-												</div>
-											}
-											showSeparator={false}
-										>
-											{renderCodeBlock(firstFile, 0)}
-										</ShowMore>
-									);
-								})()}
+										}
+										showSeparator={false}
+									>
+										<ManualFileBlock file={manualFiles[0]} />
+									</ShowMore>
+								)}
 							</div>
 						)}
 
