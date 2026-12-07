@@ -21,9 +21,10 @@ import {
 	SidebarSeparator,
 	SidebarTrigger,
 } from "@/registry/optics/sidebar";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/sidebar.tsx",
 		code: componentCode,
@@ -44,7 +45,7 @@ const demoComponent = (
 							<span className="text-sm font-semibold truncate">Project</span>
 							<SidebarTrigger className="h-7 w-7" />
 						</div>
-						<Input placeholder="Search" className="h-8 text-xs" />
+						<Input aria-label="Search" placeholder="Search" className="h-8 text-base sm:text-xs" />
 					</SidebarHeader>
 					<SidebarContent>
 						<SidebarGroup>

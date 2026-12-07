@@ -1,8 +1,7 @@
-import { ALargeSmall, Binary, Info } from "lucide-react";
-import type * as React from "react";
+import { ALargeSmall, Binary } from "lucide-react";
+import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/registry/optics/badge";
-import { Button } from "@/registry/optics/button";
 import { ShowMore } from "@/registry/optics/show-more";
 import {
 	Table,
@@ -12,12 +11,6 @@ import {
 	TableHeader,
 	TableRow,
 } from "@/registry/optics/table";
-import {
-	Tooltip,
-	TooltipContent,
-	TooltipProvider,
-	TooltipTrigger,
-} from "@/registry/optics/tooltip";
 
 export interface PropDefinition {
 	name: string;
@@ -29,11 +22,11 @@ export interface PropDefinition {
 
 export interface ComponentPropsGroup {
 	component: string;
-	props: PropDefinition[];
+	props: Array<PropDefinition>;
 }
 
-export type PropsTableProps = React.ComponentProps<"div"> & {
-	data: ComponentPropsGroup[] | string;
+export type PropsTableProps = ComponentProps<"div"> & {
+	data: Array<ComponentPropsGroup>;
 };
 
 const renderPropsTableItem = (item: ComponentPropsGroup) => (
@@ -53,19 +46,18 @@ const renderPropsTableItem = (item: ComponentPropsGroup) => (
 			>
 				<TableHeader>
 					<TableRow className="border-b rounded-t-[calc(var(--radius)+3px)]">
-						<TableHead className="text-xs font-semibold py-4 pl-4 w-[41.666667%]">
+						<TableHead className="text-xs font-semibold py-4 ps-4 w-1/2">
 							<div className="flex items-center justify-start gap-1">
 								<ALargeSmall />
 								Name
 							</div>
 						</TableHead>
-						<TableHead className="text-xs font-semibold py-4 pl-4 w-[50%]">
+						<TableHead className="text-xs font-semibold py-4 ps-4 w-1/2">
 							<div className="flex items-center gap-1">
 								<Binary size={16} />
 								Type
 							</div>
 						</TableHead>
-						<TableHead className="text-xs font-semibold py-4 pl-4 w-[8.333333%]" />
 					</TableRow>
 				</TableHeader>
 				<TableBody>
@@ -77,7 +69,7 @@ const renderPropsTableItem = (item: ComponentPropsGroup) => (
 								"border-t",
 							)}
 						>
-							<TableCell className="py-4 pl-4 w-[41.666667%]">
+							<TableCell className="py-4 ps-4 w-1/2 align-top whitespace-normal">
 								{prop.name ? (
 									<div className="flex items-center justify-start text-[0.875rem] leading-[1.4] tracking-[-0.01em]">
 										<Badge variant="outline" className="font-mono bg-background">
@@ -85,35 +77,19 @@ const renderPropsTableItem = (item: ComponentPropsGroup) => (
 										</Badge>
 									</div>
 								) : null}
+								{prop.description && (
+									<p className="mt-2 text-xs text-muted-foreground text-pretty">
+										{prop.description}
+									</p>
+								)}
 							</TableCell>
-							<TableCell className="py-4 pl-4 text-xs font-mono w-[50%]">
+							<TableCell className="py-4 ps-4 pe-4 text-xs font-mono w-1/2 align-top">
 								{prop.type ? (
 									<div className="flex items-center justify-start">
 										{prop.type}
 										{prop.defaultValue && (
-											<span className="ml-2 text-muted-foreground">{prop.defaultValue}</span>
+											<span className="ms-2 text-muted-foreground">{prop.defaultValue}</span>
 										)}
-									</div>
-								) : null}
-							</TableCell>
-							<TableCell className="py-4 pl-4 w-[8.333333%]">
-								{prop.description ? (
-									<div className="flex items-center justify-end px-4">
-										<TooltipProvider>
-											<Tooltip>
-												<TooltipTrigger
-													render={
-														<Button variant="ghost" size="icon">
-															<Info size={16} className="text-muted-foreground" />
-															<span className="sr-only">Description</span>
-														</Button>
-													}
-												/>
-												<TooltipContent className="w-52">
-													<p className="text-xs text-pretty">{prop.description}</p>
-												</TooltipContent>
-											</Tooltip>
-										</TooltipProvider>
 									</div>
 								) : null}
 							</TableCell>
@@ -126,14 +102,7 @@ const renderPropsTableItem = (item: ComponentPropsGroup) => (
 );
 
 export const PropsTable = ({ data, className, ...props }: PropsTableProps) => {
-	if (typeof data === "string") {
-		console.warn(
-			"PropsTable: data should be an array or imported JSON. String paths not supported in runtime.",
-		);
-		return null;
-	}
-
-	if (!Array.isArray(data) || data.length === 0) {
+	if (data.length === 0) {
 		return null;
 	}
 

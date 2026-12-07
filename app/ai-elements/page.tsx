@@ -9,7 +9,7 @@ interface AiElementEntry {
 	description: string;
 }
 
-const AI_ELEMENTS: AiElementEntry[] = [
+const AI_ELEMENTS: Array<AiElementEntry> = [
 	{
 		name: "Chain of Thought",
 		href: "/ai-elements/chain-of-thought",

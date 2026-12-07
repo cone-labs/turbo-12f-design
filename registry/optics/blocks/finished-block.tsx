@@ -93,7 +93,7 @@ function FinishedBlockTitle({ className = "", ...props }: React.ComponentProps<"
 	return (
 		<span
 			data-slot="finished-block-title"
-			className={cn("min-w-0 truncate", className)}
+			className={cn("min-w-0 wrap-break-word", className)}
 			{...props}
 		/>
 	);

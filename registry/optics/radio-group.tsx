@@ -5,7 +5,6 @@ import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group";
 import { buttonVariants } from "@/registry/optics/button";
 import { cn } from "@/lib/utils";
 import { CircleIcon } from "lucide-react";
-import * as React from "react";
 
 function RadioGroup<Value = unknown>({
 	className = "",
@@ -28,47 +27,16 @@ function RadioGroupItem<Value = unknown>({
 }: Omit<RadioPrimitive.Root.Props<Value>, "className"> & {
 	className?: string;
 }) {
-	const [isChecked, setIsChecked] = React.useState(false);
-	const ref = React.useRef<HTMLSpanElement>(null);
-
-	// Detectar cambios en el estado del radio usando MutationObserver
-	React.useEffect(() => {
-		const element = ref.current;
-		if (!element) return;
-
-		// Función para verificar el estado
-		const checkState = () => {
-			const checked =
-				element.hasAttribute("data-checked") || element.getAttribute("aria-checked") === "true";
-			setIsChecked(checked);
-		};
-
-		// Verificar estado inicial
-		checkState();
-
-		// Observar cambios en atributos
-		const observer = new MutationObserver(checkState);
-		observer.observe(element, {
-			attributes: true,
-			attributeFilter: ["data-checked", "aria-checked"],
-		});
-
-		return () => {
-			observer.disconnect();
-		};
-	}, []);
-
 	return (
 		<RadioPrimitive.Root
-			ref={ref}
 			data-slot="radio-group-item"
+			// A native <button> carries the id, so a sibling <Label htmlFor> names it the platform way.
+			nativeButton
+			render={<button type="button" />}
 			className={cn(
+				buttonVariants({ variant: "outline", size: null }),
+				// The 16px box and 40×32 hit area match Checkbox; data-checked fills it.
 				"border-input text-primary dark:bg-input/30 focus-visible:border-ring aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 data-checked:bg-primary data-checked:border-primary flex size-4 rounded-full squircle-none transition-none aria-invalid:ring-[2px] group/radio-group-item peer relative aspect-square shrink-0 border outline-none after:absolute after:-inset-x-3 after:-inset-y-2 disabled:opacity-50",
-				buttonVariants({
-					variant: isChecked ? "default" : "outline",
-					size: "icon-xs",
-					className: "rounded-full squircle-none",
-				}),
 				className,
 			)}
 			{...props}

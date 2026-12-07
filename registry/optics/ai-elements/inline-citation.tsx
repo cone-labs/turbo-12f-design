@@ -6,7 +6,7 @@ import { ChevronLeftIcon, ChevronRightIcon, ExternalLinkIcon } from "lucide-reac
 import { cn } from "@/lib/utils";
 import { Badge } from "@/registry/optics/badge";
 import { Button } from "@/registry/optics/button";
-import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/registry/optics/hover-card";
+import { Popover, PopoverContent, PopoverTrigger } from "@/registry/optics/popover";
 
 export interface InlineCitationSourceItem {
 	title?: string;
@@ -50,17 +50,19 @@ function InlineCitationText({ className = "", ...props }: InlineCitationTextProp
 	);
 }
 
-export type InlineCitationCardProps = React.ComponentProps<typeof HoverCard>;
+export type InlineCitationCardProps = React.ComponentProps<typeof Popover>;
 
+// A Popover, not a HoverCard: the card holds prev/next buttons and a link, and hover cards
+// aren't reachable by keyboard or touch. The trigger still opens on hover.
 function InlineCitationCard(props: InlineCitationCardProps) {
-	return <HoverCard data-slot="inline-citation-card" {...props} />;
+	return <Popover data-slot="inline-citation-card" {...props} />;
 }
 
 export interface InlineCitationCardTriggerProps extends Omit<
-	React.ComponentProps<typeof HoverCardTrigger>,
+	React.ComponentProps<typeof PopoverTrigger>,
 	"children"
 > {
-	sources?: string[];
+	sources?: Array<string>;
 	label?: React.ReactNode;
 	children?: React.ReactNode;
 }
@@ -84,8 +86,9 @@ function InlineCitationCardTrigger({
 			: "Source";
 
 	return (
-		<HoverCardTrigger
+		<PopoverTrigger
 			data-slot="inline-citation-card-trigger"
+			openOnHover
 			delay={delay}
 			closeDelay={closeDelay}
 			render={
@@ -94,7 +97,7 @@ function InlineCitationCardTrigger({
 						type="button"
 						variant="secondary"
 						size="xs"
-						className={cn("h-5 rounded-full px-2 text-[0.6875rem] font-normal", className)}
+						className={cn("h-5 rounded-full px-2 text-xs font-normal", className)}
 					/>
 				)
 			}
@@ -102,7 +105,7 @@ function InlineCitationCardTrigger({
 			{...props}
 		>
 			{children ?? label ?? sourceLabel}
-		</HoverCardTrigger>
+		</PopoverTrigger>
 	);
 }
 
@@ -170,7 +173,7 @@ function InlineCitationQuote({ className = "", ...props }: InlineCitationQuotePr
 		<blockquote
 			data-slot="inline-citation-quote"
 			className={cn(
-				"border-l-2 border-border pl-2.5 text-xs leading-relaxed text-muted-foreground italic",
+				"border-s-2 border-border ps-2.5 text-xs leading-relaxed text-muted-foreground italic",
 				className,
 			)}
 			{...props}
@@ -178,11 +181,11 @@ function InlineCitationQuote({ className = "", ...props }: InlineCitationQuotePr
 	);
 }
 
-export interface InlineCitationCardBodyProps extends React.ComponentProps<typeof HoverCardContent> {
+export interface InlineCitationCardBodyProps extends React.ComponentProps<typeof PopoverContent> {
 	sources?: Array<string | InlineCitationSourceItem>;
 }
 
-function groupChildSlides(children: React.ReactNode): React.ReactNode[][] {
+function groupChildSlides(children: React.ReactNode): Array<Array<React.ReactNode>> {
 	const nodes = React.Children.toArray(children);
 	const sourceCount = nodes.filter(
 		(node) => React.isValidElement(node) && node.type === InlineCitationSource,
@@ -192,8 +195,8 @@ function groupChildSlides(children: React.ReactNode): React.ReactNode[][] {
 		return [nodes];
 	}
 
-	const slides: React.ReactNode[][] = [];
-	let currentSlide: React.ReactNode[] = [];
+	const slides: Array<Array<React.ReactNode>> = [];
+	let currentSlide: Array<React.ReactNode> = [];
 
 	for (const node of nodes) {
 		if (React.isValidElement(node) && node.type === InlineCitationSource) {
@@ -220,7 +223,7 @@ function InlineCitationCardBody({
 }: InlineCitationCardBodyProps) {
 	const [currentIndex, setCurrentIndex] = React.useState(0);
 
-	const dataSlides: React.ReactNode[] | null =
+	const dataSlides: Array<React.ReactNode> | null =
 		sources && sources.length > 0
 			? sources.map((rawSource, index) => {
 					const source: InlineCitationSourceItem =
@@ -251,9 +254,9 @@ function InlineCitationCardBody({
 			: children;
 
 	return (
-		<HoverCardContent
+		<PopoverContent
 			data-slot="inline-citation-card-body"
-			className={cn("flex w-80 flex-col gap-2.5 p-3", className)}
+			className={cn("flex w-80 flex-col gap-2.5 p-3 leading-relaxed", className)}
 			{...props}
 		>
 			{totalSlides > 1 && (
@@ -263,32 +266,26 @@ function InlineCitationCardBody({
 						variant="ghost"
 						size="icon-xs"
 						aria-label="Previous source"
-						onClick={(event) => {
-							event.stopPropagation();
-							setCurrentIndex((prev) => (prev - 1 + totalSlides) % totalSlides);
-						}}
+						onClick={() => setCurrentIndex((prev) => (prev - 1 + totalSlides) % totalSlides)}
 					>
-						<ChevronLeftIcon />
+						<ChevronLeftIcon className="rtl:rotate-180" />
 					</Button>
 					<Button
 						type="button"
 						variant="ghost"
 						size="icon-xs"
 						aria-label="Next source"
-						onClick={(event) => {
-							event.stopPropagation();
-							setCurrentIndex((prev) => (prev + 1) % totalSlides);
-						}}
+						onClick={() => setCurrentIndex((prev) => (prev + 1) % totalSlides)}
 					>
-						<ChevronRightIcon />
+						<ChevronRightIcon className="rtl:rotate-180" />
 					</Button>
-					<Badge variant="secondary" className="ml-auto tabular-nums">
+					<Badge variant="secondary" className="ms-auto tabular-nums">
 						{safeIndex + 1} / {totalSlides}
 					</Badge>
 				</div>
 			)}
 			<div className="flex min-w-0 flex-col gap-2">{activeContent}</div>
-		</HoverCardContent>
+		</PopoverContent>
 	);
 }
 

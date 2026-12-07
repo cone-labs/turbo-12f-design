@@ -2,7 +2,8 @@
 
 import { CircleCheckIcon, CircleDotIcon, Trash2Icon } from "lucide-react";
 import { useState } from "react";
-import { ComponentConfig, type ComponentConfigData } from "@/app/components/layout";
+import { ComponentConfig } from "@/app/components/layout";
+import type { ComponentConfigData } from "@/app/components/layout";
 import type { ManualFile } from "@/components/installation-guide";
 import {
 	Queue,
@@ -22,7 +23,7 @@ import { Checkbox } from "@/registry/optics/checkbox";
 import generatedProps from "@/registry/optics/dist/ai-elements/queue.json";
 import componentCode from "@/registry/optics/dist/ai-elements/queue.tsx.txt";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/ai-elements/queue.tsx",
 		code: componentCode,
@@ -37,7 +38,7 @@ interface QueueTask {
 	status?: "running" | "pending";
 }
 
-const INITIAL_TASKS: QueueTask[] = [
+const INITIAL_TASKS: Array<QueueTask> = [
 	{
 		id: "task-1",
 		title: "Verify component exports and props JSON",
@@ -67,7 +68,7 @@ const INITIAL_TASKS: QueueTask[] = [
 ];
 
 function QueueDemo() {
-	const [tasks, setTasks] = useState<QueueTask[]>(INITIAL_TASKS);
+	const [tasks, setTasks] = useState<Array<QueueTask>>(INITIAL_TASKS);
 
 	const remainingTasks = tasks.filter((task) => !task.completed);
 	const completedTasks = tasks.filter((task) => task.completed);

@@ -1,10 +1,11 @@
 "use client";
 
 import * as React from "react";
-import { CircleAlertIcon, CircleCheckIcon, CircleDotIcon, LoaderCircleIcon } from "lucide-react";
+import { CircleAlertIcon, CircleCheckIcon, CircleIcon, LoaderCircleIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import { Badge, type BadgeProps } from "@/registry/optics/badge";
+import { Badge } from "@/registry/optics/badge";
+import type { BadgeProps } from "@/registry/optics/badge";
 import {
 	Trace,
 	TraceCollapsible,
@@ -57,22 +58,15 @@ function Task({
 	);
 }
 
-function getTaskTraceStatus(status?: TaskStatus): "running" | "error" | "pending" | undefined {
-	if (status === "running" || status === "error" || status === "pending") {
-		return status;
-	}
-	return undefined;
-}
-
 function TaskStatusIcon({ status }: { status: TaskStatus }) {
 	if (status === "running") {
-		return <LoaderCircleIcon className="animate-spin" />;
+		return <LoaderCircleIcon className="motion-safe:animate-spin motion-reduce:animate-pulse" />;
 	}
 	if (status === "error") {
 		return <CircleAlertIcon />;
 	}
 	if (status === "pending") {
-		return <CircleDotIcon />;
+		return <CircleIcon />;
 	}
 	return <CircleCheckIcon />;
 }
@@ -93,7 +87,8 @@ function TaskTrigger({
 }: TaskTriggerProps) {
 	return (
 		<TraceCollapsibleTrigger data-slot="task-trigger" className={className} {...props}>
-			<TraceLine status={getTaskTraceStatus(status)}>
+			{/* The leading TaskStatusIcon shows the status; trace adds the screen-reader label. */}
+			<TraceLine status={status} statusIcon={null}>
 				{status !== undefined ? (
 					<TraceIcon>
 						<TaskStatusIcon status={status} />
@@ -129,7 +124,8 @@ function TaskItem({ status, className = "", children, ...props }: TaskItemProps)
 	return (
 		<TraceLine
 			data-slot="task-item"
-			status={getTaskTraceStatus(status)}
+			status={status}
+			statusIcon={null}
 			className={className}
 			{...props}
 		>
@@ -150,10 +146,7 @@ function TaskItemFile({ className = "", variant = "outline", ...props }: TaskIte
 		<Badge
 			data-slot="task-item-file"
 			variant={variant}
-			className={cn(
-				"rounded-md align-middle font-mono text-[0.6875rem] text-foreground",
-				className,
-			)}
+			className={cn("rounded-md align-middle font-mono text-xs text-foreground", className)}
 			{...props}
 		/>
 	);

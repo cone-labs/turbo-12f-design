@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { ComponentConfig, type ComponentConfigData } from "@/app/components/layout";
+import { ComponentConfig } from "@/app/components/layout";
+import type { ComponentConfigData } from "@/app/components/layout";
 import type { ManualFile } from "@/components/installation-guide";
 import {
 	Tool,
@@ -9,13 +10,13 @@ import {
 	ToolHeader,
 	ToolInput,
 	ToolOutput,
-	type ToolState,
 } from "@/registry/optics/ai-elements/tool";
+import type { ToolState } from "@/registry/optics/ai-elements/tool";
 import { Button } from "@/registry/optics/button";
 import generatedProps from "@/registry/optics/dist/ai-elements/tool.json";
 import componentCode from "@/registry/optics/dist/ai-elements/tool.tsx.txt";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/ai-elements/tool.tsx",
 		code: componentCode,
@@ -27,7 +28,7 @@ const LIFECYCLE_STATES = [
 	"approval-requested",
 	"output-available",
 	"output-error",
-] as const satisfies readonly ToolState[];
+] as const satisfies ReadonlyArray<ToolState>;
 
 type LifecycleState = (typeof LIFECYCLE_STATES)[number];
 
@@ -75,6 +76,7 @@ function ToolDemo() {
 							type="button"
 							size="xs"
 							variant={lifecycleState === stateOption ? "default" : "outline"}
+							aria-pressed={lifecycleState === stateOption}
 							onClick={() => setLifecycleState(stateOption)}
 						>
 							{stateOption}
@@ -194,6 +196,7 @@ function ToolDemo() {
 							type="button"
 							size="xs"
 							variant={lifecycleState === stateOption ? "default" : "outline"}
+							aria-pressed={lifecycleState === stateOption}
 							onClick={() => setLifecycleState(stateOption)}
 						>
 							{stateOption}

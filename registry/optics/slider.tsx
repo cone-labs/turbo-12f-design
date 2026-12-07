@@ -7,6 +7,12 @@ import { cn } from "@/lib/utils";
 
 export type SliderProps = Omit<React.ComponentProps<typeof SliderPrimitive.Root>, "className"> & {
 	className?: string;
+	/** Names every thumb. For a range, prefer `getAriaLabel` so each thumb gets its own name. */
+	"aria-label"?: string;
+	/** Id of the visible label that names every thumb. */
+	"aria-labelledby"?: string;
+	/** Name for the thumb at `index`, e.g. `(i) => (i === 0 ? "Minimum price" : "Maximum price")`. */
+	getAriaLabel?: (index: number) => string;
 };
 
 function Slider({
@@ -15,10 +21,19 @@ function Slider({
 	value = undefined,
 	min = 0,
 	max = 100,
+	"aria-label": ariaLabel,
+	"aria-labelledby": ariaLabelledBy,
+	getAriaLabel,
 	...props
 }: SliderProps) {
 	const _values = React.useMemo(
-		() => (Array.isArray(value) ? value : Array.isArray(defaultValue) ? defaultValue : [min, max]),
+		// `typeof` keeps readonly arrays typed; Array.isArray widens them to `any[]`.
+		() =>
+			typeof value === "object"
+				? value
+				: typeof defaultValue === "object"
+					? defaultValue
+					: [min, max],
 		[value, defaultValue, min, max],
 	);
 
@@ -54,8 +69,14 @@ function Slider({
 					<SliderPrimitive.Thumb
 						data-slot="slider-thumb"
 						key={index}
+						// Base UI names the thumb's range input only from Thumb props, not Root's.
+						aria-label={ariaLabel}
+						aria-labelledby={ariaLabelledBy}
+						getAriaLabel={getAriaLabel}
 						className={cn(
-							"border-primary size-4 border bg-background shadow-xs hover:ring-4 hover:ring-ring/30 block shrink-0 select-none disabled:opacity-50",
+							// The focused range input is clipped, so the thumb draws its ring. outline-solid
+							// undoes the button base's outline-none, which would otherwise zero the style.
+							"border-primary size-4 border bg-background shadow-xs hover:ring-4 hover:ring-ring/30 block shrink-0 select-none disabled:opacity-50 has-[:focus-visible]:outline-solid has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring",
 							buttonVariants({
 								variant: "raised",
 								size: "icon-xs",

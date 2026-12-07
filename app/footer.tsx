@@ -74,6 +74,7 @@ export function Footer() {
 							className="text-primary underline underline-offset-3"
 						>
 							Optics
+							<span className="sr-only"> (opens in a new tab)</span>
 						</Link>{" "}
 						by Agustín Mayol, MIT licensed. {site.organization}.
 					</p>
@@ -84,6 +85,7 @@ export function Footer() {
 						className="text-primary underline underline-offset-3"
 					>
 						GitHub
+						<span className="sr-only"> (opens in a new tab)</span>
 					</Link>
 				</div>
 			</div>

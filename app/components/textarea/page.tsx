@@ -4,9 +4,10 @@ import generatedProps from "@/registry/optics/dist/textarea.json";
 import componentCode from "@/registry/optics/dist/textarea.tsx.txt";
 import { Label } from "@/registry/optics/label";
 import { Textarea } from "@/registry/optics/textarea";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/textarea.tsx",
 		code: componentCode,

@@ -1,12 +1,14 @@
 "use client";
 
 import { CheckIcon, CopyIcon } from "lucide-react";
-import { useState, type ComponentProps } from "react";
+import { useState } from "react";
+import type { ComponentProps } from "react";
 import { Button } from "@/registry/optics/button";
 import { useRender } from "@base-ui/react/use-render";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { Tabs, TabsContent, TabsContents, TabsList, TabsTrigger } from "@/registry/optics/tabs";
 import { ScrollArea } from "@/registry/optics/scroll-area";
+import { toast } from "@/registry/optics/sonner";
 import { cn } from "@/registry/optics/lib/utils";
 
 export const Snippet = ({ className = "", ...props }: ComponentProps<typeof Tabs>) => (
@@ -53,7 +55,9 @@ export const SnippetCopyButton = ({
 	const [isCopied, setIsCopied] = useState(false);
 
 	const copyToClipboard = async () => {
-		if (typeof window === "undefined" || !value) return;
+		if (typeof window === "undefined" || !value) {
+			return;
+		}
 
 		try {
 			if (navigator.clipboard?.writeText) {
@@ -63,15 +67,24 @@ export const SnippetCopyButton = ({
 				textArea.value = value;
 				textArea.style.position = "fixed";
 				textArea.style.opacity = "0";
-				document.body.appendChild(textArea);
+				document.body.append(textArea);
 				textArea.select();
-				document.execCommand("copy");
+				const copied = document.execCommand("copy");
 				document.body.removeChild(textArea);
+				if (!copied) {
+					throw new Error("execCommand('copy') returned false");
+				}
 			}
 			setIsCopied(true);
 			onCopy?.();
 			setTimeout(() => setIsCopied(false), timeout);
 		} catch (error) {
+			toast({
+				type: "error",
+				title: "Unable to copy",
+				description: "Select the text and copy it manually.",
+				duration: 4000,
+			});
 			onError?.(error instanceof Error ? error : new Error(String(error)));
 		}
 	};
@@ -81,30 +94,32 @@ export const SnippetCopyButton = ({
 			<div className="relative">
 				<div
 					className={cn(
-						"absolute inset-0 flex items-center justify-center transition-all duration-300 ease-in-out will-change-[transform,opacity,filter]",
-						isCopied ? "scale-100 opacity-100 blur-0" : "blur-xs scale-[0.25] opacity-0",
+						"absolute inset-0 flex items-center justify-center transition-[transform,opacity,filter] motion-reduce:transition-opacity duration-150 ease-out",
+						isCopied
+							? "scale-100 opacity-100 blur-0"
+							: "motion-safe:blur-xs motion-safe:scale-[0.25] opacity-0",
 					)}
 				>
 					<CheckIcon className="text-muted-foreground" size={14} />
 				</div>
 				<div
 					className={cn(
-						"transition-[transform, opacity, filter] duration-300 ease-in-out will-change-[transform,opacity,filter]",
-						isCopied ? "blur-xs scale-[0.25] opacity-0" : "scale-100 opacity-100 blur-0",
+						"transition-[transform,opacity,filter] motion-reduce:transition-opacity duration-150 ease-out",
+						isCopied
+							? "motion-safe:blur-xs motion-safe:scale-[0.25] opacity-0"
+							: "scale-100 opacity-100 blur-0",
 					)}
 				>
 					<CopyIcon className="text-muted-foreground" size={14} />
 				</div>
 			</div>
-			<span className="sr-only">Copy to clipboard</span>
 		</>
 	);
 
 	const htmlDefaultProps: ComponentProps<"button"> = {
-		role: "button",
-		"aria-label": "Copy to clipboard",
+		"aria-label": "Copy code",
 		className: cn("shrink-0"),
-		onClick: copyToClipboard,
+		onClick: () => void copyToClipboard(),
 		children: buttonContent,
 	};
 
@@ -135,11 +150,14 @@ export const SnippetCopyButton = ({
 		},
 	});
 
-	if (render) {
-		return rendered;
-	}
-
-	return <Button {...htmlDefaultProps} variant="ghost" size="icon" {...props} />;
+	return (
+		<>
+			{render ? rendered : <Button {...htmlDefaultProps} variant="ghost" size="icon" {...props} />}
+			<span role="status" className="sr-only">
+				{isCopied ? "Code copied" : ""}
+			</span>
+		</>
+	);
 };
 
 export const SnippetTabsList = ({ className = "", ...props }: ComponentProps<typeof TabsList>) => (
@@ -165,6 +183,8 @@ export const SnippetTabsContent = ({
 }: SnippetTabsContentProps) => (
 	<TabsContent className={cn("mt-0 bg-background p-4", className)} {...props}>
 		<ScrollArea
+			// Commands read left to right even on an RTL page.
+			dir="ltr"
 			className="w-full"
 			viewportClassName={cn("w-full text-sm font-mono whitespace-nowrap", textClassName)}
 		>

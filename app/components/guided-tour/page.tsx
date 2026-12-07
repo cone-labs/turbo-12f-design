@@ -12,7 +12,8 @@ import {
 } from "@/registry/optics/guided-tour";
 import { Input } from "@/registry/optics/input";
 import { Label } from "@/registry/optics/label";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
 const componentFiles = [
 	{
@@ -30,7 +31,7 @@ const demoComponent = (
 					tourId="demo-tour"
 					render={
 						<Button>
-							<HelpCircle className="mr-2" />
+							<HelpCircle className="me-2" />
 							Start Demo Tour
 						</Button>
 					}
@@ -48,15 +49,15 @@ const demoComponent = (
 						}
 					>
 						<div className="p-4 border rounded-lg bg-background space-y-2">
-							<Label>Step 1: Input Field</Label>
-							<Input placeholder="Type something here..." />
+							<Label htmlFor="tour-name">Step 1: Name</Label>
+							<Input id="tour-name" placeholder="Ada Lovelace" autoComplete="name" />
 						</div>
 					</GuidedTourStep>
 
 					<GuidedTourStep
 						tourId="demo-tour"
 						step={2}
-						heading="Second Step"
+						heading="Second step"
 						content={
 							<p className="text-sm text-muted-foreground">
 								This is the second element of the tour. You can continue navigating between steps.
@@ -64,18 +65,18 @@ const demoComponent = (
 						}
 					>
 						<div className="p-4 border rounded-lg bg-background space-y-2">
-							<Label>Step 2: Action Button</Label>
-							<Button className="w-full">Click Here</Button>
+							<Label>Step 2: Action button</Label>
+							<Button className="w-full">Start action</Button>
 						</div>
 					</GuidedTourStep>
 
 					<GuidedTourStep
 						tourId="demo-tour"
 						step={3}
-						heading="Last Step"
+						heading="Last step"
 						content={
 							<p className="text-sm text-muted-foreground">
-								This is the last step of the tour. Press "Finish" to complete the tour.
+								This is the last step of the tour. Press “Finish” to complete the tour.
 							</p>
 						}
 					>

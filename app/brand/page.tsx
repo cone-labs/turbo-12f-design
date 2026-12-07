@@ -3,13 +3,8 @@ import type { Metadata } from "next";
 import { AssetTable } from "@/components/brand-assets";
 import { Code, DocPage, DocSection, FactList, Prose } from "@/components/doc";
 import { ForesightLink as Link } from "@/components/link";
-import {
-	assetGroups,
-	kit,
-	socialCards,
-	wallpapers,
-	type Download as DownloadItem,
-} from "@/lib/brand-assets";
+import { assetGroups, kit, socialCards, wallpapers } from "@/lib/brand-assets";
+import type { Download as DownloadItem } from "@/lib/brand-assets";
 import { Button } from "@/registry/optics/button";
 
 export const metadata: Metadata = {
@@ -18,7 +13,7 @@ export const metadata: Metadata = {
 		"The turbo-12f symbol, logotype and app icon in SVG and PNG, for dark and light backgrounds.",
 };
 
-function FileList({ items }: { items: DownloadItem[] }) {
+function FileList({ items }: { items: Array<DownloadItem> }) {
 	return (
 		<ul className="grid gap-x-8 sm:grid-cols-2">
 			{items.map((item) => (
@@ -35,10 +30,11 @@ function FileList({ items }: { items: DownloadItem[] }) {
 						size="sm"
 						nativeButton={false}
 						render={
-							<a href={item.href} download aria-label={`Download ${item.name}, ${item.size}`}>
+							<a href={item.href} download>
 								<Download aria-hidden />
 								PNG
 								<span className="font-mono tabular-nums text-muted-foreground">{item.size}</span>
+								<span className="sr-only">, {item.name}</span>
 							</a>
 						}
 					/>
@@ -130,7 +126,7 @@ export default function Page() {
 					href="/brand/turbo-12f-brand-kit-sheet.png"
 					target="_blank"
 					className="block max-w-3xl overflow-hidden rounded-lg border"
-					aria-label="Open the brand kit sheet"
+					aria-label="Open the brand kit sheet (opens in a new tab)"
 				>
 					{/* eslint-disable-next-line @next/next/no-img-element */}
 					<img

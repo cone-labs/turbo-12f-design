@@ -57,7 +57,7 @@ const space = [
 	{
 		term: "Spacing scale",
 		detail:
-			".25 / .5 / .75 / 1 / 1.5 / 2 / 3 / 4.5rem (--s1 to --s8). Rows are 1rem above and below the text; page header to content 1.5rem; section to section 2.5rem; page gutter clamp(1rem, 4vw, 2.5rem).",
+			".25 / .5 / .75 / 1 / 1.5 / 2 / 2.5 / 3 / 4.5rem. Rows are 1rem above and below the text; page header to content 1.5rem; section to section 2.5rem; page gutter clamp(1rem, 4vw, 2.5rem).",
 	},
 	{
 		term: "One radius",
@@ -67,7 +67,7 @@ const space = [
 	{
 		term: "Centred or full width",
 		detail:
-			"Never a narrow left column. A reading column is 42rem and centred; lists and grids use the full width (Settings rows run edge to edge of the content area).",
+			"Never a narrow column pinned to the leading edge. A reading column is 42rem and centred; lists and grids use the full width (Settings rows run edge to edge of the content area).",
 	},
 ];
 
@@ -99,12 +99,12 @@ const blocks = [
 	{
 		term: "Header",
 		detail:
-			"Breadcrumb or eyebrow (14px muted), title, one muted description, actions on the right, then the divider.",
+			"Breadcrumb or eyebrow (14px muted), title, one muted description, actions at the trailing edge, then the divider.",
 	},
 	{
 		term: "List row",
 		detail:
-			"Status mark, title (500) with its muted description under it, the item's own detail on the right in plain text, hairline below.",
+			"Status mark, title (500) with its muted description under it, the item's own detail at the trailing edge in plain text, hairline below.",
 	},
 	{
 		term: "Action next to the information",
@@ -161,14 +161,20 @@ const avoid = [
 	"Two primary buttons on one screen; the primary action repeated in the header and again below the list.",
 ];
 
-function SimpleTable({ head, rows }: { head: string[]; rows: string[][] }) {
+function SimpleTable({ head, rows }: { head: Array<string>; rows: Array<Array<string>> }) {
 	return (
-		<div className="relative overflow-x-auto">
+		<div
+			role="region"
+			aria-label={head.join(", ")}
+			// biome-ignore lint/a11y/noNoninteractiveTabindex: keyboard-scrollable table region
+			tabIndex={0}
+			className="relative scroll-fade-x"
+		>
 			<table className="w-full min-w-[34rem] text-sm">
 				<thead>
-					<tr className="border-y text-left text-muted-foreground">
+					<tr className="border-y text-start text-muted-foreground">
 						{head.map((h) => (
-							<th key={h} scope="col" className="py-2 pr-6 font-medium">
+							<th key={h} scope="col" className="py-2 pe-6 font-medium">
 								{h}
 							</th>
 						))}
@@ -182,8 +188,8 @@ function SimpleTable({ head, rows }: { head: string[]; rows: string[][] }) {
 									key={i}
 									className={
 										i === 0
-											? "py-3 pr-6 font-medium text-pretty"
-											: "py-3 pr-6 text-muted-foreground text-pretty"
+											? "py-3 pe-6 font-medium text-pretty"
+											: "py-3 pe-6 text-muted-foreground text-pretty"
 									}
 								>
 									{i === 0 && head[0] === "Cue" ? <Code>{cell}</Code> : cell}
@@ -226,7 +232,7 @@ export default function Page() {
 				title="Type"
 				description={
 					<>
-						Measured on the factory's own screens. Tokens come from{" "}
+						Measured on the factory’s own screens. Tokens come from{" "}
 						<Link
 							href="/foundations/colour#download"
 							className="text-primary underline underline-offset-3"

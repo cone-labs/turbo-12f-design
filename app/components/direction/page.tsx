@@ -6,16 +6,17 @@ import type { ComponentPropsGroup } from "@/components/props-table";
 import { Button } from "@/registry/optics/button";
 import { DirectionProvider, useDirection } from "@/registry/optics/direction";
 import componentCode from "@/registry/optics/dist/direction.tsx.txt";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/direction.tsx",
 		code: componentCode,
 	},
 ];
 
-const propsData: ComponentPropsGroup[] = [
+const propsData: Array<ComponentPropsGroup> = [
 	{
 		component: "<DirectionProvider />",
 		props: [

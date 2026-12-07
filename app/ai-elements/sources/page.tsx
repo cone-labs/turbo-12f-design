@@ -1,6 +1,7 @@
 "use client";
 
-import { ComponentConfig, type ComponentConfigData } from "@/app/components/layout";
+import { ComponentConfig } from "@/app/components/layout";
+import type { ComponentConfigData } from "@/app/components/layout";
 import type { ManualFile } from "@/components/installation-guide";
 import {
 	Source,
@@ -11,7 +12,7 @@ import {
 import generatedProps from "@/registry/optics/dist/ai-elements/sources.json";
 import componentCode from "@/registry/optics/dist/ai-elements/sources.tsx.txt";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/ai-elements/sources.tsx",
 		code: componentCode,
@@ -24,7 +25,7 @@ interface SourceEntry {
 	description: string;
 }
 
-const DEMO_SOURCES: readonly SourceEntry[] = [
+const DEMO_SOURCES: ReadonlyArray<SourceEntry> = [
 	{
 		title: "Next.js App Router Documentation",
 		href: "https://nextjs.org/docs/app",

@@ -1,7 +1,8 @@
 "use client";
 import { RotateCcw } from "lucide-react";
 import { useEffect, useState } from "react";
-import { ComponentConfig, type ComponentConfigData } from "@/app/components/layout";
+import { ComponentConfig } from "@/app/components/layout";
+import type { ComponentConfigData } from "@/app/components/layout";
 import type { ManualFile } from "@/components/installation-guide";
 import {
 	ChainOfThought,
@@ -10,13 +11,13 @@ import {
 	ChainOfThoughtSearchResult,
 	ChainOfThoughtSearchResults,
 	ChainOfThoughtStep,
-	type ChainOfThoughtStatus,
 } from "@/registry/optics/ai-elements/chain-of-thought";
+import type { ChainOfThoughtStatus } from "@/registry/optics/ai-elements/chain-of-thought";
 import { Button } from "@/registry/optics/button";
 import generatedProps from "@/registry/optics/dist/ai-elements/chain-of-thought.json";
 import componentCode from "@/registry/optics/dist/ai-elements/chain-of-thought.tsx.txt";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/ai-elements/chain-of-thought.tsx",
 		code: componentCode,
@@ -27,10 +28,10 @@ interface ResearchStep {
 	id: string;
 	label: string;
 	description: string;
-	results?: string[];
+	results?: Array<string>;
 }
 
-const RESEARCH_STEPS: ResearchStep[] = [
+const RESEARCH_STEPS: Array<ResearchStep> = [
 	{
 		id: "search",
 		label: "Searching workspace for navigation and layout tokens",
@@ -83,7 +84,7 @@ function ChainOfThoughtDemo() {
 		<div className="flex w-full max-w-lg flex-col gap-4">
 			<ChainOfThought defaultOpen className="rounded-xl border bg-background p-4">
 				<ChainOfThoughtHeader status={isComplete ? "complete" : "active"}>
-					{isComplete ? "Researched in 4 steps" : "Researching implementation..."}
+					{isComplete ? "Researched in 4 steps" : "Researching implementation…"}
 				</ChainOfThoughtHeader>
 				<ChainOfThoughtContent>
 					{RESEARCH_STEPS.map((step, index) => {
@@ -198,7 +199,7 @@ function ChainOfThoughtDemo() {
 		<div className="flex w-full max-w-lg flex-col gap-4">
 			<ChainOfThought defaultOpen className="rounded-xl border bg-background p-4">
 				<ChainOfThoughtHeader status={isComplete ? "complete" : "active"}>
-					{isComplete ? "Researched in 4 steps" : "Researching implementation..."}
+					{isComplete ? "Researched in 4 steps" : "Researching implementation…"}
 				</ChainOfThoughtHeader>
 				<ChainOfThoughtContent>
 					{RESEARCH_STEPS.map((step, index) => {

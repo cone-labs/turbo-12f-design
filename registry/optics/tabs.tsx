@@ -2,18 +2,14 @@
 
 import * as React from "react";
 import { Tabs as BaseTabs } from "@base-ui/react/tabs";
-import { motion, AnimatePresence, type HTMLMotionProps, type Transition } from "motion/react";
+import { motion } from "motion/react";
+import type { HTMLMotionProps, Transition } from "motion/react";
 
-import {
-	Highlight,
-	HighlightItem,
-	type HighlightProps,
-	type HighlightItemProps,
+import { Highlight, HighlightItem } from "@/registry/optics/helpers/primitives/effects/highlight";
+import type {
+	HighlightProps,
+	HighlightItemProps,
 } from "@/registry/optics/helpers/primitives/effects/highlight";
-import {
-	AutoHeight,
-	type AutoHeightProps,
-} from "@/registry/optics/helpers/primitives/effects/auto-height";
 import { getStrictContext } from "@/registry/optics/lib/get-strict-context";
 import { useControlledState } from "@/registry/optics/hooks/use-controlled-state";
 import { cn } from "@/registry/optics/lib/utils";
@@ -63,10 +59,10 @@ type PrimitiveTabsHighlightProps = {
 	]: HighlightProps<string>[K];
 };
 
-function PrimitiveTabsHighlight({
-	transition = { type: "spring", stiffness: 200, damping: 25 },
-	...props
-}: PrimitiveTabsHighlightProps) {
+// Tab switches are frequent and arrow-key driven, so the indicator moves to the new tab at once.
+const INSTANT: Transition = { duration: 0 };
+
+function PrimitiveTabsHighlight({ transition = INSTANT, ...props }: PrimitiveTabsHighlightProps) {
 	const { value } = useTabs();
 
 	return (
@@ -101,51 +97,41 @@ type PrimitiveTabsPanelProps = Omit<HTMLMotionProps<"div">, "children"> & {
 	children?: React.ReactNode;
 	value?: string;
 	keepMounted?: boolean;
+	/** @deprecated Panels switch without animation; this is ignored. */
 	transition?: Transition;
 };
 
+// Panels switch at once: tabs are used too often for a cross-fade to read as anything but delay.
 function PrimitiveTabsPanel({
 	value = "",
 	keepMounted = false,
-	transition = { duration: 0.5, ease: "easeInOut" },
+	transition: _transition,
 	...props
 }: PrimitiveTabsPanelProps) {
 	return (
-		<AnimatePresence mode="wait">
-			<BaseTabs.Panel
-				render={
-					<motion.div
-						data-slot="tabs-panel"
-						layout
-						layoutDependency={value}
-						initial={{ opacity: 0, filter: "blur(4px)" }}
-						animate={{ opacity: 1, filter: "blur(0px)" }}
-						exit={{ opacity: 0, filter: "blur(4px)" }}
-						transition={transition}
-						{...props}
-					/>
-				}
-				keepMounted={keepMounted}
-				value={value}
-			/>
-		</AnimatePresence>
+		<BaseTabs.Panel
+			render={<motion.div data-slot="tabs-panel" {...props} />}
+			keepMounted={keepMounted}
+			value={value}
+		/>
 	);
 }
 
-const defaultTransition: Transition = {
-	type: "spring",
-	stiffness: 200,
-	damping: 30,
-};
-
-type TabsPanelsAutoProps = Omit<AutoHeightProps, "deps"> & {
+type TabsPanelsAutoProps = Omit<HTMLMotionProps<"div">, "children"> & {
+	/** @deprecated The container no longer animates its height; both modes render the same. */
 	mode?: "auto-height";
 	children?: React.ReactNode;
+	/** @deprecated The container no longer animates its height; this is ignored. */
+	transition?: Transition;
+	/** @deprecated Ignored; the container always renders a `div`. */
+	render?: React.ReactElement<{ children?: React.ReactNode }>;
 };
 
 type TabsPanelsLayoutProps = Omit<HTMLMotionProps<"div">, "children"> & {
+	/** @deprecated The container no longer animates its size; both modes render the same. */
 	mode: "layout";
 	children?: React.ReactNode;
+	/** @deprecated The container no longer animates its size; this is ignored. */
 	transition?: Transition;
 };
 
@@ -155,37 +141,27 @@ function isAutoMode(props: TabsPanelsProps): props is TabsPanelsAutoProps {
 	return !props.mode || props.mode === "auto-height";
 }
 
+// The container takes each panel's height at once instead of animating to it.
 const PrimitiveTabsPanels: React.FC<TabsPanelsProps> = (props) => {
-	const { value } = useTabs();
-
 	if (isAutoMode(props)) {
-		const { children = null, transition = defaultTransition, mode: _mode, ...autoProps } = props;
-
+		const {
+			children = null,
+			mode: _mode,
+			transition: _transition,
+			render: _render,
+			...rest
+		} = props;
 		return (
-			<AutoHeight data-slot="tabs-panels" deps={[value]} transition={transition} {...autoProps}>
-				<React.Fragment key={value}>{children}</React.Fragment>
-			</AutoHeight>
+			<motion.div data-slot="tabs-panels" {...rest}>
+				{children}
+			</motion.div>
 		);
 	}
 
-	const {
-		children = null,
-		style = {},
-		transition = defaultTransition,
-		mode: _mode,
-		...layoutProps
-	} = props;
-
+	const { children = null, mode: _mode, transition: _transition, ...rest } = props;
 	return (
-		<motion.div
-			data-slot="tabs-panels"
-			layout="size"
-			layoutDependency={value}
-			transition={{ layout: transition }}
-			style={{ overflow: "hidden", ...style }}
-			{...layoutProps}
-		>
-			<React.Fragment key={value}>{children}</React.Fragment>
+		<motion.div data-slot="tabs-panels" {...rest}>
+			{children}
 		</motion.div>
 	);
 };
@@ -206,9 +182,9 @@ export type TabsListProps = Omit<React.ComponentProps<typeof PrimitiveTabsList>,
 function TabsList({ className = "", variant = "default", ...props }: TabsListProps) {
 	const highlightStyles: Record<TabsListVariant, string> = {
 		default:
-			"absolute z-0 inset-0 border border-transparent rounded-md bg-background dark:border-input dark:bg-input/30 shadow-sm",
-		outline: "absolute z-0 inset-0 border rounded-md dark:border-input dark:bg-input/30",
-		underline: "absolute z-0 -bottom-0.25 left-0 right-0 h-0.5 bg-foreground",
+			"absolute z-0 inset-0 border border-input rounded-md bg-background dark:bg-input/30 shadow-sm",
+		outline: "absolute z-0 inset-0 border border-input rounded-md dark:bg-input/30",
+		underline: "absolute z-0 -bottom-0.25 inset-s-0 inset-e-0 h-0.5 bg-foreground",
 	};
 
 	const listStyles: Record<TabsListVariant, string> = {
@@ -237,11 +213,11 @@ function TabsTab({ className = "", value = "", ...props }: TabsTabProps) {
 
 	const triggerStyles: Record<TabsListVariant, string> = {
 		default:
-			"data-[selected]:text-foreground focus-visible:border-ring text-muted-foreground inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-md w-full px-2 py-1 text-sm font-medium whitespace-nowrap transition-colors duration-500 ease-in-out disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+			"data-[selected]:text-foreground focus-visible:border-ring text-muted-foreground inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-md w-full px-2 py-1 text-sm font-medium whitespace-nowrap transition-colors duration-150 ease-out disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
 		outline:
-			"data-[selected]:text-foreground focus-visible:border-ring text-muted-foreground inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-md w-full px-2 py-1 text-sm font-medium whitespace-nowrap transition-colors duration-500 ease-in-out disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+			"data-[selected]:text-foreground focus-visible:border-ring text-muted-foreground inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-md w-full px-2 py-1 text-sm font-medium whitespace-nowrap transition-colors duration-150 ease-out disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
 		underline:
-			"data-[selected]:text-foreground text-muted-foreground inline-flex h-full flex-1 items-center justify-center gap-1.5 w-full px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors duration-200 ease-in-out disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+			"data-[selected]:text-foreground text-muted-foreground inline-flex h-full flex-1 items-center justify-center gap-1.5 w-full px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors duration-150 ease-out disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
 	};
 
 	return (

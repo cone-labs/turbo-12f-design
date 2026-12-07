@@ -32,12 +32,7 @@ export function MotionDemo() {
 	return (
 		<div className="flex flex-col gap-5 p-5">
 			<div className="flex flex-wrap items-center gap-3">
-				<Button
-					variant="outline"
-					size="sm"
-					onClick={() => setMoved((m) => !m)}
-					aria-pressed={moved}
-				>
+				<Button variant="outline" size="sm" onClick={() => setMoved((m) => !m)}>
 					{moved ? "Move back" : "Move across"}
 				</Button>
 				<p className="text-sm text-muted-foreground" aria-live="polite">
@@ -59,9 +54,12 @@ export function MotionDemo() {
 								aria-hidden
 								className={cn(
 									"absolute top-1 size-6 rounded-sm bg-foreground ease-out motion-reduce:transition-none",
-									moved ? "left-[calc(100%-1.75rem)]" : "left-1",
+									moved ? "inset-s-[calc(100%-1.75rem)]" : "inset-s-1",
 								)}
-								style={{ transitionProperty: "left", transitionDuration: `${d.ms}ms` }}
+								style={{
+									transitionProperty: "inset-inline-start",
+									transitionDuration: `${d.ms}ms`,
+								}}
 							/>
 						</div>
 					</li>

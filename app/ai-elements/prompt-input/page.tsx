@@ -2,24 +2,25 @@
 
 import { PlusIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { ComponentConfig, type ComponentConfigData } from "@/app/components/layout";
+import { ComponentConfig } from "@/app/components/layout";
+import type { ComponentConfigData } from "@/app/components/layout";
 import type { ManualFile } from "@/components/installation-guide";
 import {
 	PromptInput,
 	PromptInputAttachButton,
 	PromptInputAttachments,
-	type PromptInputStatus,
 	PromptInputSubmit,
 	PromptInputTextarea,
 	PromptInputToolbar,
 	PromptInputTools,
 } from "@/registry/optics/ai-elements/prompt-input";
+import type { PromptInputStatus } from "@/registry/optics/ai-elements/prompt-input";
 import { Badge } from "@/registry/optics/badge";
 import { Button } from "@/registry/optics/button";
 import generatedProps from "@/registry/optics/dist/ai-elements/prompt-input.json";
 import componentCode from "@/registry/optics/dist/ai-elements/prompt-input.tsx.txt";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/ai-elements/prompt-input.tsx",
 		code: componentCode,
@@ -34,10 +35,10 @@ interface SampleAttachment {
 
 interface SubmittedPrompt {
 	text: string;
-	fileNames: string[];
+	fileNames: Array<string>;
 }
 
-const SAMPLE_ATTACHMENTS: readonly SampleAttachment[] = [
+const SAMPLE_ATTACHMENTS: ReadonlyArray<SampleAttachment> = [
 	{
 		name: "schema.sql",
 		type: "text/plain",
@@ -51,7 +52,7 @@ const SAMPLE_ATTACHMENTS: readonly SampleAttachment[] = [
 ];
 
 function PromptInputDemo() {
-	const [files, setFiles] = useState<File[]>([]);
+	const [files, setFiles] = useState<Array<File>>([]);
 	const [status, setStatus] = useState<PromptInputStatus>("ready");
 	const [lastSubmission, setLastSubmission] = useState<SubmittedPrompt | null>(null);
 	const timerRef = useRef<number | null>(null);
@@ -73,7 +74,7 @@ function PromptInputDemo() {
 		});
 	}
 
-	function handleSubmitMessage(text: string, submittedFiles: File[]) {
+	function handleSubmitMessage(text: string, submittedFiles: Array<File>) {
 		if (status === "streaming") {
 			return;
 		}
@@ -110,7 +111,8 @@ function PromptInputDemo() {
 			>
 				<PromptInputAttachments />
 				<PromptInputTextarea
-					placeholder="Ask the agent to inspect a file or draft a migration..."
+					aria-label="Message"
+					placeholder="Draft a migration for the users table"
 					submitOnEnter={status !== "streaming"}
 				/>
 				<PromptInputToolbar>
@@ -258,7 +260,8 @@ function PromptInputDemo() {
 			>
 				<PromptInputAttachments />
 				<PromptInputTextarea
-					placeholder="Ask the agent to inspect a file or draft a migration..."
+					aria-label="Message"
+					placeholder="Draft a migration for the users table"
 					submitOnEnter={status !== "streaming"}
 				/>
 				<PromptInputToolbar>

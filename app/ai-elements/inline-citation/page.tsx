@@ -1,5 +1,6 @@
 "use client";
-import { ComponentConfig, type ComponentConfigData } from "@/app/components/layout";
+import { ComponentConfig } from "@/app/components/layout";
+import type { ComponentConfigData } from "@/app/components/layout";
 import type { ManualFile } from "@/components/installation-guide";
 import {
 	InlineCitation,
@@ -13,7 +14,7 @@ import {
 import generatedProps from "@/registry/optics/dist/ai-elements/inline-citation.json";
 import componentCode from "@/registry/optics/dist/ai-elements/inline-citation.tsx.txt";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/ai-elements/inline-citation.tsx",
 		code: componentCode,
@@ -103,7 +104,7 @@ const demoComponent = (
 			.
 		</p>
 		<p className="text-xs text-muted-foreground">
-			Hover any citation pill to inspect quotes and cycle through sources.
+			Hover or focus any citation pill to inspect quotes and cycle through sources.
 		</p>
 	</div>
 );

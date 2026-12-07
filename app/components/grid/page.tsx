@@ -1,7 +1,8 @@
 "use client";
 import componentCode from "@/registry/optics/dist/grid.tsx.txt";
 import { GridContainer, GridItem, GridRow } from "@/registry/optics/grid";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
 const componentFiles = [
 	{
@@ -91,14 +92,24 @@ const propsData = [
 				description: "Number of columns this item spans.",
 			},
 			{
-				name: "borderLeft",
+				name: "borderStart",
 				type: "boolean (default: true)",
-				description: "Whether to show left border.",
+				description: "Whether to show the inline-start border (left in LTR, right in RTL).",
+			},
+			{
+				name: "borderEnd",
+				type: "boolean (default: true)",
+				description: "Whether to show the inline-end border (right in LTR, left in RTL).",
+			},
+			{
+				name: "borderLeft",
+				type: "boolean",
+				description: "Deprecated. Use borderStart.",
 			},
 			{
 				name: "borderRight",
-				type: "boolean (default: true)",
-				description: "Whether to show right border.",
+				type: "boolean",
+				description: "Deprecated. Use borderEnd.",
 			},
 			{
 				name: "borderTop",

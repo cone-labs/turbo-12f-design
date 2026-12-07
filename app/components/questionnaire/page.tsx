@@ -1,5 +1,6 @@
 "use client";
-import * as React from "react";
+import { useState } from "react";
+import type { FormEvent } from "react";
 import type { ManualFile } from "@/components/installation-guide";
 import { Button } from "@/registry/optics/button";
 import generatedProps from "@/registry/optics/dist/questionnaire.json";
@@ -21,9 +22,10 @@ import {
 	QuestionnaireSubmit,
 	QuestionnaireTitle,
 } from "@/registry/optics/questionnaire";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/questionnaire.tsx",
 		code: componentCode,
@@ -32,7 +34,7 @@ const componentFiles: ManualFile[] = [
 
 interface SubmittedAnswers {
 	role: string;
-	features: string[];
+	features: Array<string>;
 	workspace: string;
 }
 
@@ -42,9 +44,9 @@ function getFormValue(formData: FormData, key: string): string {
 }
 
 function QuestionnaireDemo() {
-	const [submitted, setSubmitted] = React.useState<SubmittedAnswers | null>(null);
+	const [submitted, setSubmitted] = useState<SubmittedAnswers | null>(null);
 
-	function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+	function handleSubmit(event: FormEvent<HTMLFormElement>) {
 		event.preventDefault();
 		const formData = new FormData(event.currentTarget);
 		const features = formData
@@ -75,7 +77,7 @@ function QuestionnaireDemo() {
 						</div>
 						<div className="flex items-center justify-between gap-4">
 							<dt className="text-muted-foreground">Focus areas</dt>
-							<dd className="text-right font-medium">
+							<dd className="text-end font-medium">
 								{submitted.features.length > 0 ? submitted.features.join(", ") : "Skipped"}
 							</dd>
 						</div>
@@ -195,9 +197,9 @@ function getFormValue(formData: FormData, key: string): string {
 }
 
 function QuestionnaireDemo() {
-	const [submitted, setSubmitted] = React.useState<SubmittedAnswers | null>(null);
+	const [submitted, setSubmitted] = useState<SubmittedAnswers | null>(null);
 
-	function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+	function handleSubmit(event: FormEvent<HTMLFormElement>) {
 		event.preventDefault();
 		const formData = new FormData(event.currentTarget);
 		const features = formData
@@ -228,7 +230,7 @@ function QuestionnaireDemo() {
 						</div>
 						<div className="flex items-center justify-between gap-4">
 							<dt className="text-muted-foreground">Focus areas</dt>
-							<dd className="text-right font-medium">
+							<dd className="text-end font-medium">
 								{submitted.features.length > 0 ? submitted.features.join(", ") : "Skipped"}
 							</dd>
 						</div>

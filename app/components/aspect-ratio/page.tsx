@@ -5,9 +5,10 @@ import type { ManualFile } from "@/components/installation-guide";
 import { AspectRatio } from "@/registry/optics/aspect-ratio";
 import generatedProps from "@/registry/optics/dist/aspect-ratio.json";
 import componentCode from "@/registry/optics/dist/aspect-ratio.tsx.txt";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/aspect-ratio.tsx",
 		code: componentCode,
@@ -15,7 +16,7 @@ const componentFiles: ManualFile[] = [
 ];
 
 const demoComponent = (
-	<div className="w-[450px]">
+	<div className="w-full max-w-[450px]">
 		<AspectRatio ratio={16 / 9} className="bg-muted">
 			<Image
 				src="/images/background-placeholder.jpeg"

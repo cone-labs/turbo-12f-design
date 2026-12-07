@@ -5,11 +5,13 @@ import { site } from "@/lib/site";
 
 const baseUrl = site.url;
 
-const EXCLUDED_PATHS: string[] = [];
+const EXCLUDED_PATHS = new Set<string>();
 
-function getAppRoutes(dir: string, baseDir = ""): string[] {
-	let routes: string[] = [];
-	if (!fs.existsSync(dir)) return routes;
+function getAppRoutes(dir: string, baseDir = ""): Array<string> {
+	let routes: Array<string> = [];
+	if (!fs.existsSync(dir)) {
+		return routes;
+	}
 
 	const items = fs.readdirSync(dir, { withFileTypes: true });
 
@@ -17,17 +19,19 @@ function getAppRoutes(dir: string, baseDir = ""): string[] {
 		const fullPath = path.join(dir, item.name);
 
 		if (item.isDirectory()) {
-			if (item.name.startsWith("_") || item.name === "api") continue;
+			if (item.name.startsWith("_") || item.name === "api") {
+				continue;
+			}
 
 			const isRouteGroup = item.name.startsWith("(") && item.name.endsWith(")");
 			const nextBaseDir = isRouteGroup ? baseDir : path.join(baseDir, item.name);
 
 			routes = routes.concat(getAppRoutes(fullPath, nextBaseDir));
 		} else if (item.name === "page.tsx" || item.name === "page.ts") {
-			const normalizedPath = baseDir.replace(/\\/g, "/");
+			const normalizedPath = baseDir.replaceAll("\\", "/");
 			const routePath = normalizedPath === "" ? "/" : `/${normalizedPath}`;
 
-			if (!EXCLUDED_PATHS.includes(routePath)) {
+			if (!EXCLUDED_PATHS.has(routePath)) {
 				routes.push(routePath);
 			}
 		}
@@ -41,8 +45,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
 	const allPaths = getAppRoutes(appDir);
 
 	const uniquePaths = [...new Set(allPaths)].sort((a, b) => {
-		if (a === "/") return -1;
-		if (b === "/") return 1;
+		if (a === "/") {
+			return -1;
+		}
+		if (b === "/") {
+			return 1;
+		}
 		return a.localeCompare(b);
 	});
 

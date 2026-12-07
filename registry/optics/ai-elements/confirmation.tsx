@@ -19,6 +19,8 @@ export type ConfirmationApproval = {
 type ConfirmationContextValue = {
 	state: ConfirmationState;
 	approval?: ConfirmationApproval;
+	/** True once this card has shown a request, so a decision made here fades in; one loaded already decided does not. */
+	decidedLive: boolean;
 };
 
 const ConfirmationContext = React.createContext<ConfirmationContextValue | null>(null);
@@ -36,18 +38,76 @@ export type ConfirmationProps = React.ComponentProps<typeof Trace> & {
 	approval?: ConfirmationApproval;
 };
 
-function Confirmation({ className = "", state, approval, children, ...props }: ConfirmationProps) {
-	const value = React.useMemo(() => ({ state, approval }), [state, approval]);
+function Confirmation({
+	className = "",
+	state,
+	approval,
+	children,
+	ref,
+	onFocus,
+	onBlur,
+	...props
+}: ConfirmationProps) {
+	const [wasRequested, setWasRequested] = React.useState(state === "approval-requested");
+	if (state === "approval-requested" && !wasRequested) {
+		setWasRequested(true);
+	}
+	const decidedLive = wasRequested && state !== "approval-requested";
+	const value = React.useMemo(
+		() => ({ state, approval, decidedLive }),
+		[state, approval, decidedLive],
+	);
+	const rootRef = React.useRef<HTMLDivElement | null>(null);
+	// Removed elements fire no blur, so this stays true when the focused action unmounts.
+	const focusInsideRef = React.useRef(false);
+	const previousStateRef = React.useRef(state);
+
+	const setRef = React.useCallback(
+		(node: HTMLDivElement | null) => {
+			rootRef.current = node;
+			if (typeof ref === "function") {
+				ref(node);
+			} else if (ref) {
+				ref.current = node;
+			}
+		},
+		[ref],
+	);
+
+	// The actions unmount once a decision is made; move focus to the card instead of <body>.
+	React.useLayoutEffect(() => {
+		const previous = previousStateRef.current;
+		previousStateRef.current = state;
+		const root = rootRef.current;
+		if (previous !== "approval-requested" || state === "approval-requested" || !root) {
+			return;
+		}
+		if (focusInsideRef.current && !root.contains(document.activeElement)) {
+			root.focus();
+		}
+	}, [state]);
 
 	return (
 		<ConfirmationContext.Provider value={value}>
 			<Trace
+				ref={setRef}
+				tabIndex={-1}
 				data-slot="confirmation"
 				data-state={state}
 				className={cn(
 					"rounded-lg border p-3 transition-colors data-[state=approval-requested]:border-border data-[state=approval-requested]:bg-card data-[state=approved]:border-border/60 data-[state=approved]:bg-muted/30 data-[state=rejected]:border-destructive/30 data-[state=rejected]:bg-destructive/5",
 					className,
 				)}
+				onFocus={(event) => {
+					focusInsideRef.current = true;
+					onFocus?.(event);
+				}}
+				onBlur={(event) => {
+					if (!event.currentTarget.contains(event.relatedTarget)) {
+						focusInsideRef.current = false;
+					}
+					onBlur?.(event);
+				}}
 				{...props}
 			>
 				{children}
@@ -131,7 +191,7 @@ function ConfirmationAccepted({ children = null }: ConfirmationAcceptedProps) {
 	if (state !== "approved") {
 		return null;
 	}
-	return <>{children}</>;
+	return <ConfirmationOutcome>{children}</ConfirmationOutcome>;
 }
 
 export type ConfirmationRejectedProps = {
@@ -143,7 +203,24 @@ function ConfirmationRejected({ children = null }: ConfirmationRejectedProps) {
 	if (state !== "rejected") {
 		return null;
 	}
-	return <>{children}</>;
+	return <ConfirmationOutcome>{children}</ConfirmationOutcome>;
+}
+
+// The request and its actions unmount in one frame; the outcome fades in over 150ms so the swap reads as a change
+// of state, not a jump. Opacity only, so it stays under reduced motion. A card loaded already decided renders as is.
+function ConfirmationOutcome({ children }: { children: React.ReactNode }) {
+	const { decidedLive } = useConfirmationContext();
+	if (!decidedLive) {
+		return <>{children}</>;
+	}
+	return (
+		<div
+			data-slot="confirmation-outcome"
+			className="flex flex-col gap-2 transition-opacity duration-150 ease-out starting:opacity-0"
+		>
+			{children}
+		</div>
+	);
 }
 
 export type ConfirmationActionsProps = React.ComponentProps<"div">;
@@ -164,6 +241,11 @@ function ConfirmationActions({ className = "", ...props }: ConfirmationActionsPr
 }
 
 export type ConfirmationActionProps = React.ComponentProps<typeof Button> & {
+	/**
+	 * Defaults the variant: `deny` is outline, `approve` is the primary fill.
+	 * For a destructive tool call, pass `variant="destructive"` on the approve action and
+	 * label both actions verb + object, e.g. "Clear cache" / "Keep cache", not "Approve" / "Deny".
+	 */
 	intent?: "approve" | "deny";
 };
 

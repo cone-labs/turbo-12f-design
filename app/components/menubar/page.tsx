@@ -17,9 +17,10 @@ import {
 	MenubarSubTrigger,
 	MenubarTrigger,
 } from "@/registry/optics/menubar";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/menubar.tsx",
 		code: componentCode,
@@ -32,12 +33,12 @@ const demoComponent = (
 			<MenubarTrigger>File</MenubarTrigger>
 			<MenubarContent>
 				<MenubarItem>
-					New Tab <MenubarShortcut>⌘T</MenubarShortcut>
+					New tab <MenubarShortcut>⌘T</MenubarShortcut>
 				</MenubarItem>
 				<MenubarItem>
-					New Window <MenubarShortcut>⌘N</MenubarShortcut>
+					New window <MenubarShortcut>⌘N</MenubarShortcut>
 				</MenubarItem>
-				<MenubarItem disabled>New Incognito Window</MenubarItem>
+				<MenubarItem disabled>New incognito window</MenubarItem>
 				<MenubarSeparator />
 				<MenubarSub>
 					<MenubarSubTrigger>Share</MenubarSubTrigger>
@@ -49,7 +50,7 @@ const demoComponent = (
 				</MenubarSub>
 				<MenubarSeparator />
 				<MenubarItem>
-					Print... <MenubarShortcut>⌘P</MenubarShortcut>
+					Print… <MenubarShortcut>⌘P</MenubarShortcut>
 				</MenubarItem>
 			</MenubarContent>
 		</MenubarMenu>
@@ -68,9 +69,9 @@ const demoComponent = (
 					<MenubarSubContent>
 						<MenubarItem>Search the web</MenubarItem>
 						<MenubarSeparator />
-						<MenubarItem>Find...</MenubarItem>
-						<MenubarItem>Find Next</MenubarItem>
-						<MenubarItem>Find Previous</MenubarItem>
+						<MenubarItem>Find…</MenubarItem>
+						<MenubarItem>Find next</MenubarItem>
+						<MenubarItem>Find previous</MenubarItem>
 					</MenubarSubContent>
 				</MenubarSub>
 				<MenubarSeparator />
@@ -82,7 +83,7 @@ const demoComponent = (
 		<MenubarMenu>
 			<MenubarTrigger>View</MenubarTrigger>
 			<MenubarContent>
-				<MenubarCheckboxItem>Always Show Bookmarks Bar</MenubarCheckboxItem>
+				<MenubarCheckboxItem>Always Show bookmarks Bar</MenubarCheckboxItem>
 				<MenubarCheckboxItem checked>Always Show Full URLs</MenubarCheckboxItem>
 				<MenubarSeparator />
 				<MenubarItem inset>
@@ -92,9 +93,9 @@ const demoComponent = (
 					Force Reload <MenubarShortcut>⇧⌘R</MenubarShortcut>
 				</MenubarItem>
 				<MenubarSeparator />
-				<MenubarItem inset>Toggle Fullscreen</MenubarItem>
+				<MenubarItem inset>Toggle fullscreen</MenubarItem>
 				<MenubarSeparator />
-				<MenubarItem inset>Hide Sidebar</MenubarItem>
+				<MenubarItem inset>Hide sidebar</MenubarItem>
 			</MenubarContent>
 		</MenubarMenu>
 		<MenubarMenu>
@@ -106,9 +107,9 @@ const demoComponent = (
 					<MenubarRadioItem value="Luis">Luis</MenubarRadioItem>
 				</MenubarRadioGroup>
 				<MenubarSeparator />
-				<MenubarItem inset>Edit...</MenubarItem>
+				<MenubarItem inset>Edit…</MenubarItem>
 				<MenubarSeparator />
-				<MenubarItem inset>Add Profile...</MenubarItem>
+				<MenubarItem inset>Add profile…</MenubarItem>
 			</MenubarContent>
 		</MenubarMenu>
 	</Menubar>

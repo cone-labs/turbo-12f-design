@@ -1,26 +1,25 @@
 "use client";
 
 import { cn } from "@/registry/optics/lib/utils";
-import { cva, type VariantProps } from "class-variance-authority";
+import { cva } from "class-variance-authority";
+import type { VariantProps } from "class-variance-authority";
 import { useHotkeys } from "react-hotkeys-hook";
-import {
-	type ComponentProps,
-	type ReactNode,
-	isValidElement,
-	useCallback,
-	useEffect,
-	useMemo,
-	useRef,
-	useState,
-} from "react";
+import { isValidElement, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { ComponentProps, ReactNode } from "react";
 
 /**
  * Extrae texto de children de React
  */
 function extractTextFromChildren(children: unknown): string {
-	if (!children) return "";
-	if (typeof children === "string") return children;
-	if (typeof children === "number") return String(children);
+	if (!children) {
+		return "";
+	}
+	if (typeof children === "string") {
+		return children;
+	}
+	if (typeof children === "number") {
+		return String(children);
+	}
 	if (Array.isArray(children)) {
 		return children
 			.map((child) => extractTextFromChildren(child))
@@ -46,16 +45,18 @@ function extractTextFromChildren(children: unknown): string {
  * Normaliza un string de hotkey al formato que react-hotkeys-hook espera
  */
 function normalizeHotkeyString(str: string): string | null {
-	if (!str) return null;
+	if (!str) {
+		return null;
+	}
 	let normalized = str.trim().toLowerCase();
 	normalized = normalized
-		.replace(/⌘|cmd|command|meta/gi, "mod")
-		.replace(/ctrl|control/gi, "ctrl")
-		.replace(/alt|option/gi, "alt")
-		.replace(/shift/gi, "shift")
-		.replace(/[\s,-]+/g, "+")
-		.replace(/\++/g, "+")
-		.replace(/^\+|\+$/g, "");
+		.replaceAll(/⌘|cmd|command|meta/gi, "mod")
+		.replaceAll(/ctrl|control/gi, "ctrl")
+		.replaceAll(/alt|option/gi, "alt")
+		.replaceAll(/shift/gi, "shift")
+		.replaceAll(/[\s,-]+/g, "+")
+		.replaceAll(/\++/g, "+")
+		.replaceAll(/^\+|\+$/g, "");
 	return normalized || null;
 }
 
@@ -71,18 +72,21 @@ function isModifierKey(key: string): boolean {
 	return MODIFIER_KEYS.has(key.toLowerCase());
 }
 
-const kbdVariants = cva("select-none outline-hidden transition-all duration-150", {
-	variants: {
-		variant: {
-			default: "cursor-pointer rounded-lg border border-border bg-card",
-			legacy:
-				"bg-muted text-muted-foreground pointer-events-none inline-flex h-5 w-fit min-w-5 items-center justify-center gap-1 rounded-sm px-1 font-sans text-xs font-medium [&_svg:not([class*='size-'])]:size-3 [[data-slot=tooltip-content]_&]:bg-background/20 [[data-slot=tooltip-content]_&]:text-background dark:[[data-slot=tooltip-content]_&]:bg-background/10",
+const kbdVariants = cva(
+	"select-none outline-hidden transition-[color,background-color,border-color,box-shadow] duration-150",
+	{
+		variants: {
+			variant: {
+				default: "rounded-lg border border-border bg-card",
+				legacy:
+					"bg-muted text-muted-foreground pointer-events-none inline-flex h-5 w-fit min-w-5 items-center justify-center gap-1 rounded-sm px-1 font-sans text-xs font-medium [&_svg:not([class*='size-'])]:size-3 [[data-slot=tooltip-content]_&]:bg-background/20 [[data-slot=tooltip-content]_&]:text-background dark:[[data-slot=tooltip-content]_&]:bg-background/10",
+			},
+		},
+		defaultVariants: {
+			variant: "default",
 		},
 	},
-	defaultVariants: {
-		variant: "default",
-	},
-});
+);
 
 const kbdInnerVariants = cva(
 	"flex items-center justify-center size-full rounded-[calc(var(--radius)-1px)] transition-colors duration-150",
@@ -103,10 +107,12 @@ const kbdInnerVariants = cva(
  * Verifica si las teclas del evento coinciden con el hotkey
  */
 function matchesHotkey(hotkey: string, event: KeyboardEvent): boolean {
-	if (!hotkey || !event) return false;
+	if (!hotkey || !event) {
+		return false;
+	}
 
 	const parts = hotkey.split("+");
-	const lastPart = parts[parts.length - 1].toLowerCase();
+	const lastPart = (parts.at(-1) ?? "").toLowerCase();
 	const isOnlyModifier = parts.length === 1 && isModifierKey(lastPart);
 
 	if (isOnlyModifier) {
@@ -127,14 +133,14 @@ function matchesHotkey(hotkey: string, event: KeyboardEvent): boolean {
 	}
 
 	// Hotkey con modificadores + tecla principal
-	const modifiers = parts.slice(0, -1);
+	const modifiers = new Set(parts.slice(0, -1));
 	const key = lastPart;
 
 	// Verificar modificadores requeridos
-	const requiresMod = modifiers.includes("mod");
-	const requiresCtrl = modifiers.includes("ctrl");
-	const requiresAlt = modifiers.includes("alt");
-	const requiresShift = modifiers.includes("shift");
+	const requiresMod = modifiers.has("mod");
+	const requiresCtrl = modifiers.has("ctrl");
+	const requiresAlt = modifiers.has("alt");
+	const requiresShift = modifiers.has("shift");
 
 	// Verificar que los modificadores requeridos estén presionados
 	const hasMod = requiresMod ? event.metaKey || event.ctrlKey : true;
@@ -177,16 +183,24 @@ function Kbd({
 
 	// Parsear hotkey
 	const hotkey = useMemo(() => {
-		if (!useHotkey) return null;
-		if (hotkeyProp) return normalizeHotkeyString(hotkeyProp);
+		if (!useHotkey) {
+			return null;
+		}
+		if (hotkeyProp) {
+			return normalizeHotkeyString(hotkeyProp);
+		}
 		const text = extractTextFromChildren(props.children);
 		return text ? normalizeHotkeyString(text) : null;
 	}, [useHotkey, hotkeyProp, props.children]);
 
 	// Detectar si es compuesto
 	const isCompound = useMemo(() => {
-		if (hotkey?.includes("+")) return true;
-		if (hotkeyProp && typeof hotkeyProp === "string" && hotkeyProp.includes("+")) return true;
+		if (hotkey?.includes("+")) {
+			return true;
+		}
+		if (hotkeyProp && typeof hotkeyProp === "string" && hotkeyProp.includes("+")) {
+			return true;
+		}
 		const text = extractTextFromChildren(props.children);
 		return text?.includes("+") || (Array.isArray(props.children) && props.children.length > 1);
 	}, [hotkey, hotkeyProp, props.children]);
@@ -205,7 +219,8 @@ function Kbd({
 		hotkey || "",
 		handleHotkeyPress,
 		{
-			enabled: useHotkey && !!hotkey,
+			// Single-character shortcuts clash with typing and screen readers (WCAG 2.1.4); require a modifier.
+			enabled: useHotkey && !!hotkey && hotkey.includes("+"),
 			preventDefault: false,
 		},
 		[useHotkey, hotkey, handleHotkeyPress],
@@ -213,10 +228,12 @@ function Kbd({
 
 	// Manejar animación con keydown/keyup
 	useEffect(() => {
-		if (!useHotkey || !hotkey || !animate) return;
+		if (!useHotkey || !hotkey || !animate) {
+			return;
+		}
 
 		const parts = hotkey.split("+");
-		const lastPart = parts[parts.length - 1].toLowerCase();
+		const lastPart = (parts.at(-1) ?? "").toLowerCase();
 		const isOnlyModifier = parts.length === 1 && isModifierKey(lastPart);
 		const mainKey = isOnlyModifier ? null : lastPart;
 		const modifierKeys = isOnlyModifier ? parts : parts.slice(0, -1);

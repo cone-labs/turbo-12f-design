@@ -1,12 +1,16 @@
 "use client";
 import { ArrowUpRight } from "lucide-react";
-import { createContext, type ReactNode, useContext, useMemo, useState } from "react";
+import { createContext, useContext, useMemo, useState } from "react";
+import type { ReactNode } from "react";
 import reactElementToJSXString from "react-element-to-jsx-string";
 import { ComponentNavigation } from "@/components/component-navigation";
-import { InstallationGuide, type ManualFile } from "@/components/installation-guide";
-import { type ComponentPropsGroup, PropsTable } from "@/components/props-table";
+import { InstallationGuide } from "@/components/installation-guide";
+import type { ManualFile } from "@/components/installation-guide";
+import { PropsTable } from "@/components/props-table";
+import type { ComponentPropsGroup } from "@/components/props-table";
 import { ForesightLink as Link } from "@/components/link";
-import { type PackageManagerCommand, useCookiePreferences } from "@/lib/use-cookie-preferences";
+import { useCookiePreferences } from "@/lib/use-cookie-preferences";
+import type { PackageManagerCommand } from "@/lib/use-cookie-preferences";
 import {
 	Accordion,
 	AccordionContent,
@@ -20,10 +24,10 @@ import {
 	CodeBlockBody,
 	CodeBlockContent,
 	CodeBlockCopyButton,
-	type CodeBlockData,
 	CodeBlockHeader,
 	CodeBlockItem,
 } from "@/registry/optics/code-block";
+import type { CodeBlockData } from "@/registry/optics/code-block";
 import { Separator } from "@/registry/optics/separator";
 
 export interface ComponentConfigHeader {
@@ -38,21 +42,21 @@ export interface ComponentConfigContent {
 	imports?: string;
 	filename?: string;
 	code?: string;
-	additionalCodeFiles?: CodeBlockData[];
+	additionalCodeFiles?: Array<CodeBlockData>;
 }
 
 export interface ComponentConfigInstallation {
 	componentName: string;
 	dependencies?: string;
-	installDeps?: PackageManagerCommand[];
-	manualFiles?: ManualFile[];
+	installDeps?: Array<PackageManagerCommand>;
+	manualFiles?: Array<ManualFile>;
 }
 
 export interface ComponentConfigData {
 	header?: ComponentConfigHeader;
 	content?: ComponentConfigContent;
 	installation?: ComponentConfigInstallation;
-	props?: ComponentPropsGroup[] | string;
+	props?: Array<ComponentPropsGroup>;
 }
 
 const ComponentConfigContext = createContext<ComponentConfigData | null>(null);
@@ -73,7 +77,9 @@ export function ComponentConfig({
 }
 
 function getElementDisplayName(type: unknown): string {
-	if (typeof type === "string") return type;
+	if (typeof type === "string") {
+		return type;
+	}
 	if (typeof type === "function" || (typeof type === "object" && type !== null)) {
 		const typed = type as {
 			displayName?: string;
@@ -118,8 +124,10 @@ function LayoutContent({ config }: { config: ComponentConfigData }) {
 		);
 	}
 
-	const generatedCode = useMemo<CodeBlockData[] | null>(() => {
-		if (!contentData?.children) return null;
+	const generatedCode = useMemo<Array<CodeBlockData> | null>(() => {
+		if (!contentData?.children) {
+			return null;
+		}
 
 		const childrenJSX = reactElementToJSXString(contentData.children, {
 			showDefaultProps: false,
@@ -165,7 +173,8 @@ function LayoutContent({ config }: { config: ComponentConfigData }) {
 								render={
 									<Link href={headerData.href} target="_blank" rel="noopener noreferrer">
 										{headerData.hrefText}
-										<ArrowUpRight className="-ml-1" />
+										<ArrowUpRight className="-ms-1" />
+										<span className="sr-only"> (opens in a new tab)</span>
 									</Link>
 								}
 							/>
@@ -195,10 +204,10 @@ function LayoutContent({ config }: { config: ComponentConfigData }) {
 							<Accordion type="single" collapsible className="w-full">
 								<AccordionItem value="codeblock" className="rounded-b-xl">
 									<AccordionTrigger
-										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer [data-state=open]:border-b rounded-none"
+										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer rounded-none"
 										showArrow
 									>
-										Show Code
+										Show code
 									</AccordionTrigger>
 									<AccordionContent
 										className="border-b-0 border-x-0 border-t pb-0 shadow-none"
@@ -211,7 +220,7 @@ function LayoutContent({ config }: { config: ComponentConfigData }) {
 											onValueChange={setCurrentActiveCodeFile}
 											className="border-none rounded-none rounded-b-xl shadow-none group"
 										>
-											<CodeBlockHeader className="border-0 absolute right-0 z-10 group-hover:opacity-100 opacity-0 transition-opacity duration-150 ease-in-out bg-transparent">
+											<CodeBlockHeader className="border-0 absolute inset-e-0 z-10 bg-transparent">
 												<CodeBlockCopyButton />
 											</CodeBlockHeader>
 											<CodeBlockBody>
@@ -255,8 +264,10 @@ function LayoutContent({ config }: { config: ComponentConfigData }) {
 	);
 }
 
-function generateInstallDeps(depsString: string): PackageManagerCommand[] {
-	if (!depsString) return [];
+function generateInstallDeps(depsString: string): Array<PackageManagerCommand> {
+	if (!depsString) {
+		return [];
+	}
 
 	const deps = depsString.trim().split(/\s+/);
 	const depsList = deps.join(" ");
@@ -288,7 +299,11 @@ function ConfigReader() {
 
 export default function ComponentsLayout({ children }: { children: ReactNode }) {
 	return (
-		<main className="min-h-[calc(100vh-128px)] screen flex flex-col flex-1 gap-8 bg-background">
+		<main
+			id="main"
+			tabIndex={-1}
+			className="min-h-[calc(100vh-128px)] screen flex flex-col flex-1 gap-8 bg-background"
+		>
 			{children}
 		</main>
 	);
@@ -300,8 +315,8 @@ function InstallationGuideWrapper({
 	manualFiles,
 }: {
 	componentName: string;
-	installDeps: PackageManagerCommand[];
-	manualFiles: ManualFile[];
+	installDeps: Array<PackageManagerCommand>;
+	manualFiles: Array<ManualFile>;
 }) {
 	const { value, setValue, installationTab, handleTabChange } = useCookiePreferences(
 		componentName,

@@ -7,7 +7,6 @@
 
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
-import { fileURLToPath } from "node:url";
 
 interface RegistryFile {
 	path: string;
@@ -19,23 +18,21 @@ type CssRules = { [name: string]: string | CssRules };
 
 interface RegistryItem {
 	name: string;
-	files: RegistryFile[];
+	files: Array<RegistryFile>;
 	css?: CssRules;
 }
 
 interface Registry {
-	items: RegistryItem[];
+	items: Array<RegistryItem>;
 }
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-const registryPath = join(__dirname, "..", "registry", "optics");
+const registryPath = join(import.meta.dirname, "..", "registry", "optics");
 const distPath = join(registryPath, "dist");
-const registryJsonPath = join(__dirname, "..", "registry.json");
+const registryJsonPath = join(import.meta.dirname, "..", "registry.json");
 
 const EXTENSIONS = [".tsx", ".ts", ".mdc"];
 
-const registry = JSON.parse(readFileSync(registryJsonPath, "utf-8")) as Registry;
+const registry = JSON.parse(readFileSync(registryJsonPath, "utf8")) as Registry;
 
 function createPathMap() {
 	const pathMap = new Map<string, string>();
@@ -71,7 +68,7 @@ function fixImports(content: string): string {
 
 	const importPattern = /@\/registry\/optics\/([a-zA-Z0-9\-_/]+)(?:\.(jsx|js|ts|tsx))?/g;
 
-	return content.replace(importPattern, (_match, importPath: string) => {
+	return content.replaceAll(importPattern, (_match, importPath: string) => {
 		const pathWithoutExt = importPath.replace(/\.(jsx|js|ts|tsx)$/, "");
 
 		const fullRegistryPath = `registry/optics/${importPath}`;
@@ -99,8 +96,8 @@ function fixImports(content: string): string {
 	});
 }
 
-function getAllSourceFiles(dir: string): string[] {
-	const files: string[] = [];
+function getAllSourceFiles(dir: string): Array<string> {
+	const files: Array<string> = [];
 	const items = readdirSync(dir);
 
 	for (const item of items) {
@@ -143,14 +140,16 @@ for (const sourceFile of sourceFiles) {
 	}
 
 	const filename = relativePath.split("/").pop();
-	if (!filename) continue;
+	if (!filename) {
+		continue;
+	}
 	const txtFile = join(distDir, `${filename}.txt`);
-	const originalContent = readFileSync(sourceFile, "utf-8");
+	const originalContent = readFileSync(sourceFile, "utf8");
 
 	const fixedContent = fixImports(originalContent);
 
-	if (!existsSync(txtFile) || readFileSync(txtFile, "utf-8") !== fixedContent) {
-		writeFileSync(txtFile, fixedContent, "utf-8");
+	if (!existsSync(txtFile) || readFileSync(txtFile, "utf8") !== fixedContent) {
+		writeFileSync(txtFile, fixedContent, "utf8");
 		const relativeTxtPath = relative(distPath, txtFile);
 		console.log(`[sync] Updated ${relativePath} -> dist/${relativeTxtPath}`);
 		syncedCount++;
@@ -170,11 +169,13 @@ function serializeCss(rules: CssRules, indent = ""): string {
 }
 
 for (const { name, css } of registry.items) {
-	if (!css) continue;
+	if (!css) {
+		continue;
+	}
 	const output = join(distPath, "styles", `${name}.css.txt`);
 	const content = serializeCss(css);
-	if (!existsSync(output) || readFileSync(output, "utf-8") !== content) {
+	if (!existsSync(output) || readFileSync(output, "utf8") !== content) {
 		mkdirSync(dirname(output), { recursive: true });
-		writeFileSync(output, content, "utf-8");
+		writeFileSync(output, content, "utf8");
 	}
 }

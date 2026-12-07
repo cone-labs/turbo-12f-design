@@ -14,9 +14,10 @@ import {
 } from "@/registry/optics/attachment";
 import generatedProps from "@/registry/optics/dist/attachment.json";
 import componentCode from "@/registry/optics/dist/attachment.tsx.txt";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/attachment.tsx",
 		code: componentCode,
@@ -45,7 +46,7 @@ const demoComponent = (
 
 		<Attachment orientation="horizontal" state="uploading">
 			<AttachmentMedia variant="icon">
-				<Loader2 className="animate-spin" />
+				<Loader2 className="motion-safe:animate-spin motion-reduce:animate-pulse" />
 			</AttachmentMedia>
 			<AttachmentContent>
 				<AttachmentTitle>design-system.fig</AttachmentTitle>

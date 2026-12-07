@@ -4,7 +4,7 @@ import * as React from "react";
 
 import { cn } from "@/lib/utils";
 import { Button } from "@/registry/optics/button";
-import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/registry/optics/hover-card";
+import { Popover, PopoverContent, PopoverTrigger } from "@/registry/optics/popover";
 import { Progress } from "@/registry/optics/progress";
 
 export type ContextUsage = {
@@ -20,6 +20,7 @@ type ContextValue = {
 	maxTokens: number;
 	usage?: ContextUsage;
 	modelId?: string;
+	locale?: Intl.LocalesArgument;
 };
 
 const ContextStore = React.createContext<ContextValue | null>(null);
@@ -32,18 +33,18 @@ function useContextData(): ContextValue {
 	return context;
 }
 
-const compactNumberFormatter = new Intl.NumberFormat("en-US", {
-	notation: "compact",
-	maximumFractionDigits: 1,
-});
+function formatTokens(value: number, locale: Intl.LocalesArgument): string {
+	return new Intl.NumberFormat(locale, {
+		notation: "compact",
+		maximumFractionDigits: 1,
+	}).format(value);
+}
 
-const percentFormatter = new Intl.NumberFormat("en-US", {
-	style: "percent",
-	maximumFractionDigits: 1,
-});
-
-function formatTokens(value: number): string {
-	return compactNumberFormatter.format(value);
+function formatPercent(ratio: number, locale: Intl.LocalesArgument): string {
+	return new Intl.NumberFormat(locale, {
+		style: "percent",
+		maximumFractionDigits: 1,
+	}).format(ratio);
 }
 
 function getUsageRatio(usedTokens: number, maxTokens: number): number {
@@ -56,29 +57,41 @@ function getUsageRatio(usedTokens: number, maxTokens: number): number {
 const GAUGE_RADIUS = 9;
 const GAUGE_CIRCUMFERENCE = 2 * Math.PI * GAUGE_RADIUS;
 
-export type ContextProps = React.ComponentProps<typeof HoverCard> & {
+export type ContextProps = React.ComponentProps<typeof Popover> & {
 	usedTokens: number;
 	maxTokens: number;
 	usage?: ContextUsage;
 	modelId?: string;
+	/** Locale for token counts and percentages. Defaults to the user's locale. */
+	locale?: Intl.LocalesArgument;
 };
 
-function Context({ usedTokens, maxTokens, usage, modelId, children, ...props }: ContextProps) {
+// A Popover, not a HoverCard: a hover card trigger does nothing on click, tap or Enter.
+// The trigger still opens on hover.
+function Context({
+	usedTokens,
+	maxTokens,
+	usage,
+	modelId,
+	locale,
+	children,
+	...props
+}: ContextProps) {
 	const value = React.useMemo(
-		() => ({ usedTokens, maxTokens, usage, modelId }),
-		[usedTokens, maxTokens, usage, modelId],
+		() => ({ usedTokens, maxTokens, usage, modelId, locale }),
+		[usedTokens, maxTokens, usage, modelId, locale],
 	);
 
 	return (
 		<ContextStore.Provider value={value}>
-			<HoverCard data-slot="context" {...props}>
+			<Popover data-slot="context" {...props}>
 				{children}
-			</HoverCard>
+			</Popover>
 		</ContextStore.Provider>
 	);
 }
 
-export type ContextTriggerProps = Omit<React.ComponentProps<typeof HoverCardTrigger>, "className"> &
+export type ContextTriggerProps = Omit<React.ComponentProps<typeof PopoverTrigger>, "className"> &
 	Pick<React.ComponentProps<typeof Button>, "variant" | "size"> & {
 		className?: string;
 	};
@@ -93,14 +106,15 @@ function ContextTrigger({
 	children,
 	...props
 }: ContextTriggerProps) {
-	const { usedTokens, maxTokens } = useContextData();
+	const { usedTokens, maxTokens, locale } = useContextData();
 	const ratio = getUsageRatio(usedTokens, maxTokens);
-	const formattedPercent = percentFormatter.format(ratio);
+	const formattedPercent = formatPercent(ratio, locale);
 	const strokeDashoffset = GAUGE_CIRCUMFERENCE * (1 - ratio);
 
 	return (
-		<HoverCardTrigger
+		<PopoverTrigger
 			data-slot="context-trigger"
+			openOnHover
 			delay={delay}
 			closeDelay={closeDelay}
 			render={render ?? <Button type="button" variant={variant} size={size} />}
@@ -136,15 +150,15 @@ function ContextTrigger({
 					<span className="sr-only"> context used</span>
 				</>
 			)}
-		</HoverCardTrigger>
+		</PopoverTrigger>
 	);
 }
 
-export type ContextContentProps = React.ComponentProps<typeof HoverCardContent>;
+export type ContextContentProps = React.ComponentProps<typeof PopoverContent>;
 
 function ContextContent({ className = "", ...props }: ContextContentProps) {
 	return (
-		<HoverCardContent
+		<PopoverContent
 			data-slot="context-content"
 			className={cn("flex w-64 flex-col gap-3 p-3", className)}
 			{...props}
@@ -155,9 +169,9 @@ function ContextContent({ className = "", ...props }: ContextContentProps) {
 export type ContextContentHeaderProps = React.ComponentProps<"div">;
 
 function ContextContentHeader({ className = "", children, ...props }: ContextContentHeaderProps) {
-	const { usedTokens, maxTokens } = useContextData();
+	const { usedTokens, maxTokens, locale } = useContextData();
 	const ratio = getUsageRatio(usedTokens, maxTokens);
-	const formattedPercent = percentFormatter.format(ratio);
+	const formattedPercent = formatPercent(ratio, locale);
 	const percentValue = Math.round(ratio * 100);
 
 	return (
@@ -171,7 +185,7 @@ function ContextContentHeader({ className = "", children, ...props }: ContextCon
 					<div className="flex items-center justify-between gap-3 text-xs">
 						<span className="font-medium text-foreground tabular-nums">{formattedPercent}</span>
 						<span className="text-muted-foreground tabular-nums">
-							{formatTokens(usedTokens)} / {formatTokens(maxTokens)}
+							{formatTokens(usedTokens, locale)} / {formatTokens(maxTokens, locale)}
 						</span>
 					</div>
 					<Progress value={percentValue} aria-label="Context used" />
@@ -214,7 +228,9 @@ function ContextContentFooter({ className = "", children, ...props }: ContextCon
 			{children ?? (
 				<>
 					<span>Model</span>
-					<span className="truncate font-mono text-foreground">{modelId}</span>
+					<span className="min-w-0 text-end font-mono wrap-anywhere text-foreground">
+						{modelId}
+					</span>
 				</>
 			)}
 		</div>
@@ -265,7 +281,7 @@ function ContextUsageRow({
 	children,
 	...props
 }: ContextUsageRowProps) {
-	const { usage } = useContextData();
+	const { usage, locale } = useContextData();
 	const resolvedTokens =
 		tokens !== undefined ? tokens : kind ? getUsageTokensByKind(usage, kind) : undefined;
 	const resolvedLabel = label ?? (kind ? usageKindLabels[kind] : undefined);
@@ -294,7 +310,7 @@ function ContextUsageRow({
 		>
 			<span className="text-muted-foreground">{resolvedLabel}</span>
 			<span className="flex items-center gap-1.5 font-mono text-foreground tabular-nums">
-				<span>{formatTokens(resolvedTokens)}</span>
+				<span>{formatTokens(resolvedTokens, locale)}</span>
 				{costText && <span className="text-muted-foreground">{costText}</span>}
 			</span>
 		</div>

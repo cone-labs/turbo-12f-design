@@ -79,7 +79,7 @@ export default function Page() {
 								</div>
 								<ChevronRight className="size-4 text-muted-foreground" aria-hidden />
 							</div>
-							<div className="-mx-4 grid grid-cols-3 border-y [&>*]:border-r [&>*:last-child]:border-r-0">
+							<div className="-mx-4 grid grid-cols-3 border-y [&>*]:border-e [&>*:last-child]:border-e-0">
 								{[
 									["Merged", "4"],
 									["Running", "2"],
@@ -212,9 +212,9 @@ export default function Page() {
 						aria-label="Main container breakpoints"
 						// biome-ignore lint/a11y/noNoninteractiveTabindex: keyboard-scrollable table region per WCAG 2.1.1 / responsive-table
 						tabIndex={0}
-						className="overflow-x-auto"
+						className="scroll-fade-x"
 					>
-						<table className="w-full text-left text-sm">
+						<table className="w-full text-start text-sm">
 							<thead className="border-b bg-muted/50 text-xs text-muted-foreground">
 								<tr>
 									<th scope="col" className="px-4 py-2.5 font-medium">

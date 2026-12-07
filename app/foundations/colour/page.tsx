@@ -33,14 +33,14 @@ interface Row {
 	css: string;
 	role: string;
 	/** Grounds the token is measured on; the worst ratio is shown. */
-	against?: TokenKey[];
+	against?: Array<TokenKey>;
 	/** 4.5 for text (WCAG 1.4.3), 3 for control edges and the scrollbar thumb (WCAG 1.4.11). */
 	floor?: number;
 }
 
-const surfaces: TokenKey[] = ["background", "card", "muted"];
+const surfaces: Array<TokenKey> = ["background", "card", "muted"];
 
-const groups: { title: string; description: string; rows: Row[] }[] = [
+const groups: Array<{ title: string; description: string; rows: Array<Row> }> = [
 	{
 		title: "Surfaces",
 		description: "Plum-tinted neutrals. Each step up is one level of elevation.",
@@ -174,13 +174,15 @@ function Swatch({ mode, token }: { mode: Mode; token: TokenKey }) {
 	);
 }
 
-function worstRatio(fg: string, grounds: string[]): number | null {
-	const ratios = grounds.filter(isHex).map((bg) => contrast(fg, bg));
+function worstRatio(fg: string, grounds: Array<string>): number | null {
+	const ratios = grounds.flatMap((bg) => (isHex(bg) ? [contrast(fg, bg)] : []));
 	return isHex(fg) && ratios.length > 0 ? Math.min(...ratios) : null;
 }
 
 function Measure({ ratio, floor }: { ratio: number | null; floor: number }) {
-	if (ratio === null) return <span className="text-muted-foreground">-</span>;
+	if (ratio === null) {
+		return <span className="text-muted-foreground">–</span>;
+	}
 	return (
 		<span className="font-mono tabular-nums">
 			{ratio.toFixed(1)}:1{" "}
@@ -192,7 +194,9 @@ function Measure({ ratio, floor }: { ratio: number | null; floor: number }) {
 }
 
 function Ratio({ mode, row }: { mode: Mode; row: Row }) {
-	if (!row.against || !row.floor) return <span className="text-muted-foreground">-</span>;
+	if (!row.against || !row.floor) {
+		return <span className="text-muted-foreground">–</span>;
+	}
 	const ratio = worstRatio(
 		value(mode, row.key),
 		row.against.map((bg) => value(mode, bg)),
@@ -234,7 +238,7 @@ export default function Page() {
 	return (
 		<DocPage
 			title="Colour"
-			description="Obsidian, plum and electric orchid. Dark is the default, light uses the same plum-tinted neutrals with a deeper orchid so contrast never drops below AA."
+			description="Obsidian, plum and electric orchid. Light is :root and .dark switches to the dark palette; this site follows the system setting. Both use the same plum-tinted neutrals, with a deeper orchid in light, so contrast never drops below AA."
 			eyebrow="Foundations"
 		>
 			<DocSection
@@ -257,7 +261,7 @@ export default function Page() {
 								</a>{" "}
 								before you confirm.
 							</p>
-							<nav aria-label="Example" className="flex gap-5 border-b text-sm">
+							<nav aria-label="Example" className="flex gap-4 border-b text-sm">
 								<span className="border-b-2 border-primary pb-2 font-medium">Overview</span>
 								<span className="pb-2 text-muted-foreground">Evidence</span>
 								<span className="pb-2 text-muted-foreground">Settings</span>
@@ -274,7 +278,7 @@ export default function Page() {
 							<li>The R1C2 brand mark.</li>
 						</ol>
 						<p className="text-muted-foreground">
-							Nothing else is orchid: not icons, headings, charts' first series by default, badges
+							Nothing else is orchid: not icons, headings, charts’ first series by default, badges
 							or decoration.
 						</p>
 					</Prose>
@@ -308,7 +312,13 @@ export default function Page() {
 								<h3 className="font-semibold">{group.title}</h3>
 								<p className="text-sm text-muted-foreground">{group.description}</p>
 							</div>
-							<div className="relative overflow-x-auto">
+							<div
+								role="region"
+								aria-label={`${group.title} colour tokens`}
+								// biome-ignore lint/a11y/noNoninteractiveTabindex: keyboard-scrollable table region
+								tabIndex={0}
+								className="relative scroll-fade-x"
+							>
 								<table className="w-full min-w-[72rem] table-fixed text-sm">
 									<colgroup>
 										<col className="w-[13rem]" />
@@ -318,17 +328,17 @@ export default function Page() {
 										<col />
 									</colgroup>
 									<thead>
-										<tr className="border-y text-left text-muted-foreground">
-											<th scope="col" className="py-2 pr-4 font-medium">
+										<tr className="border-y text-start text-muted-foreground">
+											<th scope="col" className="py-2 pe-4 font-medium">
 												Token
 											</th>
-											<th scope="col" className="py-2 pr-4 font-medium">
-												Dark (default)
+											<th scope="col" className="py-2 pe-4 font-medium">
+												Dark
 											</th>
-											<th scope="col" className="py-2 pr-4 font-medium">
+											<th scope="col" className="py-2 pe-4 font-medium">
 												Light
 											</th>
-											<th scope="col" className="py-2 pr-4 font-medium">
+											<th scope="col" className="py-2 pe-4 font-medium">
 												Worst contrast dark / light
 											</th>
 											<th scope="col" className="py-2 font-medium">
@@ -339,16 +349,16 @@ export default function Page() {
 									<tbody className="divide-y border-b align-middle">
 										{group.rows.map((row) => (
 											<tr key={row.key}>
-												<td className="py-3 pr-4">
+												<td className="py-3 pe-4">
 													<CopyChip value={`var(${row.css})`} label={row.css} />
 												</td>
-												<td className="py-3 pr-4">
+												<td className="py-3 pe-4">
 													<Swatch mode="dark" token={row.key} />
 												</td>
-												<td className="py-3 pr-4">
+												<td className="py-3 pe-4">
 													<Swatch mode="light" token={row.key} />
 												</td>
-												<td className="py-3 pr-4 whitespace-nowrap">
+												<td className="py-3 pe-4 whitespace-nowrap">
 													<Ratio mode="dark" row={row} /> / <Ratio mode="light" row={row} />
 												</td>
 												<td className="py-3 text-muted-foreground text-pretty">{row.role}</td>
@@ -373,7 +383,7 @@ export default function Page() {
 							<li key={name} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-5 py-3">
 								<Icon className={cn("size-4 shrink-0", className)} aria-hidden />
 								<span className={cn("font-medium", className)}>{word}</span>
-								<span className="ml-auto">
+								<span className="ms-auto">
 									<CopyChip value={`var(--${name})`} label={`--${name}`} />
 								</span>
 							</li>
@@ -406,7 +416,7 @@ export default function Page() {
 								{name}
 							</span>
 							<CopyChip value={`var(--role-${key})`} label={`--role-${key}`} />
-							<span className="ml-auto text-sm">
+							<span className="ms-auto text-sm">
 								{(["dark", "light"] as const).map((mode, i) => (
 									<span key={mode}>
 										{i > 0 && " / "}
@@ -523,10 +533,10 @@ export default function Page() {
 				<Prose>
 					<p>
 						In a Tailwind v4 project, import <Code>tokens.css</Code> after{" "}
-						<Code>@import "tailwindcss"</Code> and map the variables with <Code>@theme inline</Code>
-						, as this site does in <Code>app/globals.css</Code>. Put <Code>class="dark"</Code> on{" "}
-						<Code>html</Code> for the dark palette; <Code>tokens.css</Code> sets the matching{" "}
-						<Code>color-scheme</Code> itself.
+						<Code>@import &quot;tailwindcss&quot;</Code> and map the variables with{" "}
+						<Code>@theme inline</Code>, as this site does in <Code>app/globals.css</Code>. Put{" "}
+						<Code>class=&quot;dark&quot;</Code> on <Code>html</Code> for the dark palette;{" "}
+						<Code>tokens.css</Code> sets the matching <Code>color-scheme</Code> itself.
 					</p>
 				</Prose>
 			</DocSection>

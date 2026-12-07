@@ -8,21 +8,13 @@ import {
 	transformerNotationHighlight,
 	transformerNotationWordHighlight,
 } from "@shikijs/transformers";
-import { CheckIcon, CopyIcon, Loader2 } from "lucide-react";
-import {
-	createContext,
-	useContext,
-	useEffect,
-	useState,
-	useLayoutEffect,
-	useRef,
-	type ComponentProps,
-	type ComponentType,
-	type ReactNode,
-} from "react";
+import { CheckIcon, CopyIcon } from "lucide-react";
+import { createContext, useContext, useEffect, useState, useLayoutEffect, useRef } from "react";
+import type { ComponentProps, ComponentType, ReactNode } from "react";
 import { useRender } from "@base-ui/react/use-render";
 import { mergeProps } from "@base-ui/react/merge-props";
-import { motion, AnimatePresence, type Transition } from "motion/react";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
+import type { Transition } from "motion/react";
 import {
 	SiAstro,
 	SiBiome,
@@ -192,7 +184,7 @@ const lineNumberClassNames = cn(
 	"[&_.line]:before:mr-4",
 	"[&_.line]:before:text-[13px]",
 	"[&_.line]:before:text-right",
-	"[&_.line]:before:text-muted-foreground/50",
+	"[&_.line]:before:text-muted-foreground",
 	"[&_.line]:before:font-mono",
 	"[&_.line]:before:select-none",
 );
@@ -208,6 +200,7 @@ const darkModeClassNames = cn(
 	"dark:[&_.shiki_span]:![text-decoration:var(--shiki-dark-text-decoration)]",
 );
 
+// transformerNotationErrorLevel tags lines `highlighted error` / `highlighted warning`; they take their own hue.
 const lineHighlightClassNames = cn(
 	"[&_.line.highlighted]:bg-info/10",
 	"[&_.line.highlighted]:after:bg-info/100",
@@ -216,32 +209,39 @@ const lineHighlightClassNames = cn(
 	"[&_.line.highlighted]:after:top-0",
 	"[&_.line.highlighted]:after:bottom-0",
 	"[&_.line.highlighted]:after:w-0.5",
-	"dark:[&_.line.highlighted]:!bg-info/100/10",
+	"[&_.line.highlighted.error]:bg-destructive/10",
+	"[&_.line.highlighted.error]:after:bg-destructive",
+	"[&_.line.highlighted.warning]:bg-warning/10",
+	"[&_.line.highlighted.warning]:after:bg-warning",
 );
 
+// The diff transformer strips the `[!code ++]` marker, so a +/− glyph carries the meaning beside the tint.
 const lineDiffClassNames = cn(
 	"[&_.line.diff]:after:absolute",
 	"[&_.line.diff]:after:left-0",
 	"[&_.line.diff]:after:top-0",
 	"[&_.line.diff]:after:bottom-0",
-	"[&_.line.diff]:after:w-0.5",
+	"[&_.line.diff]:after:w-3",
+	"[&_.line.diff]:after:text-center",
+	"[&_.line.diff]:after:select-none",
 	"[&_.line.diff.add]:bg-success/10",
-	"[&_.line.diff.add]:after:bg-success",
-	"[&_.line.diff.remove]:bg-danger/10",
-	"[&_.line.diff.remove]:after:bg-danger",
+	"[&_.line.diff.add]:after:content-['+']",
+	"[&_.line.diff.add]:after:text-success",
+	"[&_.line.diff.remove]:bg-destructive/10",
+	"[&_.line.diff.remove]:after:content-['−']",
+	"[&_.line.diff.remove]:after:text-destructive",
 	"dark:[&_.line.diff.add]:!bg-success/10",
-	"dark:[&_.line.diff.remove]:!bg-danger/10",
+	"dark:[&_.line.diff.remove]:!bg-destructive/10",
 );
 
 const lineFocusedClassNames = cn(
 	"[&_code:has(.focused)_.line]:blur-[2px]",
 	"[&_code:has(.focused)_.line.focused]:blur-none",
+	// Let readers reveal the blurred context.
+	"[&:hover_code:has(.focused)_.line]:blur-none [&:focus-within_code:has(.focused)_.line]:blur-none",
 );
 
-const wordHighlightClassNames = cn(
-	"[&_.highlighted-word]:bg-info/10",
-	"dark:[&_.highlighted-word]:!bg-info/100/10",
-);
+const wordHighlightClassNames = cn("[&_.highlighted-word]:bg-info/10");
 
 const codeBlockClassName = cn(
 	"mt-0 bg-card text-sm",
@@ -295,7 +295,7 @@ export type CodeBlockData = {
 type CodeBlockContextValue = {
 	value: string | undefined;
 	onValueChange: ((value: string) => void) | undefined;
-	data: CodeBlockData[];
+	data: Array<CodeBlockData>;
 };
 
 const CodeBlockContext = createContext<CodeBlockContextValue>({
@@ -308,7 +308,7 @@ export type CodeBlockProps = Omit<ComponentProps<"div">, "defaultValue"> & {
 	value?: string;
 	onValueChange?: (value: string) => void;
 	defaultValue?: string;
-	data?: CodeBlockData[];
+	data?: Array<CodeBlockData>;
 };
 
 export const CodeBlock = ({
@@ -370,7 +370,10 @@ export const CodeBlockFilename = ({
 		typeof children === "string"
 			? Object.entries(filenameIconMap).find(([pattern]) => {
 					const regex = new RegExp(
-						`^${pattern.replace(/\\/g, "\\\\").replace(/\./g, "\\.").replace(/\*/g, ".*")}$`,
+						`^${pattern
+							.replaceAll("\\", String.raw`\\`)
+							.replaceAll(".", String.raw`\.`)
+							.replaceAll("*", ".*")}$`,
 					);
 					return regex.test(children);
 				})?.[1]
@@ -389,8 +392,9 @@ export const CodeBlockFilename = ({
 			)}
 			{...props}
 		>
-			{Icon && <Icon className="h-4 w-4 shrink-0" />}
-			<span className="flex-1 truncate">{children}</span>
+			{/* Decorative: the filename beside it names the language. react-icons sets role="img" with no name. */}
+			{Icon && <Icon aria-hidden="true" className="h-4 w-4 shrink-0" />}
+			<span className="min-w-0 flex-1 wrap-anywhere">{children}</span>
 		</div>
 	);
 };
@@ -482,7 +486,9 @@ export const CodeBlockCopyButton = ({
 	const code = data.find((item) => item.filename === value)?.code;
 
 	const copyToClipboard = async () => {
-		if (isLoading) return;
+		if (isLoading) {
+			return;
+		}
 
 		setIsLoading(true);
 
@@ -526,10 +532,10 @@ export const CodeBlockCopyButton = ({
 			textArea.style.top = "-999999px";
 			textArea.style.opacity = "0";
 			textArea.setAttribute("readonly", "");
-			document.body.appendChild(textArea);
+			document.body.append(textArea);
 
 			textArea.select();
-			textArea.setSelectionRange(0, 99999);
+			textArea.setSelectionRange(0, 99_999);
 
 			const successful = document.execCommand("copy");
 			document.body.removeChild(textArea);
@@ -545,9 +551,8 @@ export const CodeBlockCopyButton = ({
 		} catch (fallbackError) {
 			toast({
 				type: "error",
-				title: "Copy Failed",
-				description:
-					"Unable to copy code to clipboard. Please try manually selecting and copying the text.",
+				title: "Unable to copy",
+				description: "Select the text and copy it manually.",
 				duration: 4000,
 			});
 
@@ -562,41 +567,34 @@ export const CodeBlockCopyButton = ({
 			<div className="relative">
 				<div
 					className={cn(
-						"absolute inset-0 flex items-center justify-center transition-all duration-300 ease-in-out will-change-[transform,opacity,filter]",
-						isCopied ? "scale-100 opacity-100 blur-0" : "blur-xs scale-[0.25] opacity-0",
+						"absolute inset-0 flex items-center justify-center transition-[transform,opacity,filter] motion-reduce:transition-opacity duration-150 ease-out",
+						isCopied
+							? "scale-100 opacity-100 blur-0"
+							: "motion-safe:blur-xs motion-safe:scale-[0.25] opacity-0",
 					)}
 				>
 					<CheckIcon className="text-muted-foreground" size={14} />
 				</div>
 				<div
 					className={cn(
-						"absolute inset-0 flex items-center justify-center transition-all duration-300 ease-in-out will-change-[transform,opacity,filter]",
-						isLoading ? "scale-100 opacity-100 blur-0" : "blur-xs scale-[0.25] opacity-0",
-					)}
-				>
-					<Loader2 className="text-muted-foreground animate-spin" size={14} />
-				</div>
-				<div
-					className={cn(
-						"transition-[transform, opacity, filter] duration-300 ease-in-out will-change-[transform,opacity,filter]",
-						isCopied || isLoading
-							? "blur-xs scale-[0.25] opacity-0"
+						// Copying resolves in a few milliseconds; a spinner would only flash, so the copy icon stays.
+						"transition-[transform,opacity,filter] motion-reduce:transition-opacity duration-150 ease-out",
+						isCopied
+							? "motion-safe:blur-xs motion-safe:scale-[0.25] opacity-0"
 							: "scale-100 opacity-100 blur-0",
 					)}
 				>
 					<CopyIcon className="text-muted-foreground" size={14} />
 				</div>
 			</div>
-			<span className="sr-only">Copy to clipboard</span>
 		</>
 	);
 
 	const htmlDefaultProps: ComponentProps<"button"> = {
-		role: "button",
-		"aria-label": isCopied ? "Copied!" : "Copy to clipboard",
+		"aria-label": "Copy code",
 		disabled: isLoading,
 		className: cn("shrink-0 z-50 pointer-events-auto selection-all", className),
-		onClick: copyToClipboard,
+		onClick: () => void copyToClipboard(),
 		children: buttonContent,
 	};
 
@@ -626,16 +624,28 @@ export const CodeBlockCopyButton = ({
 		},
 	});
 
-	if (render) {
-		return rendered;
-	}
+	// Stable live region so the copy result is announced (aria-label swaps aren't reliably spoken).
+	const status = (
+		<span role="status" className="sr-only">
+			{isCopied ? "Code copied" : ""}
+		</span>
+	);
 
-	return <Button {...htmlDefaultProps} variant={variant} size={size} {...props} />;
+	return (
+		<>
+			{render ? (
+				rendered
+			) : (
+				<Button {...htmlDefaultProps} variant={variant} size={size} {...props} />
+			)}
+			{status}
+		</>
+	);
 };
 
 const CodeBlockFallback = ({ children = null, ...props }: ComponentProps<"div">) => (
 	<div {...props}>
-		<pre className="w-full">
+		<pre className="w-full" dir="ltr">
 			<code>
 				{children
 					?.toString()
@@ -682,6 +692,8 @@ export const CodeBlockItem = ({
 	return (
 		<ScrollArea
 			maskColor="from-sidebar"
+			// Code reads left to right even on an RTL page.
+			dir="ltr"
 			className={cn(
 				codeBlockClassName,
 				lineHighlightClassNames,
@@ -730,11 +742,16 @@ export const CodeBlockContent = ({
 			return;
 		}
 
-		highlight(children, language, themes).then(setHtml).catch(console.error);
+		// If Shiki fails (e.g. an unknown language), keep showing the plain code.
+		highlight(children, language, themes)
+			.then(setHtml)
+			.catch(() => setHtml(null));
 	}, [children, themes, syntaxHighlighting, language]);
 
 	useLayoutEffect(() => {
-		if (!measureRef.current) return;
+		if (!measureRef.current) {
+			return;
+		}
 
 		const measureHeight = () => {
 			if (measureRef.current) {
@@ -761,12 +778,11 @@ export const CodeBlockContent = ({
 	}, [html, children, syntaxHighlighting]);
 
 	const collapsedHeight = 240;
+	const reduceMotion = useReducedMotion();
 
-	const transition: Transition = {
-		type: "spring",
-		stiffness: 200,
-		damping: 25,
-	};
+	const transition: Transition = reduceMotion
+		? { duration: 0 }
+		: { type: "spring", duration: 0.25, bounce: 0 };
 
 	const shouldCollapse = hasMoreThan10Lines && (fullHeight ? fullHeight > collapsedHeight : true);
 	const targetHeight: number | "auto" = !isReady
@@ -798,6 +814,7 @@ export const CodeBlockContent = ({
 			>
 				<ScrollArea
 					maskColor="from-sidebar"
+					dir="ltr"
 					className="w-full min-w-0"
 					viewportClassName="[&_code]:min-w-full overflow-x-auto [&_code]:max-w-full"
 				>
@@ -817,21 +834,33 @@ export const CodeBlockContent = ({
 						initial={{ opacity: 0 }}
 						animate={{ opacity: 1 }}
 						exit={{ opacity: 0 }}
-						transition={{ duration: 0.2 }}
-						className="absolute bottom-0 left-0 right-0 flex items-center justify-center bg-gradient-to-t from-card via-card/95 to-transparent pb-4 pt-12 pointer-events-none z-30"
+						transition={{ duration: 0.15, ease: [0.23, 1, 0.32, 1] }}
+						className="absolute bottom-0 inset-s-0 inset-e-0 flex items-center justify-center bg-gradient-to-t from-card via-card/95 to-transparent pb-4 pt-12 pointer-events-none z-30"
 						style={{ width: "100%" }}
 					>
 						<Button
 							variant="ghost"
 							size="sm"
 							onClick={() => setIsExpanded(true)}
-							className="z-10 text-muted-foreground hover:bg-transparent hover:text-foreground transition-colors duration-500 ease-in-out pointer-events-auto"
+							className="z-10 text-muted-foreground hover:bg-transparent hover:text-foreground transition-colors duration-150 ease-out pointer-events-auto"
 						>
-							Expand
+							Show all lines
 						</Button>
 					</motion.div>
 				)}
 			</AnimatePresence>
+			{isReady && shouldCollapse && isExpanded && (
+				<div className="flex justify-center pb-2">
+					<Button
+						variant="ghost"
+						size="sm"
+						onClick={() => setIsExpanded(false)}
+						className="text-muted-foreground hover:bg-transparent hover:text-foreground transition-colors duration-150 ease-out"
+					>
+						Show fewer lines
+					</Button>
+				</div>
+			)}
 		</div>
 	);
 };

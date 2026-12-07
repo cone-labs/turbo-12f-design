@@ -15,9 +15,10 @@ import {
 	SheetTitle,
 	SheetTrigger,
 } from "@/registry/optics/sheet";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/sheet.tsx",
 		code: componentCode,
@@ -29,7 +30,7 @@ const demoComponent = (
 		<SheetTrigger
 			render={
 				<Button variant="raised" size="lg">
-					Open Sheet
+					Open sheet
 				</Button>
 			}
 		/>
@@ -37,18 +38,18 @@ const demoComponent = (
 			<SheetHeader>
 				<SheetTitle>Edit profile</SheetTitle>
 				<SheetDescription>
-					Make changes to your profile here. Click save when you're done.
+					Make changes to your profile here. Click save when you’re done.
 				</SheetDescription>
 			</SheetHeader>
 			<div className="grid gap-4 p-4">
 				<div className="grid grid-cols-4 items-center gap-4">
-					<Label htmlFor="name" className="text-right">
+					<Label htmlFor="name" className="text-end">
 						Name
 					</Label>
 					<Input id="name" defaultValue="Pedro Duarte" className="col-span-3" />
 				</div>
 				<div className="grid grid-cols-4 items-center gap-4">
-					<Label htmlFor="username" className="text-right">
+					<Label htmlFor="username" className="text-end">
 						Username
 					</Label>
 					<Input id="username" defaultValue="@peduarte" className="col-span-3" />

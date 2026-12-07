@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { CircleCheckIcon, CircleDotIcon, CircleIcon } from "lucide-react";
+import { CircleCheckIcon, CircleIcon, LoaderCircleIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { Badge } from "@/registry/optics/badge";
@@ -179,13 +179,15 @@ function QueueItem({
 
 	return (
 		<QueueItemContext.Provider value={contextValue}>
+			{/* QueueItemIndicator already shows the status; trace adds the screen-reader label. */}
 			<TraceLine
 				data-slot="queue-item"
 				data-completed={completed ? "true" : undefined}
-				status={status}
+				status={completed ? "completed" : (status ?? "pending")}
+				statusIcon={null}
 				className={cn(
 					"group/queue-item w-full flex-wrap items-center gap-x-2 gap-y-0.5",
-					completed && "text-muted-foreground/70",
+					completed && "text-muted-foreground",
 					className,
 				)}
 				{...props}
@@ -217,7 +219,13 @@ function QueueItemIndicator({
 			{...props}
 		>
 			{children ??
-				(isCompleted ? <CircleCheckIcon /> : isRunning ? <CircleDotIcon /> : <CircleIcon />)}
+				(isCompleted ? (
+					<CircleCheckIcon />
+				) : isRunning ? (
+					<LoaderCircleIcon className="motion-safe:animate-spin motion-reduce:animate-pulse" />
+				) : (
+					<CircleIcon />
+				))}
 		</TraceIcon>
 	);
 }
@@ -233,7 +241,7 @@ function QueueItemContent({ className = "", ...props }: QueueItemContentProps) {
 			data-slot="queue-item-content"
 			className={cn(
 				"order-2 min-w-0 flex-1",
-				isCompleted && "text-muted-foreground/70 line-through",
+				isCompleted && "text-muted-foreground line-through",
 				className,
 			)}
 			{...props}
@@ -247,7 +255,7 @@ function QueueItemDescription({ className = "", ...props }: QueueItemDescription
 	return (
 		<span
 			data-slot="queue-item-description"
-			className={cn("order-4 basis-full pl-6 text-xs text-muted-foreground/80", className)}
+			className={cn("order-4 basis-full ps-6 text-xs text-muted-foreground", className)}
 			{...props}
 		/>
 	);
@@ -260,7 +268,7 @@ function QueueItemActions({ className = "", ...props }: QueueItemActionsProps) {
 		<span
 			data-slot="queue-item-actions"
 			className={cn(
-				"order-3 ml-auto flex shrink-0 items-center gap-1 opacity-70 transition-opacity group-focus-within/queue-item:opacity-100 group-hover/queue-item:opacity-100",
+				"order-3 ms-auto flex shrink-0 items-center gap-1 opacity-70 transition-opacity group-focus-within/queue-item:opacity-100 group-hover/queue-item:opacity-100",
 				className,
 			)}
 			{...props}

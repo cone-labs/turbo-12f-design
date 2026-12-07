@@ -4,9 +4,10 @@ import { Button } from "@/registry/optics/button";
 import generatedProps from "@/registry/optics/dist/popover.json";
 import componentCode from "@/registry/optics/dist/popover.tsx.txt";
 import { Popover, PopoverContent, PopoverTrigger } from "@/registry/optics/popover";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/popover.tsx",
 		code: componentCode,
@@ -15,7 +16,7 @@ const componentFiles: ManualFile[] = [
 
 const demoComponent = (
 	<Popover>
-		<PopoverTrigger render={<Button variant="raised">Open Popover</Button>} />
+		<PopoverTrigger render={<Button variant="raised">Open popover</Button>} />
 		<PopoverContent>
 			<div className="space-y-2">
 				<h4 className="font-medium leading-none">Dimensions</h4>

@@ -3,9 +3,10 @@ import type { ManualFile } from "@/components/installation-guide";
 import generatedProps from "@/registry/optics/dist/separator.json";
 import componentCode from "@/registry/optics/dist/separator.tsx.txt";
 import { Separator } from "@/registry/optics/separator";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/separator.tsx",
 		code: componentCode,
@@ -29,7 +30,7 @@ const demoComponent = (
 		<Separator decoration className="my-4" />
 
 		<div className="w-full">
-			<h4 className="text-sm font-medium">With Decorations</h4>
+			<h4 className="text-sm font-medium">With decorations</h4>
 			<Separator decoration className="my-4" />
 		</div>
 	</>

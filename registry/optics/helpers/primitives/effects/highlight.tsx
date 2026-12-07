@@ -1,8 +1,12 @@
 "use client";
-import { AnimatePresence, motion, type Transition } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import type { Transition } from "motion/react";
 import * as React from "react";
 
 import { cn } from "@/registry/optics/lib/utils";
+
+/** Stable so hooks that depend on the transition do not re-run on every render. */
+const INSTANT: Transition = { duration: 0 };
 
 export type HighlightMode = "children" | "parent";
 
@@ -76,7 +80,7 @@ function Highlight<T extends string = string>({ ref, ...props }: HighlightProps<
 		onValueChange,
 		className,
 		style,
-		transition = { type: "spring", stiffness: 350, damping: 35 },
+		transition: transitionProp = { type: "spring", duration: 0.3, bounce: 0 },
 		hover = false,
 		click = true,
 		enabled = true,
@@ -90,6 +94,10 @@ function Highlight<T extends string = string>({ ref, ...props }: HighlightProps<
 		forceUpdateBounds,
 	} = props;
 
+	// Under reduced motion the highlight jumps to the active item instead of travelling to it.
+	const reduceMotion = useReducedMotion();
+	const transition = reduceMotion ? INSTANT : transitionProp;
+
 	const localRef = React.useRef<HTMLElement | null>(null);
 	React.useImperativeHandle<HTMLElement | null, HTMLElement | null>(ref, () => localRef.current);
 
@@ -100,14 +108,18 @@ function Highlight<T extends string = string>({ ref, ...props }: HighlightProps<
 	const safeSetActiveValue = React.useCallback(
 		(id: T | null) => {
 			setActiveValue((prev) => (prev === id ? prev : id));
-			if (id !== activeValue) onValueChange?.(id);
+			if (id !== activeValue) {
+				onValueChange?.(id);
+			}
 		},
 		[activeValue, onValueChange],
 	);
 
 	const safeSetBounds = React.useCallback(
 		(bounds: DOMRect) => {
-			if (!localRef.current) return;
+			if (!localRef.current) {
+				return;
+			}
 
 			const boundsOffset = boundsOffsetProp ?? {
 				top: 0,
@@ -148,23 +160,34 @@ function Highlight<T extends string = string>({ ref, ...props }: HighlightProps<
 	const [syncedProps, setSyncedProps] = React.useState({ value, defaultValue });
 	if (syncedProps.value !== value || syncedProps.defaultValue !== defaultValue) {
 		setSyncedProps({ value, defaultValue });
-		if (value !== undefined) setActiveValue(value);
-		else if (defaultValue !== undefined) setActiveValue(defaultValue);
+		if (value !== undefined) {
+			setActiveValue(value);
+		} else if (defaultValue !== undefined) {
+			setActiveValue(defaultValue);
+		}
 	}
 
 	const id = React.useId();
 
 	React.useEffect(() => {
-		if (mode !== "parent") return;
+		if (mode !== "parent") {
+			return;
+		}
 		const container = localRef.current;
-		if (!container) return;
+		if (!container) {
+			return;
+		}
 
 		const onScroll = () => {
-			if (!activeValue) return;
+			if (!activeValue) {
+				return;
+			}
 			const activeEl = container.querySelector(
 				`[data-value="${activeValue}"][data-highlight="true"]`,
 			);
-			if (activeEl) safeSetBounds(activeEl.getBoundingClientRect());
+			if (activeEl) {
+				safeSetBounds(activeEl.getBoundingClientRect());
+			}
 		};
 
 		container.addEventListener("scroll", onScroll, { passive: true });
@@ -350,20 +373,25 @@ function HighlightItem({
 		itemId;
 	const isActive = activeValue === childValue;
 	const isDisabled = disabled === undefined ? contextDisabled : disabled;
-	const itemTransition = transition ?? contextTransition;
+	const reduceMotion = useReducedMotion();
+	const itemTransition = reduceMotion ? INSTANT : (transition ?? contextTransition);
 
 	const localRef = React.useRef<HTMLElement | null>(null);
 	React.useImperativeHandle<HTMLElement | null, HTMLElement | null>(ref, () => localRef.current);
 
 	React.useEffect(() => {
-		if (mode !== "parent") return;
+		if (mode !== "parent") {
+			return;
+		}
 		let rafId = 0;
 		let previousBounds: DOMRect | null = null;
 		const shouldUpdateBounds =
 			forceUpdateBounds === true || (contextForceUpdateBounds && forceUpdateBounds !== false);
 
 		const updateBounds = () => {
-			if (!localRef.current) return;
+			if (!localRef.current) {
+				return;
+			}
 
 			const bounds = localRef.current.getBoundingClientRect();
 
@@ -392,7 +420,9 @@ function HighlightItem({
 			clearBounds();
 		}
 
-		if (shouldUpdateBounds) return () => cancelAnimationFrame(rafId);
+		if (shouldUpdateBounds) {
+			return () => cancelAnimationFrame(rafId);
+		}
 	}, [
 		mode,
 		isActive,
@@ -405,11 +435,12 @@ function HighlightItem({
 		contextForceUpdateBounds,
 	]);
 
-	if (!React.isValidElement(children)) return children;
+	if (!React.isValidElement(children)) {
+		return children;
+	}
 
 	const dataAttributes: Record<string, unknown> = {
 		"data-active": isActive ? "true" : "false",
-		"aria-selected": isActive,
 		"data-disabled": isDisabled,
 		"data-value": childValue,
 		"data-highlight": true,

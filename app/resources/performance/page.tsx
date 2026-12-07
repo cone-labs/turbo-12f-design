@@ -23,7 +23,6 @@ import {
 	CodeBlockBody,
 	CodeBlockContent,
 	CodeBlockCopyButton,
-	type CodeBlockData,
 	CodeBlockHeader,
 	CodeBlockItem,
 	CodeBlockSelect,
@@ -32,9 +31,10 @@ import {
 	CodeBlockSelectTrigger,
 	CodeBlockSelectValue,
 } from "@/registry/optics/code-block";
+import type { CodeBlockData } from "@/registry/optics/code-block";
 import { Separator } from "@/registry/optics/separator";
 
-const serverComponentsCode: [CodeBlockData, ...CodeBlockData[]] = [
+const serverComponentsCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "jsx",
 		filename: "app/products/page.jsx",
@@ -70,7 +70,7 @@ async function ProductsList({ products }) {
 	},
 ];
 
-const clientComponentsCode: [CodeBlockData, ...CodeBlockData[]] = [
+const clientComponentsCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "jsx",
 		filename: "app/components/InteractiveButton.jsx",
@@ -96,23 +96,26 @@ export function InteractiveButton() {
 	},
 ];
 
-const dynamicImportsCode: [CodeBlockData, ...CodeBlockData[]] = [
+const dynamicImportsCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "jsx",
 		filename: "app/components/HeavyComponent.jsx",
-		code: `import dynamic from 'next/dynamic';
+		code: `// ssr: false is only allowed in a Client Component file
+'use client';
+
+import dynamic from 'next/dynamic';
 import { Suspense } from 'react';
 
 // Lazy loading with loading state
 const HeavyChart = dynamic(() => import('./Chart'), {
-  loading: () => <div>Loading chart...</div>,
+  loading: () => <div>Loading chart…</div>,
   ssr: false, // Disable SSR if not needed
 });
 
 // With named exports
 const HeavyEditor = dynamic(
   () => import('./Editor').then(mod => ({ default: mod.Editor })),
-  { loading: () => <p>Loading editor...</p> }
+  { loading: () => <p>Loading editor…</p> }
 );
 
 // With Suspense for better control
@@ -120,7 +123,7 @@ export default function Dashboard() {
   return (
     <div>
       <h1>Dashboard</h1>
-      <Suspense fallback={<div>Loading...</div>}>
+      <Suspense fallback={<div>Loading…</div>}>
         <HeavyChart />
       </Suspense>
     </div>
@@ -129,7 +132,7 @@ export default function Dashboard() {
 	},
 ];
 
-const reactCompilerCode: [CodeBlockData, ...CodeBlockData[]] = [
+const reactCompilerCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "js",
 		filename: "next.config.ts",
@@ -167,8 +170,10 @@ export function ProductList({ products, filter }) {
   return (
     <ul>
       {filteredProducts.map(product => (
-        <li key={product.id} onClick={() => handleClick(product.id)}>
-          {product.name}
+        <li key={product.id}>
+          <button type="button" onClick={() => handleClick(product.id)}>
+            {product.name}
+          </button>
         </li>
       ))}
     </ul>
@@ -180,12 +185,12 @@ export function ProductList({ products, filter }) {
 	},
 ];
 
-const cacheCode: [CodeBlockData, ...CodeBlockData[]] = [
+const cacheCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "jsx",
 		filename: "app/products/page.jsx",
 		code: `import { cache } from 'react';
-import { unstable_cache } from 'next/cache';
+import { cacheLife, cacheTag } from 'next/cache';
 
 // React cache for request deduplication
 const getProduct = cache(async (id) => {
@@ -193,18 +198,14 @@ const getProduct = cache(async (id) => {
   return res.json();
 });
 
-// Next.js cache with revalidation
-const getCachedProducts = unstable_cache(
-  async () => {
-    const res = await fetch('https://api.example.com/products');
-    return res.json();
-  },
-  ['products'], // cache key
-  {
-    revalidate: 3600, // Revalidate every hour
-    tags: ['products'], // For on-demand revalidation
-  }
-);
+// Next.js cache with revalidation (needs cacheComponents: true)
+async function getCachedProducts() {
+  'use cache';
+  cacheLife('hours'); // Revalidate about every hour
+  cacheTag('products'); // For on-demand revalidation
+  const res = await fetch('https://api.example.com/products');
+  return res.json();
+}
 
 export default async function ProductsPage() {
   // Multiple calls to getProduct with same id
@@ -227,7 +228,7 @@ import { NextResponse } from 'next/server';
 export async function POST(request) {
   const { tag } = await request.json();
 
-  revalidateTag(tag); // Revalidate cache with this tag
+  revalidateTag(tag, 'max'); // Serve stale, refetch in the background
 
   return NextResponse.json({ revalidated: true });
 }
@@ -238,7 +239,7 @@ export async function POST(request) {
 	},
 ];
 
-const fetchCacheCode: [CodeBlockData, ...CodeBlockData[]] = [
+const fetchCacheCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "jsx",
 		filename: "app/data/page.jsx",
@@ -278,7 +279,7 @@ export default async function DataPage() {
 	},
 ];
 
-const loadingFilesCode: [CodeBlockData, ...CodeBlockData[]] = [
+const loadingFilesCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "jsx",
 		filename: "app/dashboard/page.jsx",
@@ -351,7 +352,7 @@ export default function Loading() {
 	},
 ];
 
-const imageOptimizationCode: [CodeBlockData, ...CodeBlockData[]] = [
+const imageOptimizationCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "jsx",
 		filename: "app/components/ProductImage.jsx",
@@ -393,14 +394,14 @@ export function HeroImage({ src, alt }) {
       width={1920}
       height={1080}
       priority // Load immediately
-      quality={90}
+      quality={90} // Must be listed in next.config images.qualities, e.g. [75, 90]
     />
   );
 }`,
 	},
 ];
 
-const bundleOptimizationCode: [CodeBlockData, ...CodeBlockData[]] = [
+const bundleOptimizationCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "jsx",
 		filename: "app/components/IconButton.jsx",
@@ -433,34 +434,29 @@ const nextConfig: NextConfig = {
   // Run: next build --analyze
   // Or install: @next/bundle-analyzer
 
-  webpack: (config, { isServer }) => {
-    if (!isServer) {
-      // Improved tree shaking
-      config.optimization = {
-        ...config.optimization,
-        usedExports: true,
-        sideEffects: false,
-      };
-    }
-    return config;
-  },
+  // Turbopack is the default bundler in Next 16 and tree-shakes on its own;
+  // a custom webpack() block makes next build fail.
+  turbopack: {},
 };
 
 export default nextConfig;`,
 	},
 ];
 
-const partialPrerenderingCode: [CodeBlockData, ...CodeBlockData[]] = [
+const partialPrerenderingCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "jsx",
 		filename: "app/products/[id]/page.jsx",
 		code: `import { Suspense } from 'react';
 
-// Partial Prerendering (Next.js 16+)
+// Partial Prerendering (Next.js 16+, needs cacheComponents: true in next.config)
 // Renders static part immediately
 // and streams dynamic part
 
-export default function ProductPage({ params }) {
+export default async function ProductPage({ params }) {
+  // params is a Promise in Next 16
+  const { id } = await params;
+
   return (
     <div>
       {/* This part is prerendered statically */}
@@ -469,11 +465,11 @@ export default function ProductPage({ params }) {
 
       {/* This part is streamed dynamically */}
       <Suspense fallback={<ReviewsSkeleton />}>
-        <ProductReviews productId={params.id} />
+        <ProductReviews productId={id} />
       </Suspense>
 
       <Suspense fallback={<RelatedSkeleton />}>
-        <RelatedProducts productId={params.id} />
+        <RelatedProducts productId={id} />
       </Suspense>
     </div>
   );
@@ -498,13 +494,17 @@ async function ProductReviews({ productId }) {
 
 export default function Page() {
 	return (
-		<main className="min-h-[calc(100vh-128px)] flex flex-col flex-1 gap-8 bg-background">
+		<main
+			id="main"
+			tabIndex={-1}
+			className="min-h-[calc(100vh-128px)] flex flex-col flex-1 gap-8 bg-background"
+		>
 			<div className="flex flex-col gap-4 p-6 lg:p-12 pb-4">
 				<h1 className="text-40 font-semibold text-balance">Performance</h1>
 				<p className="text-muted-foreground text-20 font-normal! text-pretty">
 					Next.js 16 introduces significant performance improvements with React Compiler, better
 					Server Components support, and new caching strategies. This guide covers best practices to
-					maximize your application's performance.
+					maximize your application’s performance.
 				</p>
 			</div>
 
@@ -516,14 +516,14 @@ export default function Page() {
 						<Button
 							nativeButton={false}
 							variant="link"
-							className="gap-1 h-auto whitespace-normal text-left"
+							className="gap-1 h-auto min-w-0 shrink whitespace-normal text-start"
 							render={
 								<Link
 									href="https://nextjs.org/docs/app/getting-started/server-and-client-components"
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] lg:tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -533,6 +533,7 @@ export default function Page() {
 										Server Components (Default)
 									</h2>
 									<ArrowUpRight size={16} className="mb-4" />
+									<span className="sr-only"> (opens in a new tab)</span>
 								</Link>
 							}
 						/>
@@ -541,7 +542,7 @@ export default function Page() {
 						In Next.js 16, all components are Server Components by default. They run on the server,
 						reduce client bundle size, and improve initial performance. Only use{" "}
 						<Badge variant="outline" className="text-xs font-mono">
-							"use client"
+							&quot;use client&quot;
 						</Badge>{" "}
 						when you need interactivity.
 					</p>
@@ -550,7 +551,7 @@ export default function Page() {
 							<Accordion type="single" collapsible className="w-full">
 								<AccordionItem value="server-components-codeblock" className="rounded-b-xl">
 									<AccordionTrigger
-										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer [data-state=open]:border-b rounded-none"
+										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer rounded-none"
 										showArrow
 									>
 										Server Components Example
@@ -564,7 +565,7 @@ export default function Page() {
 											defaultValue={serverComponentsCode[0].filename}
 											className="border-none rounded-none rounded-b-xl shadow-none group"
 										>
-											<CodeBlockHeader className="border-0 absolute right-0 z-10 group-hover:opacity-100 opacity-0 transition-opacity duration-150 ease-in-out bg-transparent">
+											<CodeBlockHeader className="border-0 absolute inset-e-0 z-10 bg-transparent">
 												<CodeBlockCopyButton />
 											</CodeBlockHeader>
 											<CodeBlockBody>
@@ -595,14 +596,14 @@ export default function Page() {
 						<Button
 							nativeButton={false}
 							variant="link"
-							className="gap-1 h-auto whitespace-normal text-left"
+							className="gap-1 h-auto min-w-0 shrink whitespace-normal text-start"
 							render={
 								<Link
 									href="https://nextjs.org/docs/app/getting-started/server-and-client-components"
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] lg:tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -612,6 +613,7 @@ export default function Page() {
 										Client Components (Only When Needed)
 									</h2>
 									<ArrowUpRight size={16} className="mb-4" />
+									<span className="sr-only"> (opens in a new tab)</span>
 								</Link>
 							}
 						/>
@@ -626,7 +628,7 @@ export default function Page() {
 							<Accordion type="single" collapsible className="w-full">
 								<AccordionItem value="client-components-codeblock" className="rounded-b-xl">
 									<AccordionTrigger
-										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer [data-state=open]:border-b rounded-none"
+										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer rounded-none"
 										showArrow
 									>
 										Client Component Example
@@ -640,7 +642,7 @@ export default function Page() {
 											defaultValue={clientComponentsCode[0].filename}
 											className="border-none rounded-none rounded-b-xl shadow-none group"
 										>
-											<CodeBlockHeader className="border-0 absolute right-0 z-10 group-hover:opacity-100 opacity-0 transition-opacity duration-150 ease-in-out bg-transparent">
+											<CodeBlockHeader className="border-0 absolute inset-e-0 z-10 bg-transparent">
 												<CodeBlockCopyButton />
 											</CodeBlockHeader>
 											<CodeBlockBody>
@@ -671,14 +673,14 @@ export default function Page() {
 						<Button
 							nativeButton={false}
 							variant="link"
-							className="gap-1 h-auto whitespace-normal text-left"
+							className="gap-1 h-auto min-w-0 shrink whitespace-normal text-start"
 							render={
 								<Link
 									href="https://nextjs.org/docs/app/guides/lazy-loading"
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] lg:tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -688,6 +690,7 @@ export default function Page() {
 										Dynamic Imports & Code Splitting
 									</h2>
 									<ArrowUpRight size={16} className="mb-4" />
+									<span className="sr-only"> (opens in a new tab)</span>
 								</Link>
 							}
 						/>
@@ -701,7 +704,7 @@ export default function Page() {
 							<Accordion type="single" collapsible className="w-full">
 								<AccordionItem value="dynamic-imports-codeblock" className="rounded-b-xl">
 									<AccordionTrigger
-										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer [data-state=open]:border-b rounded-none"
+										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer rounded-none"
 										showArrow
 									>
 										Dynamic Import Examples
@@ -715,7 +718,7 @@ export default function Page() {
 											defaultValue={dynamicImportsCode[0].filename}
 											className="border-none rounded-none rounded-b-xl shadow-none group"
 										>
-											<CodeBlockHeader className="border-0 absolute right-0 z-10 group-hover:opacity-100 opacity-0 transition-opacity duration-150 ease-in-out bg-transparent">
+											<CodeBlockHeader className="border-0 absolute inset-e-0 z-10 bg-transparent">
 												<CodeBlockCopyButton />
 											</CodeBlockHeader>
 											<CodeBlockBody>
@@ -746,14 +749,14 @@ export default function Page() {
 						<Button
 							nativeButton={false}
 							variant="link"
-							className="gap-1 h-auto whitespace-normal text-left"
+							className="gap-1 h-auto min-w-0 shrink whitespace-normal text-start"
 							render={
 								<Link
 									href="https://react.dev/learn/react-compiler"
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] lg:tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -763,6 +766,7 @@ export default function Page() {
 										React Compiler
 									</h2>
 									<ArrowUpRight size={16} className="mb-4" />
+									<span className="sr-only"> (opens in a new tab)</span>
 								</Link>
 							}
 						/>
@@ -784,7 +788,7 @@ export default function Page() {
 							<Accordion type="single" collapsible className="w-full">
 								<AccordionItem value="react-compiler-codeblock" className="rounded-b-xl">
 									<AccordionTrigger
-										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer [data-state=open]:border-b rounded-none"
+										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer rounded-none"
 										showArrow
 									>
 										React Compiler Setup
@@ -800,7 +804,7 @@ export default function Page() {
 										>
 											<CodeBlockHeader className="border-0 bg-sidebar flex items-center justify-between p-1">
 												<CodeBlockSelect>
-													<CodeBlockSelectTrigger>
+													<CodeBlockSelectTrigger aria-label="Code file">
 														<CodeBlockSelectValue />
 													</CodeBlockSelectTrigger>
 													<CodeBlockSelectContent>
@@ -841,14 +845,14 @@ export default function Page() {
 						<Button
 							nativeButton={false}
 							variant="link"
-							className="gap-1 h-auto whitespace-normal text-left"
+							className="gap-1 h-auto min-w-0 shrink whitespace-normal text-start"
 							render={
 								<Link
 									href="https://nextjs.org/docs/app/guides/caching"
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] lg:tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -858,6 +862,7 @@ export default function Page() {
 										Cache Strategies
 									</h2>
 									<ArrowUpRight size={16} className="mb-4" />
+									<span className="sr-only"> (opens in a new tab)</span>
 								</Link>
 							}
 						/>
@@ -871,7 +876,7 @@ export default function Page() {
 							<Accordion type="single" collapsible className="w-full">
 								<AccordionItem value="cache-codeblock" className="rounded-b-xl">
 									<AccordionTrigger
-										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer [data-state=open]:border-b rounded-none"
+										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer rounded-none"
 										showArrow
 									>
 										Cache Examples
@@ -887,7 +892,7 @@ export default function Page() {
 										>
 											<CodeBlockHeader className="border-0 bg-sidebar flex items-center justify-between p-1">
 												<CodeBlockSelect>
-													<CodeBlockSelectTrigger>
+													<CodeBlockSelectTrigger aria-label="Code file">
 														<CodeBlockSelectValue />
 													</CodeBlockSelectTrigger>
 													<CodeBlockSelectContent>
@@ -928,14 +933,14 @@ export default function Page() {
 						<Button
 							nativeButton={false}
 							variant="link"
-							className="gap-1 h-auto whitespace-normal text-left"
+							className="gap-1 h-auto min-w-0 shrink whitespace-normal text-start"
 							render={
 								<Link
 									href="https://nextjs.org/docs/app/getting-started/caching-and-revalidating"
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] lg:tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -945,6 +950,7 @@ export default function Page() {
 										Fetch Cache & Revalidation
 									</h2>
 									<ArrowUpRight size={16} className="mb-4" />
+									<span className="sr-only"> (opens in a new tab)</span>
 								</Link>
 							}
 						/>
@@ -958,7 +964,7 @@ export default function Page() {
 							<Accordion type="single" collapsible className="w-full">
 								<AccordionItem value="fetch-cache-codeblock" className="rounded-b-xl">
 									<AccordionTrigger
-										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer [data-state=open]:border-b rounded-none"
+										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer rounded-none"
 										showArrow
 									>
 										Fetch Cache Options
@@ -972,7 +978,7 @@ export default function Page() {
 											defaultValue={fetchCacheCode[0].filename}
 											className="border-none rounded-none rounded-b-xl shadow-none group"
 										>
-											<CodeBlockHeader className="border-0 absolute right-0 z-10 group-hover:opacity-100 opacity-0 transition-opacity duration-150 ease-in-out bg-transparent">
+											<CodeBlockHeader className="border-0 absolute inset-e-0 z-10 bg-transparent">
 												<CodeBlockCopyButton />
 											</CodeBlockHeader>
 											<CodeBlockBody>
@@ -1003,14 +1009,14 @@ export default function Page() {
 						<Button
 							nativeButton={false}
 							variant="link"
-							className="gap-1 h-auto whitespace-normal text-left"
+							className="gap-1 h-auto min-w-0 shrink whitespace-normal text-start"
 							render={
 								<Link
 									href="https://nextjs.org/docs/app/getting-started/loading-ui-and-streaming"
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] lg:tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -1020,6 +1026,7 @@ export default function Page() {
 										Loading Files & Streaming
 									</h2>
 									<ArrowUpRight size={16} className="mb-4" />
+									<span className="sr-only"> (opens in a new tab)</span>
 								</Link>
 							}
 						/>
@@ -1041,7 +1048,7 @@ export default function Page() {
 							<Accordion type="single" collapsible className="w-full">
 								<AccordionItem value="loading-files-codeblock" className="rounded-b-xl">
 									<AccordionTrigger
-										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer [data-state=open]:border-b rounded-none"
+										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer rounded-none"
 										showArrow
 									>
 										Loading Files Pattern
@@ -1057,7 +1064,7 @@ export default function Page() {
 										>
 											<CodeBlockHeader className="border-0 bg-sidebar flex items-center justify-between p-1">
 												<CodeBlockSelect>
-													<CodeBlockSelectTrigger>
+													<CodeBlockSelectTrigger aria-label="Code file">
 														<CodeBlockSelectValue />
 													</CodeBlockSelectTrigger>
 													<CodeBlockSelectContent>
@@ -1098,14 +1105,14 @@ export default function Page() {
 						<Button
 							nativeButton={false}
 							variant="link"
-							className="gap-1 h-auto whitespace-normal text-left"
+							className="gap-1 h-auto min-w-0 shrink whitespace-normal text-start"
 							render={
 								<Link
 									href="https://nextjs.org/docs/app/getting-started/images"
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] lg:tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -1115,6 +1122,7 @@ export default function Page() {
 										Image Optimization
 									</h2>
 									<ArrowUpRight size={16} className="mb-4" />
+									<span className="sr-only"> (opens in a new tab)</span>
 								</Link>
 							}
 						/>
@@ -1128,7 +1136,7 @@ export default function Page() {
 							<Accordion type="single" collapsible className="w-full">
 								<AccordionItem value="image-optimization-codeblock" className="rounded-b-xl">
 									<AccordionTrigger
-										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer [data-state=open]:border-b rounded-none"
+										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer rounded-none"
 										showArrow
 									>
 										Image Optimization
@@ -1142,7 +1150,7 @@ export default function Page() {
 											defaultValue={imageOptimizationCode[0].filename}
 											className="border-none rounded-none rounded-b-xl shadow-none group"
 										>
-											<CodeBlockHeader className="border-0 absolute right-0 z-10 group-hover:opacity-100 opacity-0 transition-opacity duration-150 ease-in-out bg-transparent">
+											<CodeBlockHeader className="border-0 absolute inset-e-0 z-10 bg-transparent">
 												<CodeBlockCopyButton />
 											</CodeBlockHeader>
 											<CodeBlockBody>
@@ -1173,14 +1181,14 @@ export default function Page() {
 						<Button
 							nativeButton={false}
 							variant="link"
-							className="gap-1 h-auto whitespace-normal text-left"
+							className="gap-1 h-auto min-w-0 shrink whitespace-normal text-start"
 							render={
 								<Link
 									href="https://nextjs.org/docs/app/guides/production-checklist#bundle-analysis"
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] lg:tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -1190,12 +1198,13 @@ export default function Page() {
 										Bundle Optimization
 									</h2>
 									<ArrowUpRight size={16} className="mb-4" />
+									<span className="sr-only"> (opens in a new tab)</span>
 								</Link>
 							}
 						/>
 					</div>
 					<p className="text-muted-foreground text-sm lg:leading-7">
-						Reduce bundle sizes by importing only what's needed, using tree shaking, and analyzing
+						Reduce bundle sizes by importing only what’s needed, using tree shaking, and analyzing
 						bundle sizes with tools like bundle-analyzer.
 					</p>
 					<Card className="pt-0 pb-0 bg-background">
@@ -1203,7 +1212,7 @@ export default function Page() {
 							<Accordion type="single" collapsible className="w-full">
 								<AccordionItem value="bundle-optimization-codeblock" className="rounded-b-xl">
 									<AccordionTrigger
-										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer [data-state=open]:border-b rounded-none"
+										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer rounded-none"
 										showArrow
 									>
 										Bundle Optimization Techniques
@@ -1219,7 +1228,7 @@ export default function Page() {
 										>
 											<CodeBlockHeader className="border-0 bg-sidebar flex items-center justify-between p-1">
 												<CodeBlockSelect>
-													<CodeBlockSelectTrigger>
+													<CodeBlockSelectTrigger aria-label="Code file">
 														<CodeBlockSelectValue />
 													</CodeBlockSelectTrigger>
 													<CodeBlockSelectContent>
@@ -1260,14 +1269,14 @@ export default function Page() {
 						<Button
 							nativeButton={false}
 							variant="link"
-							className="gap-1 h-auto whitespace-normal text-left"
+							className="gap-1 h-auto min-w-0 shrink whitespace-normal text-start"
 							render={
 								<Link
 									href="https://nextjs.org/docs/app/getting-started/cache-components"
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] lg:tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -1277,6 +1286,7 @@ export default function Page() {
 										Partial Prerendering (PPR)
 									</h2>
 									<ArrowUpRight size={16} className="mb-4" />
+									<span className="sr-only"> (opens in a new tab)</span>
 								</Link>
 							}
 						/>
@@ -1290,7 +1300,7 @@ export default function Page() {
 							<Accordion type="single" collapsible className="w-full">
 								<AccordionItem value="partial-prerendering-codeblock" className="rounded-b-xl">
 									<AccordionTrigger
-										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer [data-state=open]:border-b rounded-none"
+										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer rounded-none"
 										showArrow
 									>
 										Partial Prerendering Example
@@ -1304,7 +1314,7 @@ export default function Page() {
 											defaultValue={partialPrerenderingCode[0].filename}
 											className="border-none rounded-none rounded-b-xl shadow-none group"
 										>
-											<CodeBlockHeader className="border-0 absolute right-0 z-10 group-hover:opacity-100 opacity-0 transition-opacity duration-150 ease-in-out bg-transparent">
+											<CodeBlockHeader className="border-0 absolute inset-e-0 z-10 bg-transparent">
 												<CodeBlockCopyButton />
 											</CodeBlockHeader>
 											<CodeBlockBody>
@@ -1345,11 +1355,13 @@ export default function Page() {
 									interactivity
 								</CardDescription>
 							</CardHeader>
-							<CardContent className="text-sm space-y-2">
-								<p>• Reduces client bundle size</p>
-								<p>• Improves initial performance</p>
-								<p>• Direct access to APIs and databases</p>
-								<p>• Better SEO and load time</p>
+							<CardContent>
+								<ul className="list-disc ps-4 space-y-2 text-sm">
+									<li>Reduces client bundle size</li>
+									<li>Improves initial performance</li>
+									<li>Direct access to APIs and databases</li>
+									<li>Better SEO and load time</li>
+								</ul>
 							</CardContent>
 						</Card>
 
@@ -1360,11 +1372,13 @@ export default function Page() {
 									Leverage React cache and Next.js cache to reduce redundant requests
 								</CardDescription>
 							</CardHeader>
-							<CardContent className="text-sm space-y-2">
-								<p>• React cache for deduplication</p>
-								<p>• Next.js cache with revalidation</p>
-								<p>• Tags for on-demand revalidation</p>
-								<p>• Configure appropriate revalidation times</p>
+							<CardContent>
+								<ul className="list-disc ps-4 space-y-2 text-sm">
+									<li>React cache for deduplication</li>
+									<li>Next.js cache with revalidation</li>
+									<li>Tags for on-demand revalidation</li>
+									<li>Configure appropriate revalidation times</li>
+								</ul>
 							</CardContent>
 						</Card>
 
@@ -1376,11 +1390,13 @@ export default function Page() {
 									better TTFB
 								</CardDescription>
 							</CardHeader>
-							<CardContent className="text-sm space-y-2">
-								<p>• Automatic Suspense wrapping</p>
-								<p>• Shows immediately while page loads</p>
-								<p>• Better UX than manual fallbacks</p>
-								<p>• Works with streaming and PPR</p>
+							<CardContent>
+								<ul className="list-disc ps-4 space-y-2 text-sm">
+									<li>Automatic Suspense wrapping</li>
+									<li>Shows immediately while page loads</li>
+									<li>Better UX than manual fallbacks</li>
+									<li>Works with streaming and PPR</li>
+								</ul>
 							</CardContent>
 						</Card>
 
@@ -1391,11 +1407,13 @@ export default function Page() {
 									Reduce bundle sizes with selective imports and code splitting
 								</CardDescription>
 							</CardHeader>
-							<CardContent className="text-sm space-y-2">
-								<p>• Import only what's needed</p>
-								<p>• Use dynamic imports for heavy code</p>
-								<p>• Analyze bundles regularly</p>
-								<p>• Leverage tree shaking</p>
+							<CardContent>
+								<ul className="list-disc ps-4 space-y-2 text-sm">
+									<li>Import only what’s needed</li>
+									<li>Use dynamic imports for heavy code</li>
+									<li>Analyze bundles regularly</li>
+									<li>Leverage tree shaking</li>
+								</ul>
 							</CardContent>
 						</Card>
 					</div>
@@ -1413,6 +1431,7 @@ export default function Page() {
 							>
 								Next.js Optimization Docs
 								<ArrowUpRight size={16} />
+								<span className="sr-only"> (opens in a new tab)</span>
 							</Link>
 						}
 					/>
@@ -1428,6 +1447,7 @@ export default function Page() {
 							>
 								React Compiler
 								<ArrowUpRight size={16} />
+								<span className="sr-only"> (opens in a new tab)</span>
 							</Link>
 						}
 					/>
@@ -1439,6 +1459,7 @@ export default function Page() {
 							<Link href="https://web.dev/vitals/" target="_blank" rel="noopener noreferrer">
 								Core Web Vitals
 								<ArrowUpRight size={16} />
+								<span className="sr-only"> (opens in a new tab)</span>
 							</Link>
 						}
 					/>

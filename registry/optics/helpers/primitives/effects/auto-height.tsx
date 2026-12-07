@@ -1,5 +1,6 @@
 "use client";
-import { type HTMLMotionProps, motion, type Transition } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
+import type { HTMLMotionProps, Transition } from "motion/react";
 import * as React from "react";
 
 import { Slot } from "@/registry/optics/helpers/primitives/animate/slot";
@@ -15,32 +16,27 @@ export type AutoHeightProps = Omit<HTMLMotionProps<"div">, "children"> & {
 function AutoHeight({
 	children,
 	deps = [],
-	transition = {
-		type: "spring",
-		stiffness: 300,
-		damping: 30,
-		bounce: 0,
-		restDelta: 0.01,
-	},
+	transition = { type: "spring", duration: 0.4, bounce: 0 },
 	style,
 	animate,
 	render,
 	...props
 }: AutoHeightProps) {
 	const { ref, height } = useAutoHeight<HTMLDivElement>(deps);
+	// Under reduced motion the container takes its new height at once.
+	const reduceMotion = useReducedMotion();
 
+	// Variant labels (strings or arrays) can't be merged with the measured height.
+	const isTarget = typeof animate === "object" && animate !== null && !Array.isArray(animate);
 	const motionProps = {
 		style: { overflow: "hidden", ...style },
-		animate: {
-			height,
-			...(typeof animate === "object" && animate !== null ? animate : {}),
-		},
-		transition,
+		animate: isTarget ? { height, ...animate } : { height },
+		transition: reduceMotion ? { duration: 0 } : transition,
 	};
 
 	if (render) {
 		return (
-			<Slot {...motionProps} {...(props as Record<string, unknown>)}>
+			<Slot {...motionProps} {...props}>
 				{React.cloneElement(render, {
 					children: (
 						<>

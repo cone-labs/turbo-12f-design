@@ -16,7 +16,7 @@ export interface BrandAsset {
 	useOn?: UseOn;
 	preview: string;
 	svg?: AssetFile;
-	png?: AssetFile[];
+	png?: Array<AssetFile>;
 }
 
 export interface AssetGroup {
@@ -24,12 +24,12 @@ export interface AssetGroup {
 	title: string;
 	description: string;
 	aspect: "square" | "wide";
-	assets: BrandAsset[];
+	assets: Array<BrandAsset>;
 }
 
 const b = "/brand/";
 
-export const assetGroups: AssetGroup[] = [
+export const assetGroups: Array<AssetGroup> = [
 	{
 		id: "symbol",
 		title: "Symbol",
@@ -185,7 +185,7 @@ export interface Download {
 	size: string;
 }
 
-export const socialCards: Download[] = [
+export const socialCards: Array<Download> = [
 	{
 		name: "Social preview",
 		note: "GitHub and link cards",
@@ -212,7 +212,7 @@ export const socialCards: Download[] = [
 	},
 ];
 
-export const wallpapers: Download[] = [
+export const wallpapers: Array<Download> = [
 	{
 		name: "Obsidian",
 		note: "Desktop, 16:9",

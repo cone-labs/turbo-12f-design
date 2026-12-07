@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { ComponentConfig, type ComponentConfigData } from "@/app/components/layout";
+import { ComponentConfig } from "@/app/components/layout";
+import type { ComponentConfigData } from "@/app/components/layout";
 import type { ManualFile } from "@/components/installation-guide";
 import {
 	Terminal,
@@ -16,7 +17,7 @@ import { Button } from "@/registry/optics/button";
 import generatedProps from "@/registry/optics/dist/ai-elements/terminal.json";
 import componentCode from "@/registry/optics/dist/ai-elements/terminal.tsx.txt";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/ai-elements/terminal.tsx",
 		code: componentCode,
@@ -45,7 +46,7 @@ const TERMINAL_OUTPUT: Record<TerminalMode, string> = {
 		"",
 		"src/rate-limit.test.ts:",
 		"(pass) allows requests within burst limit [12.4ms]",
-		"(running) enforces retry-after window...",
+		"(running) enforces retry-after window…",
 	].join("\n"),
 	error: [
 		"$ bun test src/rate-limit.test.ts",
@@ -76,17 +77,19 @@ function TerminalDemo() {
 					type="button"
 					size="xs"
 					variant={isStreaming ? "default" : "outline"}
+					aria-pressed={isStreaming}
 					onClick={() => setMode((prev) => (prev === "streaming" ? "success" : "streaming"))}
 				>
-					Toggle Streaming
+					Toggle streaming
 				</Button>
 				<Button
 					type="button"
 					size="xs"
-					variant={mode === "error" ? "destructive" : "outline"}
+					variant={mode === "error" ? "default" : "outline"}
+					aria-pressed={mode === "error"}
 					onClick={() => setMode((prev) => (prev === "error" ? "success" : "error"))}
 				>
-					Simulate Error
+					Simulate error
 				</Button>
 			</div>
 
@@ -142,7 +145,7 @@ const TERMINAL_OUTPUT: Record<TerminalMode, string> = {
 		"",
 		"src/rate-limit.test.ts:",
 		"(pass) allows requests within burst limit [12.4ms]",
-		"(running) enforces retry-after window...",
+		"(running) enforces retry-after window…",
 	].join("\\n"),
 	error: [
 		"$ bun test src/rate-limit.test.ts",
@@ -173,17 +176,19 @@ function TerminalDemo() {
 					type="button"
 					size="xs"
 					variant={isStreaming ? "default" : "outline"}
+					aria-pressed={isStreaming}
 					onClick={() => setMode((prev) => (prev === "streaming" ? "success" : "streaming"))}
 				>
-					Toggle Streaming
+					Toggle streaming
 				</Button>
 				<Button
 					type="button"
 					size="xs"
-					variant={mode === "error" ? "destructive" : "outline"}
+					variant={mode === "error" ? "default" : "outline"}
+					aria-pressed={mode === "error"}
 					onClick={() => setMode((prev) => (prev === "error" ? "success" : "error"))}
 				>
-					Simulate Error
+					Simulate error
 				</Button>
 			</div>
 

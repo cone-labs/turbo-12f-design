@@ -6,9 +6,10 @@ import { Button } from "@/registry/optics/button";
 import { ButtonGroup, ButtonGroupSeparator, ButtonGroupText } from "@/registry/optics/button-group";
 import generatedProps from "@/registry/optics/dist/button-group.json";
 import componentCode from "@/registry/optics/dist/button-group.tsx.txt";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/button-group.tsx",
 		code: componentCode,
@@ -51,13 +52,13 @@ const demoComponent = (
 			<ButtonGroup>
 				<ButtonGroupText variant="raised">Actions</ButtonGroupText>
 				<ButtonGroupSeparator />
-				<Button variant="raised" animation="colors">
+				<Button variant="raised" animation="colors" aria-label="Copy">
 					<Copy />
 				</Button>
-				<Button variant="raised" animation="colors">
+				<Button variant="raised" animation="colors" aria-label="Download">
 					<Download />
 				</Button>
-				<Button variant="raised" animation="colors">
+				<Button variant="raised" animation="colors" aria-label="Share">
 					<Share2 />
 				</Button>
 			</ButtonGroup>

@@ -26,13 +26,13 @@ const widths = [
 		name: "Narrow page",
 		value: "56rem",
 		width: "56rem",
-		use: "A page that is mostly prose or one form. Centred, never against the left edge (max-w-4xl, mx-auto).",
+		use: "A page that is mostly prose or one form. Centred, never against the leading edge (max-w-4xl, mx-auto).",
 	},
 	{
 		name: "Mock UI reading column",
 		value: "42rem",
 		width: "42rem",
-		use: "In a mock template a reading column is 42rem and centred; lists and grids use the full width. Never a narrow left column.",
+		use: "In a mock template a reading column is 42rem and centred; lists and grids use the full width. Never a narrow column pinned to the leading edge.",
 	},
 	{
 		name: "Prose",
@@ -78,7 +78,7 @@ export default function Page() {
 			<DocSection
 				id="narrow"
 				title="Narrow means centred"
-				description="A narrow page is a column in the middle of the screen. Pinned to the left it leaves a dead half-screen on a wide display."
+				description="A narrow page is a column in the middle of the screen. Pinned to the leading edge it leaves a dead half-screen on a wide display."
 			>
 				<DoDont>
 					<Verdict kind="do" title="Centre the column and leave equal space on both sides.">
@@ -90,7 +90,7 @@ export default function Page() {
 							</div>
 						</div>
 					</Verdict>
-					<Verdict kind="dont" title="Cap the width and hang it on the left edge.">
+					<Verdict kind="dont" title="Cap the width and hang it on the leading edge.">
 						<div className="rounded-lg border bg-card p-3">
 							<div className="flex w-3/5 flex-col gap-1.5">
 								<div className="h-2 w-2/3 rounded-sm bg-foreground/80" />
@@ -112,7 +112,7 @@ export default function Page() {
 						{
 							term: "Columns reflow below 36rem",
 							detail:
-								"One column under 36rem and no horizontal scroll at 390px. Short labels wrap; they are never truncated with an ellipsis.",
+								"One column under 36rem and no horizontal scroll at 320px, or at 1280px with 400% zoom. Short labels wrap; they are never truncated with an ellipsis.",
 						},
 						{
 							term: "Fill the page with its data",

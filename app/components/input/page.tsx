@@ -3,7 +3,8 @@ import generatedProps from "@/registry/optics/dist/input.json";
 import componentCode from "@/registry/optics/dist/input.tsx.txt";
 import { Input } from "@/registry/optics/input";
 import { Label } from "@/registry/optics/label";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
 const componentFiles = [
 	{
@@ -16,12 +17,18 @@ const demoComponent = (
 	<div className="flex flex-col gap-4">
 		<div className="flex flex-col gap-1.5 max-w-md">
 			<Label htmlFor="email">Email</Label>
-			<Input id="email" type="email" placeholder="Enter your email" variant="raised" />
+			<Input
+				id="email"
+				type="email"
+				placeholder="name@example.com"
+				autoComplete="email"
+				variant="raised"
+			/>
 		</div>
 
 		<div className="flex flex-col gap-1.5 max-w-md">
 			<Label htmlFor="password">Password</Label>
-			<Input id="password" type="password" placeholder="Enter your password" variant="raised" />
+			<Input id="password" type="password" autoComplete="current-password" variant="raised" />
 		</div>
 
 		<div className="flex flex-col gap-1.5 max-w-md">

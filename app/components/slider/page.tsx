@@ -1,30 +1,61 @@
 "use client";
+import { useState } from "react";
 import type { ManualFile } from "@/components/installation-guide";
 import generatedProps from "@/registry/optics/dist/slider.json";
 import componentCode from "@/registry/optics/dist/slider.tsx.txt";
+import { Label } from "@/registry/optics/label";
 import { Slider } from "@/registry/optics/slider";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/slider.tsx",
 		code: componentCode,
 	},
 ];
 
-const demoComponent = (
-	<div className="w-full flex flex-col items-center gap-8">
-		<div className="w-full max-w-md flex flex-col gap-2">
-			<Slider defaultValue={[50]} max={100} step={1} />
-			<p className="text-sm text-muted-foreground">Value: 50</p>
-		</div>
+function SliderDemo() {
+	const [volume, setVolume] = useState(50);
+	const [range, setRange] = useState<Array<number>>([25, 75]);
 
-		<div className="w-full max-w-md flex flex-col gap-2">
-			<Slider defaultValue={[25, 75]} max={100} step={1} />
-			<p className="text-sm text-muted-foreground">Range: 25 - 75</p>
+	return (
+		<div className="w-full flex flex-col items-center gap-8">
+			<div className="w-full max-w-md flex flex-col gap-2">
+				<div className="flex items-center justify-between">
+					<Label id="volume-label">Volume</Label>
+					<span className="text-sm text-muted-foreground tabular-nums">{volume}</span>
+				</div>
+				<Slider
+					aria-labelledby="volume-label"
+					value={[volume]}
+					onValueChange={(next) => setVolume(typeof next === "number" ? next : next[0])}
+					max={100}
+					step={1}
+				/>
+			</div>
+
+			<div className="w-full max-w-md flex flex-col gap-2">
+				<div className="flex items-center justify-between">
+					<Label id="price-label">Price range</Label>
+					<span className="text-sm text-muted-foreground tabular-nums">
+						{range[0]}–{range[1]}
+					</span>
+				</div>
+				<Slider
+					aria-labelledby="price-label"
+					getAriaLabel={(index) => (index === 0 ? "Minimum price" : "Maximum price")}
+					value={range}
+					onValueChange={(next) => setRange(typeof next === "number" ? [next] : [...next])}
+					max={100}
+					step={1}
+				/>
+			</div>
 		</div>
-	</div>
-);
+	);
+}
+
+const demoComponent = <SliderDemo />;
 
 const componentConfig: ComponentConfigData = {
 	header: {

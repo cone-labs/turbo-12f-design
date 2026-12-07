@@ -4,9 +4,10 @@ import type { ManualFile } from "@/components/installation-guide";
 import generatedProps from "@/registry/optics/dist/toggle.json";
 import componentCode from "@/registry/optics/dist/toggle.tsx.txt";
 import { Toggle } from "@/registry/optics/toggle";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/toggle.tsx",
 		code: componentCode,

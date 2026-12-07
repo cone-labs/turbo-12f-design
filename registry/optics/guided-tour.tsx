@@ -12,8 +12,8 @@ interface GuidedTourContextValue {
 	setActiveTour: React.Dispatch<React.SetStateAction<string | null>>;
 	currentStep: number;
 	setCurrentStep: React.Dispatch<React.SetStateAction<number>>;
-	steps: unknown[];
-	setSteps: React.Dispatch<React.SetStateAction<unknown[]>>;
+	steps: Array<unknown>;
+	setSteps: React.Dispatch<React.SetStateAction<Array<unknown>>>;
 	totalSteps: number;
 	setTotalSteps: React.Dispatch<React.SetStateAction<number>>;
 }
@@ -34,7 +34,7 @@ function assignRef<T>(ref: React.Ref<T> | undefined, node: T | null) {
 	if (typeof ref === "function") {
 		ref(node);
 	} else if (ref && typeof ref === "object" && "current" in ref) {
-		(ref as React.RefObject<T | null>).current = node;
+		ref.current = node;
 	}
 }
 
@@ -47,7 +47,7 @@ function scrollStepIntoView(element: Element) {
 function GuidedTourProvider({ children = null }: { children?: React.ReactNode }) {
 	const [activeTour, setActiveTour] = React.useState<string | null>(null);
 	const [currentStep, setCurrentStep] = React.useState(0);
-	const [steps, setSteps] = React.useState<unknown[]>([]);
+	const [steps, setSteps] = React.useState<Array<unknown>>([]);
 	const [totalSteps, setTotalSteps] = React.useState(0);
 
 	const contextValue = React.useMemo(
@@ -79,13 +79,15 @@ const GuidedTourOverlay = React.forwardRef<HTMLDivElement, React.ComponentPropsW
 	({ className, ...props }, ref) => {
 		const { activeTour } = useGuidedTour();
 
-		if (!activeTour) return null;
+		if (!activeTour) {
+			return null;
+		}
 
 		return (
 			<div
 				ref={ref}
 				className={cn(
-					"fixed inset-0 z-[100] bg-(--color-fd-overlay) data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
+					"fixed inset-0 z-[100] bg-(--color-fd-overlay) animate-in fade-in-0 ease-out",
 					className,
 				)}
 				{...props}
@@ -129,12 +131,14 @@ function GuidedTourTrigger({
 			onClick(event);
 		}
 
-		if (event?.defaultPrevented) return;
+		if (event?.defaultPrevented) {
+			return;
+		}
 
 		const tourSteps = document.querySelectorAll(`[data-tour="${tourId}"][data-step]`);
 		const sortedSteps = Array.from(tourSteps).sort((a, b) => {
-			const stepA = parseInt(a.getAttribute("data-step") ?? "0", 10) || 0;
-			const stepB = parseInt(b.getAttribute("data-step") ?? "0", 10) || 0;
+			const stepA = Number.parseInt(a.getAttribute("data-step") ?? "0", 10) || 0;
+			const stepB = Number.parseInt(b.getAttribute("data-step") ?? "0", 10) || 0;
 			return stepA - stepB;
 		});
 
@@ -306,7 +310,7 @@ type GuidedTourContentProps = Omit<
 > &
 	Pick<
 		React.ComponentProps<typeof PopoverPrimitive.Positioner>,
-		"align" | "alignOffset" | "side" | "sideOffset"
+		"align" | "alignOffset" | "side" | "sideOffset" | "anchor"
 	> & {
 		className?: string;
 		heading?: React.ReactNode;
@@ -345,7 +349,7 @@ function GuidedTourContent({
 			sideOffset={sideOffset}
 			positionerClassName="z-[102]"
 			className={cn(
-				"w-80 rounded-lg border bg-popover p-4 text-popover-foreground shadow-md outline-hidden data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 motion-reduce:animate-none",
+				"w-[min(20rem,calc(100vw-1.5rem))] rounded-lg border bg-popover p-4 text-popover-foreground shadow-md outline-hidden data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-97 data-open:zoom-in-97 ease-out",
 				className,
 			)}
 			data-slot="guided-tour-content"
@@ -365,8 +369,8 @@ function GuidedTourContent({
 								<button
 									type="button"
 									onClick={onSkip}
-									className="rounded-sm opacity-70 hover:opacity-100 transition-opacity p-1 -mt-1 -mr-1"
-									aria-label="Close"
+									className="rounded-sm opacity-70 hover:opacity-100 transition-opacity p-1 -mt-1 -me-1"
+									aria-label="Skip tour"
 								>
 									<X className="h-4 w-4" />
 								</button>
@@ -382,7 +386,7 @@ function GuidedTourContent({
 					<div className="flex items-center gap-2">
 						{onSkip && (
 							<Button variant="ghost" size="sm" onClick={onSkip} type="button">
-								Skip
+								Skip tour
 							</Button>
 						)}
 						{onBack && !isFirstStep && (
@@ -471,26 +475,15 @@ function GuidedTourPopover({
 	const isLastStep = currentStep === totalSteps - 1;
 	const isFirstStep = currentStep === 0;
 
-	if (!activeTour || !open || !currentElement) return null;
+	if (!activeTour || !open || !currentElement) {
+		return null;
+	}
 
 	return (
 		<Popover open={open} onOpenChange={(nextOpen: boolean) => setOpen(nextOpen)} {...props}>
-			<PopoverTrigger
-				nativeButton={false}
-				render={
-					<div
-						style={{
-							position: "absolute",
-							left: currentElement.getBoundingClientRect().left,
-							top: currentElement.getBoundingClientRect().top,
-							width: currentElement.getBoundingClientRect().width,
-							height: currentElement.getBoundingClientRect().height,
-							pointerEvents: "none",
-						}}
-					/>
-				}
-			/>
+			{/* Anchor to the live element so the card follows scrolling and layout changes. */}
 			<GuidedTourContent
+				anchor={currentElement}
 				onSkip={handleSkip}
 				onNext={handleNext}
 				onBack={handleBack}

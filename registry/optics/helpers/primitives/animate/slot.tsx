@@ -1,5 +1,6 @@
 "use client";
-import { isMotionComponent, motion, type HTMLMotionProps } from "motion/react";
+import { isMotionComponent, motion } from "motion/react";
+import type { HTMLMotionProps } from "motion/react";
 import * as React from "react";
 import { cn } from "@/registry/optics/lib/utils";
 
@@ -18,14 +19,16 @@ export type SlotProps<T extends HTMLElement = HTMLElement> = {
 	children?: React.ReactNode;
 } & DOMMotionProps<T>;
 
-function mergeRefs<T>(...refs: (React.Ref<T> | undefined)[]): React.RefCallback<T> {
+function mergeRefs<T>(...refs: Array<React.Ref<T> | undefined>): React.RefCallback<T> {
 	return (node) => {
 		refs.forEach((ref) => {
-			if (!ref) return;
+			if (!ref) {
+				return;
+			}
 			if (typeof ref === "function") {
 				ref(node);
 			} else {
-				(ref as React.RefObject<T | null>).current = node;
+				ref.current = node;
 			}
 		});
 	};
@@ -38,10 +41,7 @@ function mergeProps<T extends HTMLElement>(
 	const merged: AnyProps = { ...childProps, ...slotProps };
 
 	if (childProps.className || slotProps.className) {
-		merged.className = cn(
-			childProps.className as string | undefined,
-			slotProps.className as string | undefined,
-		);
+		merged.className = cn(childProps.className as string | undefined, slotProps.className);
 	}
 
 	if (childProps.style || slotProps.style) {
@@ -79,7 +79,9 @@ function Slot<T extends HTMLElement = HTMLElement>({ children, ref, ...props }: 
 		? (childType as React.ElementType)
 		: getMotionComponent(childType as React.ElementType);
 
-	if (!isValidChild) return null;
+	if (!isValidChild) {
+		return null;
+	}
 
 	const childElement = children as React.ReactElement<AnyProps & { ref?: React.Ref<T> }>;
 	const { ref: childRef, ...childProps } = childElement.props;

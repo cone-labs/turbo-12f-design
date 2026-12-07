@@ -20,7 +20,9 @@ interface CommandContextValue {
 	setActiveElement: (el: HTMLElement | null) => void;
 	autoFocusInput: boolean;
 	shouldFilter: boolean;
-	filter?: (value: string, search: string, keywords?: string[]) => number;
+	filter?: (value: string, search: string, keywords?: Array<string>) => number;
+	listId: string;
+	hasResults: boolean;
 }
 
 const CommandContext = React.createContext<CommandContextValue | null>(null);
@@ -47,7 +49,15 @@ function getNodeText(node: React.ReactNode): string {
 	return "";
 }
 
-function defaultCommandFilter(value: string, search: string, keywords?: string[]): number {
+function formatResultCount(count: number): string {
+	if (count === 0) {
+		return "No results";
+	}
+	const noun = new Intl.PluralRules(undefined).select(count) === "one" ? "result" : "results";
+	return `${new Intl.NumberFormat(undefined).format(count)} ${noun}`;
+}
+
+function defaultCommandFilter(value: string, search: string, keywords?: Array<string>): number {
 	const normalizedSearch = search.trim().toLowerCase();
 	if (!normalizedSearch) {
 		return 1;
@@ -59,7 +69,7 @@ function defaultCommandFilter(value: string, search: string, keywords?: string[]
 
 export type CommandProps = Omit<React.ComponentProps<"div">, "onChange"> & {
 	shouldFilter?: boolean;
-	filter?: (value: string, search: string, keywords?: string[]) => number;
+	filter?: (value: string, search: string, keywords?: Array<string>) => number;
 	loop?: boolean;
 };
 
@@ -76,8 +86,10 @@ function Command({
 	const rootRef = React.useRef<HTMLDivElement>(null);
 	const activeElementRef = React.useRef<HTMLElement | null>(null);
 	const autoFocusInput = React.useContext(CommandDialogContext);
+	const listId = React.useId();
+	const [resultCount, setResultCount] = React.useState(0);
 
-	const getEnabledItems = React.useCallback((): HTMLElement[] => {
+	const getEnabledItems = React.useCallback((): Array<HTMLElement> => {
 		if (!rootRef.current) {
 			return [];
 		}
@@ -128,9 +140,19 @@ function Command({
 		}
 	}, [search, getEnabledItems, setActiveElement]);
 
+	// Items filter themselves out by returning null, so count what actually rendered after the query or the
+	// item list changes.
+	React.useEffect(() => {
+		setResultCount(rootRef.current?.querySelectorAll('[data-slot="command-item"]').length ?? 0);
+	}, [search, children]);
+
 	const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
 		onKeyDown?.(event);
 		if (event.defaultPrevented) {
+			return;
+		}
+		// Enter and arrows confirm or navigate an IME composition, not the list.
+		if (event.nativeEvent.isComposing) {
 			return;
 		}
 		const items = getEnabledItems();
@@ -163,7 +185,7 @@ function Command({
 			firstItem?.scrollIntoView({ block: "nearest" });
 		} else if (event.key === "End") {
 			event.preventDefault();
-			const lastItem = items[items.length - 1] ?? null;
+			const lastItem = items.at(-1) ?? null;
 			setActiveElement(lastItem);
 			lastItem?.scrollIntoView({ block: "nearest" });
 		} else if (event.key === "Enter") {
@@ -185,6 +207,8 @@ function Command({
 		autoFocusInput,
 		shouldFilter,
 		filter,
+		listId,
+		hasResults: resultCount > 0,
 	};
 
 	return (
@@ -200,6 +224,9 @@ function Command({
 				{...props}
 			>
 				{children}
+				<div role="status" className="sr-only">
+					{search.trim() ? formatResultCount(resultCount) : ""}
+				</div>
 			</div>
 		</CommandContext.Provider>
 	);
@@ -214,8 +241,8 @@ export type CommandDialogProps = Omit<React.ComponentProps<typeof Dialog>, "chil
 };
 
 function CommandDialog({
-	title = "Command Palette",
-	description = "Search for a command to run...",
+	title = "Command palette",
+	description = "Search for a command to run…",
 	children = null,
 	className = "",
 	showCloseButton = false,
@@ -227,10 +254,12 @@ function CommandDialog({
 				<DialogTitle>{title}</DialogTitle>
 				<DialogDescription>{description}</DialogDescription>
 			</DialogHeader>
+			{/* Opened from a shortcut: the palette appears at once, like the result of a keypress. */}
 			<DialogPopup
 				className={cn("overflow-hidden", className)}
 				showCloseButton={showCloseButton}
 				containerClassName="p-0"
+				reduceMotion
 			>
 				<CommandDialogContext.Provider value>
 					<Command className="[&_[data-slot=command-group-heading]]:text-muted-foreground **:data-[slot=command-input-wrapper]:min-h-12 [&_[data-slot=command-group-heading]]:px-2 [&_[data-slot=command-group-heading]]:font-medium [&_[data-slot=command-group]]:px-2 [&_[data-slot=command-group]:not([hidden])_~[data-slot=command-group]]:pt-0 [&_[data-slot=command-input-wrapper]_svg]:h-5 [&_[data-slot=command-input-wrapper]_svg]:w-5 [&_[data-slot=command-input]]:min-h-12 [&_[data-slot=command-item]]:px-2 [&_[data-slot=command-item]]:py-3 [&_[data-slot=command-item]_svg]:h-5 [&_[data-slot=command-item]_svg]:w-5">
@@ -256,7 +285,7 @@ function CommandInput({
 	autoFocus,
 	...props
 }: CommandInputProps) {
-	const { search, setSearch, autoFocusInput } = useCommandContext();
+	const { search, setSearch, autoFocusInput, listId, hasResults } = useCommandContext();
 	const currentValue = controlledValue ?? search;
 
 	React.useEffect(() => {
@@ -283,16 +312,19 @@ function CommandInput({
 			<input
 				data-slot="command-input"
 				role="combobox"
-				aria-expanded
+				aria-label="Search commands"
+				aria-expanded={hasResults}
+				aria-controls={listId}
 				aria-autocomplete="list"
 				autoComplete="off"
-				autoCorrect="off"
+				data-focus-inset
 				spellCheck={false}
+				autoCorrect="off"
 				autoFocus={autoFocus ?? autoFocusInput}
 				value={currentValue}
 				onChange={handleChange}
 				className={cn(
-					"placeholder:text-muted-foreground flex min-h-10 w-full rounded-xl bg-transparent py-3 text-sm outline-hidden disabled:opacity-50",
+					"placeholder:text-muted-foreground flex min-h-10 w-full rounded-xl bg-transparent py-3 text-base md:text-sm outline-hidden disabled:opacity-50",
 					className,
 				)}
 				{...props}
@@ -304,15 +336,24 @@ function CommandInput({
 export type CommandListProps = React.ComponentProps<"div">;
 
 function CommandList({ className = "", children, ...props }: CommandListProps) {
+	const { listId } = useCommandContext();
+
 	return (
 		<ScrollArea
 			className={cn(
 				"max-h-[300px] [&:has([data-slot=command-item])_[data-slot=command-empty]]:hidden",
 				className,
 			)}
-			viewportClassName="scroll-py-1"
+			viewportClassName="scroll-py-1 overscroll-contain"
 		>
-			<div data-slot="command-list" role="listbox" className="overflow-x-hidden" {...props}>
+			{/* The input's aria-controls points here, so the context id wins over a consumer id. */}
+			<div
+				data-slot="command-list"
+				role="listbox"
+				className="overflow-x-hidden"
+				{...props}
+				id={listId}
+			>
 				{children}
 			</div>
 		</ScrollArea>
@@ -325,7 +366,6 @@ function CommandEmpty({ className = "", ...props }: CommandEmptyProps) {
 	return (
 		<div
 			data-slot="command-empty"
-			role="presentation"
 			className={cn("py-6 text-center text-sm", className)}
 			{...props}
 		/>
@@ -382,7 +422,7 @@ function CommandSeparator({ className = "", ...props }: CommandSeparatorProps) {
 export type CommandItemProps = Omit<React.ComponentProps<"div">, "onSelect"> & {
 	disabled?: boolean;
 	value?: string;
-	keywords?: string[];
+	keywords?: Array<string>;
 	onSelect?: (value: string) => void;
 };
 
@@ -441,7 +481,7 @@ function CommandItem({
 			onClick={handleClick}
 			onPointerMove={handlePointerMove}
 			className={cn(
-				"data-[selected=true]:bg-accent data-[selected=true]:text-accent-foreground [&_svg:not([class*='text-'])]:text-muted-foreground relative flex cursor-default items-center gap-2 rounded-lg px-2 py-1.5 text-sm outline-hidden select-none data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+				"data-[selected=true]:bg-accent data-[selected=true]:text-accent-foreground data-[selected=true]:outline-2 data-[selected=true]:-outline-offset-2 data-[selected=true]:outline-ring [&_svg:not([class*='text-'])]:text-muted-foreground relative flex cursor-default items-center gap-2 rounded-lg px-2 py-1.5 text-xs/relaxed outline-hidden select-none data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
 				className,
 			)}
 			{...props}
@@ -455,7 +495,7 @@ function CommandShortcut({ className = "", ...props }: React.ComponentProps<"spa
 	return (
 		<span
 			data-slot="command-shortcut"
-			className={cn("text-muted-foreground ml-auto text-xs tracking-widest", className)}
+			className={cn("text-muted-foreground ms-auto text-xs tracking-widest", className)}
 			{...props}
 		/>
 	);

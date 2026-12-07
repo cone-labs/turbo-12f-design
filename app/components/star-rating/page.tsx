@@ -3,9 +3,10 @@ import type { ManualFile } from "@/components/installation-guide";
 import generatedProps from "@/registry/optics/dist/star-rating.json";
 import componentCode from "@/registry/optics/dist/star-rating.tsx.txt";
 import { StarRating } from "@/registry/optics/star-rating";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/star-rating.tsx",
 		code: componentCode,
@@ -19,7 +20,7 @@ const demoComponent = (
 			<StarRating />
 		</div>
 		<div className="flex flex-col items-center gap-2">
-			<p className="text-sm text-muted-foreground">With Value</p>
+			<p className="text-sm text-muted-foreground">With value</p>
 			<StarRating defaultValue={3} />
 		</div>
 		<div className="flex flex-col items-center gap-2">

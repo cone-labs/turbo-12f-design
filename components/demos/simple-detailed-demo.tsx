@@ -6,7 +6,7 @@ import { Button } from "@/registry/optics/button";
 
 type View = "simple" | "detailed";
 
-const views: { id: View; label: string }[] = [
+const views: Array<{ id: View; label: string }> = [
 	{ id: "simple", label: "Simple" },
 	{ id: "detailed", label: "Detailed" },
 ];
@@ -39,7 +39,6 @@ export function SimpleDetailedDemo() {
 							variant={view === v.id ? "selected" : "ghost"}
 							aria-pressed={view === v.id}
 							onClick={() => setView(v.id)}
-							className="h-7"
 						>
 							{v.label}
 						</Button>
