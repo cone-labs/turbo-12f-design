@@ -805,7 +805,7 @@ function extractComponentPropsTS(
 					const rawDefault = element.getInitializer()?.getText();
 					const defaultValue = cleanDefaultValueText(rawDefault);
 
-					let typeText = "unknown";
+					let typeText: string;
 					const propSymbol = firstParamType?.getProperty(propName);
 					if (propSymbol) {
 						const dec = propSymbol.getDeclarations()?.[0] ?? element;

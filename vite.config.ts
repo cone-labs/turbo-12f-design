@@ -48,7 +48,6 @@ export default defineConfig({
 			"@nkzw/no-instanceof": "off",
 			"no-console": "off",
 			"no-promise-executor-return": "off",
-			"no-useless-assignment": "off",
 			"import/no-namespace": "off",
 			"quality/no-array-filter-map": "off",
 			"quality/no-chained-type-assertions": "off",

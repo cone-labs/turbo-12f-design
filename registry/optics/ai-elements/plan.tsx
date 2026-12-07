@@ -135,8 +135,8 @@ function PlanProgress({
 	className = "",
 	...props
 }: PlanProgressProps) {
-	let percent = 0;
-	let labelText = "0%";
+	let percent: number;
+	let labelText: string;
 
 	if (completed !== undefined && total !== undefined) {
 		const safeTotal = Math.max(total, 0);
