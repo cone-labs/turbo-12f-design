@@ -370,7 +370,7 @@ export const CodeBlockFilename = ({
 		typeof children === "string"
 			? Object.entries(filenameIconMap).find(([pattern]) => {
 					const regex = new RegExp(
-						`^${pattern.replace(/\\/g, "\\\\").replace(/\./g, "\\.").replace(/\*/g, ".*")}$`,
+						`^${pattern.replaceAll("\\", "\\\\").replaceAll(".", "\\.").replaceAll("*", ".*")}$`,
 					);
 					return regex.test(children);
 				})?.[1]

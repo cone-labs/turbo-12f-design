@@ -50,13 +50,13 @@ function normalizeHotkeyString(str: string): string | null {
 	}
 	let normalized = str.trim().toLowerCase();
 	normalized = normalized
-		.replace(/⌘|cmd|command|meta/gi, "mod")
-		.replace(/ctrl|control/gi, "ctrl")
-		.replace(/alt|option/gi, "alt")
-		.replace(/shift/gi, "shift")
-		.replace(/[\s,-]+/g, "+")
-		.replace(/\++/g, "+")
-		.replace(/^\+|\+$/g, "");
+		.replaceAll(/⌘|cmd|command|meta/gi, "mod")
+		.replaceAll(/ctrl|control/gi, "ctrl")
+		.replaceAll(/alt|option/gi, "alt")
+		.replaceAll(/shift/gi, "shift")
+		.replaceAll(/[\s,-]+/g, "+")
+		.replaceAll(/\++/g, "+")
+		.replaceAll(/^\+|\+$/g, "");
 	return normalized || null;
 }
 

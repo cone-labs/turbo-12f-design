@@ -51,7 +51,7 @@ function ChartContainer({
 	...props
 }: ChartContainerProps) {
 	const uniqueId = React.useId();
-	const chartId = `chart-${id || uniqueId.replace(/:/g, "")}`;
+	const chartId = `chart-${id || uniqueId.replaceAll(":", "")}`;
 	const descriptionId = `${chartId}-description`;
 	const labelled = Boolean(props["aria-label"] || props["aria-labelledby"]);
 	// Recharts leaves its keyboard and screen-reader layer off; turn it on unless the consumer chose.

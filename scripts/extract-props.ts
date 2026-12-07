@@ -162,15 +162,15 @@ function simplifyType(type: string): string {
 	}
 
 	let simplified = type
-		.replace(/\s*\|\s*undefined/g, "")
-		.replace(/\s*\|\s*null/g, "")
-		.replace(/\s*undefined\s*\|\s*/g, "")
-		.replace(/\s*null\s*\|\s*/g, "")
-		.replace(/\s+/g, " ")
+		.replaceAll(/\s*\|\s*undefined/g, "")
+		.replaceAll(/\s*\|\s*null/g, "")
+		.replaceAll(/\s*undefined\s*\|\s*/g, "")
+		.replaceAll(/\s*null\s*\|\s*/g, "")
+		.replaceAll(/\s+/g, " ")
 		.trim();
 
 	if (!simplified) {
-		simplified = type.replace(/\s+/g, " ").trim();
+		simplified = type.replaceAll(/\s+/g, " ").trim();
 	}
 
 	return simplified;
@@ -370,9 +370,9 @@ function formatType(type: string): string {
 		return "unknown";
 	}
 
-	let formatted = type.replace(/\s+/g, " ").replace(/\n/g, " ").trim();
-	formatted = formatted.replace(/\s*&\s*/g, " & ");
-	formatted = formatted.replace(/\s*\|\s*/g, " | ");
+	let formatted = type.replaceAll(/\s+/g, " ").replaceAll("\n", " ").trim();
+	formatted = formatted.replaceAll(/\s*&\s*/g, " & ");
+	formatted = formatted.replaceAll(/\s*\|\s*/g, " | ");
 	formatted = simplifyType(formatted);
 
 	if (!validateTypeSyntax(formatted)) {
@@ -528,7 +528,11 @@ function extractPropsFromType(
 ): Array<ExtractedProp> {
 	return type.getProperties().reduce<Array<ExtractedProp>>((acc, symbol) => {
 		const name = symbol.getName();
-		const cleanName = name.replace(/\\n/g, " ").replace(/\n/g, " ").replace(/\s+/g, " ").trim();
+		const cleanName = name
+			.replaceAll("\\n", " ")
+			.replaceAll("\n", " ")
+			.replaceAll(/\s+/g, " ")
+			.trim();
 
 		if (
 			cleanName.includes("{") ||
@@ -675,7 +679,7 @@ function mergeProps(
 	const merged = new Map<string, ExtractedProp>();
 
 	localProps.forEach((prop) => {
-		const cleanName = prop.name.replace(/\s+/g, " ").replace(/\\n/g, " ").trim();
+		const cleanName = prop.name.replaceAll(/\s+/g, " ").replaceAll("\\n", " ").trim();
 		if (
 			cleanName.includes("{") ||
 			cleanName.includes("}") ||

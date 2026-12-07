@@ -71,7 +71,7 @@ function fixImports(content: string): string {
 
 	const importPattern = /@\/registry\/optics\/([a-zA-Z0-9\-_/]+)(?:\.(jsx|js|ts|tsx))?/g;
 
-	return content.replace(importPattern, (_match, importPath: string) => {
+	return content.replaceAll(importPattern, (_match, importPath: string) => {
 		const pathWithoutExt = importPath.replace(/\.(jsx|js|ts|tsx)$/, "");
 
 		const fullRegistryPath = `registry/optics/${importPath}`;

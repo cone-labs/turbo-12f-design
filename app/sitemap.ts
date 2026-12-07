@@ -28,7 +28,7 @@ function getAppRoutes(dir: string, baseDir = ""): Array<string> {
 
 			routes = routes.concat(getAppRoutes(fullPath, nextBaseDir));
 		} else if (item.name === "page.tsx" || item.name === "page.ts") {
-			const normalizedPath = baseDir.replace(/\\/g, "/");
+			const normalizedPath = baseDir.replaceAll("\\", "/");
 			const routePath = normalizedPath === "" ? "/" : `/${normalizedPath}`;
 
 			if (!EXCLUDED_PATHS.includes(routePath)) {
