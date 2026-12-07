@@ -781,7 +781,8 @@ export const CodeBlockContent = ({
 	const collapsedHeight = 240;
 	const reduceMotion = useReducedMotion();
 
-	const transition: Transition = reduceMotion ? { duration: 0 } : spring("spatial-default");
+	// Height re-lays out every frame, so it takes the effects spring: no overshoot, shorter.
+	const transition: Transition = reduceMotion ? { duration: 0 } : spring("effects-default");
 
 	const shouldCollapse = hasMoreThan10Lines && (fullHeight ? fullHeight > collapsedHeight : true);
 	const targetHeight: number | "auto" = !isReady

@@ -44,6 +44,19 @@ const sections = [
 	},
 ];
 
+const install = [
+	{
+		title: "shadcn registry @cone-labs",
+		body: "Copies each component's source into components/cone-labs/, with what it depends on. Add the registry to components.json once.",
+		code: `"@cone-labs": "${site.url}/r/{name}.json"\nnpx shadcn@latest add @cone-labs/button`,
+	},
+	{
+		title: "npm package @cone-labs/design",
+		body: "Compiled components with types, one entry point each, and a stylesheet with the tokens, theme and motion.",
+		code: `npm install @cone-labs/design\nimport { Button } from "@cone-labs/design/button";`,
+	},
+];
+
 export default function Home() {
 	return (
 		<main id="main" tabIndex={-1} className="flex flex-col flex-1 bg-background">
@@ -73,6 +86,12 @@ export default function Home() {
 						nativeButton={false}
 						render={<Link href="/brand">Brand assets</Link>}
 					/>
+					<Button
+						size="lg"
+						variant="outline"
+						nativeButton={false}
+						render={<Link href="/installation">Install</Link>}
+					/>
 				</div>
 			</header>
 			<div className="turbo-plum-divider mx-6 lg:mx-12" aria-hidden />
@@ -99,6 +118,33 @@ export default function Home() {
 							</li>
 						))}
 					</ul>
+				</DocSection>
+
+				<DocSection
+					id="install"
+					title="Use it in your app"
+					description="The same components ship two ways. Copy the source when you want to change it; install the package when you want updates."
+				>
+					<ul className="grid gap-6 border-y py-5 md:grid-cols-2">
+						{install.map((way) => (
+							<li key={way.title} className="flex min-w-0 flex-col gap-3">
+								<h3 className="font-semibold">{way.title}</h3>
+								<p className="text-muted-foreground text-pretty">{way.body}</p>
+								<pre
+									dir="ltr"
+									tabIndex={0}
+									className="overflow-x-auto rounded-lg border bg-muted px-4 py-3 font-mono text-sm"
+								>
+									{way.code}
+								</pre>
+							</li>
+						))}
+					</ul>
+					<p className="text-sm">
+						<Link href="/installation" className="text-primary underline underline-offset-3">
+							Full installation steps
+						</Link>
+					</p>
 				</DocSection>
 
 				<DocSection id="rules" title="Five rules that run through everything">

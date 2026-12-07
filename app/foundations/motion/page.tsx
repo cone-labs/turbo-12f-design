@@ -33,7 +33,7 @@ export default function Page() {
 						{
 							term: <Code>spatial-default</Code>,
 							detail:
-								"Damping 0.8, stiffness 380. Settles in 435ms, about 1.5% overshoot. Panels that move: accordion and collapsible, the tabs indicator, sheets, drawers, dialogs, the sidebar.",
+								"Damping 0.8, stiffness 380. Settles in 435ms, about 1.5% overshoot. Panels that travel with transform: sheets, drawers, dialogs, the tabs indicator, the accordion's slide.",
 						},
 						{
 							term: <Code>spatial-slow</Code>,
@@ -47,7 +47,8 @@ export default function Page() {
 						},
 						{
 							term: <Code>effects-default</Code>,
-							detail: "Damping 1, stiffness 1600. 231ms. Overlays and content fading in or out.",
+							detail:
+								"Damping 1, stiffness 1600. 231ms. Overlays and content fading in or out, and anything that changes layout: the sidebar's width, accordion and collapsible height.",
 						},
 						{
 							term: <Code>effects-slow</Code>,
@@ -64,6 +65,18 @@ export default function Page() {
 			>
 				<FactList
 					rows={[
+						{
+							term: "Layout",
+							detail: (
+								<>
+									Width, height, position, margin and grid tracks re-lay out the page every frame.
+									They take the effects spring of their speed, which settles sooner and never
+									overshoots; spatial springs are for <Code>transform</Code> and{" "}
+									<Code>opacity</Code>, which the browser composites off the main thread.
+									check:design enforces it.
+								</>
+							),
+						},
 						{
 							term: "CSS",
 							detail: (

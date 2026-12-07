@@ -14,7 +14,8 @@ export type AutoHeightProps = Omit<HTMLMotionProps<"div">, "children"> & {
 	render?: React.ReactElement<{ children?: React.ReactNode }>;
 };
 
-const heightSpring: Transition = spring("spatial-default");
+// Height re-lays out every frame, so it takes the effects spring: no overshoot, shorter.
+const heightSpring: Transition = spring("effects-default");
 
 function AutoHeight({
 	children,
