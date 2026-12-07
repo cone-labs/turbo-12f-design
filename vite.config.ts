@@ -43,13 +43,17 @@ export default defineConfig({
 			"nextjs/no-typos": "error",
 			"nextjs/no-unwanted-polyfillio": "error",
 
+			// Kept off: its findings are lookup tables indexed by runtime strings (command groups,
+			// file icons, demo panels), which need an index signature; `satisfies` would push
+			// assertions to every lookup.
+			"quality/no-known-value-widening": "off",
+
 			// Kept off: every use narrows DOM values (EventTarget to Node/Element/HTMLElement,
 			// Event to CustomEvent), where `instanceof` is the standard, type-safe check.
 			"@nkzw/no-instanceof": "off",
 
 			// Temporarily disabled during the @cloudflare/oxlint-config migration.
 			// Each rule is re-enabled with fixes, or kept off with a reason, in its own commit.
-			"quality/no-known-value-widening": "off",
 		},
 		overrides: [
 			{
