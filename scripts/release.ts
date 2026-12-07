@@ -50,7 +50,7 @@ writeFileSync(
 );
 
 console.log(
-	`${current} -> ${next}. Merge this into staging, then: gh pr create --base main --head staging --title "release: v${next}". After the release merges: bun run publish:design`,
+	`${current} -> ${next}. Merge this into staging, then: gh pr create --base main --head staging --title "release: v${next}". Merging into main deploys the site and publishes @cone-labs/design.`,
 );
 
 function nextVersion(version: string, bump: string): string {
