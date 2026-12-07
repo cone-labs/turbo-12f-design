@@ -1,23 +1,25 @@
 "use client";
 import { useTheme } from "next-themes";
-import * as React from "react";
+import { useEffect } from "react";
 import { ThemeAnimationType, useModeAnimation } from "react-theme-switch-animation";
 import type { ManualFile } from "@/components/installation-guide";
 import { useHydrated } from "@/hooks/use-hydrated";
 import { useStoredThemeSwitch } from "@/hooks/use-stored-theme";
 import type { ComponentPropsGroup } from "@/components/props-table";
 import componentCode from "@/registry/optics/dist/theme-switcher.tsx.txt";
-import { ThemeSwitcher, type ThemeSwitcherValue } from "@/registry/optics/theme-switcher";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ThemeSwitcher } from "@/registry/optics/theme-switcher";
+import type { ThemeSwitcherValue } from "@/registry/optics/theme-switcher";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/theme-switcher.tsx",
 		code: componentCode,
 	},
 ];
 
-const propsData: ComponentPropsGroup[] = [
+const propsData: Array<ComponentPropsGroup> = [
 	{
 		component: "<ThemeSwitcher />",
 		props: [
@@ -78,7 +80,7 @@ function ThemeSwitcherDemo() {
 		const willBeDark = newTheme === "system" ? systemTheme === "dark" : newTheme === "dark";
 
 		if (isCurrentlyDark !== willBeDark) {
-			toggleSwitchTheme();
+			void toggleSwitchTheme();
 		}
 
 		setTheme(newTheme);
@@ -89,7 +91,7 @@ function ThemeSwitcherDemo() {
 		}, 200);
 	};
 
-	React.useEffect(() => {
+	useEffect(() => {
 		if (mounted && themeSwitch === "system") {
 			if (theme !== "system") {
 				setTheme("system");
@@ -101,6 +103,8 @@ function ThemeSwitcherDemo() {
 		<div className="flex flex-col items-center justify-center gap-2">
 			<ThemeSwitcher
 				ref={(node) => {
+					// The animation library only reads getBoundingClientRect, but types its ref as a button.
+					// oxlint-disable-next-line typescript/no-unsafe-type-assertion, quality/no-chained-type-assertions
 					ref.current = node as unknown as HTMLButtonElement | null;
 				}}
 				defaultValue={themeSwitch}

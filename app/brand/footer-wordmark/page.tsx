@@ -101,7 +101,14 @@ export default function Page() {
 						</p>
 						<CopyChip value={snippet} label="Copy code" mono={false} />
 					</div>
-					<pre className="overflow-x-auto rounded-lg border bg-card p-4 font-mono text-xs leading-relaxed">
+					<pre
+						role="region"
+						aria-label="Footer wordmark code"
+						dir="ltr"
+						// biome-ignore lint/a11y/noNoninteractiveTabindex: keyboard-scrollable code region
+						tabIndex={0}
+						className="scroll-fade-x rounded-lg border bg-card p-4 font-mono text-xs leading-relaxed"
+					>
 						<code>{snippet}</code>
 					</pre>
 				</div>

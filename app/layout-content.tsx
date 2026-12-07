@@ -1,5 +1,7 @@
 "use client";
-import type * as React from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
+import type { ReactNode } from "react";
 import { useElementHeight } from "@/hooks/use-element-height";
 import { Footer } from "./footer";
 import { Sidebar } from "./sidebar";
@@ -15,10 +17,10 @@ export interface NavLinkItem {
 
 export interface NavLinkGroup {
 	name: string;
-	items: NavLinkItem[];
+	items: Array<NavLinkItem>;
 }
 
-export const links: NavLinkGroup[] = [
+export const links: Array<NavLinkGroup> = [
 	{
 		name: "Start",
 		items: [
@@ -43,7 +45,7 @@ export const links: NavLinkGroup[] = [
 		items: [
 			{ name: "Page widths", href: "/patterns/page-widths" },
 			{ name: "Page and tile layout", href: "/patterns/page-layout" },
-			{ name: "Simple and Detailed", href: "/patterns/simple-detailed" },
+			{ name: "Simple and detailed", href: "/patterns/simple-detailed" },
 			{ name: "Information design", href: "/patterns/information-design" },
 			{ name: "Action next to info", href: "/patterns/action-next-to-info" },
 			{ name: "Urgent first", href: "/patterns/urgent-first" },
@@ -64,7 +66,7 @@ export const links: NavLinkGroup[] = [
 	{
 		name: "Resources",
 		items: [
-			{ name: "SEO & Metadata", href: "/resources/seo-metadata" },
+			{ name: "SEO and metadata", href: "/resources/seo-metadata" },
 			{ name: "Performance", href: "/resources/performance" },
 			{ name: "Accessibility", href: "/resources/accessibility" },
 			{ name: "Animations", href: "/resources/animations" },
@@ -73,7 +75,7 @@ export const links: NavLinkGroup[] = [
 	},
 	{
 		name: "Collections",
-		items: [{ name: "Cursor Rules & MCPs", href: "/collections/cursor-rules" }],
+		items: [{ name: "Cursor rules and MCPs", href: "/collections/cursor-rules" }],
 	},
 	{
 		name: "Blocks",
@@ -83,24 +85,24 @@ export const links: NavLinkGroup[] = [
 				href: "/blocks",
 			},
 			{
-				name: "Error Block",
+				name: "Error block",
 				href: "/blocks/error-block",
 			},
 			{
-				name: "Finished Block",
+				name: "Finished block",
 				href: "/blocks/finished-block",
 			},
 		],
 	},
 	{
-		name: "AI Elements",
+		name: "AI elements",
 		items: [
 			{
 				name: "Overview",
 				href: "/ai-elements",
 			},
 			{
-				name: "Chain of Thought",
+				name: "Chain of thought",
 				href: "/ai-elements/chain-of-thought",
 			},
 			{
@@ -120,11 +122,11 @@ export const links: NavLinkGroup[] = [
 				href: "/ai-elements/context",
 			},
 			{
-				name: "File Tree",
+				name: "File tree",
 				href: "/ai-elements/file-tree",
 			},
 			{
-				name: "Inline Citation",
+				name: "Inline citation",
 				href: "/ai-elements/inline-citation",
 			},
 			{
@@ -132,7 +134,7 @@ export const links: NavLinkGroup[] = [
 				href: "/ai-elements/message",
 			},
 			{
-				name: "Model Selector",
+				name: "Model selector",
 				href: "/ai-elements/model-selector",
 			},
 			{
@@ -140,7 +142,7 @@ export const links: NavLinkGroup[] = [
 				href: "/ai-elements/plan",
 			},
 			{
-				name: "Prompt Input",
+				name: "Prompt input",
 				href: "/ai-elements/prompt-input",
 			},
 			{
@@ -156,7 +158,7 @@ export const links: NavLinkGroup[] = [
 				href: "/ai-elements/sources",
 			},
 			{
-				name: "Stack Trace",
+				name: "Stack trace",
 				href: "/ai-elements/stack-trace",
 			},
 			{
@@ -176,7 +178,7 @@ export const links: NavLinkGroup[] = [
 				href: "/ai-elements/terminal",
 			},
 			{
-				name: "Test Results",
+				name: "Test results",
 				href: "/ai-elements/test-results",
 			},
 			{
@@ -197,11 +199,11 @@ export const links: NavLinkGroup[] = [
 				href: "/components/alert",
 			},
 			{
-				name: "Alert Dialog",
+				name: "Alert dialog",
 				href: "/components/alert-dialog",
 			},
 			{
-				name: "Aspect Ratio",
+				name: "Aspect ratio",
 				href: "/components/aspect-ratio",
 			},
 			{
@@ -229,7 +231,7 @@ export const links: NavLinkGroup[] = [
 				href: "/components/button",
 			},
 			{
-				name: "Button Group",
+				name: "Button group",
 				href: "/components/button-group",
 			},
 			{
@@ -253,11 +255,11 @@ export const links: NavLinkGroup[] = [
 				href: "/components/checkbox",
 			},
 			{
-				name: "Code Block",
+				name: "Code block",
 				href: "/components/code-block",
 			},
 			{
-				name: "Code Snippet",
+				name: "Code snippet",
 				href: "/components/code-snippet",
 			},
 			{
@@ -273,15 +275,15 @@ export const links: NavLinkGroup[] = [
 				href: "/components/command",
 			},
 			{
-				name: "Context Menu",
+				name: "Context menu",
 				href: "/components/context-menu",
 			},
 			{
-				name: "Data Table",
+				name: "Data table",
 				href: "/components/data-table",
 			},
 			{
-				name: "Date Picker",
+				name: "Date picker",
 				href: "/components/date-picker",
 			},
 			{
@@ -297,7 +299,7 @@ export const links: NavLinkGroup[] = [
 				href: "/components/drawer",
 			},
 			{
-				name: "Dropdown Menu",
+				name: "Dropdown menu",
 				href: "/components/dropdown-menu",
 			},
 			{
@@ -317,11 +319,11 @@ export const links: NavLinkGroup[] = [
 				href: "/components/grid",
 			},
 			{
-				name: "Guided Tour",
+				name: "Guided tour",
 				href: "/components/guided-tour",
 			},
 			{
-				name: "Hover Card",
+				name: "Hover card",
 				href: "/components/hover-card",
 			},
 			{
@@ -329,7 +331,7 @@ export const links: NavLinkGroup[] = [
 				href: "/components/input",
 			},
 			{
-				name: "Input Group",
+				name: "Input group",
 				href: "/components/input-group",
 			},
 			{
@@ -361,19 +363,19 @@ export const links: NavLinkGroup[] = [
 				href: "/components/message",
 			},
 			{
-				name: "Message Scroller",
+				name: "Message scroller",
 				href: "/components/message-scroller",
 			},
 			{
-				name: "Multi Select",
+				name: "Multi select",
 				href: "/components/multi-select",
 			},
 			{
-				name: "Native Select",
+				name: "Native select",
 				href: "/components/native-select",
 			},
 			{
-				name: "Navigation Menu",
+				name: "Navigation menu",
 				href: "/components/navigation-menu",
 			},
 			{
@@ -393,7 +395,7 @@ export const links: NavLinkGroup[] = [
 				href: "/components/questionnaire",
 			},
 			{
-				name: "Radio Group",
+				name: "Radio group",
 				href: "/components/radio-group",
 			},
 			{
@@ -401,7 +403,7 @@ export const links: NavLinkGroup[] = [
 				href: "/components/resizable",
 			},
 			{
-				name: "Scroll Area",
+				name: "Scroll area",
 				href: "/components/scroll-area",
 			},
 			{
@@ -417,7 +419,7 @@ export const links: NavLinkGroup[] = [
 				href: "/components/sheet",
 			},
 			{
-				name: "Show More",
+				name: "Show more",
 				href: "/components/show-more",
 			},
 			{
@@ -441,7 +443,7 @@ export const links: NavLinkGroup[] = [
 				href: "/components/spinner",
 			},
 			{
-				name: "Star Rating",
+				name: "Star rating",
 				href: "/components/star-rating",
 			},
 			{
@@ -461,7 +463,7 @@ export const links: NavLinkGroup[] = [
 				href: "/components/textarea",
 			},
 			{
-				name: "Theme Switcher",
+				name: "Theme switcher",
 				href: "/components/theme-switcher",
 			},
 			{
@@ -477,7 +479,7 @@ export const links: NavLinkGroup[] = [
 				href: "/components/toggle",
 			},
 			{
-				name: "Toggle Group",
+				name: "Toggle group",
 				href: "/components/toggle-group",
 			},
 			{
@@ -494,7 +496,7 @@ export const links: NavLinkGroup[] = [
 		name: "",
 		items: [
 			{
-				name: "MCP Server",
+				name: "MCP server",
 				href: "/mcp-server",
 				logo: "/images/mcp.svg",
 			},
@@ -506,10 +508,21 @@ export const links: NavLinkGroup[] = [
 	},
 ];
 
-export function LayoutContent({ children }: { children: React.ReactNode }) {
+export function LayoutContent({ children }: { children: ReactNode }) {
 	const [contentRef, contentHeight] = useElementHeight();
 	const { sidebarWidth } = useSidebarWidth();
 	const computedSidebarWidth = sidebarWidth > 0 ? `${sidebarWidth}px` : undefined;
+	const pathname = usePathname();
+	const isFirstRender = useRef(true);
+
+	// Move focus to the new page after client navigation, so keyboard users don't restart from the sidebar.
+	useEffect(() => {
+		if (isFirstRender.current) {
+			isFirstRender.current = false;
+			return;
+		}
+		document.getElementById("main")?.focus({ preventScroll: true });
+	}, [pathname]);
 
 	return (
 		<div className="w-full h-full grid grid-cols-14 min-h-svh items-start col-start-2 row-start-2 col-span-full lg:col-span-1 bg-background">

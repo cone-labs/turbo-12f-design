@@ -1,20 +1,82 @@
 "use client";
 
-import type * as React from "react";
+import * as React from "react";
 import { Toast as ToastPrimitive } from "@base-ui/react/toast";
-import {
-	CircleCheckIcon,
-	InfoIcon,
-	Loader2Icon,
-	OctagonXIcon,
-	TriangleAlertIcon,
-	XIcon,
-} from "lucide-react";
+import type {
+	ToastManager,
+	ToastManagerPromiseOptions,
+	ToastManagerUpdateOptions,
+	UseToastManagerReturnValue,
+} from "@base-ui/react/toast";
+import { AlertCircleIcon, CircleCheckIcon, InfoIcon, TriangleAlertIcon, XIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { Button } from "@/registry/optics/button";
+import { Spinner } from "@/registry/optics/spinner";
 
-const toast = ToastPrimitive.createToastManager();
+// Base UI dismisses every toast after 5s by default. Errors and toasts with an action stay
+// until dismissed (WCAG 2.2.1), matching sonner.tsx. An explicit `timeout` still wins.
+function withPersistence<T extends ToastManagerUpdateOptions<object>>(options: T): T {
+	if (options.timeout !== undefined) {
+		return options;
+	}
+	return options.type === "error" || options.actionProps ? { ...options, timeout: 0 } : options;
+}
+
+function resolvePromiseOption<Arg, Data extends object>(
+	option:
+		| string
+		| ToastManagerUpdateOptions<Data>
+		| ((arg: Arg) => string | ToastManagerUpdateOptions<Data>),
+	arg: Arg,
+): ToastManagerUpdateOptions<Data> {
+	const resolved = typeof option === "function" ? option(arg) : option;
+	return typeof resolved === "string" ? { description: resolved } : resolved;
+}
+
+type ToastMethods<Data extends object = any> = Pick<
+	ToastManager<Data>,
+	"add" | "update" | "promise"
+>;
+
+function persistentMethods<Data extends object = any>(
+	manager: ToastMethods<Data>,
+): ToastMethods<Data> {
+	return {
+		add: (options) => manager.add(withPersistence(options)),
+		update: (id, updates) =>
+			manager.update(
+				id,
+				typeof updates === "function"
+					? (prevToast) => withPersistence(updates(prevToast))
+					: withPersistence(updates),
+			),
+		promise: <Value, T extends Data = Data>(
+			promiseValue: Promise<Value>,
+			options: ToastManagerPromiseOptions<Value, T>,
+		) =>
+			manager.promise<Value, T>(promiseValue, {
+				...options,
+				success: (result: Value) => withPersistence(resolvePromiseOption(options.success, result)),
+				error: (error: unknown) =>
+					withPersistence({ ...resolvePromiseOption(options.error, error), type: "error" }),
+			}),
+	};
+}
+
+/** Creates a toast manager whose error and action toasts persist until dismissed. */
+function createToastManager<Data extends object = any>(): ToastManager<Data> {
+	const manager = ToastPrimitive.createToastManager<Data>();
+	return { ...manager, ...persistentMethods(manager) };
+}
+
+/** Same as Base UI's `useToastManager`, with error and action toasts persisting until dismissed. */
+function useToastManager<Data extends object = any>(): UseToastManagerReturnValue<Data> {
+	const manager = ToastPrimitive.useToastManager<Data>();
+	return React.useMemo(() => ({ ...manager, ...persistentMethods(manager) }), [manager]);
+}
+
+const toast = createToastManager();
 
 function ToastProvider({ ...props }: ToastPrimitive.Provider.Props) {
 	return <ToastPrimitive.Provider {...props} />;
@@ -34,7 +96,7 @@ function ToastViewport({
 		<ToastPrimitive.Viewport
 			data-slot="toast-viewport"
 			className={cn(
-				"pointer-events-none fixed inset-x-4 bottom-4 z-50 mx-auto w-auto max-w-sm outline-none sm:right-4 sm:left-auto sm:mx-0 sm:w-full",
+				"pointer-events-none fixed inset-x-4 bottom-4 z-50 mx-auto w-auto max-w-sm outline-none sm:inset-e-4 sm:inset-s-auto sm:mx-0 sm:w-full",
 				className,
 			)}
 			{...props}
@@ -52,21 +114,23 @@ function Toast({
 		<ToastPrimitive.Root
 			data-slot="toast"
 			className={cn(
-				"group/toast pointer-events-auto absolute right-0 bottom-0 z-[calc(1000-var(--toast-index))] w-full origin-bottom rounded-2xl border bg-popover text-popover-foreground shadow-lg will-change-transform outline-none select-none focus-visible:border-ring",
+				// select-none stays: the toast is a swipe-to-dismiss surface.
+				"group/toast pointer-events-auto absolute inset-e-0 bottom-0 z-[calc(1000-var(--toast-index))] w-full origin-bottom rounded-2xl border bg-popover text-popover-foreground shadow-lg outline-none select-none focus-visible:border-ring",
 				"[--gap:0.75rem] [--height:var(--toast-frontmost-height,var(--toast-height))] [--offset-y:calc(var(--toast-offset-y)*-1+calc(var(--toast-index)*var(--gap)*-1)+var(--toast-swipe-movement-y))] [--peek:0.75rem] [--scale:calc(max(0,1-(var(--toast-index)*0.1)))] [--shrink:calc(1-var(--scale))]",
-				"h-(--height) [transform:translateX(var(--toast-swipe-movement-x))_translateY(calc(var(--toast-swipe-movement-y)-(var(--toast-index)*var(--peek))-(var(--shrink)*var(--height))))_scale(var(--scale))] [transition:transform_500ms_cubic-bezier(0.22,1,0.36,1),opacity_500ms,height_150ms]",
-				"after:absolute after:top-full after:left-0 after:h-[calc(var(--gap)+1px)] after:w-full after:content-['']",
+				"h-(--height) [transform:translateX(var(--toast-swipe-movement-x))_translateY(calc(var(--toast-swipe-movement-y)-(var(--toast-index)*var(--peek))-(var(--shrink)*var(--height))))_scale(var(--scale))] motion-safe:[transition:transform_250ms_ease-out,opacity_250ms_ease-out,height_150ms_ease-out] motion-reduce:[transition:opacity_150ms_ease-out]",
+				"after:absolute after:top-full after:inset-s-0 after:h-[calc(var(--gap)+1px)] after:w-full after:content-['']",
 				"data-expanded:h-(--toast-height) data-expanded:[transform:translateX(var(--toast-swipe-movement-x))_translateY(var(--offset-y))]",
-				"data-limited:opacity-0 data-starting-style:[transform:translateY(150%)]",
-				"[&[data-ending-style]:not([data-limited]):not([data-swipe-direction])]:[transform:translateY(150%)]",
-				"data-ending-style:data-[swipe-direction=down]:[transform:translateY(calc(var(--toast-swipe-movement-y)+150%))]",
-				"data-ending-style:data-[swipe-direction=left]:[transform:translateX(calc(var(--toast-swipe-movement-x)-150%))_translateY(var(--offset-y))]",
-				"data-ending-style:data-[swipe-direction=right]:[transform:translateX(calc(var(--toast-swipe-movement-x)+150%))_translateY(var(--offset-y))]",
-				"data-ending-style:data-[swipe-direction=up]:[transform:translateY(calc(var(--toast-swipe-movement-y)-150%))]",
-				"data-expanded:data-ending-style:data-[swipe-direction=down]:[transform:translateY(calc(var(--toast-swipe-movement-y)+150%))]",
-				"data-expanded:data-ending-style:data-[swipe-direction=left]:[transform:translateX(calc(var(--toast-swipe-movement-x)-150%))_translateY(var(--offset-y))]",
-				"data-expanded:data-ending-style:data-[swipe-direction=right]:[transform:translateX(calc(var(--toast-swipe-movement-x)+150%))_translateY(var(--offset-y))]",
-				"data-expanded:data-ending-style:data-[swipe-direction=up]:[transform:translateY(calc(var(--toast-swipe-movement-y)-150%))]",
+				// Enter and exit slide only when motion is allowed; under reduced motion they fade in place.
+				"data-limited:opacity-0 motion-safe:data-starting-style:[transform:translateY(150%)] motion-reduce:data-starting-style:opacity-0 motion-reduce:data-ending-style:opacity-0",
+				"motion-safe:[&[data-ending-style]:not([data-limited]):not([data-swipe-direction])]:[transform:translateY(150%)]",
+				"motion-safe:data-ending-style:data-[swipe-direction=down]:[transform:translateY(calc(var(--toast-swipe-movement-y)+150%))]",
+				"motion-safe:data-ending-style:data-[swipe-direction=left]:[transform:translateX(calc(var(--toast-swipe-movement-x)-150%))_translateY(var(--offset-y))]",
+				"motion-safe:data-ending-style:data-[swipe-direction=right]:[transform:translateX(calc(var(--toast-swipe-movement-x)+150%))_translateY(var(--offset-y))]",
+				"motion-safe:data-ending-style:data-[swipe-direction=up]:[transform:translateY(calc(var(--toast-swipe-movement-y)-150%))]",
+				"motion-safe:data-expanded:data-ending-style:data-[swipe-direction=down]:[transform:translateY(calc(var(--toast-swipe-movement-y)+150%))]",
+				"motion-safe:data-expanded:data-ending-style:data-[swipe-direction=left]:[transform:translateX(calc(var(--toast-swipe-movement-x)-150%))_translateY(var(--offset-y))]",
+				"motion-safe:data-expanded:data-ending-style:data-[swipe-direction=right]:[transform:translateX(calc(var(--toast-swipe-movement-x)+150%))_translateY(var(--offset-y))]",
+				"motion-safe:data-expanded:data-ending-style:data-[swipe-direction=up]:[transform:translateY(calc(var(--toast-swipe-movement-y)-150%))]",
 				className,
 			)}
 			{...props}
@@ -84,7 +148,7 @@ function ToastContent({
 		<ToastPrimitive.Content
 			data-slot="toast-content"
 			className={cn(
-				"flex h-full items-center gap-3 overflow-hidden p-4 transition-opacity duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] data-behind:opacity-0 data-expanded:opacity-100",
+				"flex h-full items-center gap-3 overflow-hidden p-4 transition-opacity duration-250 ease-out data-behind:opacity-0 data-expanded:opacity-100",
 				className,
 			)}
 			{...props}
@@ -150,7 +214,7 @@ function ToastClose({
 	return (
 		<ToastPrimitive.Close
 			data-slot="toast-close"
-			aria-label="Close toast"
+			aria-label="Dismiss notification"
 			render={render}
 			className={cn(
 				"relative shrink-0 text-muted-foreground after:absolute after:-inset-2 after:content-[''] hover:text-foreground",
@@ -177,10 +241,12 @@ function ToastIcon({ type }: { type: string | undefined }) {
 			icon = <TriangleAlertIcon aria-hidden="true" />;
 			break;
 		case "error":
-			icon = <OctagonXIcon className="text-destructive" aria-hidden="true" />;
+			icon = <AlertCircleIcon className="text-destructive" aria-hidden="true" />;
 			break;
 		case "loading":
-			icon = <Loader2Icon className="animate-spin" aria-hidden="true" />;
+			icon = <Spinner size="size-4" aria-hidden="true" />;
+			break;
+		default:
 			break;
 	}
 
@@ -228,9 +294,6 @@ function Toaster({ children, toastManager = toast, ...props }: ToastPrimitive.Pr
 		</ToastProvider>
 	);
 }
-
-const createToastManager = ToastPrimitive.createToastManager;
-const useToastManager = ToastPrimitive.useToastManager;
 
 Toaster.displayName = "Toaster";
 Toast.displayName = "Toast";

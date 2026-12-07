@@ -3,18 +3,19 @@
 import { CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts";
 import type { ManualFile } from "@/components/installation-guide";
 import {
-	type ChartConfig,
 	ChartContainer,
 	ChartLegend,
 	ChartLegendContent,
 	ChartTooltip,
 	ChartTooltipContent,
 } from "@/registry/optics/chart";
+import type { ChartConfig } from "@/registry/optics/chart";
 import generatedProps from "@/registry/optics/dist/chart.json";
 import componentCode from "@/registry/optics/dist/chart.tsx.txt";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/chart.tsx",
 		code: componentCode,
@@ -27,7 +28,7 @@ interface ChartDataPoint {
 	sales: number;
 }
 
-const data: ChartDataPoint[] = [
+const data: Array<ChartDataPoint> = [
 	{ month: "Jan", visitors: 1200, sales: 900 },
 	{ month: "Feb", visitors: 1500, sales: 1100 },
 	{ month: "Mar", visitors: 1800, sales: 1400 },
@@ -48,7 +49,12 @@ const chartConfig = {
 } satisfies ChartConfig;
 
 const demoComponent = (
-	<ChartContainer config={chartConfig} className="w-full max-w-4xl">
+	<ChartContainer
+		config={chartConfig}
+		className="w-full max-w-4xl"
+		aria-label="Visitors and sales, January to June"
+		description="Visitors rose from 1,200 in January to 2,100 in June. Sales rose from 900 to 1,700 over the same months."
+	>
 		<LineChart data={data} margin={{ left: 8, right: 8 }}>
 			<CartesianGrid strokeDasharray="4 4" vertical={false} />
 			<XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={10} />
@@ -68,6 +74,9 @@ const demoComponent = (
 				dataKey="sales"
 				stroke="var(--color-sales)"
 				strokeWidth={2.5}
+				// A dashed stroke tells the series apart by shape, not hue alone; the legend swatch follows.
+				strokeDasharray="6 4"
+				legendType="plainline"
 				dot={false}
 				activeDot={{ r: 5 }}
 			/>

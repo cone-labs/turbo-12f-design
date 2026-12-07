@@ -19,7 +19,7 @@ export default function Page() {
 						{
 							term: "Card title: one or two nouns",
 							detail:
-								'No sentence, no verb. A muted count or time range may sit beside it ("Parts 4/10 merged"). A chevron on the right opens the detail; no "View details" link.',
+								'No sentence, no verb. A muted count or time range may sit beside it ("Parts 4/10 merged"). A chevron at the trailing edge opens the detail; no "View details" link.',
 						},
 						{
 							term: "Big number, small label",
@@ -33,12 +33,12 @@ export default function Page() {
 						},
 						{
 							term: "Ranked lists use a bar behind the row",
-							detail: "Label left, value right, a faint bar whose width is the share.",
+							detail: "Label at the start, value at the end, a faint bar whose width is the share.",
 						},
 						{
 							term: "Tables",
 							detail:
-								'Numbers right-aligned in tabular figures; unknown is "–". Ids and paths in mono. Headers are real <th> cells and stay in view while the table scrolls; a narrow container stacks each row under its labels.',
+								'Numbers end-aligned in tabular figures; unknown is "–". Ids and paths in mono. Headers are real <th> cells and stay in view while the table scrolls; a narrow container stacks each row under its labels.',
 						},
 					]}
 				/>
@@ -62,7 +62,7 @@ export default function Page() {
 						{
 							term: "Only moving states move",
 							detail:
-								"Running pulses; done, stopped and waiting are still. Under reduced motion a spinner slows down instead of looping fast.",
+								"Running pulses; done, stopped and waiting are still. Under reduced motion the spinner keeps its opacity pulse; nothing rotates or moves.",
 						},
 						{
 							term: "Empty state: one icon and one line",
@@ -78,7 +78,7 @@ export default function Page() {
 						{
 							term: "Tooltips explain why or the limit",
 							detail:
-								"Not the label. They open on hover and focus after one shared delay (150 ms), close on Escape and sit on a help cursor. A touch reader never sees a hover, so nothing needed to act lives only in a tooltip.",
+								"Not the label. They open on hover and focus after one shared delay (400ms), close on Escape and sit on a help cursor. A touch reader never sees a hover, so nothing needed to act lives only in a tooltip.",
 						},
 						{
 							term: "Show, don't tell",

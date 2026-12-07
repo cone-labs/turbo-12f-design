@@ -11,7 +11,8 @@ import {
 	EmptyMedia,
 	EmptyTitle,
 } from "@/registry/optics/empty";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
 const componentFiles = [
 	{
@@ -26,15 +27,15 @@ const demoComponent = (
 			<EmptyMedia variant="icon">
 				<FolderCode className="size-6" />
 			</EmptyMedia>
-			<EmptyTitle>No Projects Yet</EmptyTitle>
+			<EmptyTitle>No projects yet</EmptyTitle>
 			<EmptyDescription>
-				You haven't created any projects yet. Get started by creating your first project.
+				You haven’t created any projects yet. Get started by creating your first project.
 			</EmptyDescription>
 		</EmptyHeader>
 		<EmptyContent>
 			<div className="flex gap-2">
-				<Button>Create Project</Button>
-				<Button variant="outline">Import Project</Button>
+				<Button>Create project</Button>
+				<Button variant="outline">Import project</Button>
 			</div>
 		</EmptyContent>
 	</Empty>

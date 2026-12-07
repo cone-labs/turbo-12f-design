@@ -80,7 +80,12 @@ function TestResultsHeader({ className = "", children, ...props }: TestResultsHe
 
 	return (
 		<TraceCollapsibleTrigger data-slot="test-results-header" className={className} {...props}>
-			<TraceLine status={hasFailures ? "error" : undefined}>
+			{/* The default summary shows the failed count as text, so trace's label would repeat it. */}
+			<TraceLine
+				status={hasFailures ? "error" : undefined}
+				statusIcon={null}
+				statusLabel={children === undefined ? null : undefined}
+			>
 				<TraceIcon>
 					<FlaskConicalIcon />
 				</TraceIcon>
@@ -120,25 +125,29 @@ function TestResultsSummary({
 	}
 
 	const total = resolvedSummary.passed + resolvedSummary.failed + (resolvedSummary.skipped ?? 0);
+	const numberFormat = new Intl.NumberFormat(undefined);
+	const formatCount = (count: number) => numberFormat.format(count);
+	// Pass children to replace the whole summary in other languages.
+	const testsWord = new Intl.PluralRules(undefined).select(total) === "one" ? "test" : "tests";
 
 	return (
 		<>
 			<TraceTitle data-slot="test-results-summary" className={className} {...props}>
-				Ran {total} {total === 1 ? "test" : "tests"}
+				Ran {formatCount(total)} {testsWord}
 			</TraceTitle>
 			{resolvedSummary.passed > 0 ? (
 				<Badge variant="secondary" className="shrink-0 tabular-nums">
-					{resolvedSummary.passed} passed
+					{formatCount(resolvedSummary.passed)} passed
 				</Badge>
 			) : null}
 			{resolvedSummary.failed > 0 ? (
 				<Badge variant="destructive" className="shrink-0 tabular-nums">
-					{resolvedSummary.failed} failed
+					{formatCount(resolvedSummary.failed)} failed
 				</Badge>
 			) : null}
 			{resolvedSummary.skipped && resolvedSummary.skipped > 0 ? (
 				<Badge variant="outline" className="shrink-0 tabular-nums">
-					{resolvedSummary.skipped} skipped
+					{formatCount(resolvedSummary.skipped)} skipped
 				</Badge>
 			) : null}
 			{resolvedSummary.duration ? (
@@ -163,30 +172,34 @@ function TestResultsContent({ className = "", children, ...props }: TestResultsC
 	);
 }
 
-function getTestTraceStatus(status: TestStatus): "error" | "pending" | undefined {
-	if (status === "failed") return "error";
-	if (status === "skipped") return "pending";
-	return undefined;
+function getTestTraceStatus(status: TestStatus): React.ComponentProps<typeof TraceLine>["status"] {
+	if (status === "failed") {
+		return "error";
+	}
+	if (status === "skipped") {
+		return "skipped";
+	}
+	return "completed";
 }
 
 function TestStatusBadge({ status }: { status: TestStatus }) {
 	if (status === "failed") {
 		return (
 			<Badge variant="destructive" className="shrink-0">
-				failed
+				Failed
 			</Badge>
 		);
 	}
 	if (status === "skipped") {
 		return (
 			<Badge variant="outline" className="shrink-0">
-				skipped
+				Skipped
 			</Badge>
 		);
 	}
 	return (
 		<Badge variant="secondary" className="shrink-0">
-			passed
+			Passed
 		</Badge>
 	);
 }
@@ -235,7 +248,8 @@ function TestSuite({
 			{...props}
 		>
 			<TraceCollapsibleTrigger>
-				<TraceLine status={getTestTraceStatus(status)}>
+				{/* TestStatusBadge shows the status as text, so skip trace's icon and label. */}
+				<TraceLine status={getTestTraceStatus(status)} statusIcon={null} statusLabel={null}>
 					<TraceIcon>
 						<FileCodeIcon />
 					</TraceIcon>
@@ -270,17 +284,15 @@ function TestCaseIcon({ status }: { status: TestStatus }) {
 function TestCase({ name, status, duration, className = "", children, ...props }: TestCaseProps) {
 	const hasDetails =
 		children !== undefined && children !== null && children !== false && children !== "";
+	// The leading icon shows the status visually; failed and skipped also get a text badge.
+	const passedLabel = status === "passed" ? "Passed" : null;
 	const lineContent = (
 		<>
 			<TraceIcon>
 				<TestCaseIcon status={status} />
 			</TraceIcon>
 			<TraceTitle>{name}</TraceTitle>
-			{status === "skipped" ? (
-				<Badge variant="outline" className="shrink-0">
-					skipped
-				</Badge>
-			) : null}
+			{status === "passed" ? null : <TestStatusBadge status={status} />}
 			{duration ? <TraceDescription>{duration}</TraceDescription> : null}
 		</>
 	);
@@ -289,7 +301,12 @@ function TestCase({ name, status, duration, className = "", children, ...props }
 		return (
 			<TraceCollapsible defaultOpen={status === "failed"} className={className} {...props}>
 				<TraceCollapsibleTrigger>
-					<TraceLine data-slot="test-case" status={getTestTraceStatus(status)}>
+					<TraceLine
+						data-slot="test-case"
+						status={getTestTraceStatus(status)}
+						statusIcon={null}
+						statusLabel={passedLabel}
+					>
 						{lineContent}
 					</TraceLine>
 				</TraceCollapsibleTrigger>
@@ -302,6 +319,8 @@ function TestCase({ name, status, duration, className = "", children, ...props }
 		<TraceLine
 			data-slot="test-case"
 			status={getTestTraceStatus(status)}
+			statusIcon={null}
+			statusLabel={passedLabel}
 			className={className}
 			{...props}
 		>
@@ -331,7 +350,14 @@ function TestError({ message, stack, className = "", children, ...props }: TestE
 
 	return (
 		<div data-slot="test-error" className={cn("min-w-0", className)} {...props}>
-			<pre className="max-h-64 overflow-x-auto rounded-lg border bg-muted/50 p-3 font-mono text-xs leading-relaxed text-destructive">
+			<pre
+				tabIndex={0}
+				role="region"
+				aria-label="Test error"
+				dir="ltr"
+				data-focus-inset=""
+				className="scroll-fade-x rounded-lg border bg-muted/50 p-3 font-mono text-xs leading-relaxed text-destructive"
+			>
 				{children ?? formatted}
 			</pre>
 		</div>

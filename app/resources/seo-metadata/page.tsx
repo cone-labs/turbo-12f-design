@@ -16,7 +16,6 @@ import {
 	CodeBlockBody,
 	CodeBlockContent,
 	CodeBlockCopyButton,
-	type CodeBlockData,
 	CodeBlockHeader,
 	CodeBlockItem,
 	CodeBlockSelect,
@@ -25,9 +24,10 @@ import {
 	CodeBlockSelectTrigger,
 	CodeBlockSelectValue,
 } from "@/registry/optics/code-block";
+import type { CodeBlockData } from "@/registry/optics/code-block";
 import { Separator } from "@/registry/optics/separator";
 
-const completeMetadataCode: [CodeBlockData, ...CodeBlockData[]] = [
+const completeMetadataCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "jsx",
 		filename: "app/layout.js",
@@ -103,7 +103,7 @@ const completeMetadataCode: [CodeBlockData, ...CodeBlockData[]] = [
 	},
 ];
 
-const dynamicMetadataCode: [CodeBlockData, ...CodeBlockData[]] = [
+const dynamicMetadataCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "jsx",
 		filename: "app/blog/[slug]/page.js",
@@ -146,7 +146,7 @@ export default function BlogPost({ params }) {
 	},
 ];
 
-const sitemapCode: [CodeBlockData, ...CodeBlockData[]] = [
+const sitemapCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "jsx",
 		filename: "app/sitemap.js",
@@ -175,7 +175,7 @@ const sitemapCode: [CodeBlockData, ...CodeBlockData[]] = [
 	},
 ];
 
-const robotsTxtCode: [CodeBlockData, ...CodeBlockData[]] = [
+const robotsTxtCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "jsx",
 		filename: "app/robots.js",
@@ -192,7 +192,7 @@ const robotsTxtCode: [CodeBlockData, ...CodeBlockData[]] = [
 	},
 ];
 
-const ogImageCode: [CodeBlockData, ...CodeBlockData[]] = [
+const ogImageCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "jsx",
 		filename: "app/opengraph-image.tsx",
@@ -232,7 +232,7 @@ export default async function Image() {
 	},
 ];
 
-const ogImageDynamicCode: [CodeBlockData, ...CodeBlockData[]] = [
+const ogImageDynamicCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "jsx",
 		filename: "app/blog/[slug]/opengraph-image.tsx",
@@ -278,12 +278,16 @@ export default async function Image({ params }) {
 
 export default function Page() {
 	return (
-		<main className="min-h-[calc(100vh-128px)] flex flex-col flex-1 gap-8 bg-background">
+		<main
+			id="main"
+			tabIndex={-1}
+			className="min-h-[calc(100vh-128px)] flex flex-col flex-1 gap-8 bg-background"
+		>
 			<div className="flex flex-col gap-4 p-6 lg:p-12 pb-4">
 				<h1 className="text-40 font-semibold text-balance">SEO & Metadata</h1>
 				<p className="text-muted-foreground text-20 font-normal! text-pretty">
 					Next.js includes a Metadata API that allows you to define metadata to improve your
-					application's SEO. This guide includes ready-to-copy examples for your Next.js project.
+					application’s SEO. This guide includes ready-to-copy examples for your Next.js project.
 				</p>
 			</div>
 
@@ -295,14 +299,14 @@ export default function Page() {
 						<Button
 							nativeButton={false}
 							variant="link"
-							className="gap-1"
+							className="gap-1 h-auto min-w-0 shrink whitespace-normal text-start"
 							render={
 								<Link
 									href="https://nextjs.org/docs/app/api-reference/functions/generate-metadata"
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] lg:tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -312,6 +316,7 @@ export default function Page() {
 										Complete Metadata
 									</h2>
 									<ArrowUpRight size={16} className="mb-4" />
+									<span className="sr-only"> (opens in a new tab)</span>
 								</Link>
 							}
 						/>
@@ -327,7 +332,7 @@ export default function Page() {
 							<Accordion type="single" collapsible className="w-full">
 								<AccordionItem value="codeblock" className="rounded-b-xl">
 									<AccordionTrigger
-										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer [data-state=open]:border-b rounded-none"
+										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer rounded-none"
 										showArrow
 									>
 										app/layout.jsx
@@ -341,7 +346,7 @@ export default function Page() {
 											defaultValue={completeMetadataCode[0].filename}
 											className="border-none rounded-none rounded-b-xl shadow-none group"
 										>
-											<CodeBlockHeader className="border-0 absolute right-0 z-10 group-hover:opacity-100 opacity-0 transition-opacity duration-150 ease-in-out bg-transparent">
+											<CodeBlockHeader className="border-0 absolute inset-e-0 z-10 bg-transparent">
 												<CodeBlockCopyButton />
 											</CodeBlockHeader>
 											<CodeBlockBody>
@@ -369,14 +374,14 @@ export default function Page() {
 						<Button
 							nativeButton={false}
 							variant="link"
-							className="gap-1"
+							className="gap-1 h-auto min-w-0 shrink whitespace-normal text-start"
 							render={
 								<Link
 									href="https://nextjs.org/docs/app/api-reference/functions/generate-metadata#generatemetadata-function"
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] lg:tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -386,6 +391,7 @@ export default function Page() {
 										Dynamic Metadata
 									</h2>
 									<ArrowUpRight size={16} className="mb-4" />
+									<span className="sr-only"> (opens in a new tab)</span>
 								</Link>
 							}
 						/>
@@ -401,7 +407,7 @@ export default function Page() {
 							<Accordion type="single" collapsible className="w-full">
 								<AccordionItem value="codeblock" className="rounded-b-xl">
 									<AccordionTrigger
-										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer [data-state=open]:border-b rounded-none"
+										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer rounded-none"
 										showArrow
 									>
 										[slug]/page.jsx
@@ -415,7 +421,7 @@ export default function Page() {
 											defaultValue={dynamicMetadataCode[0].filename}
 											className="border-none rounded-none rounded-b-xl shadow-none group"
 										>
-											<CodeBlockHeader className="border-0 absolute right-0 z-10 group-hover:opacity-100 opacity-0 transition-opacity duration-150 ease-in-out bg-transparent">
+											<CodeBlockHeader className="border-0 absolute inset-e-0 z-10 bg-transparent">
 												<CodeBlockCopyButton />
 											</CodeBlockHeader>
 											<CodeBlockBody>
@@ -443,14 +449,14 @@ export default function Page() {
 						<Button
 							nativeButton={false}
 							variant="link"
-							className="gap-1"
+							className="gap-1 h-auto min-w-0 shrink whitespace-normal text-start"
 							render={
 								<Link
 									href="https://nextjs.org/docs/app/api-reference/file-conventions/metadata/opengraph-image"
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] lg:tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -460,6 +466,7 @@ export default function Page() {
 										Open Graph Image Generation
 									</h2>
 									<ArrowUpRight size={16} className="mb-4" />
+									<span className="sr-only"> (opens in a new tab)</span>
 								</Link>
 							}
 						/>
@@ -481,7 +488,7 @@ export default function Page() {
 							<Accordion type="single" collapsible className="w-full">
 								<AccordionItem value="codeblock" className="rounded-b-xl">
 									<AccordionTrigger
-										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer [data-state=open]:border-b rounded-none"
+										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer rounded-none"
 										showArrow
 									>
 										Open Graph Images
@@ -497,7 +504,7 @@ export default function Page() {
 										>
 											<CodeBlockHeader className="border-0 bg-sidebar flex items-center justify-between p-1">
 												<CodeBlockSelect>
-													<CodeBlockSelectTrigger>
+													<CodeBlockSelectTrigger aria-label="Code file">
 														<CodeBlockSelectValue />
 													</CodeBlockSelectTrigger>
 													<CodeBlockSelectContent>
@@ -538,14 +545,14 @@ export default function Page() {
 						<Button
 							nativeButton={false}
 							variant="link"
-							className="gap-1"
+							className="gap-1 h-auto min-w-0 shrink whitespace-normal text-start"
 							render={
 								<Link
 									href="https://nextjs.org/docs/app/api-reference/file-conventions/metadata/sitemap"
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] lg:tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -555,6 +562,7 @@ export default function Page() {
 										Sitemap & Robots.txt
 									</h2>
 									<ArrowUpRight size={16} className="mb-4" />
+									<span className="sr-only"> (opens in a new tab)</span>
 								</Link>
 							}
 						/>
@@ -577,7 +585,7 @@ export default function Page() {
 							<Accordion type="single" collapsible className="w-full">
 								<AccordionItem value="codeblock" className="rounded-b-xl">
 									<AccordionTrigger
-										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer [data-state=open]:border-b rounded-none"
+										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer rounded-none"
 										showArrow
 									>
 										Sitemap & Robots
@@ -593,7 +601,7 @@ export default function Page() {
 										>
 											<CodeBlockHeader className="border-0 bg-sidebar flex items-center justify-between p-1">
 												<CodeBlockSelect>
-													<CodeBlockSelectTrigger>
+													<CodeBlockSelectTrigger aria-label="Code file">
 														<CodeBlockSelectValue />
 													</CodeBlockSelectTrigger>
 													<CodeBlockSelectContent>
@@ -660,6 +668,7 @@ export default function Page() {
 							<Link href="https://www.newcopy.ai/m/tools" target="_blank" rel="noopener noreferrer">
 								AI Marketing Tools
 								<ArrowUpRight size={16} />
+								<span className="sr-only"> (opens in a new tab)</span>
 							</Link>
 						}
 					/>
@@ -671,6 +680,7 @@ export default function Page() {
 							<Link href="https://www.cleanmyseo.com/" target="_blank" rel="noopener noreferrer">
 								Clean My SEO
 								<ArrowUpRight size={16} />
+								<span className="sr-only"> (opens in a new tab)</span>
 							</Link>
 						}
 					/>

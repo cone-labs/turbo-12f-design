@@ -3,15 +3,15 @@
 import type { ForesightRegisterOptions } from "js.foresight";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import type * as React from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { useCallback, useState } from "react";
 import useForesight from "@/hooks/use-foresight";
 
 interface ForesightLinkProps
 	extends
-		Omit<React.ComponentProps<typeof Link>, "prefetch">,
+		Omit<ComponentProps<typeof Link>, "prefetch">,
 		Omit<ForesightRegisterOptions, "element" | "callback"> {
-	children: React.ReactNode;
+	children: ReactNode;
 }
 
 export function ForesightLink({

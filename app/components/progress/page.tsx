@@ -3,9 +3,10 @@ import type { ManualFile } from "@/components/installation-guide";
 import generatedProps from "@/registry/optics/dist/progress.json";
 import componentCode from "@/registry/optics/dist/progress.tsx.txt";
 import { Progress } from "@/registry/optics/progress";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/progress.tsx",
 		code: componentCode,
@@ -14,9 +15,9 @@ const componentFiles: ManualFile[] = [
 
 const demoComponent = (
 	<div className="w-full max-w-md space-y-4">
-		<Progress value={33} />
-		<Progress value={66} />
-		<Progress value={100} />
+		<Progress value={33} aria-label="Upload progress" />
+		<Progress value={66} aria-label="Sync progress" />
+		<Progress value={100} aria-label="Backup progress" />
 	</div>
 );
 

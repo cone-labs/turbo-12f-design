@@ -10,9 +10,10 @@ import {
 	TableHeader,
 	TableRow,
 } from "@/registry/optics/table";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/table.tsx",
 		code: componentCode,

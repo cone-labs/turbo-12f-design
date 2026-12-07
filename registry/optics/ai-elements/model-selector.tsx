@@ -4,7 +4,8 @@ import * as React from "react";
 import { ArrowUpIcon, ChevronDownIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import { Button, type ButtonProps } from "@/registry/optics/button";
+import { Button } from "@/registry/optics/button";
+import type { ButtonProps } from "@/registry/optics/button";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -32,7 +33,7 @@ export interface ModelOption {
 
 export interface ModelProvider {
 	name: string;
-	models: ModelOption[];
+	models: Array<ModelOption>;
 }
 
 export interface EffortOption {
@@ -42,7 +43,7 @@ export interface EffortOption {
 	disabled?: boolean;
 }
 
-const DEFAULT_PROVIDERS: ModelProvider[] = [
+const DEFAULT_PROVIDERS: Array<ModelProvider> = [
 	{
 		name: "OpenAI",
 		models: [
@@ -59,15 +60,15 @@ const DEFAULT_PROVIDERS: ModelProvider[] = [
 	},
 ];
 
-const DEFAULT_EFFORTS: EffortOption[] = [
+const DEFAULT_EFFORTS: Array<EffortOption> = [
 	{ id: "low", name: "Low" },
 	{ id: "medium", name: "Medium" },
 	{ id: "high", name: "High" },
 ];
 
 interface ModelSelectorContextValue {
-	providers: ModelProvider[];
-	efforts: EffortOption[];
+	providers: Array<ModelProvider>;
+	efforts: Array<EffortOption>;
 	model: string;
 	setModel: (modelId: string) => void;
 	effort: string;
@@ -77,12 +78,15 @@ interface ModelSelectorContextValue {
 const ModelSelectorContext = React.createContext<ModelSelectorContextValue | null>(null);
 const ComposerGroupContext = React.createContext(false);
 
-function normalizeProviders(providers?: ModelProvider[], models?: ModelOption[]): ModelProvider[] {
+function normalizeProviders(
+	providers?: Array<ModelProvider>,
+	models?: Array<ModelOption>,
+): Array<ModelProvider> {
 	if (providers !== undefined) {
 		return providers;
 	}
 	if (models !== undefined) {
-		const grouped = new Map<string, ModelOption[]>();
+		const grouped = new Map<string, Array<ModelOption>>();
 		for (const item of models) {
 			const key = item.provider ?? "";
 			const list = grouped.get(key) ?? [];
@@ -97,7 +101,7 @@ function normalizeProviders(providers?: ModelProvider[], models?: ModelOption[])
 	return DEFAULT_PROVIDERS;
 }
 
-function getFirstModelId(providers: ModelProvider[]): string {
+function getFirstModelId(providers: Array<ModelProvider>): string {
 	for (const provider of providers) {
 		if (provider.models.length > 0) {
 			return provider.models[0].id;
@@ -107,12 +111,12 @@ function getFirstModelId(providers: ModelProvider[]): string {
 }
 
 export interface ModelSelectorProps extends React.ComponentProps<"div"> {
-	providers?: ModelProvider[];
-	models?: ModelOption[];
+	providers?: Array<ModelProvider>;
+	models?: Array<ModelOption>;
 	model?: string;
 	defaultModel?: string;
 	onModelChange?: (modelId: string) => void;
-	efforts?: EffortOption[];
+	efforts?: Array<EffortOption>;
 	effort?: string;
 	defaultEffort?: string;
 	onEffortChange?: (effortId: string) => void;
@@ -188,8 +192,8 @@ function ModelSelector({
 }
 
 export interface ModelSelectorMenuProps {
-	providers?: ModelProvider[];
-	models?: ModelOption[];
+	providers?: Array<ModelProvider>;
+	models?: Array<ModelOption>;
 	value?: string;
 	defaultValue?: string;
 	onValueChange?: (modelId: string) => void;
@@ -306,9 +310,9 @@ function ModelSelectorMenu({
 										closeOnClick
 									>
 										<span className="flex min-w-0 flex-col">
-											<span className="truncate">{item.name}</span>
+											<span className="wrap-break-word">{item.name}</span>
 											{item.description !== undefined && (
-												<span className="truncate text-[0.6875rem] text-muted-foreground">
+												<span className="text-xs wrap-break-word text-muted-foreground">
 													{item.description}
 												</span>
 											)}
@@ -325,7 +329,7 @@ function ModelSelectorMenu({
 }
 
 export interface ModelEffortMenuProps {
-	efforts?: EffortOption[];
+	efforts?: Array<EffortOption>;
 	value?: string;
 	defaultValue?: string;
 	onValueChange?: (effortId: string) => void;
@@ -435,9 +439,9 @@ function ModelEffortMenu({
 								closeOnClick
 							>
 								<span className="flex min-w-0 flex-col">
-									<span className="truncate">{item.name}</span>
+									<span className="wrap-break-word">{item.name}</span>
 									{item.description !== undefined && (
-										<span className="truncate text-[0.6875rem] text-muted-foreground">
+										<span className="text-xs wrap-break-word text-muted-foreground">
 											{item.description}
 										</span>
 									)}
@@ -463,12 +467,12 @@ export interface ModelSelectorComposerProps extends Omit<React.ComponentProps<"f
 	onValueChange?: (value: string) => void;
 	onSubmit?: (payload: ModelSelectorSubmitPayload) => void | Promise<void>;
 	placeholder?: string;
-	providers?: ModelProvider[];
-	models?: ModelOption[];
+	providers?: Array<ModelProvider>;
+	models?: Array<ModelOption>;
 	model?: string;
 	defaultModel?: string;
 	onModelChange?: (modelId: string) => void;
-	efforts?: EffortOption[];
+	efforts?: Array<EffortOption>;
 	effort?: string;
 	defaultEffort?: string;
 	onEffortChange?: (effortId: string) => void;
@@ -478,6 +482,8 @@ export interface ModelSelectorComposerProps extends Omit<React.ComponentProps<"f
 	disabled?: boolean;
 	isSubmitting?: boolean;
 	textareaClassName?: string;
+	/** Accessible name for the message textarea; the placeholder alone doesn't label it. */
+	textareaLabel?: string;
 }
 
 function ModelSelectorComposer({
@@ -485,7 +491,7 @@ function ModelSelectorComposer({
 	defaultValue = "",
 	onValueChange,
 	onSubmit,
-	placeholder = "Ask the agent to change your code...",
+	placeholder = "Ask the agent to change your code…",
 	providers,
 	models,
 	model,
@@ -501,6 +507,7 @@ function ModelSelectorComposer({
 	disabled = false,
 	isSubmitting = false,
 	textareaClassName = "",
+	textareaLabel = "Message",
 	className = "",
 	...props
 }: ModelSelectorComposerProps) {
@@ -537,6 +544,7 @@ function ModelSelectorComposer({
 			? context.effort
 			: uncontrolledEffort;
 
+	// Same as PromptInput: an empty draft is ignored on submit, not disabled-until-valid.
 	const canSend = text.trim().length > 0 && !disabled && !isSubmitting;
 
 	function handleTextChange(event: React.ChangeEvent<HTMLTextAreaElement>) {
@@ -574,7 +582,8 @@ function ModelSelectorComposer({
 		if (!canSend) {
 			return;
 		}
-		onSubmit?.({
+		// The consumer owns errors from an async onSubmit.
+		void onSubmit?.({
 			text: text.trim(),
 			model: resolvedModel,
 			effort: resolvedEffort,
@@ -598,6 +607,7 @@ function ModelSelectorComposer({
 						value={text}
 						onChange={handleTextChange}
 						placeholder={placeholder}
+						aria-label={textareaLabel}
 						disabled={disabled}
 						onKeyDown={(event) => {
 							if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) {
@@ -614,7 +624,7 @@ function ModelSelectorComposer({
 							value={resolvedModel}
 							onValueChange={handleModelChange}
 							disabled={disabled}
-							className="ml-auto"
+							className="ms-auto"
 						/>
 						{showEffort && resolvedEfforts.length > 0 && (
 							<ModelEffortMenu
@@ -629,7 +639,8 @@ function ModelSelectorComposer({
 							size="icon-sm"
 							variant="default"
 							className="rounded-full"
-							disabled={!canSend}
+							disabled={disabled}
+							aria-disabled={isSubmitting || undefined}
 							aria-label={submitLabel}
 						>
 							<ArrowUpIcon />

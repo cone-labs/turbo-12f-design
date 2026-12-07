@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { ComponentConfig, type ComponentConfigData } from "@/app/components/layout";
+import { ComponentConfig } from "@/app/components/layout";
+import type { ComponentConfigData } from "@/app/components/layout";
 import type { ManualFile } from "@/components/installation-guide";
 import { cn } from "@/lib/utils";
 import {
@@ -19,7 +20,7 @@ import {
 import generatedProps from "@/registry/optics/dist/ai-elements/stack-trace.json";
 import componentCode from "@/registry/optics/dist/ai-elements/stack-trace.tsx.txt";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/ai-elements/stack-trace.tsx",
 		code: componentCode,
@@ -36,7 +37,7 @@ interface TraceFrameEntry {
 
 const ERROR_HEADER = "ToolExecutionError: Failed to parse JSON output from read_file";
 
-const SAMPLE_FRAMES: readonly TraceFrameEntry[] = [
+const SAMPLE_FRAMES: ReadonlyArray<TraceFrameEntry> = [
 	{
 		functionName: "parseToolResponse",
 		filePath: "lib/agent/tool-runner.ts",

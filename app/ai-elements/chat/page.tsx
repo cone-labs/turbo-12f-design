@@ -1,7 +1,8 @@
 "use client";
 import { CheckIcon, MessageSquarePlus, Trash2 } from "lucide-react";
 import { useState } from "react";
-import { ComponentConfig, type ComponentConfigData } from "@/app/components/layout";
+import { ComponentConfig } from "@/app/components/layout";
+import type { ComponentConfigData } from "@/app/components/layout";
 import type { ManualFile } from "@/components/installation-guide";
 import {
 	Chat,
@@ -12,17 +13,15 @@ import {
 	ChatTurn,
 	ChatViewport,
 } from "@/registry/optics/ai-elements/chat";
-import {
-	AIMessage,
-	AIMessageContent,
-	type AIMessageFrom,
-} from "@/registry/optics/ai-elements/message";
+import { AIMessage, AIMessageContent } from "@/registry/optics/ai-elements/message";
+import type { AIMessageFrom } from "@/registry/optics/ai-elements/message";
 import { Button } from "@/registry/optics/button";
+import { toast } from "@/registry/optics/sonner";
 import generatedProps from "@/registry/optics/dist/ai-elements/chat.json";
 import componentCode from "@/registry/optics/dist/ai-elements/chat.tsx.txt";
 import { Trace, TraceDescription, TraceIcon, TraceLine, TraceTitle } from "@/registry/optics/trace";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/ai-elements/chat.tsx",
 		code: componentCode,
@@ -37,7 +36,7 @@ interface ChatEntry {
 	traceDuration?: string;
 }
 
-const INITIAL_TURNS: ChatEntry[] = [
+const INITIAL_TURNS: Array<ChatEntry> = [
 	{
 		id: "turn-1",
 		from: "user",
@@ -76,7 +75,7 @@ const INITIAL_TURNS: ChatEntry[] = [
 	},
 ];
 
-const FOLLOW_UP_REPLIES: Omit<ChatEntry, "id">[] = [
+const FOLLOW_UP_REPLIES: Array<Omit<ChatEntry, "id">> = [
 	{
 		from: "user",
 		text: "Let's test appending another reply to verify sticky scrolling.",
@@ -96,7 +95,7 @@ const FOLLOW_UP_REPLIES: Omit<ChatEntry, "id">[] = [
 ];
 
 function ChatDemo() {
-	const [turns, setTurns] = useState<ChatEntry[]>(INITIAL_TURNS);
+	const [turns, setTurns] = useState<Array<ChatEntry>>(INITIAL_TURNS);
 	const [replyIndex, setReplyIndex] = useState(0);
 
 	function handleSimulateReply() {
@@ -112,7 +111,12 @@ function ChatDemo() {
 	}
 
 	function handleClearThread() {
+		const cleared = turns;
 		setTurns([]);
+		toast({
+			title: "Thread cleared",
+			button: { label: "Undo", onClick: () => setTurns(cleared) },
+		});
 	}
 
 	return (
@@ -190,6 +194,7 @@ import {
 } from "@/components/optics/ai-elements/chat";
 import { AIMessage, AIMessageContent, type AIMessageFrom } from "@/components/optics/ai-elements/message";
 import { Button } from "@/components/optics/button";
+import { toast } from "@/components/optics/sonner";
 import { Trace, TraceDescription, TraceIcon, TraceLine, TraceTitle } from "@/components/optics/trace";
 
 interface ChatEntry {
@@ -257,7 +262,12 @@ function ChatDemo() {
 	}
 
 	function handleClearThread() {
+		const cleared = turns;
 		setTurns([]);
+		toast({
+			title: "Thread cleared",
+			button: { label: "Undo", onClick: () => setTurns(cleared) },
+		});
 	}
 
 	return (

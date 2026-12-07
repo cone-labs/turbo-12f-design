@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { ComponentConfig, type ComponentConfigData } from "@/app/components/layout";
+import { ComponentConfig } from "@/app/components/layout";
+import type { ComponentConfigData } from "@/app/components/layout";
 import type { ManualFile } from "@/components/installation-guide";
 import {
 	PromptInput,
@@ -15,7 +16,7 @@ import { Button } from "@/registry/optics/button";
 import generatedProps from "@/registry/optics/dist/ai-elements/suggestion.json";
 import componentCode from "@/registry/optics/dist/ai-elements/suggestion.tsx.txt";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/ai-elements/suggestion.tsx",
 		code: componentCode,
@@ -33,7 +34,7 @@ const SUGGESTIONS = [
 
 function SuggestionDemo() {
 	const [prompt, setPrompt] = useState("");
-	const [submitted, setSubmitted] = useState<string[]>([]);
+	const [submitted, setSubmitted] = useState<Array<string>>([]);
 
 	function handleSubmit(text: string) {
 		setSubmitted((prev) => [...prev, text]);
@@ -69,6 +70,7 @@ function SuggestionDemo() {
 						key={item}
 						suggestion={item}
 						variant={prompt === item ? "secondary" : "outline"}
+						aria-pressed={prompt === item}
 						onSelect={setPrompt}
 					/>
 				))}
@@ -80,13 +82,13 @@ function SuggestionDemo() {
 				onSubmitMessage={handleSubmit}
 				inputGroupClassName="rounded-xl bg-background dark:bg-background"
 			>
-				<PromptInputTextarea placeholder="Ask anything or pick a suggestion above..." />
+				<PromptInputTextarea aria-label="Message" placeholder="Explain this stack trace" />
 				<PromptInputToolbar>
 					<PromptInputTools>
 						<span className="px-2 text-xs text-muted-foreground">
 							{prompt.trim().length > 0
 								? "Press Enter or click Send to submit"
-								: "Click a suggestion to populate"}
+								: "Select a suggestion to fill the input"}
 						</span>
 					</PromptInputTools>
 					<PromptInputSubmit disabled={prompt.trim().length === 0} />
@@ -156,6 +158,7 @@ function SuggestionDemo() {
 						key={item}
 						suggestion={item}
 						variant={prompt === item ? "secondary" : "outline"}
+						aria-pressed={prompt === item}
 						onSelect={setPrompt}
 					/>
 				))}
@@ -167,13 +170,13 @@ function SuggestionDemo() {
 				onSubmitMessage={handleSubmit}
 				inputGroupClassName="rounded-xl bg-background dark:bg-background"
 			>
-				<PromptInputTextarea placeholder="Ask anything or pick a suggestion above..." />
+				<PromptInputTextarea aria-label="Message" placeholder="Explain this stack trace" />
 				<PromptInputToolbar>
 					<PromptInputTools>
 						<span className="px-2 text-xs text-muted-foreground">
 							{prompt.trim().length > 0
 								? "Press Enter or click Send to submit"
-								: "Click a suggestion to populate"}
+								: "Select a suggestion to fill the input"}
 						</span>
 					</PromptInputTools>
 					<PromptInputSubmit disabled={prompt.trim().length === 0} />

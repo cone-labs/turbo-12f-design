@@ -7,17 +7,18 @@ import {
 	CodeBlockBody,
 	CodeBlockContent,
 	CodeBlockCopyButton,
-	type CodeBlockData,
 	CodeBlockFilename,
 	CodeBlockFiles,
 	CodeBlockHeader,
 	CodeBlockItem,
 } from "@/registry/optics/code-block";
+import type { CodeBlockData } from "@/registry/optics/code-block";
 import componentCode from "@/registry/optics/dist/code-block.tsx.txt";
 import utilsCode from "@/registry/optics/dist/lib/utils.ts.txt";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/code-block.tsx",
 		code: componentCode,
@@ -28,7 +29,7 @@ const componentFiles: ManualFile[] = [
 	},
 ];
 
-const propsData: ComponentPropsGroup[] = [
+const propsData: Array<ComponentPropsGroup> = [
 	{
 		component: "<CodeBlock />",
 		props: [
@@ -222,7 +223,7 @@ const demoData = [
 		filename: "example.js",
 		code: `console.log("Hello World!");`,
 	},
-] satisfies CodeBlockData[];
+] satisfies Array<CodeBlockData>;
 
 const demoComponent = (
 	<div className="w-full">

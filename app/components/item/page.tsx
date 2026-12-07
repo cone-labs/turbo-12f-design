@@ -14,9 +14,10 @@ import {
 	ItemSeparator,
 	ItemTitle,
 } from "@/registry/optics/item";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/item.tsx",
 		code: componentCode,
@@ -30,7 +31,7 @@ const demoComponent = (
 				<Mail />
 			</ItemMedia>
 			<ItemContent>
-				<ItemTitle>New Message</ItemTitle>
+				<ItemTitle>New message</ItemTitle>
 				<ItemDescription>You have a new message from John Doe</ItemDescription>
 			</ItemContent>
 			<ItemActions>
@@ -43,7 +44,7 @@ const demoComponent = (
 				<Star />
 			</ItemMedia>
 			<ItemContent>
-				<ItemTitle>Featured Item</ItemTitle>
+				<ItemTitle>Featured item</ItemTitle>
 				<ItemDescription>This is a featured item with special content</ItemDescription>
 			</ItemContent>
 			<ItemActions>

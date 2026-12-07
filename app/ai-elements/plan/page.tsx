@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
-import { ComponentConfig, type ComponentConfigData } from "@/app/components/layout";
+import { ComponentConfig } from "@/app/components/layout";
+import type { ComponentConfigData } from "@/app/components/layout";
 import type { ManualFile } from "@/components/installation-guide";
 import {
 	Plan,
@@ -9,14 +10,14 @@ import {
 	PlanHeader,
 	PlanProgress,
 	PlanStep,
-	type PlanStepStatus,
 	PlanTitle,
 } from "@/registry/optics/ai-elements/plan";
+import type { PlanStepStatus } from "@/registry/optics/ai-elements/plan";
 import { Button } from "@/registry/optics/button";
 import generatedProps from "@/registry/optics/dist/ai-elements/plan.json";
 import componentCode from "@/registry/optics/dist/ai-elements/plan.tsx.txt";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/ai-elements/plan.tsx",
 		code: componentCode,
@@ -29,7 +30,7 @@ interface PlanStepItem {
 	duration: string;
 }
 
-const PLAN_STEPS: PlanStepItem[] = [
+const PLAN_STEPS: Array<PlanStepItem> = [
 	{
 		id: "audit",
 		title: "Inspect registry schemas and exports",
@@ -115,7 +116,7 @@ function PlanDemo() {
 
 			<div className="flex items-center justify-between gap-3 border-t pt-3">
 				<span className="text-xs text-muted-foreground">
-					{isComplete ? "All steps completed" : "Click to test live step progress"}
+					{isComplete ? "All steps completed" : "Advance a step to test live progress"}
 				</span>
 				<Button type="button" variant="outline" size="sm" onClick={handleAdvanceStep}>
 					{isComplete ? "Reset progress" : "Advance step"}
@@ -232,7 +233,7 @@ function PlanDemo() {
 
 			<div className="flex items-center justify-between gap-3 border-t pt-3">
 				<span className="text-xs text-muted-foreground">
-					{isComplete ? "All steps completed" : "Click to test live step progress"}
+					{isComplete ? "All steps completed" : "Advance a step to test live progress"}
 				</span>
 				<Button type="button" variant="outline" size="sm" onClick={handleAdvanceStep}>
 					{isComplete ? "Reset progress" : "Advance step"}

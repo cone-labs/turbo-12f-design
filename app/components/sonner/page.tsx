@@ -4,16 +4,17 @@ import type { ComponentPropsGroup } from "@/components/props-table";
 import { Button } from "@/registry/optics/button";
 import componentCode from "@/registry/optics/dist/sonner.tsx.txt";
 import { Toaster, toast } from "@/registry/optics/sonner";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/sonner.tsx",
 		code: componentCode,
 	},
 ];
 
-const propsData: ComponentPropsGroup[] = [
+const propsData: Array<ComponentPropsGroup> = [
 	{
 		component: "toast()",
 		props: [
@@ -68,8 +69,8 @@ const demoComponent = (
 			onClick={() =>
 				toast({
 					type: "success",
-					title: "Success!",
-					description: "Your action was completed successfully.",
+					title: "Changes saved",
+					description: "Your profile is up to date.",
 				})
 			}
 		>
@@ -80,8 +81,12 @@ const demoComponent = (
 			onClick={() =>
 				toast({
 					type: "error",
-					title: "Error",
-					description: "Something went wrong.",
+					title: "Unable to save",
+					description: "Check your connection and try again.",
+					button: {
+						label: "Try again",
+						onClick: () => toast({ type: "success", title: "Changes saved" }),
+					},
 				})
 			}
 		>
@@ -104,8 +109,8 @@ const demoComponent = (
 			onClick={() =>
 				toast({
 					type: "warning",
-					title: "Warning",
-					description: "Please be careful.",
+					title: "Storage almost full",
+					description: "You've used 90% of 5 GB.",
 				})
 			}
 		>
@@ -116,10 +121,12 @@ const demoComponent = (
 			onClick={() =>
 				toast({
 					type: "promise",
-					promise: new Promise((resolve) => setTimeout(resolve, 2000)),
-					loading: "Loading...",
-					success: "Done!",
-					error: "Failed!",
+					promise: new Promise((resolve) => {
+						setTimeout(resolve, 2000);
+					}),
+					loading: "Saving…",
+					success: "Saved",
+					error: "Unable to save. Try again.",
 				})
 			}
 		>

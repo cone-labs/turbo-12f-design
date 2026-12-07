@@ -9,7 +9,9 @@ function useActiveTheme(): string | null {
 	const mounted = useHydrated();
 
 	return React.useMemo(() => {
-		if (!mounted) return null;
+		if (!mounted) {
+			return null;
+		}
 		return resolvedTheme || null;
 	}, [mounted, resolvedTheme]);
 }

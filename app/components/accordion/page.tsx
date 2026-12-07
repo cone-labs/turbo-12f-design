@@ -12,9 +12,10 @@ import componentCode from "@/registry/optics/dist/accordion.tsx.txt";
 import controlledStateCode from "@/registry/optics/dist/hooks/use-controlled-state.ts.txt";
 import getStrictContextCode from "@/registry/optics/dist/lib/get-strict-context.tsx.txt";
 import utilsCode from "@/registry/optics/dist/lib/utils.ts.txt";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/accordion.tsx",
 		code: componentCode,
@@ -48,7 +49,7 @@ const demoComponent = (
 		<AccordionItem value="item-3">
 			<AccordionTrigger>Is it animated?</AccordionTrigger>
 			<AccordionContent>
-				Yes. It's animated by default, but you can disable it if you prefer.
+				Yes. It’s animated by default, but you can disable it if you prefer.
 			</AccordionContent>
 		</AccordionItem>
 	</Accordion>

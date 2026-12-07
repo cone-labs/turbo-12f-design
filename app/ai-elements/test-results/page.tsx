@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { ComponentConfig, type ComponentConfigData } from "@/app/components/layout";
+import { ComponentConfig } from "@/app/components/layout";
+import type { ComponentConfigData } from "@/app/components/layout";
 import type { ManualFile } from "@/components/installation-guide";
 import {
 	TestCase,
@@ -10,14 +11,14 @@ import {
 	TestResultsContent,
 	TestResultsHeader,
 	TestResultsSummary,
-	type TestResultsSummaryData,
 	TestSuite,
 } from "@/registry/optics/ai-elements/test-results";
+import type { TestResultsSummaryData } from "@/registry/optics/ai-elements/test-results";
 import { Button } from "@/registry/optics/button";
 import generatedProps from "@/registry/optics/dist/ai-elements/test-results.json";
 import componentCode from "@/registry/optics/dist/ai-elements/test-results.tsx.txt";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/ai-elements/test-results.tsx",
 		code: componentCode,
@@ -47,6 +48,7 @@ function TestResultsDemo() {
 						type="button"
 						size="xs"
 						variant={filter === "all" ? "default" : "outline"}
+						aria-pressed={filter === "all"}
 						onClick={() => setFilter("all")}
 					>
 						All suites
@@ -55,6 +57,7 @@ function TestResultsDemo() {
 						type="button"
 						size="xs"
 						variant={filter === "failed" ? "default" : "outline"}
+						aria-pressed={filter === "failed"}
 						onClick={() => setFilter("failed")}
 					>
 						Failed only
@@ -167,6 +170,7 @@ function TestResultsDemo() {
 						type="button"
 						size="xs"
 						variant={filter === "all" ? "default" : "outline"}
+						aria-pressed={filter === "all"}
 						onClick={() => setFilter("all")}
 					>
 						All suites
@@ -175,6 +179,7 @@ function TestResultsDemo() {
 						type="button"
 						size="xs"
 						variant={filter === "failed" ? "default" : "outline"}
+						aria-pressed={filter === "failed"}
 						onClick={() => setFilter("failed")}
 					>
 						Failed only

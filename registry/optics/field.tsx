@@ -1,8 +1,8 @@
 "use client";
 
-import type * as React from "react";
-import { useMemo } from "react";
-import { cva, type VariantProps } from "class-variance-authority";
+import * as React from "react";
+import { cva } from "class-variance-authority";
+import type { VariantProps } from "class-variance-authority";
 
 import { cn } from "@/lib/utils";
 import { Label } from "@/registry/optics/label";
@@ -69,20 +69,74 @@ const fieldVariants = cva("data-[invalid=true]:text-destructive gap-2 group/fiel
 	},
 });
 
+interface FieldContextValue {
+	descriptionId: string;
+	errorId: string;
+	invalid: boolean;
+	setHasError: (hasError: boolean) => void;
+}
+
+const FieldContext = React.createContext<FieldContextValue | null>(null);
+
 function Field({
 	className = "",
 	orientation = "vertical",
+	invalid = undefined,
 	...props
-}: React.ComponentProps<"div"> & VariantProps<typeof fieldVariants>) {
-	return (
-		<div
-			role="group"
-			data-slot="field"
-			data-orientation={orientation}
-			className={cn(fieldVariants({ orientation }), className)}
-			{...props}
-		/>
+}: React.ComponentProps<"div"> &
+	VariantProps<typeof fieldVariants> & {
+		/** Marks the field invalid. A rendered `FieldError` with content does this too. */
+		invalid?: boolean;
+	}) {
+	const id = React.useId();
+	const [hasError, setHasError] = React.useState(false);
+	const isInvalid = invalid ?? hasError;
+	const context = React.useMemo(
+		() => ({
+			descriptionId: `${id}-description`,
+			errorId: `${id}-error`,
+			invalid: isInvalid,
+			setHasError,
+		}),
+		[id, isInvalid],
 	);
+
+	return (
+		<FieldContext.Provider value={context}>
+			<div
+				role="group"
+				data-slot="field"
+				data-orientation={orientation}
+				data-invalid={isInvalid || undefined}
+				className={cn(fieldVariants({ orientation }), className)}
+				{...props}
+			/>
+		</FieldContext.Provider>
+	);
+}
+
+/**
+ * Wraps the field's control and gives it `aria-invalid` and an `aria-describedby` pointing at
+ * the field's description and error, so the error is read when the user returns to the control.
+ */
+function FieldControl({ children }: { children: React.ReactElement }) {
+	const field = React.useContext(FieldContext);
+	if (!field || !React.isValidElement<React.HTMLAttributes<HTMLElement>>(children)) {
+		return children;
+	}
+
+	const describedBy = [
+		children.props["aria-describedby"],
+		field.descriptionId,
+		field.invalid && field.errorId,
+	]
+		.filter(Boolean)
+		.join(" ");
+
+	return React.cloneElement(children, {
+		"aria-describedby": describedBy,
+		"aria-invalid": children.props["aria-invalid"] ?? (field.invalid || undefined),
+	});
 }
 
 function FieldContent({ className = "", ...props }: React.ComponentProps<"div">) {
@@ -100,7 +154,7 @@ function FieldLabel({ className = "", ...props }: React.ComponentProps<typeof La
 		<Label
 			data-slot="field-label"
 			className={cn(
-				"has-data-checked:bg-primary/5 dark:has-data-checked:bg-primary/10 gap-2 group-data-[disabled=true]/field:opacity-50 has-[>[data-slot=field]]:rounded-md has-[>[data-slot=field]]:border [&>*]:data-[slot=field]:p-2 group/field-label peer/field-label flex w-fit leading-snug",
+				"has-data-checked:bg-primary/5 dark:has-data-checked:bg-primary/10 gap-2 group-data-[disabled=true]/field:opacity-50 has-[>[data-slot=field]]:rounded-md has-[>[data-slot=field]]:border has-[>[data-slot=field]]:border-input [&>*]:data-[slot=field]:p-2 group/field-label peer/field-label flex w-fit leading-snug",
 				"has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:flex-col",
 				className,
 			)}
@@ -123,11 +177,14 @@ function FieldTitle({ className = "", ...props }: React.ComponentProps<"div">) {
 }
 
 function FieldDescription({ className = "", ...props }: React.ComponentProps<"p">) {
+	const field = React.useContext(FieldContext);
+
 	return (
 		<p
 			data-slot="field-description"
+			id={field?.descriptionId}
 			className={cn(
-				"text-muted-foreground text-left text-xs/relaxed [[data-variant=legend]+&]:-mt-1.5 leading-normal font-normal group-has-[[data-orientation=horizontal]]/field:text-balance",
+				"text-muted-foreground text-start text-xs/relaxed [[data-variant=legend]+&]:-mt-1.5 leading-normal font-normal group-has-[[data-orientation=horizontal]]/field:text-balance",
 				"last:mt-0 nth-last-2:-mt-1",
 				"[&>a:hover]:text-primary [&>a]:underline [&>a]:underline-offset-4",
 				className,
@@ -173,7 +230,8 @@ function FieldError({
 }: React.ComponentProps<"div"> & {
 	errors?: Array<{ message?: string } | undefined>;
 }) {
-	const content = useMemo(() => {
+	const field = React.useContext(FieldContext);
+	const content = React.useMemo(() => {
 		if (children) {
 			return children;
 		}
@@ -189,20 +247,31 @@ function FieldError({
 		}
 
 		return (
-			<ul className="ml-4 flex list-disc flex-col gap-1">
+			<ul className="ms-4 flex list-disc flex-col gap-1">
 				{uniqueErrors.map((error, index) => error?.message && <li key={index}>{error.message}</li>)}
 			</ul>
 		);
 	}, [children, errors]);
 
+	const setHasError = field?.setHasError;
+	const hasContent = !!content;
+	React.useEffect(() => {
+		if (!setHasError || !hasContent) {
+			return;
+		}
+		setHasError(true);
+		return () => setHasError(false);
+	}, [setHasError, hasContent]);
+
 	if (!content) {
 		return null;
 	}
 
+	// Tied to its control through `aria-describedby` (FieldControl), not announced as an alert.
 	return (
 		<div
-			role="alert"
 			data-slot="field-error"
+			id={field?.errorId}
 			className={cn("text-destructive text-xs/relaxed font-normal", className)}
 			{...props}
 		>
@@ -212,6 +281,7 @@ function FieldError({
 }
 
 Field.displayName = "Field";
+FieldControl.displayName = "FieldControl";
 FieldLabel.displayName = "FieldLabel";
 FieldDescription.displayName = "FieldDescription";
 FieldError.displayName = "FieldError";
@@ -224,6 +294,7 @@ FieldTitle.displayName = "FieldTitle";
 
 export {
 	Field,
+	FieldControl,
 	FieldLabel,
 	FieldDescription,
 	FieldError,

@@ -38,6 +38,8 @@ function useChart() {
 export type ChartContainerProps = React.ComponentProps<"div"> & {
 	config?: ChartConfig;
 	children: React.ComponentProps<typeof RechartsPrimitive.ResponsiveContainer>["children"];
+	/** Text alternative summarising what the chart shows; read by screen readers, not drawn. */
+	description?: React.ReactNode;
 };
 
 function ChartContainer({
@@ -45,25 +47,42 @@ function ChartContainer({
 	className = "",
 	children,
 	config = {},
+	description = undefined,
 	...props
 }: ChartContainerProps) {
 	const uniqueId = React.useId();
-	const chartId = `chart-${id || uniqueId.replace(/:/g, "")}`;
+	const chartId = `chart-${id || uniqueId.replaceAll(":", "")}`;
+	const descriptionId = `${chartId}-description`;
+	const labelled = Boolean(props["aria-label"] || props["aria-labelledby"]);
+	// Recharts leaves its keyboard and screen-reader layer off; turn it on unless the consumer chose.
+	const chart = React.isValidElement<{ accessibilityLayer?: boolean }>(children)
+		? React.cloneElement(children, {
+				accessibilityLayer: children.props.accessibilityLayer ?? true,
+			})
+		: children;
 
 	return (
 		<ChartContext.Provider value={{ config }}>
 			<div
 				data-slot="chart"
 				data-chart={chartId}
+				// A figure, not role="img": img would hide the accessibility layer's data from assistive tech.
+				role={labelled ? "figure" : undefined}
+				aria-describedby={description ? descriptionId : undefined}
 				className={cn(
 					// design-check: allow recharts default stroke selectors
-					"[&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground [&_.recharts-cartesian-grid_line[stroke='#ccc']]:stroke-border/50 [&_.recharts-curve.recharts-tooltip-cursor]:stroke-border [&_.recharts-polar-grid_[stroke='#ccc']]:stroke-border [&_.recharts-radial-bar-background-sector]:fill-muted [&_.recharts-rectangle.recharts-tooltip-cursor]:fill-muted [&_.recharts-reference-line_[stroke='#ccc']]:stroke-border flex aspect-video justify-center text-xs [&_.recharts-dot[stroke='#fff']]:stroke-transparent [&_.recharts-layer]:outline-hidden [&_.recharts-sector]:outline-hidden [&_.recharts-sector[stroke='#fff']]:stroke-transparent [&_.recharts-surface]:outline-hidden",
+					"[&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground [&_.recharts-cartesian-grid_line[stroke='#ccc']]:stroke-border/50 [&_.recharts-curve.recharts-tooltip-cursor]:stroke-border [&_.recharts-polar-grid_[stroke='#ccc']]:stroke-border [&_.recharts-radial-bar-background-sector]:fill-muted [&_.recharts-rectangle.recharts-tooltip-cursor]:fill-muted [&_.recharts-reference-line_[stroke='#ccc']]:stroke-border flex aspect-video justify-center text-xs [&_.recharts-dot[stroke='#fff']]:stroke-transparent [&_.recharts-layer]:outline-hidden [&_.recharts-sector]:outline-hidden [&_.recharts-sector[stroke='#fff']]:stroke-transparent",
 					className,
 				)}
 				{...props}
 			>
 				<ChartStyle id={chartId} config={config} />
-				<RechartsPrimitive.ResponsiveContainer>{children}</RechartsPrimitive.ResponsiveContainer>
+				{description ? (
+					<span id={descriptionId} className="sr-only">
+						{description}
+					</span>
+				) : null}
+				<RechartsPrimitive.ResponsiveContainer>{chart}</RechartsPrimitive.ResponsiveContainer>
 			</div>
 		</ChartContext.Provider>
 	);
@@ -181,7 +200,8 @@ function ChartTooltipContent({
 					.map((item, index) => {
 						const key = `${nameKey || item.name || item.dataKey || "value"}`;
 						const itemConfig = getPayloadConfigFromPayload(config, item, key);
-						const indicatorColor = color || item.payload?.fill || item.color;
+						// Recharts types the data row as `any`; read `fill` only when it is a string.
+						const indicatorColor = color || getStringProperty(item.payload, "fill") || item.color;
 						const indicatorStyle: React.CSSProperties & {
 							"--color-bg": string | undefined;
 							"--color-border": string | undefined;
@@ -199,7 +219,7 @@ function ChartTooltipContent({
 								)}
 							>
 								{formatter && item?.value !== undefined && item.name ? (
-									formatter(item.value, item.name, item, index, item.payload)
+									formatter(item.value, item.name, item, index, payload)
 								) : (
 									<>
 										{itemConfig?.icon ? (
@@ -233,7 +253,7 @@ function ChartTooltipContent({
 													{itemConfig?.label || item.name}
 												</span>
 											</div>
-											{item.value && (
+											{item.value !== undefined && (
 												<span className="text-foreground font-mono font-medium tabular-nums">
 													{item.value.toLocaleString()}
 												</span>
@@ -286,7 +306,7 @@ function ChartLegendContent({
 
 					return (
 						<div
-							key={item.value}
+							key={String(item.value)}
 							className={cn(
 								"[&>svg]:text-muted-foreground flex items-center gap-1.5 [&>svg]:h-3 [&>svg]:w-3",
 							)}
@@ -294,11 +314,10 @@ function ChartLegendContent({
 							{itemConfig?.icon && !hideIcon ? (
 								<itemConfig.icon />
 							) : (
-								<div
-									className="h-2 w-2 shrink-0 rounded-[2px]"
-									style={{
-										backgroundColor: item.color,
-									}}
+								<LegendSwatch
+									type={item.type}
+									color={item.color}
+									strokeDasharray={item.payload?.strokeDasharray}
 								/>
 							)}
 							{itemConfig?.label}
@@ -309,8 +328,52 @@ function ChartLegendContent({
 	);
 }
 
-function getStringProperty(obj: object, key: string): string | undefined {
-	const entry = Object.entries(obj).find(([entryKey]) => entryKey === key);
+/**
+ * Draws the series' own legend shape (line, dashed line, circle, diamond, square), so series
+ * differ by shape as well as hue when they set `legendType` or `strokeDasharray`.
+ */
+function LegendSwatch({
+	type,
+	color,
+	strokeDasharray,
+}: {
+	type?: RechartsPrimitive.LegendType;
+	color?: string;
+	strokeDasharray?: string | number;
+}) {
+	if (type === "line" || type === "plainline") {
+		return (
+			<svg aria-hidden="true" viewBox="0 0 12 12" className="shrink-0">
+				<line
+					x1={0}
+					y1={6}
+					x2={12}
+					y2={6}
+					stroke={color}
+					strokeWidth={2}
+					strokeDasharray={strokeDasharray}
+				/>
+			</svg>
+		);
+	}
+
+	return (
+		<div
+			className={cn(
+				"size-2 shrink-0",
+				type === "circle" ? "rounded-full" : "rounded-[2px]",
+				type === "diamond" && "rotate-45",
+			)}
+			style={{ backgroundColor: color }}
+		/>
+	);
+}
+
+function getStringProperty(value: unknown, key: string): string | undefined {
+	if (typeof value !== "object" || value === null) {
+		return undefined;
+	}
+	const entry = Object.entries(value).find(([entryKey]) => entryKey === key);
 	return typeof entry?.[1] === "string" ? entry[1] : undefined;
 }
 
@@ -319,15 +382,10 @@ function getPayloadConfigFromPayload(config: ChartConfig, payload: unknown, key:
 		return undefined;
 	}
 
-	const payloadPayload =
-		"payload" in payload && typeof payload.payload === "object" && payload.payload !== null
-			? payload.payload
-			: undefined;
-
 	let configLabelKey = key;
 
 	const directValue = getStringProperty(payload, key);
-	const nestedValue = payloadPayload ? getStringProperty(payloadPayload, key) : undefined;
+	const nestedValue = "payload" in payload ? getStringProperty(payload.payload, key) : undefined;
 
 	if (directValue !== undefined) {
 		configLabelKey = directValue;

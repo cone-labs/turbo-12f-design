@@ -7,7 +7,7 @@ export interface PackageManagerCommand {
 	code: string;
 }
 
-function generateCommands(componentName: string): PackageManagerCommand[] {
+function generateCommands(componentName: string): Array<PackageManagerCommand> {
 	const registryPrefix = process.env.NEXT_PUBLIC_REGISTRY_PREFIX || "@optics";
 
 	return [
@@ -43,7 +43,7 @@ function useCookie(name: string): string | null {
 
 export function useCookiePreferences(
 	componentName: string,
-	_installDeps: PackageManagerCommand[] = [],
+	_installDeps: Array<PackageManagerCommand> = [],
 ) {
 	const commands = useMemo(() => generateCommands(componentName), [componentName]);
 	const mounted = useHydrated();
@@ -66,11 +66,15 @@ export function useCookiePreferences(
 
 	// Persist the choice (and the defaults, once) to the cookies after hydration.
 	useEffect(() => {
-		if (mounted) setCookie("preferred-package-manager", value);
+		if (mounted) {
+			setCookie("preferred-package-manager", value);
+		}
 	}, [value, mounted]);
 
 	useEffect(() => {
-		if (mounted) setCookie("preferred-installation-tab", installationTab);
+		if (mounted) {
+			setCookie("preferred-installation-tab", installationTab);
+		}
 	}, [installationTab, mounted]);
 
 	const handleTabChange = useCallback((newTab: string) => {

@@ -13,7 +13,11 @@ export default function Page() {
 	}, []);
 
 	return (
-		<main className="min-h-[calc(100vh-128px)] flex flex-col flex-1 gap-8 bg-background">
+		<main
+			id="main"
+			tabIndex={-1}
+			className="min-h-[calc(100vh-128px)] flex flex-col flex-1 gap-8 bg-background"
+		>
 			<div className="flex flex-col gap-4 p-6 lg:p-12 pb-4">
 				<h1 className="text-40 font-semibold text-balance">Components</h1>
 				<p className="text-muted-foreground text-20 font-normal! text-pretty">
@@ -46,8 +50,10 @@ export default function Page() {
 
 				<div className="mt-4 text-center text-sm text-muted-foreground">
 					<p>
-						Showing {components.length} component
-						{components.length !== 1 ? "s" : ""}
+						Showing {components.length.toLocaleString()}{" "}
+						{new Intl.PluralRules().select(components.length) === "one"
+							? "component"
+							: "components"}
 					</p>
 				</div>
 			</div>

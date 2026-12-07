@@ -13,9 +13,10 @@ import {
 	TraceLine,
 	TraceTitle,
 } from "@/registry/optics/trace";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/trace.tsx",
 		code: componentCode,
@@ -60,7 +61,7 @@ const demoComponent = (
 			<TraceCollapsibleTrigger>
 				<TraceLine status="running">
 					<TraceIcon>
-						<Loader2Icon className="animate-spin" />
+						<Loader2Icon className="motion-safe:animate-spin motion-reduce:animate-pulse" />
 					</TraceIcon>
 					<TraceTitle>Running integration test suite</TraceTitle>
 					<TraceDescription>1.2s</TraceDescription>

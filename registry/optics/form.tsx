@@ -1,14 +1,7 @@
 "use client";
 import * as React from "react";
-import {
-	Controller,
-	type ControllerProps,
-	type FieldPath,
-	type FieldValues,
-	FormProvider,
-	useFormContext,
-	useFormState,
-} from "react-hook-form";
+import { Controller, FormProvider, useFormContext, useFormState } from "react-hook-form";
+import type { ControllerProps, FieldPath, FieldValues } from "react-hook-form";
 
 import { cn } from "@/registry/optics/lib/utils";
 import { Label } from "@/registry/optics/label";
@@ -19,7 +12,7 @@ interface SlotProps extends React.HTMLAttributes<HTMLElement> {
 }
 
 const Slot = ({ children, ...props }: SlotProps) => {
-	if (React.isValidElement<React.HTMLAttributes<HTMLElement> & Record<string, unknown>>(children)) {
+	if (React.isValidElement<SlotProps>(children)) {
 		return React.cloneElement(children, {
 			...props,
 			...children.props,
@@ -133,7 +126,7 @@ function FormDescription({ className = "", ...props }: React.ComponentProps<"p">
 		<p
 			data-slot="form-description"
 			id={formDescriptionId}
-			className={cn("text-muted-foreground text-sm", className)}
+			className={cn("text-muted-foreground text-xs/relaxed", className)}
 			{...props}
 		/>
 	);
@@ -151,7 +144,7 @@ function FormMessage({ className = "", children = null, ...props }: React.Compon
 		<p
 			data-slot="form-message"
 			id={formMessageId}
-			className={cn("text-destructive text-sm", className)}
+			className={cn("text-destructive text-xs/relaxed", className)}
 			{...props}
 		>
 			{body}

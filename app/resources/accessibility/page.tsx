@@ -23,13 +23,13 @@ import {
 	CodeBlockBody,
 	CodeBlockContent,
 	CodeBlockCopyButton,
-	type CodeBlockData,
 	CodeBlockHeader,
 	CodeBlockItem,
 } from "@/registry/optics/code-block";
+import type { CodeBlockData } from "@/registry/optics/code-block";
 import { Separator } from "@/registry/optics/separator";
 
-const semanticHTMLCode: [CodeBlockData, ...CodeBlockData[]] = [
+const semanticHTMLCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "jsx",
 		filename: "app/components/Layout.jsx",
@@ -59,7 +59,7 @@ const semanticHTMLCode: [CodeBlockData, ...CodeBlockData[]] = [
 	},
 ];
 
-const skipLinkCode: [CodeBlockData, ...CodeBlockData[]] = [
+const skipLinkCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "jsx",
 		filename: "app/components/SkipLink.jsx",
@@ -67,7 +67,7 @@ const skipLinkCode: [CodeBlockData, ...CodeBlockData[]] = [
   return (
     <a
       href="#main-content"
-      className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-primary focus:text-primary-foreground focus:rounded-md"
+      className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:inset-s-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-primary focus:text-primary-foreground focus:rounded-md"
     >
       Skip to main content
     </a>
@@ -91,7 +91,7 @@ export default function RootLayout({ children }) {
 	},
 ];
 
-const accessibleButtonCode: [CodeBlockData, ...CodeBlockData[]] = [
+const accessibleButtonCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "jsx",
 		filename: "app/components/Button.jsx",
@@ -112,7 +112,7 @@ export function Button({
       disabled={disabled}
       aria-label={ariaLabel}
       aria-describedby={ariaDescribedBy}
-      className="px-4 py-2 bg-primary text-primary-foreground rounded-md disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
+      className="px-4 py-2 bg-primary text-primary-foreground rounded-md disabled:opacity-50 disabled:cursor-not-allowed"
     >
       {children}
     </button>
@@ -125,7 +125,7 @@ export function IconButton({ icon: Icon, label, onClick }) {
     <button
       onClick={onClick}
       aria-label={label}
-      className="p-2 rounded-md hover:bg-accent focus:outline-none focus:ring-2 focus:ring-primary"
+      className="p-2 rounded-md hover:bg-accent"
     >
       <Icon className="w-5 h-5" aria-hidden="true" />
     </button>
@@ -134,7 +134,7 @@ export function IconButton({ icon: Icon, label, onClick }) {
 	},
 ];
 
-const accessibleFormCode: [CodeBlockData, ...CodeBlockData[]] = [
+const accessibleFormCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "jsx",
 		filename: "app/components/Form.jsx",
@@ -148,7 +148,7 @@ export function AccessibleForm() {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!email.includes("@")) {
-      setError("Please enter a valid email address");
+      setError("Enter an email address like name@example.com");
       return;
     }
     // Submit form
@@ -158,21 +158,23 @@ export function AccessibleForm() {
     <form onSubmit={handleSubmit} noValidate>
       <div>
         <label htmlFor="email" className="block mb-2">
-          Email Address <span aria-label="required">*</span>
+          Email address <span aria-hidden="true">*</span>
         </label>
         <input
           type="email"
           id="email"
           name="email"
+          autoComplete="email"
+          required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           aria-required="true"
           aria-invalid={error ? "true" : "false"}
           aria-describedby={error ? "email-error" : undefined}
-          className="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+          className="w-full px-3 py-2 border border-input rounded-md"
         />
         {error && (
-          <p id="email-error" className="mt-1 text-sm text-destructive" role="alert">
+          <p id="email-error" className="mt-1 text-sm text-destructive">
             {error}
           </p>
         )}
@@ -190,7 +192,7 @@ export function AccessibleForm() {
 	},
 ];
 
-const accessibleImagesCode: [CodeBlockData, ...CodeBlockData[]] = [
+const accessibleImagesCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "jsx",
 		filename: "app/components/Images.jsx",
@@ -241,7 +243,7 @@ export function ChartImage() {
 	},
 ];
 
-const ariaLiveRegionCode: [CodeBlockData, ...CodeBlockData[]] = [
+const ariaLiveRegionCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "jsx",
 		filename: "app/components/Notifications.jsx",
@@ -274,7 +276,7 @@ export function NotificationSystem() {
 
       {/* Visual notification */}
       {message && (
-        <div className="fixed bottom-4 right-4 p-4 bg-primary text-primary-foreground rounded-md">
+        <div className="fixed bottom-4 inset-e-4 p-4 bg-primary text-primary-foreground rounded-md">
           {message}
         </div>
       )}
@@ -284,7 +286,7 @@ export function NotificationSystem() {
 	},
 ];
 
-const keyboardNavigationCode: [CodeBlockData, ...CodeBlockData[]] = [
+const keyboardNavigationCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "jsx",
 		filename: "app/components/Menu.jsx",
@@ -301,6 +303,14 @@ export function KeyboardMenu() {
     { label: "Settings", href: "/settings" },
     { label: "Logout", href: "/logout" },
   ];
+
+  // Roving tabindex only marks the active item; focus has to move with it.
+  useEffect(() => {
+    if (!isOpen) return;
+    menuRef.current
+      ?.querySelectorAll('[role="menuitem"]')
+      [focusedIndex]?.focus();
+  }, [isOpen, focusedIndex]);
 
   const handleKeyDown = (e) => {
     switch (e.key) {
@@ -369,13 +379,16 @@ export function KeyboardMenu() {
 	},
 ];
 
-const focusManagementCode: [CodeBlockData, ...CodeBlockData[]] = [
+const focusManagementCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "jsx",
 		filename: "app/components/Modal.jsx",
 		code: `"use client";
 import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
+
+// Prefer the registry Dialog or a native <dialog> with showModal():
+// both handle Escape, focus trapping and focus restore for you.
 
 export function AccessibleModal({ isOpen, onClose, title, children }) {
   const modalRef = useRef(null);
@@ -396,6 +409,11 @@ export function AccessibleModal({ isOpen, onClose, title, children }) {
         );
         const firstElement = focusableElements?.[0];
         const lastElement = focusableElements?.[focusableElements.length - 1];
+
+        if (e.key === "Escape") {
+          onClose();
+          return;
+        }
 
         if (e.key === "Tab") {
           if (e.shiftKey && document.activeElement === firstElement) {
@@ -454,7 +472,7 @@ export function AccessibleModal({ isOpen, onClose, title, children }) {
 	},
 ];
 
-const colorContrastCode: [CodeBlockData, ...CodeBlockData[]] = [
+const colorContrastCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "css",
 		filename: "app/globals.css",
@@ -486,7 +504,7 @@ const colorContrastCode: [CodeBlockData, ...CodeBlockData[]] = [
 	},
 ];
 
-const responsiveA11yCode: [CodeBlockData, ...CodeBlockData[]] = [
+const responsiveA11yCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "jsx",
 		filename: "app/components/ResponsiveNav.jsx",
@@ -535,7 +553,7 @@ export function ResponsiveNav() {
 	},
 ];
 
-const accessibleDataTableCode: [CodeBlockData, ...CodeBlockData[]] = [
+const accessibleDataTableCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "jsx",
 		filename: "app/components/DataTable.jsx",
@@ -567,7 +585,7 @@ const accessibleDataTableCode: [CodeBlockData, ...CodeBlockData[]] = [
 	},
 ];
 
-const nextConfigA11yCode: [CodeBlockData, ...CodeBlockData[]] = [
+const nextConfigA11yCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "js",
 		filename: "next.config.js",
@@ -576,15 +594,11 @@ const nextConfig = {
   // Enable React strict mode for better accessibility warnings
   reactStrictMode: true,
 
-  // Configure i18n for language support
-  i18n: {
-    locales: ['en', 'es', 'fr'],
-    defaultLocale: 'en',
-  },
+  // App Router has no i18n option: use a [lang] route segment instead
 
   // Image optimization maintains aspect ratios and supports alt text
   images: {
-    domains: ['yourdomain.com'],
+    remotePatterns: [{ protocol: 'https', hostname: 'yourdomain.com' }],
     formats: ['image/avif', 'image/webp'],
   },
 };
@@ -593,7 +607,7 @@ module.exports = nextConfig;`,
 	},
 ];
 
-const reducedMotionCode: [CodeBlockData, ...CodeBlockData[]] = [
+const reducedMotionCode: [CodeBlockData, ...Array<CodeBlockData>] = [
 	{
 		language: "css",
 		filename: "app/globals.css",
@@ -619,10 +633,10 @@ const reducedMotionCode: [CodeBlockData, ...CodeBlockData[]] = [
   }
 }
 
-/* High contrast mode support */
-@media (prefers-contrast: high) {
-  :root {
-    --border: var(--foreground);
+/* Increased contrast: decorative borders take the 3:1 control edge */
+@media (prefers-contrast: more) {
+  :root, .dark {
+    --border: var(--input);
   }
 }`,
 	},
@@ -630,7 +644,11 @@ const reducedMotionCode: [CodeBlockData, ...CodeBlockData[]] = [
 
 export default function Page() {
 	return (
-		<main className="min-h-[calc(100vh-128px)] flex flex-col flex-1 gap-8 bg-background">
+		<main
+			id="main"
+			tabIndex={-1}
+			className="min-h-[calc(100vh-128px)] flex flex-col flex-1 gap-8 bg-background"
+		>
 			<div className="flex flex-col gap-4 p-6 lg:p-12 pb-4">
 				<h1 className="text-40 font-semibold text-balance">Accessibility</h1>
 				<p className="text-muted-foreground text-20 font-normal! text-pretty">
@@ -647,7 +665,7 @@ export default function Page() {
 					<div className="flex items-center justify-between">
 						<Button
 							variant="link"
-							className="gap-1"
+							className="gap-1 h-auto min-w-0 shrink whitespace-normal text-start"
 							nativeButton={false}
 							render={
 								<Link
@@ -655,7 +673,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] lg:tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -665,6 +683,7 @@ export default function Page() {
 										Semantic HTML & Structure
 									</h2>
 									<ArrowUpRight size={16} className="mb-4" />
+									<span className="sr-only"> (opens in a new tab)</span>
 								</Link>
 							}
 						/>
@@ -678,7 +697,7 @@ export default function Page() {
 							<Accordion type="single" collapsible className="w-full">
 								<AccordionItem value="codeblock" className="rounded-b-xl">
 									<AccordionTrigger
-										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer [data-state=open]:border-b rounded-none"
+										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer rounded-none"
 										showArrow
 									>
 										Semantic Layout Example
@@ -692,7 +711,7 @@ export default function Page() {
 											defaultValue={semanticHTMLCode[0].filename}
 											className="border-none rounded-none rounded-b-xl shadow-none group"
 										>
-											<CodeBlockHeader className="border-0 absolute right-0 z-10 group-hover:opacity-100 opacity-0 transition-opacity duration-150 ease-in-out bg-transparent">
+											<CodeBlockHeader className="border-0 absolute inset-e-0 z-10 bg-transparent">
 												<CodeBlockCopyButton />
 											</CodeBlockHeader>
 											<CodeBlockBody>
@@ -722,7 +741,7 @@ export default function Page() {
 					<div className="flex items-center justify-between">
 						<Button
 							variant="link"
-							className="gap-1"
+							className="gap-1 h-auto min-w-0 shrink whitespace-normal text-start"
 							nativeButton={false}
 							render={
 								<Link
@@ -730,7 +749,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] lg:tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -740,6 +759,7 @@ export default function Page() {
 										Skip Links
 									</h2>
 									<ArrowUpRight size={16} className="mb-4" />
+									<span className="sr-only"> (opens in a new tab)</span>
 								</Link>
 							}
 						/>
@@ -753,7 +773,7 @@ export default function Page() {
 							<Accordion type="single" collapsible className="w-full">
 								<AccordionItem value="codeblock" className="rounded-b-xl">
 									<AccordionTrigger
-										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer [data-state=open]:border-b rounded-none"
+										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer rounded-none"
 										showArrow
 									>
 										Skip Link Implementation
@@ -767,7 +787,7 @@ export default function Page() {
 											defaultValue={skipLinkCode[0].filename}
 											className="border-none rounded-none rounded-b-xl shadow-none group"
 										>
-											<CodeBlockHeader className="border-0 absolute right-0 z-10 group-hover:opacity-100 opacity-0 transition-opacity duration-150 ease-in-out bg-transparent">
+											<CodeBlockHeader className="border-0 absolute inset-e-0 z-10 bg-transparent">
 												<CodeBlockCopyButton />
 											</CodeBlockHeader>
 											<CodeBlockBody>
@@ -797,7 +817,7 @@ export default function Page() {
 					<div className="flex items-center justify-between">
 						<Button
 							variant="link"
-							className="gap-1"
+							className="gap-1 h-auto min-w-0 shrink whitespace-normal text-start"
 							nativeButton={false}
 							render={
 								<Link
@@ -805,7 +825,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] lg:tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -815,6 +835,7 @@ export default function Page() {
 										Accessible Buttons
 									</h2>
 									<ArrowUpRight size={16} className="mb-4" />
+									<span className="sr-only"> (opens in a new tab)</span>
 								</Link>
 							}
 						/>
@@ -828,7 +849,7 @@ export default function Page() {
 							<Accordion type="single" collapsible className="w-full">
 								<AccordionItem value="codeblock" className="rounded-b-xl">
 									<AccordionTrigger
-										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer [data-state=open]:border-b rounded-none"
+										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer rounded-none"
 										showArrow
 									>
 										Button Components
@@ -842,7 +863,7 @@ export default function Page() {
 											defaultValue={accessibleButtonCode[0].filename}
 											className="border-none rounded-none rounded-b-xl shadow-none group"
 										>
-											<CodeBlockHeader className="border-0 absolute right-0 z-10 group-hover:opacity-100 opacity-0 transition-opacity duration-150 ease-in-out bg-transparent">
+											<CodeBlockHeader className="border-0 absolute inset-e-0 z-10 bg-transparent">
 												<CodeBlockCopyButton />
 											</CodeBlockHeader>
 											<CodeBlockBody>
@@ -872,7 +893,7 @@ export default function Page() {
 					<div className="flex items-center justify-between">
 						<Button
 							variant="link"
-							className="gap-1"
+							className="gap-1 h-auto min-w-0 shrink whitespace-normal text-start"
 							nativeButton={false}
 							render={
 								<Link
@@ -880,7 +901,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] lg:tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -890,6 +911,7 @@ export default function Page() {
 										Accessible Forms
 									</h2>
 									<ArrowUpRight size={16} className="mb-4" />
+									<span className="sr-only"> (opens in a new tab)</span>
 								</Link>
 							}
 						/>
@@ -903,7 +925,7 @@ export default function Page() {
 							<Accordion type="single" collapsible className="w-full">
 								<AccordionItem value="codeblock" className="rounded-b-xl">
 									<AccordionTrigger
-										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer [data-state=open]:border-b rounded-none"
+										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer rounded-none"
 										showArrow
 									>
 										Form with Validation
@@ -917,7 +939,7 @@ export default function Page() {
 											defaultValue={accessibleFormCode[0].filename}
 											className="border-none rounded-none rounded-b-xl shadow-none group"
 										>
-											<CodeBlockHeader className="border-0 absolute right-0 z-10 group-hover:opacity-100 opacity-0 transition-opacity duration-150 ease-in-out bg-transparent">
+											<CodeBlockHeader className="border-0 absolute inset-e-0 z-10 bg-transparent">
 												<CodeBlockCopyButton />
 											</CodeBlockHeader>
 											<CodeBlockBody>
@@ -947,7 +969,7 @@ export default function Page() {
 					<div className="flex items-center justify-between">
 						<Button
 							variant="link"
-							className="gap-1"
+							className="gap-1 h-auto min-w-0 shrink whitespace-normal text-start"
 							nativeButton={false}
 							render={
 								<Link
@@ -955,7 +977,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] lg:tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -965,6 +987,7 @@ export default function Page() {
 										Accessible Images
 									</h2>
 									<ArrowUpRight size={16} className="mb-4" />
+									<span className="sr-only"> (opens in a new tab)</span>
 								</Link>
 							}
 						/>
@@ -978,7 +1001,7 @@ export default function Page() {
 							<Accordion type="single" collapsible className="w-full">
 								<AccordionItem value="codeblock" className="rounded-b-xl">
 									<AccordionTrigger
-										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer [data-state=open]:border-b rounded-none"
+										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer rounded-none"
 										showArrow
 									>
 										Image Examples
@@ -992,7 +1015,7 @@ export default function Page() {
 											defaultValue={accessibleImagesCode[0].filename}
 											className="border-none rounded-none rounded-b-xl shadow-none group"
 										>
-											<CodeBlockHeader className="border-0 absolute right-0 z-10 group-hover:opacity-100 opacity-0 transition-opacity duration-150 ease-in-out bg-transparent">
+											<CodeBlockHeader className="border-0 absolute inset-e-0 z-10 bg-transparent">
 												<CodeBlockCopyButton />
 											</CodeBlockHeader>
 											<CodeBlockBody>
@@ -1022,7 +1045,7 @@ export default function Page() {
 					<div className="flex items-center justify-between">
 						<Button
 							variant="link"
-							className="gap-1"
+							className="gap-1 h-auto min-w-0 shrink whitespace-normal text-start"
 							nativeButton={false}
 							render={
 								<Link
@@ -1030,7 +1053,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] lg:tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -1040,6 +1063,7 @@ export default function Page() {
 										ARIA Live Regions
 									</h2>
 									<ArrowUpRight size={16} className="mb-4" />
+									<span className="sr-only"> (opens in a new tab)</span>
 								</Link>
 							}
 						/>
@@ -1053,7 +1077,7 @@ export default function Page() {
 							<Accordion type="single" collapsible className="w-full">
 								<AccordionItem value="codeblock" className="rounded-b-xl">
 									<AccordionTrigger
-										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer [data-state=open]:border-b rounded-none"
+										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer rounded-none"
 										showArrow
 									>
 										Notification System
@@ -1067,7 +1091,7 @@ export default function Page() {
 											defaultValue={ariaLiveRegionCode[0].filename}
 											className="border-none rounded-none rounded-b-xl shadow-none group"
 										>
-											<CodeBlockHeader className="border-0 absolute right-0 z-10 group-hover:opacity-100 opacity-0 transition-opacity duration-150 ease-in-out bg-transparent">
+											<CodeBlockHeader className="border-0 absolute inset-e-0 z-10 bg-transparent">
 												<CodeBlockCopyButton />
 											</CodeBlockHeader>
 											<CodeBlockBody>
@@ -1097,7 +1121,7 @@ export default function Page() {
 					<div className="flex items-center justify-between">
 						<Button
 							variant="link"
-							className="gap-1"
+							className="gap-1 h-auto min-w-0 shrink whitespace-normal text-start"
 							nativeButton={false}
 							render={
 								<Link
@@ -1105,7 +1129,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] lg:tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -1115,6 +1139,7 @@ export default function Page() {
 										Keyboard Navigation
 									</h2>
 									<ArrowUpRight size={16} className="mb-4" />
+									<span className="sr-only"> (opens in a new tab)</span>
 								</Link>
 							}
 						/>
@@ -1128,7 +1153,7 @@ export default function Page() {
 							<Accordion type="single" collapsible className="w-full">
 								<AccordionItem value="codeblock" className="rounded-b-xl">
 									<AccordionTrigger
-										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer [data-state=open]:border-b rounded-none"
+										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer rounded-none"
 										showArrow
 									>
 										Keyboard-Accessible Menu
@@ -1142,7 +1167,7 @@ export default function Page() {
 											defaultValue={keyboardNavigationCode[0].filename}
 											className="border-none rounded-none rounded-b-xl shadow-none group"
 										>
-											<CodeBlockHeader className="border-0 absolute right-0 z-10 group-hover:opacity-100 opacity-0 transition-opacity duration-150 ease-in-out bg-transparent">
+											<CodeBlockHeader className="border-0 absolute inset-e-0 z-10 bg-transparent">
 												<CodeBlockCopyButton />
 											</CodeBlockHeader>
 											<CodeBlockBody>
@@ -1172,7 +1197,7 @@ export default function Page() {
 					<div className="flex items-center justify-between">
 						<Button
 							variant="link"
-							className="gap-1"
+							className="gap-1 h-auto min-w-0 shrink whitespace-normal text-start"
 							nativeButton={false}
 							render={
 								<Link
@@ -1180,7 +1205,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] lg:tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -1190,6 +1215,7 @@ export default function Page() {
 										Focus Management
 									</h2>
 									<ArrowUpRight size={16} className="mb-4" />
+									<span className="sr-only"> (opens in a new tab)</span>
 								</Link>
 							}
 						/>
@@ -1203,7 +1229,7 @@ export default function Page() {
 							<Accordion type="single" collapsible className="w-full">
 								<AccordionItem value="codeblock" className="rounded-b-xl">
 									<AccordionTrigger
-										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer [data-state=open]:border-b rounded-none"
+										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer rounded-none"
 										showArrow
 									>
 										Modal with Focus Trap
@@ -1217,7 +1243,7 @@ export default function Page() {
 											defaultValue={focusManagementCode[0].filename}
 											className="border-none rounded-none rounded-b-xl shadow-none group"
 										>
-											<CodeBlockHeader className="border-0 absolute right-0 z-10 group-hover:opacity-100 opacity-0 transition-opacity duration-150 ease-in-out bg-transparent">
+											<CodeBlockHeader className="border-0 absolute inset-e-0 z-10 bg-transparent">
 												<CodeBlockCopyButton />
 											</CodeBlockHeader>
 											<CodeBlockBody>
@@ -1247,7 +1273,7 @@ export default function Page() {
 					<div className="flex items-center justify-between">
 						<Button
 							variant="link"
-							className="gap-1"
+							className="gap-1 h-auto min-w-0 shrink whitespace-normal text-start"
 							nativeButton={false}
 							render={
 								<Link
@@ -1255,7 +1281,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] lg:tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -1265,6 +1291,7 @@ export default function Page() {
 										Color Contrast
 									</h2>
 									<ArrowUpRight size={16} className="mb-4" />
+									<span className="sr-only"> (opens in a new tab)</span>
 								</Link>
 							}
 						/>
@@ -1278,7 +1305,7 @@ export default function Page() {
 							<Accordion type="single" collapsible className="w-full">
 								<AccordionItem value="codeblock" className="rounded-b-xl">
 									<AccordionTrigger
-										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer [data-state=open]:border-b rounded-none"
+										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer rounded-none"
 										showArrow
 									>
 										Color Contrast CSS
@@ -1292,7 +1319,7 @@ export default function Page() {
 											defaultValue={colorContrastCode[0].filename}
 											className="border-none rounded-none rounded-b-xl shadow-none group"
 										>
-											<CodeBlockHeader className="border-0 absolute right-0 z-10 group-hover:opacity-100 opacity-0 transition-opacity duration-150 ease-in-out bg-transparent">
+											<CodeBlockHeader className="border-0 absolute inset-e-0 z-10 bg-transparent">
 												<CodeBlockCopyButton />
 											</CodeBlockHeader>
 											<CodeBlockBody>
@@ -1322,7 +1349,7 @@ export default function Page() {
 					<div className="flex items-center justify-between">
 						<Button
 							variant="link"
-							className="gap-1"
+							className="gap-1 h-auto min-w-0 shrink whitespace-normal text-start"
 							nativeButton={false}
 							render={
 								<Link
@@ -1330,7 +1357,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] lg:tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -1340,6 +1367,7 @@ export default function Page() {
 										Responsive Accessibility
 									</h2>
 									<ArrowUpRight size={16} className="mb-4" />
+									<span className="sr-only"> (opens in a new tab)</span>
 								</Link>
 							}
 						/>
@@ -1353,7 +1381,7 @@ export default function Page() {
 							<Accordion type="single" collapsible className="w-full">
 								<AccordionItem value="codeblock" className="rounded-b-xl">
 									<AccordionTrigger
-										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer [data-state=open]:border-b rounded-none"
+										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer rounded-none"
 										showArrow
 									>
 										Responsive Navigation
@@ -1367,7 +1395,7 @@ export default function Page() {
 											defaultValue={responsiveA11yCode[0].filename}
 											className="border-none rounded-none rounded-b-xl shadow-none group"
 										>
-											<CodeBlockHeader className="border-0 absolute right-0 z-10 group-hover:opacity-100 opacity-0 transition-opacity duration-150 ease-in-out bg-transparent">
+											<CodeBlockHeader className="border-0 absolute inset-e-0 z-10 bg-transparent">
 												<CodeBlockCopyButton />
 											</CodeBlockHeader>
 											<CodeBlockBody>
@@ -1397,7 +1425,7 @@ export default function Page() {
 					<div className="flex items-center justify-between">
 						<Button
 							variant="link"
-							className="gap-1"
+							className="gap-1 h-auto min-w-0 shrink whitespace-normal text-start"
 							nativeButton={false}
 							render={
 								<Link
@@ -1405,7 +1433,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] lg:tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -1415,6 +1443,7 @@ export default function Page() {
 										Accessible Data Tables
 									</h2>
 									<ArrowUpRight size={16} className="mb-4" />
+									<span className="sr-only"> (opens in a new tab)</span>
 								</Link>
 							}
 						/>
@@ -1443,7 +1472,7 @@ export default function Page() {
 							<Accordion type="single" collapsible className="w-full">
 								<AccordionItem value="codeblock" className="rounded-b-xl">
 									<AccordionTrigger
-										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer [data-state=open]:border-b rounded-none"
+										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer rounded-none"
 										showArrow
 									>
 										Data Table Example
@@ -1457,7 +1486,7 @@ export default function Page() {
 											defaultValue={accessibleDataTableCode[0].filename}
 											className="border-none rounded-none rounded-b-xl shadow-none group"
 										>
-											<CodeBlockHeader className="border-0 absolute right-0 z-10 group-hover:opacity-100 opacity-0 transition-opacity duration-150 ease-in-out bg-transparent">
+											<CodeBlockHeader className="border-0 absolute inset-e-0 z-10 bg-transparent">
 												<CodeBlockCopyButton />
 											</CodeBlockHeader>
 											<CodeBlockBody>
@@ -1487,7 +1516,7 @@ export default function Page() {
 					<div className="flex items-center justify-between">
 						<Button
 							variant="link"
-							className="gap-1"
+							className="gap-1 h-auto min-w-0 shrink whitespace-normal text-start"
 							nativeButton={false}
 							render={
 								<Link
@@ -1495,7 +1524,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] lg:tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -1505,6 +1534,7 @@ export default function Page() {
 										Motion Preferences
 									</h2>
 									<ArrowUpRight size={16} className="mb-4" />
+									<span className="sr-only"> (opens in a new tab)</span>
 								</Link>
 							}
 						/>
@@ -1521,7 +1551,7 @@ export default function Page() {
 							<Accordion type="single" collapsible className="w-full">
 								<AccordionItem value="codeblock" className="rounded-b-xl">
 									<AccordionTrigger
-										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer [data-state=open]:border-b rounded-none"
+										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer rounded-none"
 										showArrow
 									>
 										Motion Preferences CSS
@@ -1535,7 +1565,7 @@ export default function Page() {
 											defaultValue={reducedMotionCode[0].filename}
 											className="border-none rounded-none rounded-b-xl shadow-none group"
 										>
-											<CodeBlockHeader className="border-0 absolute right-0 z-10 group-hover:opacity-100 opacity-0 transition-opacity duration-150 ease-in-out bg-transparent">
+											<CodeBlockHeader className="border-0 absolute inset-e-0 z-10 bg-transparent">
 												<CodeBlockCopyButton />
 											</CodeBlockHeader>
 											<CodeBlockBody>
@@ -1565,7 +1595,7 @@ export default function Page() {
 					<div className="flex items-center justify-between">
 						<Button
 							variant="link"
-							className="gap-1"
+							className="gap-1 h-auto min-w-0 shrink whitespace-normal text-start"
 							nativeButton={false}
 							render={
 								<Link
@@ -1573,7 +1603,7 @@ export default function Page() {
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
+									<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] lg:tracking-[-0.02em] font-semibold flex items-center gap-3 pb-4 break-words">
 										<Badge
 											variant="outline"
 											className="tabular-nums aspect-square squircle-none rounded-sm"
@@ -1583,6 +1613,7 @@ export default function Page() {
 										Next.js Configuration
 									</h2>
 									<ArrowUpRight size={16} className="mb-4" />
+									<span className="sr-only"> (opens in a new tab)</span>
 								</Link>
 							}
 						/>
@@ -1596,7 +1627,7 @@ export default function Page() {
 							<Accordion type="single" collapsible className="w-full">
 								<AccordionItem value="codeblock" className="rounded-b-xl">
 									<AccordionTrigger
-										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer [data-state=open]:border-b rounded-none"
+										className="px-4 py-4 flex-row-reverse items-center justify-end [&>svg]:rotate-270 [&[data-panel-open]>svg]:rotate-360 hover:no-underline hover:cursor-pointer rounded-none"
 										showArrow
 									>
 										next.config.js
@@ -1610,7 +1641,7 @@ export default function Page() {
 											defaultValue={nextConfigA11yCode[0].filename}
 											className="border-none rounded-none rounded-b-xl shadow-none group"
 										>
-											<CodeBlockHeader className="border-0 absolute right-0 z-10 group-hover:opacity-100 opacity-0 transition-opacity duration-150 ease-in-out bg-transparent">
+											<CodeBlockHeader className="border-0 absolute inset-e-0 z-10 bg-transparent">
 												<CodeBlockCopyButton />
 											</CodeBlockHeader>
 											<CodeBlockBody>
@@ -1650,11 +1681,13 @@ export default function Page() {
 									Information must be presentable to users in ways they can perceive
 								</CardDescription>
 							</CardHeader>
-							<CardContent className="text-sm space-y-2">
-								<p>• Provide text alternatives for non-text content</p>
-								<p>• Provide captions and alternatives for multimedia</p>
-								<p>• Create content that can be presented in different ways</p>
-								<p>• Make it easier to see and hear content</p>
+							<CardContent>
+								<ul className="list-disc ps-4 space-y-2 text-sm">
+									<li>Provide text alternatives for non-text content</li>
+									<li>Provide captions and alternatives for multimedia</li>
+									<li>Create content that can be presented in different ways</li>
+									<li>Make it easier to see and hear content</li>
+								</ul>
 							</CardContent>
 						</Card>
 
@@ -1665,11 +1698,13 @@ export default function Page() {
 									Interface components must be operable by all users
 								</CardDescription>
 							</CardHeader>
-							<CardContent className="text-sm space-y-2">
-								<p>• Make all functionality available from keyboard</p>
-								<p>• Give users enough time to read and use content</p>
-								<p>• Don't use content that causes seizures</p>
-								<p>• Help users navigate and find content</p>
+							<CardContent>
+								<ul className="list-disc ps-4 space-y-2 text-sm">
+									<li>Make all functionality available from keyboard</li>
+									<li>Give users enough time to read and use content</li>
+									<li>Don’t use content that causes seizures</li>
+									<li>Help users navigate and find content</li>
+								</ul>
 							</CardContent>
 						</Card>
 
@@ -1680,11 +1715,13 @@ export default function Page() {
 									Information and interface operation must be understandable
 								</CardDescription>
 							</CardHeader>
-							<CardContent className="text-sm space-y-2">
-								<p>• Make text readable and understandable</p>
-								<p>• Make content appear and operate predictably</p>
-								<p>• Help users avoid and correct mistakes</p>
-								<p>• Provide clear instructions and error messages</p>
+							<CardContent>
+								<ul className="list-disc ps-4 space-y-2 text-sm">
+									<li>Make text readable and understandable</li>
+									<li>Make content appear and operate predictably</li>
+									<li>Help users avoid and correct mistakes</li>
+									<li>Provide clear instructions and error messages</li>
+								</ul>
 							</CardContent>
 						</Card>
 
@@ -1695,11 +1732,13 @@ export default function Page() {
 									Content must be robust enough for reliable interpretation
 								</CardDescription>
 							</CardHeader>
-							<CardContent className="text-sm space-y-2">
-								<p>• Maximize compatibility with assistive technologies</p>
-								<p>• Ensure valid, semantic HTML</p>
-								<p>• Use ARIA attributes correctly</p>
-								<p>• Test with actual assistive technologies</p>
+							<CardContent>
+								<ul className="list-disc ps-4 space-y-2 text-sm">
+									<li>Maximize compatibility with assistive technologies</li>
+									<li>Ensure valid, semantic HTML</li>
+									<li>Use ARIA attributes correctly</li>
+									<li>Test with actual assistive technologies</li>
+								</ul>
 							</CardContent>
 						</Card>
 					</div>
@@ -1717,6 +1756,7 @@ export default function Page() {
 							>
 								WCAG 2.2 Quick Reference
 								<ArrowUpRight size={16} />
+								<span className="sr-only"> (opens in a new tab)</span>
 							</Link>
 						}
 					/>
@@ -1732,6 +1772,7 @@ export default function Page() {
 							>
 								ARIA Authoring Practices
 								<ArrowUpRight size={16} />
+								<span className="sr-only"> (opens in a new tab)</span>
 							</Link>
 						}
 					/>
@@ -1743,6 +1784,7 @@ export default function Page() {
 							<Link href="https://webaim.org/" target="_blank" rel="noopener noreferrer">
 								WebAIM Resources
 								<ArrowUpRight size={16} />
+								<span className="sr-only"> (opens in a new tab)</span>
 							</Link>
 						}
 					/>
@@ -1758,6 +1800,7 @@ export default function Page() {
 							>
 								Next.js Accessibility
 								<ArrowUpRight size={16} />
+								<span className="sr-only"> (opens in a new tab)</span>
 							</Link>
 						}
 					/>

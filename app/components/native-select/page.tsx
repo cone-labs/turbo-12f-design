@@ -7,16 +7,17 @@ import {
 	NativeSelectOptGroup,
 	NativeSelectOption,
 } from "@/registry/optics/native-select";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/native-select.tsx",
 		code: componentCode,
 	},
 ];
 
-const propsData: ComponentPropsGroup[] = [
+const propsData: Array<ComponentPropsGroup> = [
 	{
 		component: "<NativeSelect />",
 		props: [
@@ -114,7 +115,7 @@ const demoComponent = (
 		<NativeSelect size="sm" aria-label="Select workflow status" defaultValue="in-progress">
 			<NativeSelectOptGroup label="Status">
 				<NativeSelectOption value="todo">Todo</NativeSelectOption>
-				<NativeSelectOption value="in-progress">In Progress</NativeSelectOption>
+				<NativeSelectOption value="in-progress">In progress</NativeSelectOption>
 				<NativeSelectOption value="done">Done</NativeSelectOption>
 			</NativeSelectOptGroup>
 		</NativeSelect>

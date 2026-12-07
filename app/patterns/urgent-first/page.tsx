@@ -1,4 +1,5 @@
-import { CheckCircle2, Hand, Loader } from "lucide-react";
+import { CheckCircle2, Hand } from "lucide-react";
+import { Spinner } from "@/registry/optics/spinner";
 import type { Metadata } from "next";
 import { DoDont, DocPage, DocSection, FactList, Specimen, Verdict } from "@/components/doc";
 import { Button } from "@/registry/optics/button";
@@ -32,8 +33,8 @@ export default function Page() {
 				<Specimen>
 					<div className="divide-y">
 						<Group title="Needs you">
-							<li className="relative flex flex-wrap items-center gap-3 py-3.5 pl-7 pr-5">
-								<span className="kerb absolute inset-y-0 left-0 w-1" aria-hidden />
+							<li className="relative flex flex-wrap items-center gap-3 py-3.5 ps-7 pe-5">
+								<span className="kerb absolute inset-y-0 inset-s-0 w-1" aria-hidden />
 								<Hand className="size-4 shrink-0" aria-hidden />
 								<div className="min-w-0 flex-1">
 									<p className="font-medium">Confirm the plan</p>
@@ -43,9 +44,13 @@ export default function Page() {
 							</li>
 						</Group>
 						<Group title="In progress">
-							<li className="flex items-center gap-3 py-3.5 pl-7 pr-5">
-								<Loader
-									className="size-4 shrink-0 text-info motion-safe:animate-spin"
+							<li className="flex items-center gap-3 py-3.5 ps-7 pe-5">
+								{/* "Running" below already states it; the spinner stays silent. */}
+								<Spinner
+									size="size-4"
+									className="shrink-0"
+									role="presentation"
+									aria-label={undefined}
 									aria-hidden
 								/>
 								<div className="min-w-0 flex-1">
@@ -55,7 +60,7 @@ export default function Page() {
 							</li>
 						</Group>
 						<Group title="Done">
-							<li className="chequered flex items-center gap-3 py-3.5 pl-7 pr-5">
+							<li className="chequered flex items-center gap-3 py-3.5 ps-7 pe-5">
 								<CheckCircle2 className="size-4 shrink-0 text-success" aria-hidden />
 								<div className="min-w-0 flex-1">
 									<p className="font-medium">Ask</p>

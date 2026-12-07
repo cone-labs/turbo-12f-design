@@ -23,7 +23,7 @@ export default function Page() {
 						<Code>font-size-adjust</Code>) ship only as progressive enhancement, behind{" "}
 						<Code>@supports</Code> or a feature check, with the page complete without them. No
 						polyfill loads unconditionally. Before building a UI pattern, search the guidance:{" "}
-						<Code>npx -y modern-web-guidance@latest search "&lt;capability&gt;"</Code>.
+						<Code>npx -y modern-web-guidance@latest search &quot;&lt;capability&gt;&quot;</Code>.
 					</p>
 				</Prose>
 			</DocSection>
@@ -110,7 +110,7 @@ export default function Page() {
 						{
 							term: "Tables",
 							detail:
-								"A real <table> with <th scope>, a sticky header, numbers right-aligned in tabular figures. A narrow container stacks rows with labels; a scrolling wrapper is a labelled region with tabindex=0. Long cells truncate and reveal on hover and focus, never through title. (responsive-table, single-line-overflow)",
+								"A real <table> with <th scope>, a sticky header, numbers end-aligned in tabular figures. A narrow container stacks rows with labels; a scrolling wrapper is a labelled region with tabindex=0. Long cells truncate and reveal on hover and focus, never through title. (responsive-table, single-line-overflow)",
 						},
 						{
 							term: "Scrollbars",
@@ -127,7 +127,7 @@ export default function Page() {
 						{
 							term: "Motion",
 							detail:
-								"Animate transform and opacity. Reduced motion is decided per animation, next to it: spatial motion goes inside prefers-reduced-motion: no-preference, a spinner slows down under reduce, colour transitions stay. Never a global animation-duration: 0.01ms. (motion)",
+								"Animate transform and opacity. Reduced motion is decided per animation, next to it: spatial motion goes inside prefers-reduced-motion: no-preference, a spinner keeps only its opacity pulse under reduce, colour transitions stay. Never a global animation-duration: 0.01ms. (motion)",
 						},
 						{
 							term: "Forced colours",

@@ -96,6 +96,12 @@
   --diagram-warning-bg: rgba(169, 78, 8, 0.09);
   --diagram-error: #be123c;
   --diagram-error-bg: rgba(190, 18, 60, 0.08);
+
+  /* Motion easing (DESIGN: ease out; nothing bounces). Mapped to Tailwind's ease-out, ease-in-out and
+     ease-drawer in app/globals.css. */
+  --motion-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --motion-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --motion-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 .dark {

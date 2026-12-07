@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import * as React from "react";
 import { Star } from "lucide-react";
-import { motion } from "motion/react";
 import { cn } from "@/registry/optics/lib/utils";
+import { useDirection } from "@/registry/optics/direction";
 
 export interface StarRatingProps {
 	totalStars?: number;
@@ -12,7 +12,15 @@ export interface StarRatingProps {
 	size?: "sm" | "md" | "lg";
 	className?: string;
 	disabled?: boolean;
+	/** Names the group for assistive tech. */
+	"aria-label"?: string;
 }
+
+const starSizes: Record<NonNullable<StarRatingProps["size"]>, string> = {
+	sm: "size-4",
+	md: "size-6",
+	lg: "size-8",
+};
 
 export function StarRating({
 	totalStars = 5,
@@ -21,58 +29,89 @@ export function StarRating({
 	size = "md",
 	className = "",
 	disabled = false,
+	"aria-label": ariaLabel = "Rating",
 }: StarRatingProps) {
-	const [rating, setRating] = useState(defaultValue);
-	const [hover, setHover] = useState(0);
+	const [rating, setRating] = React.useState(defaultValue);
+	const [hover, setHover] = React.useState(0);
+	const starRefs = React.useRef<Array<HTMLButtonElement | null>>([]);
+	const dir = useDirection();
 
 	const handleRating = (star: number) => {
-		if (disabled) return;
+		if (disabled) {
+			return;
+		}
 		setRating(star);
 		onRate?.(star);
 	};
 
-	const starSizes: Record<NonNullable<StarRatingProps["size"]>, string> = {
-		sm: "h-4 w-4",
-		md: "h-6 w-6",
-		lg: "h-8 w-8",
+	// Radio-group keys: arrows move and select (wrapping), Home and End jump to the ends.
+	const handleKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, star: number) => {
+		const forward = dir === "rtl" ? "ArrowLeft" : "ArrowRight";
+		const backward = dir === "rtl" ? "ArrowRight" : "ArrowLeft";
+		let next: number | null = null;
+		if (event.key === forward || event.key === "ArrowUp") {
+			next = star === totalStars ? 1 : star + 1;
+		} else if (event.key === backward || event.key === "ArrowDown") {
+			next = star === 1 ? totalStars : star - 1;
+		} else if (event.key === "Home") {
+			next = 1;
+		} else if (event.key === "End") {
+			next = totalStars;
+		}
+		if (next === null) {
+			return;
+		}
+		event.preventDefault();
+		handleRating(next);
+		starRefs.current[next - 1]?.focus();
 	};
 
+	// Roving tab stop: the checked star, or the first one before any rating.
+	const tabStop = rating > 0 ? rating : 1;
+
 	return (
-		<div className={cn("flex items-center gap-2", disabled && "opacity-50", className)}>
-			{Array.from({ length: totalStars }, (_, index) => index + 1).map((star) => (
-				<motion.button
-					key={star}
-					type="button"
-					className={cn(
-						"relative focus-visible:outline-none focus-visible:ring-2",
-						"focus-visible:ring-ring focus-visible:ring-offset-2",
-						disabled && "cursor-not-allowed",
-					)}
-					onClick={() => handleRating(star)}
-					onMouseEnter={() => !disabled && setHover(star)}
-					onMouseLeave={() => !disabled && setHover(0)}
-					whileHover={!disabled ? { scale: 1.3, rotate: -10 } : undefined}
-					whileTap={!disabled ? { scale: 0.9, rotate: 15 } : undefined}
-					disabled={disabled}
-				>
-					<motion.div
+		<div
+			role="radiogroup"
+			aria-label={ariaLabel}
+			aria-disabled={disabled || undefined}
+			className={cn("flex items-center gap-2", disabled && "opacity-50", className)}
+		>
+			{Array.from({ length: totalStars }, (_, index) => index + 1).map((star) => {
+				const filled = (hover || rating) >= star;
+				return (
+					<button
+						key={star}
+						ref={(node) => {
+							starRefs.current[star - 1] = node;
+						}}
+						type="button"
+						role="radio"
+						aria-checked={rating === star}
+						aria-label={`${star} of ${totalStars} stars`}
+						tabIndex={star === tabStop ? 0 : -1}
 						className={cn(
-							"transition-colors duration-300",
-							(hover || rating) >= star ? "text-warning" : "text-muted",
+							"relative rounded-sm transition-[color,transform] duration-150 ease-out motion-safe:active:scale-[0.97]",
+							// Filled stars are solid primary; empty ones are an outline, so state isn't colour alone.
+							filled ? "text-primary" : "text-input",
+							disabled && "cursor-not-allowed",
 						)}
-						initial={{ scale: 1 }}
-						animate={{
-							scale: (hover || rating) >= star ? 1.2 : 1,
-						}}
-						transition={{
-							duration: 0.3,
-							ease: "easeOut",
-						}}
+						onClick={() => handleRating(star)}
+						onKeyDown={(event) => handleKeyDown(event, star)}
+						onMouseEnter={() => !disabled && setHover(star)}
+						onMouseLeave={() => !disabled && setHover(0)}
+						disabled={disabled}
 					>
-						<Star className={cn(starSizes[size], "fill-current stroke-[1.5px]")} />
-					</motion.div>
-				</motion.button>
-			))}
+						<Star
+							aria-hidden
+							className={cn(
+								starSizes[size],
+								"stroke-[1.5px] transition-[fill] duration-150",
+								filled ? "fill-current" : "fill-transparent",
+							)}
+						/>
+					</button>
+				);
+			})}
 		</div>
 	);
 }

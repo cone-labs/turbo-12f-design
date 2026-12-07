@@ -4,9 +4,10 @@ import generatedProps from "@/registry/optics/dist/radio-group.json";
 import componentCode from "@/registry/optics/dist/radio-group.tsx.txt";
 import { Label } from "@/registry/optics/label";
 import { RadioGroup, RadioGroupItem } from "@/registry/optics/radio-group";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/radio-group.tsx",
 		code: componentCode,

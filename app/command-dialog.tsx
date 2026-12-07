@@ -1,17 +1,9 @@
 "use client";
 
-import {
-	ArrowDown,
-	ArrowUp,
-	Bot,
-	Circle,
-	CircleDashed,
-	FileText,
-	Folder,
-	LayoutGrid,
-} from "lucide-react";
+import { Bot, CircleDashed, FileText, Folder, LayoutGrid, SearchIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
-import * as React from "react";
+import { useState, useSyncExternalStore } from "react";
+import type { ComponentType } from "react";
 import type { NavLinkGroup } from "@/app/layout-content";
 import { cn } from "@/lib/utils";
 import { Button } from "@/registry/optics/button";
@@ -27,19 +19,32 @@ import { DialogFooter } from "@/registry/optics/dialog";
 import { Kbd } from "@/registry/optics/kbd";
 
 export interface CommandDialogComponentProps {
-	links: NavLinkGroup[];
+	links: Array<NavLinkGroup>;
+	/** Applied to the full-width search trigger shown from `lg` up. */
 	className?: string;
 }
 
+const groupIcons: Record<string, ComponentType> = {
+	"AI elements": Bot,
+	Collections: Folder,
+	Blocks: LayoutGrid,
+	Components: CircleDashed,
+};
+
+const subscribeNoop = () => () => {};
+const isApplePlatform = () => /Mac|iPhone|iPad|iPod/.test(navigator.userAgent);
+
 export function CommandDialogComponent({ links, className }: CommandDialogComponentProps) {
-	const [open, setOpen] = React.useState(false);
+	const [open, setOpen] = useState(false);
 	const router = useRouter();
+	// ⌘ on Apple platforms, Ctrl elsewhere; the hotkey itself already maps `cmd` to both.
+	const isApple = useSyncExternalStore(subscribeNoop, isApplePlatform, () => true);
 
 	return (
 		<>
 			<Button
 				className={cn(
-					"text-muted-foreground text-xs justify-between pr-1.5 gap-2",
+					"text-muted-foreground text-xs justify-between pe-1.5 gap-2",
 					open && "!scale-[0.97] !ring-[3px] !ring-ring/25",
 					className,
 				)}
@@ -47,24 +52,28 @@ export function CommandDialogComponent({ links, className }: CommandDialogCompon
 				size="lg"
 				onClick={() => setOpen(true)}
 			>
-				<span className="items-center text-xs pr-2 ">Search the site ...</span>{" "}
-				<Kbd
-					useHotkey
-					hotkey="cmd+J"
-					onHotkeyPress={() => setOpen(true)}
-					className=""
-					variant="legacy"
-				>
-					⌘ J
+				<span className="items-center text-xs pe-2">Search the site…</span>{" "}
+				<Kbd useHotkey hotkey="cmd+J" onHotkeyPress={() => setOpen(true)} variant="legacy">
+					{isApple ? "⌘J" : "Ctrl J"}
 				</Kbd>
 			</Button>
+			<Button
+				variant="ghost"
+				size="icon"
+				className="lg:hidden"
+				aria-label="Search the site"
+				onClick={() => setOpen(true)}
+			>
+				<SearchIcon />
+			</Button>
 			<CommandDialog open={open} onOpenChange={setOpen} className="w-full">
-				<CommandInput className="" placeholder="Search the site..." />
+				<CommandInput placeholder="Search the site…" />
 				<CommandList className="bg-background py-2">
-					<CommandEmpty>No results found. Please try again.</CommandEmpty>
-					{links.map((link) => (
-						<React.Fragment key={link.name}>
-							<CommandGroup heading={link.name}>
+					<CommandEmpty>No pages match. Try a component or foundation name.</CommandEmpty>
+					{links.map((link) => {
+						const Icon = groupIcons[link.name] ?? FileText;
+						return (
+							<CommandGroup key={link.name || "more"} heading={link.name || "More"}>
 								{link.items.map(
 									(item) =>
 										!item.disabled && (
@@ -76,69 +85,23 @@ export function CommandDialogComponent({ links, className }: CommandDialogCompon
 													router.push(item.href);
 												}}
 											>
-												{link.name === "Core" ? (
-													<Circle />
-												) : link.name === "Resources" ? (
-													<FileText />
-												) : link.name === "Collections" ? (
-													<Folder />
-												) : link.name === "Blocks" ? (
-													<LayoutGrid />
-												) : link.name === "Components" ? (
-													<CircleDashed />
-												) : (
-													<Bot />
-												)}
-
+												<Icon />
 												<span>{item.name}</span>
 											</CommandItem>
 										),
 								)}
 							</CommandGroup>
-						</React.Fragment>
-					))}
+						);
+					})}
 				</CommandList>
 				<DialogFooter className="bg-background flex items-center justify-between! border-t p-2! sm:mx-0">
-					<Button
-						className="text-muted-foreground text-xs pl-0.25 disabled:opacity-100"
-						variant="ghost"
-						size="lg"
-						disabled
-					>
-						<Kbd
-							useHotkey
-							hotkey="ArrowUp"
-							onHotkeyPress={() => setOpen(false)}
-							className="mt-1 shadow-none aspect-square size-7"
-						>
-							<ArrowUp className="size-3!" />
-						</Kbd>
-						<Kbd
-							useHotkey
-							hotkey="ArrowDown"
-							onHotkeyPress={() => setOpen(false)}
-							className="mt-1 shadow-none aspect-square size-7"
-						>
-							<ArrowDown className="size-3!" />
-						</Kbd>{" "}
-						Navigate
-					</Button>
-					<Button
-						className="text-muted-foreground text-xs pr-0.25"
-						variant="ghost"
-						size="lg"
-						onClick={() => setOpen(false)}
-					>
-						Go to page{" "}
-						<Kbd
-							useHotkey
-							hotkey="Enter"
-							onHotkeyPress={() => setOpen(false)}
-							className="aspect-auto mt-1 shadow-none"
-						>
-							&#9166; Enter
-						</Kbd>
-					</Button>
+					<p className="flex items-center gap-1.5 text-xs text-muted-foreground">
+						<Kbd>↑</Kbd>
+						<Kbd>↓</Kbd> Navigate
+					</p>
+					<p className="flex items-center gap-1.5 text-xs text-muted-foreground">
+						Go to page <Kbd>↵ Enter</Kbd>
+					</p>
 				</DialogFooter>
 			</CommandDialog>
 		</>

@@ -10,9 +10,10 @@ import {
 } from "@/registry/optics/combobox";
 import generatedProps from "@/registry/optics/dist/combobox.json";
 import componentCode from "@/registry/optics/dist/combobox.tsx.txt";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/combobox.tsx",
 		code: componentCode,
@@ -23,7 +24,7 @@ const frameworks = ["Next.js", "SvelteKit", "Nuxt.js", "Remix", "Astro"];
 
 const demoComponent = (
 	<Combobox items={frameworks}>
-		<ComboboxInput placeholder="Select a framework..." showClear className="w-64" />
+		<ComboboxInput aria-label="Framework" placeholder="Next.js" showClear className="w-64" />
 		<ComboboxContent>
 			<ComboboxEmpty>No frameworks found.</ComboboxEmpty>
 			<ComboboxList>

@@ -11,9 +11,10 @@ import {
 } from "@/registry/optics/carousel";
 import generatedProps from "@/registry/optics/dist/carousel.json";
 import componentCode from "@/registry/optics/dist/carousel.tsx.txt";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/carousel.tsx",
 		code: componentCode,
@@ -23,7 +24,7 @@ const componentFiles: ManualFile[] = [
 const slides = [1, 2, 3, 4, 5];
 
 const demoComponent = (
-	<Carousel className="w-full max-w-xs">
+	<Carousel aria-label="Featured slides" className="w-full max-w-xs">
 		<CarouselContent>
 			{slides.map((slide) => (
 				<CarouselItem key={slide}>

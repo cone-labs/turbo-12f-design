@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { ComponentConfig, type ComponentConfigData } from "@/app/components/layout";
+import { ComponentConfig } from "@/app/components/layout";
+import type { ComponentConfigData } from "@/app/components/layout";
 import type { ManualFile } from "@/components/installation-guide";
 import {
 	FinishedBlock,
@@ -18,7 +19,7 @@ import componentCode from "@/registry/optics/dist/blocks/finished-block.tsx.txt"
 import utilsCode from "@/registry/optics/dist/lib/utils.ts.txt";
 import componentCss from "@/registry/optics/dist/styles/finished-block.css.txt";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/blocks/finished-block.tsx",
 		code: componentCode,
@@ -37,25 +38,25 @@ const componentFiles: ManualFile[] = [
 
 const FINISHED_ITEMS = [
 	{
-		id: "pr-46",
+		id: "pe-46",
 		title: "Polish All Projects divider, chequered contrast, and heatmap cells",
 		project: "turbo-12f",
 		updated: "14m ago",
 	},
 	{
-		id: "pr-42",
+		id: "pe-42",
 		title: "Add team activity heatmap tooltip and keyboard navigation",
 		project: "turbo-12f",
 		updated: "3h ago",
 	},
 	{
-		id: "pr-39",
+		id: "pe-39",
 		title: "Sync danger token, layout docs, and Optics accessibility fixes",
 		project: "turbo-12f-design",
 		updated: "Yesterday",
 	},
 	{
-		id: "pr-35",
+		id: "pe-35",
 		title: "Preserve Settings sidebar state when navigating to Operator tools",
 		project: "turbo-12f",
 		updated: "2d ago",
@@ -90,7 +91,7 @@ function FinishedBlockDemo() {
 						<FinishedBlockItem key={row.id} className="flex-wrap gap-y-0.5">
 							<span className="min-w-0 flex-[1_1_12rem] wrap-anywhere">{row.title}</span>
 							<span className="flex flex-wrap gap-x-2 text-xs">
-								<span className="text-muted-foreground/80">{row.project}</span>
+								<span className="text-muted-foreground">{row.project}</span>
 								<span className="tabular-nums">{row.updated}</span>
 							</span>
 						</FinishedBlockItem>
@@ -115,13 +116,13 @@ const demoImportsAndSetup = `import {
 
 const rows = [
 	{
-		id: "pr-46",
+		id: "pe-46",
 		title: "Polish All Projects divider, chequered contrast, and heatmap cells",
 		project: "turbo-12f",
 		updated: "14m ago",
 	},
 	{
-		id: "pr-42",
+		id: "pe-42",
 		title: "Add team activity heatmap tooltip and keyboard navigation",
 		project: "turbo-12f",
 		updated: "3h ago",
@@ -141,7 +142,7 @@ function FinishedBlockDemo() {
 					<FinishedBlockItem key={row.id} className="flex-wrap gap-y-0.5">
 						<span className="min-w-0 flex-[1_1_12rem] wrap-anywhere">{row.title}</span>
 						<span className="flex flex-wrap gap-x-2 text-xs">
-							<span className="text-muted-foreground/80">{row.project}</span>
+							<span className="text-muted-foreground">{row.project}</span>
 							<span className="tabular-nums">{row.updated}</span>
 						</span>
 					</FinishedBlockItem>

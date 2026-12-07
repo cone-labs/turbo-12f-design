@@ -1,6 +1,6 @@
 "use client";
 
-import { Info } from "lucide-react";
+import { TriangleAlert } from "lucide-react";
 import type { ManualFile } from "@/components/installation-guide";
 import {
 	AlertDialog,
@@ -14,12 +14,13 @@ import {
 	AlertDialogTitle,
 	AlertDialogTrigger,
 } from "@/registry/optics/alert-dialog";
-import { Button } from "@/registry/optics/button";
+import { Button, buttonVariants } from "@/registry/optics/button";
 import generatedProps from "@/registry/optics/dist/alert-dialog.json";
 import componentCode from "@/registry/optics/dist/alert-dialog.tsx.txt";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/alert-dialog.tsx",
 		code: componentCode,
@@ -28,23 +29,24 @@ const componentFiles: ManualFile[] = [
 
 const demoComponent = (
 	<AlertDialog>
-		<AlertDialogTrigger render={<Button variant="raised">Show Dialog</Button>} />
+		<AlertDialogTrigger render={<Button variant="raised">Delete account</Button>} />
 		<AlertDialogContent>
 			<AlertDialogHeader>
 				<AlertDialogIcon>
-					<div className="p-2 rounded-full squircle-none flex items-center justify-center shadow-md bg-success/20">
-						<Info className="text-success" />
+					<div className="p-2 rounded-full squircle-none flex items-center justify-center shadow-md bg-destructive/10">
+						<TriangleAlert className="text-destructive" />
 					</div>
-					<AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+					<AlertDialogTitle>Delete your account?</AlertDialogTitle>
 				</AlertDialogIcon>
 				<AlertDialogDescription>
-					This action cannot be undone. This will permanently delete your account and remove your
-					data from our servers.
+					Your projects, files and billing history will be permanently deleted. You can’t undo this.
 				</AlertDialogDescription>
 			</AlertDialogHeader>
 			<AlertDialogFooter>
 				<AlertDialogCancel>Cancel</AlertDialogCancel>
-				<AlertDialogAction>Continue</AlertDialogAction>
+				<AlertDialogAction className={buttonVariants({ variant: "destructive" })}>
+					Delete account
+				</AlertDialogAction>
 			</AlertDialogFooter>
 		</AlertDialogContent>
 	</AlertDialog>
@@ -61,8 +63,8 @@ const componentConfig: ComponentConfigData = {
 	content: {
 		children: demoComponent,
 		imports: `import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogIcon, AlertDialogTitle, AlertDialogTrigger } from "@/components/optics/alert-dialog";
-import { Button } from "@/components/optics/button";
-import { Info } from "lucide-react";`,
+import { Button, buttonVariants } from "@/components/optics/button";
+import { TriangleAlert } from "lucide-react";`,
 		filename: "alert-dialog.tsx",
 	},
 	installation: {

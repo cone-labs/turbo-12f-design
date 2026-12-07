@@ -1,18 +1,18 @@
 import * as React from "react";
 
-export interface CommonControlledStateProps<T, Rest extends unknown[] = unknown[]> {
+export interface CommonControlledStateProps<T, Rest extends Array<unknown> = Array<unknown>> {
 	value?: T;
 	defaultValue?: T;
 	onChange?: (value: T, ...args: Rest) => void;
 }
 
-export function useControlledState<T, Rest extends unknown[] = unknown[]>(
+export function useControlledState<T, Rest extends Array<unknown> = Array<unknown>>(
 	props: CommonControlledStateProps<T, Rest> & { defaultValue: T },
 ): readonly [T, (next: T, ...args: Rest) => void];
-export function useControlledState<T, Rest extends unknown[] = unknown[]>(
+export function useControlledState<T, Rest extends Array<unknown> = Array<unknown>>(
 	props: CommonControlledStateProps<T, Rest>,
 ): readonly [T | undefined, (next: T, ...args: Rest) => void];
-export function useControlledState<T, Rest extends unknown[] = unknown[]>(
+export function useControlledState<T, Rest extends Array<unknown> = Array<unknown>>(
 	props: CommonControlledStateProps<T, Rest>,
 ): readonly [T | undefined, (next: T, ...args: Rest) => void] {
 	const { value, defaultValue, onChange } = props;
@@ -25,7 +25,9 @@ export function useControlledState<T, Rest extends unknown[] = unknown[]>(
 	const [previousValue, setPreviousValue] = React.useState(value);
 	if (value !== previousValue) {
 		setPreviousValue(value);
-		if (value !== undefined) setInternalState(value);
+		if (value !== undefined) {
+			setInternalState(value);
+		}
 	}
 
 	const setState = React.useCallback(

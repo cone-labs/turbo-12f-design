@@ -4,9 +4,10 @@ import { Button } from "@/registry/optics/button";
 import generatedProps from "@/registry/optics/dist/timezone.json";
 import componentCode from "@/registry/optics/dist/timezone.tsx.txt";
 import { Timezone } from "@/registry/optics/timezone";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/timezone.tsx",
 		code: componentCode,
@@ -16,7 +17,7 @@ const componentFiles: ManualFile[] = [
 const demoComponent = (
 	<Timezone
 		timestamp={Date.now() - 5 * 60 * 1000}
-		render={<Button variant="raised">Open Timezone</Button>}
+		render={<Button variant="raised">Open timezone</Button>}
 	/>
 );
 

@@ -4,9 +4,10 @@ import { Button } from "@/registry/optics/button";
 import generatedProps from "@/registry/optics/dist/toast.json";
 import componentCode from "@/registry/optics/dist/toast.tsx.txt";
 import { Toaster, toast } from "@/registry/optics/toast";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/toast.tsx",
 		code: componentCode,
@@ -31,8 +32,8 @@ const demoComponent = (
 			onClick={() =>
 				toast.add({
 					type: "success",
-					title: "Success!",
-					description: "Your action was completed successfully.",
+					title: "Changes saved",
+					description: "Your profile is up to date.",
 				})
 			}
 		>
@@ -43,8 +44,12 @@ const demoComponent = (
 			onClick={() =>
 				toast.add({
 					type: "error",
-					title: "Error",
-					description: "Something went wrong.",
+					title: "Unable to save",
+					description: "Check your connection and try again.",
+					actionProps: {
+						children: "Try again",
+						onClick: () => toast.add({ type: "success", title: "Changes saved" }),
+					},
 				})
 			}
 		>
@@ -67,8 +72,8 @@ const demoComponent = (
 			onClick={() =>
 				toast.add({
 					type: "warning",
-					title: "Warning",
-					description: "Please be careful.",
+					title: "Storage almost full",
+					description: "You've used 90% of 5 GB.",
 				})
 			}
 		>
@@ -79,7 +84,7 @@ const demoComponent = (
 			onClick={() =>
 				toast.add({
 					type: "loading",
-					title: "Loading...",
+					title: "Saving…",
 					description: "Syncing your latest changes.",
 				})
 			}

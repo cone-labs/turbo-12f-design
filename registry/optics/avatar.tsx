@@ -1,6 +1,7 @@
 "use client";
 
-import Image, { type ImageProps } from "next/image";
+import Image from "next/image";
+import type { ImageProps } from "next/image";
 import * as React from "react";
 import { Avatar as AvatarPrimitive } from "@base-ui/react/avatar";
 import type { TooltipPositioner } from "@base-ui/react/tooltip";
@@ -77,7 +78,13 @@ function Avatar({
 
 	return (
 		<Tooltip>
-			<TooltipTrigger render={renderAvatar} />
+			{/* A span takes no focus by itself; the tooltip must open from the keyboard too. */}
+			<TooltipTrigger
+				render={renderAvatar}
+				tabIndex={0}
+				role={typeof title === "string" ? "img" : undefined}
+				aria-label={typeof title === "string" ? title : undefined}
+			/>
 			<TooltipContent
 				side={tooltipSide}
 				sideOffset={tooltipSideOffset}
@@ -94,10 +101,12 @@ export type AvatarStackItem = {
 	title?: React.ReactNode;
 	image: ImageProps["src"];
 	fallback: React.ReactNode;
+	/** Alt text for this avatar; falls back to empty (decorative). */
+	alt?: string;
 };
 
 export type AvatarStackProps = Omit<AvatarImageProps, "src"> & {
-	data?: AvatarStackItem[];
+	data?: Array<AvatarStackItem>;
 };
 
 function AvatarStack({ data = [], width = 50, height = 50, alt = "", ...props }: AvatarStackProps) {
@@ -105,7 +114,13 @@ function AvatarStack({ data = [], width = 50, height = 50, alt = "", ...props }:
 		<div className="flex items-center -space-x-2">
 			{data.map((item, index) => (
 				<Avatar title={item.title} key={index}>
-					<AvatarImage src={item.image} width={width} height={height} alt={alt} {...props} />
+					<AvatarImage
+						src={item.image}
+						width={width}
+						height={height}
+						{...props}
+						alt={item.alt ?? alt}
+					/>
 					<AvatarFallback>{item.fallback}</AvatarFallback>
 				</Avatar>
 			))}
@@ -172,8 +187,9 @@ function AvatarBadge({ className = "", ...props }: React.ComponentProps<"span">)
 		<span
 			data-slot="avatar-badge"
 			className={cn(
-				"bg-primary text-primary-foreground ring-background absolute right-0 bottom-0 z-30 inline-flex items-center justify-center rounded-full bg-blend-color ring-2 select-none squircle-none",
-				"group-data-[size=sm]/avatar:size-2 group-data-[size=sm]/avatar:[&>svg]:hidden",
+				"bg-primary text-primary-foreground ring-background absolute inset-e-0 bottom-0 z-30 inline-flex items-center justify-center rounded-full bg-blend-color ring-2 select-none squircle-none",
+				// The icon is the badge's non-colour cue, so it stays at every size.
+				"group-data-[size=sm]/avatar:size-2.5 group-data-[size=sm]/avatar:[&>svg]:size-2",
 				"group-data-[size=default]/avatar:size-2.5 group-data-[size=default]/avatar:[&>svg]:size-2",
 				"group-data-[size=lg]/avatar:size-3 group-data-[size=lg]/avatar:[&>svg]:size-2",
 				className,

@@ -6,9 +6,10 @@ import { ForesightLink as Link } from "@/components/link";
 import { Button } from "@/registry/optics/button";
 import generatedProps from "@/registry/optics/dist/button.json";
 import componentCode from "@/registry/optics/dist/button.tsx.txt";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/button.tsx",
 		code: componentCode,
@@ -29,13 +30,13 @@ const demoComponent = (
 		<Button variant="destructive">Destructive</Button>
 		<Button variant="raised">Raised</Button>
 		<Button size="lg">Large</Button>
-		<Button size="icon-lg">
+		<Button size="icon-lg" aria-label="Add sparkle">
 			<Sparkle />
 		</Button>
-		<Button size="icon">
+		<Button size="icon" aria-label="Add sparkle">
 			<Sparkle />
 		</Button>
-		<Button size="icon-sm">
+		<Button size="icon-sm" aria-label="Add sparkle">
 			<Sparkle />
 		</Button>
 		<Button size="sm">Small</Button>
@@ -45,7 +46,7 @@ const demoComponent = (
 			render={
 				<Link href="#">
 					Link
-					<ArrowUpRight size={16} className="-ml-1" />
+					<ArrowUpRight size={16} className="-ms-1" />
 				</Link>
 			}
 		/>

@@ -4,9 +4,10 @@ import type { ManualFile } from "@/components/installation-guide";
 import generatedProps from "@/registry/optics/dist/marker.json";
 import componentCode from "@/registry/optics/dist/marker.tsx.txt";
 import { Marker, MarkerContent, MarkerIcon } from "@/registry/optics/marker";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/marker.tsx",
 		code: componentCode,

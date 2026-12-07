@@ -1,15 +1,16 @@
 "use client";
-import * as React from "react";
+import { createContext, useContext, useState } from "react";
+import type { Dispatch, ReactNode, SetStateAction } from "react";
 
 interface SidebarWidthContextValue {
 	sidebarWidth: number;
-	setSidebarWidth: React.Dispatch<React.SetStateAction<number>>;
+	setSidebarWidth: Dispatch<SetStateAction<number>>;
 }
 
-const SidebarWidthContext = React.createContext<SidebarWidthContextValue | undefined>(undefined);
+const SidebarWidthContext = createContext<SidebarWidthContextValue | undefined>(undefined);
 
-export function SidebarWidthProvider({ children }: { children: React.ReactNode }) {
-	const [sidebarWidth, setSidebarWidth] = React.useState(0);
+export function SidebarWidthProvider({ children }: { children: ReactNode }) {
+	const [sidebarWidth, setSidebarWidth] = useState(0);
 
 	return (
 		<SidebarWidthContext.Provider value={{ sidebarWidth, setSidebarWidth }}>
@@ -19,7 +20,7 @@ export function SidebarWidthProvider({ children }: { children: React.ReactNode }
 }
 
 export function useSidebarWidth(): SidebarWidthContextValue {
-	const context = React.useContext(SidebarWidthContext);
+	const context = useContext(SidebarWidthContext);
 
 	if (!context) {
 		throw new Error("useSidebarWidth must be used within SidebarWidthProvider");

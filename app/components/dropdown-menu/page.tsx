@@ -16,7 +16,8 @@ import {
 	DropdownMenuSubTrigger,
 	DropdownMenuTrigger,
 } from "@/registry/optics/dropdown-menu";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
 const componentFiles = [
 	{
@@ -27,9 +28,9 @@ const componentFiles = [
 
 const demoComponent = (
 	<DropdownMenu>
-		<DropdownMenuTrigger render={<Button variant="raised">Open Menu</Button>} />
+		<DropdownMenuTrigger render={<Button variant="raised">Open menu</Button>} />
 		<DropdownMenuContent className="w-56" align="start">
-			<DropdownMenuLabel>My Account</DropdownMenuLabel>
+			<DropdownMenuLabel>My account</DropdownMenuLabel>
 			<DropdownMenuGroup>
 				<DropdownMenuItem>
 					Profile
@@ -58,13 +59,13 @@ const demoComponent = (
 							<DropdownMenuItem>Email</DropdownMenuItem>
 							<DropdownMenuItem>Message</DropdownMenuItem>
 							<DropdownMenuSeparator />
-							<DropdownMenuItem>More...</DropdownMenuItem>
+							<DropdownMenuItem>More…</DropdownMenuItem>
 						</DropdownMenuSubContent>
 					</DropdownMenuPortal>
 				</DropdownMenuSub>
 				<DropdownMenuItem>
 					New Team
-					<DropdownMenuShortcut>⌘+T</DropdownMenuShortcut>
+					<DropdownMenuShortcut>⌘T</DropdownMenuShortcut>
 				</DropdownMenuItem>
 			</DropdownMenuGroup>
 			<DropdownMenuSeparator />

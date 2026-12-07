@@ -2,28 +2,29 @@
 
 import { RotateCcwIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { ComponentConfig, type ComponentConfigData } from "@/app/components/layout";
+import { ComponentConfig } from "@/app/components/layout";
+import type { ComponentConfigData } from "@/app/components/layout";
 import type { ManualFile } from "@/components/installation-guide";
 import {
 	Subagent,
 	SubagentContent,
 	SubagentHeader,
 	SubagentResult,
-	type SubagentStatus,
 	SubagentToolCall,
 } from "@/registry/optics/ai-elements/subagent";
+import type { SubagentStatus } from "@/registry/optics/ai-elements/subagent";
 import { Button } from "@/registry/optics/button";
 import generatedProps from "@/registry/optics/dist/ai-elements/subagent.json";
 import componentCode from "@/registry/optics/dist/ai-elements/subagent.tsx.txt";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/ai-elements/subagent.tsx",
 		code: componentCode,
 	},
 ];
 
-const STATUS_OPTIONS: { value: SubagentStatus; label: string }[] = [
+const STATUS_OPTIONS: Array<{ value: SubagentStatus; label: string }> = [
 	{ value: "running", label: "Running" },
 	{ value: "completed", label: "Completed" },
 	{ value: "error", label: "Error" },
@@ -72,6 +73,7 @@ function SubagentDemo() {
 							type="button"
 							size="xs"
 							variant={status === option.value ? "default" : "outline"}
+							aria-pressed={status === option.value}
 							onClick={() => handleSelectStatus(option.value)}
 						>
 							{option.label}
@@ -103,7 +105,7 @@ function SubagentDemo() {
 							status={status}
 							summary={
 								status === "running"
-									? "Checking barrel exports and prop types..."
+									? "Checking barrel exports and prop types…"
 									: status === "error"
 										? "Type mismatch in SubagentResult props"
 										: "All 5 exported symbols verified"
@@ -119,7 +121,7 @@ function SubagentDemo() {
 							}
 						>
 							{status === "running"
-								? "Streaming tool results from subagent..."
+								? "Streaming tool results from subagent…"
 								: status === "error"
 									? "Subagent stopped with 1 error while verifying component exports."
 									: "Verified trace primitives, collapsible state, and exported TypeScript types."}
@@ -194,6 +196,7 @@ function SubagentDemo() {
 							type="button"
 							size="xs"
 							variant={status === option.value ? "default" : "outline"}
+							aria-pressed={status === option.value}
 							onClick={() => handleSelectStatus(option.value)}
 						>
 							{option.label}
@@ -225,7 +228,7 @@ function SubagentDemo() {
 							status={status}
 							summary={
 								status === "running"
-									? "Checking barrel exports and prop types..."
+									? "Checking barrel exports and prop types…"
 									: status === "error"
 										? "Type mismatch in SubagentResult props"
 										: "All 5 exported symbols verified"
@@ -241,7 +244,7 @@ function SubagentDemo() {
 							}
 						>
 							{status === "running"
-								? "Streaming tool results from subagent..."
+								? "Streaming tool results from subagent…"
 								: status === "error"
 									? "Subagent stopped with 1 error while verifying component exports."
 									: "Verified trace primitives, collapsible state, and exported TypeScript types."}

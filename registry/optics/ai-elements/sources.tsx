@@ -4,7 +4,6 @@ import type * as React from "react";
 import { ArrowUpRightIcon, GlobeIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import { Badge } from "@/registry/optics/badge";
 import type { Collapsible } from "@/registry/optics/collapsible";
 import {
 	Trace,
@@ -67,11 +66,10 @@ function SourcesTrigger({ className = "", count, icon, children, ...props }: Sou
 				<TraceLine>
 					<TraceIcon>{icon ?? <GlobeIcon />}</TraceIcon>
 					<TraceTitle>
-						Used {count} {count === 1 ? "source" : "sources"}
+						{/* Pass children to replace the whole label in other languages. */}
+						Used {count}{" "}
+						{new Intl.PluralRules(undefined).select(count) === "one" ? "source" : "sources"}
 					</TraceTitle>
-					<Badge variant="secondary" className="tabular-nums">
-						{count}
-					</Badge>
 				</TraceLine>
 			)}
 		</TraceCollapsibleTrigger>
@@ -138,7 +136,7 @@ function Source({
 			{description !== undefined && description !== null && (
 				<span
 					data-slot="source-description"
-					className="line-clamp-2 pl-6 text-xs text-muted-foreground/80"
+					className="line-clamp-2 ps-6 text-xs text-muted-foreground"
 				>
 					{description}
 				</span>

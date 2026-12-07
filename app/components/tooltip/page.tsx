@@ -1,5 +1,6 @@
 "use client";
 import type { ManualFile } from "@/components/installation-guide";
+import { Plus } from "lucide-react";
 import { Button } from "@/registry/optics/button";
 import generatedProps from "@/registry/optics/dist/tooltip.json";
 import componentCode from "@/registry/optics/dist/tooltip.tsx.txt";
@@ -9,9 +10,10 @@ import {
 	TooltipProvider,
 	TooltipTrigger,
 } from "@/registry/optics/tooltip";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/tooltip.tsx",
 		code: componentCode,
@@ -21,7 +23,13 @@ const componentFiles: ManualFile[] = [
 const demoComponent = (
 	<TooltipProvider>
 		<Tooltip>
-			<TooltipTrigger render={<Button variant="raised">Hover me</Button>} />
+			<TooltipTrigger
+				render={
+					<Button variant="raised" size="icon" aria-label="Add to library">
+						<Plus />
+					</Button>
+				}
+			/>
 			<TooltipContent>
 				<p>Add to library</p>
 			</TooltipContent>

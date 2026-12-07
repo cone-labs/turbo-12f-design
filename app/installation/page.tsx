@@ -1,84 +1,79 @@
-"use client";
-
-import { Badge } from "@/registry/optics/badge";
+import type { Metadata } from "next";
+import { DocPage, DocSection } from "@/components/doc";
 import {
 	Snippet,
 	SnippetCopyButton,
 	SnippetHeader,
 	SnippetTabsContent,
 } from "@/registry/optics/code-snippet";
-import { Separator } from "@/registry/optics/separator";
+import { site } from "@/lib/site";
+
+export const metadata: Metadata = { title: "Installation" };
+
+const registriesConfig = `"registries": {
+  "@optics": "https://${new URL(site.url).host}/r/{name}.json"
+}`;
 
 export default function Page() {
 	const registryPrefix = "@optics";
 
 	return (
-		<main className="min-h-[calc(100vh-128px)] flex flex-col flex-1 gap-8 bg-background">
-			<div className="flex flex-col gap-4 p-6 lg:p-12 pb-4">
-				<h1 className="text-40 font-semibold text-balance">Installation</h1>
-				<p className="text-muted-foreground text-20 font-normal! text-pretty">
-					The components are Optics components built with Base UI and Tailwind CSS, restyled with
-					the turbo-12f tokens. They follow the shadcn/ui philosophy: components are not installed
-					as dependencies, but copied directly into your project so you have full control over them.
-				</p>
-			</div>
+		<DocPage
+			title="Installation"
+			description="The components are Optics components built with Base UI and Tailwind CSS, restyled with the turbo-12f tokens. They follow the shadcn/ui philosophy: components are not installed as dependencies, but copied into your project so you have full control over them."
+		>
+			<DocSection
+				title="Step 1. Install the shadcn CLI"
+				description="Optics uses the official shadcn CLI to add components to your project."
+			>
+				<Snippet>
+					<SnippetHeader className="ps-4 flex gap-4 bg-transparent border-0">
+						<span className="text-xs font-mono">bunx --bun shadcn@latest init</span>
+						<SnippetCopyButton value="bunx --bun shadcn@latest init" />
+					</SnippetHeader>
+					<SnippetTabsContent>bunx --bun shadcn@latest init</SnippetTabsContent>
+				</Snippet>
+			</DocSection>
 
-			<Separator decoration />
+			<DocSection
+				title="Step 2. Add the Optics registry"
+				description={
+					<>
+						Add the registry to <code className="font-mono">components.json</code> so the CLI can
+						resolve the <code className="font-mono">{registryPrefix}</code> prefix:
+					</>
+				}
+			>
+				<Snippet>
+					<SnippetHeader className="ps-4 flex gap-4 bg-transparent border-0">
+						<span className="text-xs font-mono">components.json</span>
+						<SnippetCopyButton value={registriesConfig} />
+					</SnippetHeader>
+					<SnippetTabsContent textClassName="whitespace-pre" dir="ltr">
+						{registriesConfig}
+					</SnippetTabsContent>
+				</Snippet>
+			</DocSection>
 
-			<div className="flex flex-col items-start justify-start gap-12 p-6 lg:p-12 pt-4">
-				<div className="flex flex-col gap-4 w-full">
-					<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 break-words">
-						<Badge
-							variant="outline"
-							className="tabular-nums aspect-square squircle-none rounded-sm"
-						>
-							1
-						</Badge>
-						Install the shadcn CLI
-					</h2>
-					<p className="text-muted-foreground text-sm lg:leading-7">
-						Optics uses the official shadcn CLI to add components to your project.
-					</p>
-					<Snippet>
-						<SnippetHeader className="pl-4 flex gap-4 bg-transparent border-0">
-							<span className="text-xs font-mono">bunx --bun shadcn@latest init</span>
-							<SnippetCopyButton value="bunx --bun shadcn@latest init" />
-						</SnippetHeader>
-						<SnippetTabsContent>bunx --bun shadcn@latest init</SnippetTabsContent>
-					</Snippet>
-				</div>
-
-				<div className="flex flex-col gap-4 w-full">
-					<h2 className="text-xl lg:text-[1.5rem] leading-[1.2] tracking-[-0.02em] font-semibold flex items-center gap-3 break-words">
-						<Badge
-							variant="outline"
-							className="tabular-nums aspect-square squircle-none rounded-sm"
-						>
-							2
-						</Badge>
-						Add components
-					</h2>
-					<p className="text-muted-foreground text-sm lg:leading-7">
-						Now you can add any component from the Optics registry:
-					</p>
-					<Snippet>
-						<SnippetHeader className="pl-4 flex gap-4 bg-transparent border-0">
-							<span className="text-xs font-mono">
-								bunx --bun shadcn@latest add {registryPrefix}/accordion
-							</span>
-							<SnippetCopyButton
-								value={`bunx --bun shadcn@latest add ${registryPrefix}/accordion`}
-							/>
-						</SnippetHeader>
-						<SnippetTabsContent>
+			<DocSection
+				title="Step 3. Add components"
+				description="Now you can add any component from the Optics registry:"
+			>
+				<Snippet>
+					<SnippetHeader className="ps-4 flex gap-4 bg-transparent border-0">
+						<span className="text-xs font-mono">
 							bunx --bun shadcn@latest add {registryPrefix}/accordion
-						</SnippetTabsContent>
-					</Snippet>
-					<p className="text-sm text-muted-foreground">
-						This will copy the button component and its dependencies into your project.
-					</p>
-				</div>
-			</div>
-		</main>
+						</span>
+						<SnippetCopyButton value={`bunx --bun shadcn@latest add ${registryPrefix}/accordion`} />
+					</SnippetHeader>
+					<SnippetTabsContent>
+						bunx --bun shadcn@latest add {registryPrefix}/accordion
+					</SnippetTabsContent>
+				</Snippet>
+				<p className="text-sm text-muted-foreground">
+					This copies the accordion component and its dependencies into your project.
+				</p>
+			</DocSection>
+		</DocPage>
 	);
 }

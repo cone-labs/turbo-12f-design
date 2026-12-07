@@ -2,119 +2,118 @@
 
 import * as React from "react";
 import { Select as SelectPrimitive } from "@base-ui/react/select";
-import { ChevronDownIcon, ChevronUpIcon } from "lucide-react";
+import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from "lucide-react";
 import type { VariantProps } from "class-variance-authority";
-import { buttonVariants } from "@/registry/optics/button";
+import { Button, buttonVariants } from "@/registry/optics/button";
 import { cn } from "@/registry/optics/lib/utils";
-import { Badge } from "@/registry/optics/badge";
-import { Checkbox } from "@/registry/optics/checkbox";
 
 interface MultiSelectOptionState {
 	value: string;
 	checked: boolean;
 }
 
-interface MultiSelectContextValue {
-	values: Record<string, boolean>;
-	setValue: (value: string, checked: boolean) => void;
-	registerItem: (value: string) => void;
-	itemCount: number;
-	colors: Record<string, string>;
-	registerColor: (value: string, color: string) => void;
+interface MultiSelectItemRecord {
+	label?: string;
+	color?: string;
 }
 
-// Contexto para compartir el estado de selección entre todos los items
+interface MultiSelectContextValue {
+	/** Items seen so far, in render order. Items mount with the popup, so this fills on first open. */
+	items: ReadonlyMap<string, MultiSelectItemRecord>;
+	registerItem: (value: string, record: MultiSelectItemRecord) => void;
+	value: ReadonlyArray<string>;
+	setValue: (next: Array<string>, eventDetails?: SelectPrimitive.Root.ChangeEventDetails) => void;
+}
+
+const EMPTY_VALUE: ReadonlyArray<string> = [];
+
 const MultiSelectContext = React.createContext<MultiSelectContextValue>({
-	values: {},
-	setValue: () => {},
+	items: new Map(),
 	registerItem: () => {},
-	itemCount: 0,
-	colors: {},
-	registerColor: () => {},
+	value: EMPTY_VALUE,
+	setValue: () => {},
 });
 
-function Select<Value = unknown, Multiple extends boolean | undefined = false>({
+export type MultiSelectProps = Omit<
+	SelectPrimitive.Root.Props<string, true>,
+	"multiple" | "onValueChange"
+> & {
+	/** `eventDetails` is absent when the change comes from the "Select all" or "Clear" buttons. */
+	onValueChange?: (
+		value: Array<string>,
+		eventDetails?: SelectPrimitive.Root.ChangeEventDetails,
+	) => void;
+	/** Called with every known option and whether it is selected. */
+	onValuesChange?: (values: Array<MultiSelectOptionState>) => void;
+};
+
+function Select({
+	value: valueProp = undefined,
+	defaultValue = undefined,
+	onValueChange = undefined,
 	onValuesChange = undefined,
-	onOpenChange = undefined,
+	itemToStringLabel = undefined,
 	...props
-}: SelectPrimitive.Root.Props<Value, Multiple> & {
-	onValuesChange?: (values: MultiSelectOptionState[]) => void;
-}) {
-	const [values, setValues] = React.useState<Record<string, boolean>>({});
-	const [colors, setColors] = React.useState<Record<string, string>>({});
-	const [open, setOpen] = React.useState(false);
-	const registeredItemsRef = React.useRef(new Set<string>());
-
-	// Función para registrar un item
-	const registerItem = React.useCallback((value: string) => {
-		if (value && !registeredItemsRef.current.has(value)) {
-			registeredItemsRef.current.add(value);
-			setValues((prev) => {
-				if (!(value in prev)) {
-					return { ...prev, [value]: false };
-				}
-				return prev;
-			});
-		}
-	}, []);
-
-	// Función para registrar el color de un item
-	const registerColor = React.useCallback((value: string, color: string) => {
-		if (value) {
-			setColors((prev) => ({ ...prev, [value]: color }));
-		}
-	}, []);
-
-	// Función para actualizar un valor
-	const setValue = React.useCallback(
-		(value: string, checked: boolean) => {
-			setValues((prev) => {
-				const newValues = { ...prev, [value]: checked };
-				// Llamar al callback con el array de valores
-				if (onValuesChange) {
-					const valuesArray = Object.entries(newValues).map(([key, val]) => ({
-						value: key,
-						checked: val,
-					}));
-					onValuesChange(valuesArray);
-				}
-				return newValues;
-			});
-		},
-		[onValuesChange],
+}: MultiSelectProps) {
+	const [items, setItems] = React.useState<ReadonlyMap<string, MultiSelectItemRecord>>(
+		() => new Map(),
 	);
+	const [uncontrolledValue, setUncontrolledValue] = React.useState<ReadonlyArray<string>>(
+		defaultValue ?? EMPTY_VALUE,
+	);
+	const isControlled = valueProp !== undefined;
+	const value = isControlled ? (valueProp ?? EMPTY_VALUE) : uncontrolledValue;
 
-	const handleOpenChange = React.useCallback(
-		(newOpen: boolean, eventDetails: SelectPrimitive.Root.OpenChangeEventDetails) => {
-			setOpen(newOpen);
-			if (onOpenChange) {
-				onOpenChange(newOpen, eventDetails);
+	const registerItem = React.useCallback((itemValue: string, record: MultiSelectItemRecord) => {
+		setItems((prev) => {
+			const current = prev.get(itemValue);
+			if (current && current.label === record.label && current.color === record.color) {
+				return prev;
+			}
+			const next = new Map(prev);
+			next.set(itemValue, record);
+			return next;
+		});
+	}, []);
+
+	const setValue = React.useCallback(
+		(next: Array<string>, eventDetails?: SelectPrimitive.Root.ChangeEventDetails) => {
+			if (!isControlled) {
+				setUncontrolledValue(next);
+			}
+			onValueChange?.(next, eventDetails);
+			if (onValuesChange) {
+				const known = new Set([...items.keys(), ...next]);
+				onValuesChange(
+					Array.from(known, (itemValue) => ({
+						value: itemValue,
+						checked: next.includes(itemValue),
+					})),
+				);
 			}
 		},
-		[onOpenChange],
+		[isControlled, onValueChange, onValuesChange, items],
 	);
 
-	// Every registered item has an entry in `values`, so its size is the item count.
-	const itemCount = Object.keys(values).length;
+	// The closed trigger reads selected labels as text, so resolve them from the registered items.
+	const labelFor = React.useCallback(
+		(itemValue: string) => items.get(itemValue)?.label ?? itemValue,
+		[items],
+	);
 
 	const contextValue = React.useMemo(
-		() => ({
-			values,
-			setValue,
-			registerItem,
-			itemCount,
-			colors,
-			registerColor,
-		}),
-		[values, setValue, registerItem, itemCount, colors, registerColor],
+		() => ({ items, registerItem, value, setValue }),
+		[items, registerItem, value, setValue],
 	);
 
 	return (
 		<MultiSelectContext.Provider value={contextValue}>
 			<SelectPrimitive.Root
 				data-slot="select"
-				open={open}
-				onOpenChange={handleOpenChange}
+				multiple
+				value={value}
+				onValueChange={(next, eventDetails) => setValue(next, eventDetails)}
+				itemToStringLabel={itemToStringLabel ?? (props.items ? undefined : labelFor)}
 				{...props}
 			/>
 		</MultiSelectContext.Provider>
@@ -125,8 +124,19 @@ function SelectGroup(props: React.ComponentProps<typeof SelectPrimitive.Group>) 
 	return <SelectPrimitive.Group data-slot="select-group" {...props} />;
 }
 
-function SelectValue(props: React.ComponentProps<typeof SelectPrimitive.Value>) {
-	return <SelectPrimitive.Value data-slot="select-value" {...props} />;
+function SelectValue({
+	className = "",
+	...props
+}: Omit<React.ComponentProps<typeof SelectPrimitive.Value>, "className"> & {
+	className?: string;
+}) {
+	return (
+		<SelectPrimitive.Value
+			data-slot="select-value"
+			className={cn("min-w-0 truncate text-start", className)}
+			{...props}
+		/>
+	);
 }
 
 function SelectTrigger({
@@ -140,29 +150,20 @@ function SelectTrigger({
 	size?: "default" | "sm";
 	variant?: VariantProps<typeof buttonVariants>["variant"];
 }) {
-	const { values, colors, itemCount } = React.useContext(MultiSelectContext);
-
-	// Obtener los items seleccionados con sus colores
-	const selectedItems = React.useMemo(() => {
-		return Object.entries(values)
-			.filter(([, checked]) => checked)
-			.map(([value]) => ({
-				value,
-				color: colors[value] || "bg-muted",
-			}));
-	}, [values, colors]);
-
-	const selectedCount = selectedItems.length;
-	const totalCount = itemCount;
+	const { items, value } = React.useContext(MultiSelectContext);
+	const selectedColors = value.map((itemValue) => ({
+		value: itemValue,
+		color: items.get(itemValue)?.color ?? "bg-muted",
+	}));
 
 	return (
 		<SelectPrimitive.Trigger
 			data-slot="select-trigger"
 			data-size={size}
 			className={cn(
-				"border-input data-[placeholder]:text-muted-foreground [&_svg:not([class*='text-'])]:text-muted-foreground focus-visible:border-ring aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:bg-input/30 dark:hover:bg-input/50 flex w-fit min-w-3xs items-center justify-between gap-2 rounded-lg border bg-transparent px-4 py-2 text-sm whitespace-nowrap shadow-xs transition-[color,box-shadow] outline-none disabled:opacity-50 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-2 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+				"border-input data-[placeholder]:text-muted-foreground [&_svg:not([class*='text-'])]:text-muted-foreground focus-visible:border-ring aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:bg-input/30 dark:hover:bg-input/50 flex w-fit min-w-3xs items-center justify-between gap-2 rounded-lg border bg-transparent px-4 py-2 text-sm whitespace-nowrap shadow-xs transition-[color,box-shadow] outline-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
 				buttonVariants({
-					variant: variant,
+					variant,
 					size: "icon-lg",
 					animation: "colors",
 				}),
@@ -170,32 +171,64 @@ function SelectTrigger({
 			)}
 			{...props}
 		>
-			<div className="flex items-center gap-2 flex-1 min-w-0">
-				{selectedCount > 0 && (
-					<div className="flex items-center -space-x-0.25 -ml-1">
-						{selectedItems.map((item, index) => (
-							<Badge
+			<span className="flex items-center gap-2 flex-1 min-w-0">
+				{selectedColors.length > 0 && (
+					<span aria-hidden="true" className="flex shrink-0 items-center -ms-1">
+						{selectedColors.map((item, index) => (
+							<span
 								key={item.value}
 								className={cn(
-									"rounded-full squircle-none aspect-square size-3 p-0 border border-background -ml-1 first:ml-0",
+									"size-3 rounded-full border border-background -ms-1 first:ms-0",
 									item.color,
 								)}
-								style={{
-									zIndex: selectedItems.length - index,
-								}}
+								style={{ zIndex: selectedColors.length - index }}
 							/>
 						))}
-					</div>
+					</span>
 				)}
 				{children}
-			</div>
-			{totalCount > 0 && (
-				<span className="text-xs text-muted-foreground ml-2 shrink-0">
-					{selectedCount}/{totalCount}
+			</span>
+			{items.size > 0 && (
+				<span className="text-xs text-muted-foreground ms-2 shrink-0 tabular-nums">
+					{value.length}/{items.size}
 				</span>
 			)}
 			<SelectPrimitive.Icon render={<ChevronDownIcon className="size-4 opacity-50 shrink-0" />} />
 		</SelectPrimitive.Trigger>
+	);
+}
+
+function SelectActions() {
+	const { items, setValue } = React.useContext(MultiSelectContext);
+
+	if (items.size === 0) {
+		return null;
+	}
+
+	return (
+		<div
+			data-slot="select-actions"
+			className="bg-popover sticky bottom-0 flex gap-1 border-t border-border p-1"
+		>
+			<Button
+				type="button"
+				variant="ghost"
+				size="sm"
+				className="flex-1"
+				onClick={() => setValue(Array.from(items.keys()))}
+			>
+				Select all
+			</Button>
+			<Button
+				type="button"
+				variant="ghost"
+				size="sm"
+				className="flex-1"
+				onClick={() => setValue([])}
+			>
+				Clear
+			</Button>
+		</div>
 	);
 }
 
@@ -214,7 +247,7 @@ function SelectContent({
 				<SelectPrimitive.Popup
 					data-slot="select-content"
 					className={cn(
-						"bg-popover text-popover-foreground data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 relative z-50 max-h-(--available-height) min-w-[8rem] origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-xl border shadow-md",
+						"bg-popover text-popover-foreground data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-97 data-open:zoom-in-97 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 duration-150 data-closed:duration-100 ease-out relative z-50 max-h-(--available-height) min-w-[max(8rem,var(--anchor-width))] max-w-(--available-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto overscroll-contain rounded-xl border shadow-md",
 						className,
 					)}
 					{...props}
@@ -222,6 +255,7 @@ function SelectContent({
 					<SelectScrollUpButton />
 					<SelectPrimitive.List className="p-1">{children}</SelectPrimitive.List>
 					<SelectScrollDownButton />
+					<SelectActions />
 				</SelectPrimitive.Popup>
 			</SelectPrimitive.Positioner>
 		</SelectPrimitive.Portal>
@@ -248,123 +282,50 @@ function SelectItem({
 	children = null,
 	value,
 	color = undefined,
+	label = undefined,
 	...props
-}: React.ComponentProps<"div"> & {
+}: Omit<React.ComponentProps<typeof SelectPrimitive.Item>, "className" | "value"> & {
+	className?: string;
 	value: string;
+	/** Background utility for the colour dot, such as `bg-success`. Decorative: the label carries the meaning. */
 	color?: string;
 }) {
-	const { values, setValue, registerItem, registerColor } = React.useContext(MultiSelectContext);
-	const [isHoveringCheckbox, setIsHoveringCheckbox] = React.useState(false);
-	const [isHoveringText, setIsHoveringText] = React.useState(false);
+	const { registerItem } = React.useContext(MultiSelectContext);
+	const resolvedLabel = label ?? (typeof children === "string" ? children : undefined);
 
-	// Registrar el item cuando se monta
 	React.useEffect(() => {
-		if (value) {
-			registerItem(value);
-		}
-	}, [value, registerItem]);
-
-	// Registrar el color cuando se monta o cambia
-	React.useEffect(() => {
-		if (value && color) {
-			registerColor(value, color);
-		}
-	}, [value, color, registerColor]);
-
-	const checked = value ? (values[value] ?? false) : false;
-
-	// Calcular estados
-	const allChecked = Object.values(values).every((v) => v === true);
-	const someChecked = Object.values(values).some((v) => v === true);
-	const noneChecked = !someChecked;
-
-	// Determinar qué texto mostrar según los comentarios
-	const getActionText = () => {
-		if (checked && isHoveringCheckbox) return "Uncheck";
-		if (noneChecked && (isHoveringCheckbox || isHoveringText)) return "Check";
-		if (someChecked && !checked && isHoveringCheckbox) return "Check";
-		if (!checked && someChecked && isHoveringText) return "Only";
-		if (checked && allChecked && isHoveringText) return "Only";
-		if (checked && someChecked && !allChecked && isHoveringText) return "Check All";
-		return "";
-	};
-
-	const handleCheckboxClick = (e: React.MouseEvent<HTMLDivElement>) => {
-		e.stopPropagation();
-		e.preventDefault();
-		if (value) {
-			setValue(value, !checked);
-		}
-	};
-
-	const handleTextClick = (e: React.MouseEvent<HTMLDivElement>) => {
-		e.stopPropagation();
-		e.preventDefault();
-		if (!value) return;
-
-		if (checked && someChecked && !allChecked && isHoveringText) {
-			Object.keys(values).forEach((key) => {
-				setValue(key, true);
-			});
-		} else if (isHoveringText && ((!checked && someChecked) || (checked && allChecked))) {
-			Object.keys(values).forEach((key) => {
-				setValue(key, key === value);
-			});
-		} else {
-			setValue(value, true);
-		}
-	};
+		registerItem(value, { label: resolvedLabel, color });
+	}, [value, resolvedLabel, color, registerItem]);
 
 	return (
-		<div className="w-full min-w-0 flex items-center gap-0.5 group overflow-hidden">
-			<div
-				className={cn(
-					buttonVariants({
-						variant: "ghost",
-						size: "icon",
-						animation: "none",
-						className: "hover:bg-accent/75",
-					}),
-					"aspect-square [&_svg]:!size-3.5 shrink-0",
-				)}
-				onClick={handleCheckboxClick}
-				onMouseEnter={() => setIsHoveringCheckbox(true)}
-				onMouseLeave={() => setIsHoveringCheckbox(false)}
+		<SelectPrimitive.Item
+			data-slot="select-item"
+			data-focus-inset
+			value={value}
+			label={resolvedLabel}
+			className={cn(
+				"group/select-item focus:bg-accent focus:text-accent-foreground relative flex w-full min-h-8 cursor-default items-center gap-2 rounded-lg px-2 py-1.5 text-sm outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+				className,
+			)}
+			{...props}
+		>
+			{/* The option's aria-selected carries the state; this box only draws it. */}
+			<span
+				aria-hidden="true"
+				className="border-input dark:bg-input/30 group-data-selected/select-item:bg-primary group-data-selected/select-item:border-primary group-data-selected/select-item:text-primary-foreground flex size-4 shrink-0 items-center justify-center rounded-[4px] border transition-colors"
 			>
-				<Checkbox checked={checked} />
-			</div>
-
-			<div
-				className={cn(
-					buttonVariants({
-						variant: "ghost",
-						size: "default",
-						animation: "none",
-						className: "hover:bg-accent/75",
-					}),
-					"focus:bg-accent focus:text-accent-foreground [&_svg:not([class*='text-'])]:text-muted-foreground relative flex items-center justify-between gap-2 flex-1 min-w-0 rounded-lg py-1.5 pr-2 pl-2 text-sm outline-hidden select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2 overflow-hidden",
-					className,
-				)}
-				onClick={handleTextClick}
-				onMouseEnter={() => setIsHoveringText(true)}
-				onMouseLeave={() => setIsHoveringText(false)}
-				{...props}
-			>
-				<div className="flex items-center gap-2 min-w-0 flex-1 overflow-hidden">
-					<Badge
-						className={cn(
-							"rounded-full squircle-none aspect-square size-3 p-0 bg-muted border border-background shrink-0",
-							color,
-						)}
-					/>
-					<span className="truncate min-w-0">{children}</span>
-				</div>
-
-				<div className="flex items-center justify-center text-xs text-muted-foreground font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-50 shrink-0 ml-1">
-					{getActionText()}
-				</div>
-			</div>
-		</div>
+				<SelectPrimitive.ItemIndicator>
+					<CheckIcon className="size-3.5" />
+				</SelectPrimitive.ItemIndicator>
+			</span>
+			<span
+				aria-hidden="true"
+				className={cn("size-3 shrink-0 rounded-full border border-background bg-muted", color)}
+			/>
+			<SelectPrimitive.ItemText className="min-w-0 flex-1 [overflow-wrap:anywhere]">
+				{children}
+			</SelectPrimitive.ItemText>
+		</SelectPrimitive.Item>
 	);
 }
 

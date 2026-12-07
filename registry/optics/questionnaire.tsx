@@ -5,7 +5,8 @@ import { Questionnaire as QuestionnairePrimitive } from "@shadcn/react/questionn
 import { CheckIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import { type Button, buttonVariants } from "@/registry/optics/button";
+import { buttonVariants } from "@/registry/optics/button";
+import type { Button } from "@/registry/optics/button";
 
 function Questionnaire({
 	className,
@@ -132,7 +133,7 @@ function QuestionnaireChoice({
 			</QuestionnairePrimitive.ChoiceLabel>
 			<QuestionnairePrimitive.ChoiceShortcut
 				data-slot="questionnaire-choice-shortcut"
-				className="pointer-events-none ms-auto hidden size-5 shrink-0 translate-y-[--spacing(0.45)] items-center justify-center rounded-md border border-input bg-background font-mono text-[0.625rem] leading-none font-medium text-muted-foreground group-has-data-[slot=questionnaire-choice-description]/questionnaire-choice:translate-y-0.5 group-data-[shortcut]/questionnaire-choice:inline-flex"
+				className="pointer-events-none ms-auto hidden size-5 shrink-0 translate-y-[--spacing(0.45)] items-center justify-center rounded-md border border-input bg-background font-mono text-xs leading-none font-medium text-muted-foreground group-has-data-[slot=questionnaire-choice-description]/questionnaire-choice:translate-y-0.5 group-data-[shortcut]/questionnaire-choice:inline-flex"
 			/>
 		</QuestionnairePrimitive.Choice>
 	);

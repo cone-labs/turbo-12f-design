@@ -4,9 +4,10 @@ import generatedProps from "@/registry/optics/dist/label.json";
 import componentCode from "@/registry/optics/dist/label.tsx.txt";
 import { Input } from "@/registry/optics/input";
 import { Label } from "@/registry/optics/label";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/label.tsx",
 		code: componentCode,
@@ -16,7 +17,13 @@ const componentFiles: ManualFile[] = [
 const demoComponent = (
 	<div className="flex flex-col gap-2 max-w-sm">
 		<Label htmlFor="email">Email</Label>
-		<Input id="email" type="email" variant="raised" placeholder="Enter your email" />
+		<Input
+			id="email"
+			type="email"
+			variant="raised"
+			placeholder="name@example.com"
+			autoComplete="email"
+		/>
 	</div>
 );
 

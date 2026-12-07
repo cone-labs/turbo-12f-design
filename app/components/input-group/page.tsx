@@ -8,7 +8,8 @@ import {
 	InputGroupInput,
 	InputGroupText,
 } from "@/registry/optics/input-group";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
 const componentFiles = [
 	{
@@ -20,7 +21,7 @@ const componentFiles = [
 const demoComponent = (
 	<div className="w-full max-w-sm">
 		<InputGroup variant="raised">
-			<InputGroupInput placeholder="Search..." />
+			<InputGroupInput aria-label="Search" placeholder="Button" />
 			<InputGroupAddon>
 				<Search className="size-4" />
 			</InputGroupAddon>

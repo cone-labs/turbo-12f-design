@@ -7,6 +7,9 @@
  *  - serif faces
  *  - ALL-CAPS labels (uppercase)
  *  - weights above 600 (font-bold, font-extrabold, font-black)
+ *  - transition-all (name the properties that change)
+ *  - text below 12px
+ *  - physical left/right utilities in the component library (use ms-, pe-, text-start, inset-s-...)
  *
  * A line (or the line after a `design-check: allow <reason>` comment) can opt out on purpose.
  * Run: bun scripts/check-design.ts
@@ -38,12 +41,14 @@ const paletteNames =
 const colourUtilities =
 	"bg|text|border|ring|ring-offset|from|to|via|fill|stroke|outline|decoration|shadow|accent|caret|divide|placeholder|inset-shadow|drop-shadow";
 
-const rules: {
+const rules: Array<{
 	id: string;
 	message: string;
 	test: RegExp;
 	allowlisted?: (file: string) => boolean;
-}[] = [
+	/** A match that is fine on purpose; the rule then looks at the next match on the line. */
+	skip?: (match: string) => boolean;
+}> = [
 	{
 		id: "palette",
 		message:
@@ -89,19 +94,50 @@ const rules: {
 		message: "ALL-CAPS label; use sentence case",
 		test: /(?<![\w-])(?:[a-z0-9-]+:)*(?:uppercase|text-transform:\s*uppercase)(?![\w-])/,
 	},
+	{
+		id: "transition-all",
+		message:
+			"transition-all; name the properties that change (transition-colors, transition-[opacity,scale])",
+		test: /(?<![\w-])(?:[^\s"'`]*:)?transition-all(?![\w-])|transition:\s*all\b/,
+	},
+	{
+		id: "tiny-text",
+		message: "Text below 12px; use text-xs or larger",
+		test: /(?<![\w-])(?:[^\s"'`]*:)?text-\[(?:(?:\d|1[01])px|0\.(?:[0-6]\d*|7[0-4]\d*)rem)\]/,
+	},
+	{
+		id: "physical",
+		message:
+			"Physical left/right utility; use the logical one so RTL mirrors (ms-, me-, ps-, pe-, text-start, border-s, rounded-s, inset-s-)",
+		// `!` may lead (`!border-l-0`) or trail (`border-l-0!`) the utility in Tailwind v4. Values start the way
+		// Tailwind values do (a number, `[`, `(`, auto, full, px), so prose like "right-clicking" isn't flagged.
+		test: /(?<=^|[\s"'`])(?:[^\s"'`]*:)?!?-?(?:(?:m[lr]|p[lr]|scroll-[mp][lr]|border-[lr]|rounded-(?:tl|tr|bl|br|l|r)|left|right)-(?:[\d[(]|auto\b|full\b|px\b|none\b|sm\b|md\b|lg\b|xl\b|2xl\b|3xl\b|4xl\b|(?:[a-z]+-)*[a-z]+\/\d)[^\s"'`]*|(?:text-(?:left|right)|border-[lr]|rounded-[lr])!?)(?=$|[\s"'`])/,
+		// The registry ships to products; the docs and demos are what consumers copy, so both are checked.
+		allowlisted: (file) => !/^(registry\/optics|app|components)\//.test(file),
+		// Placement keyed to a physical side prop, code (always LTR) and left-50% centring are physical on purpose.
+		skip: (match) =>
+			/side=|direction=|\.line/.test(match) || /(?:left|right)-(?:1\/2|\[50%\])$/.test(match),
+	},
 ];
 
-function walk(dir: string, out: string[]): void {
+function walk(dir: string, out: Array<string>): void {
 	for (const name of readdirSync(dir)) {
-		if (skipDirs.has(name)) continue;
+		if (skipDirs.has(name)) {
+			continue;
+		}
 		const path = join(dir, name);
-		if (statSync(path).isDirectory()) walk(path, out);
-		else if (extensions.some((e) => name.endsWith(e))) out.push(path);
+		if (statSync(path).isDirectory()) {
+			walk(path, out);
+		} else if (extensions.some((e) => name.endsWith(e))) {
+			out.push(path);
+		}
 	}
 }
 
-const files: string[] = [];
-for (const r of roots) walk(join(root, r), files);
+const files: Array<string> = [];
+for (const r of roots) {
+	walk(join(root, r), files);
+}
 
 let violations = 0;
 for (const path of files.sort()) {
@@ -110,11 +146,21 @@ for (const path of files.sort()) {
 	lines.forEach((line, i) => {
 		const allowed =
 			/design-check:\s*allow/.test(line) || /design-check:\s*allow/.test(lines[i - 1] ?? "");
-		if (allowed) return;
+		if (allowed) {
+			return;
+		}
 		for (const rule of rules) {
-			if (rule.allowlisted?.(file)) continue;
-			const match = rule.test.exec(line);
-			if (!match) continue;
+			if (rule.allowlisted?.(file)) {
+				continue;
+			}
+			const match = rule.skip
+				? [...line.matchAll(new RegExp(rule.test.source, `${rule.test.flags}g`))].find(
+						(m) => !rule.skip?.(m[0]),
+					)
+				: rule.test.exec(line);
+			if (!match) {
+				continue;
+			}
 			violations += 1;
 			console.error(`${file}:${i + 1}  [${rule.id}] ${match[0]}  ${rule.message}`);
 		}

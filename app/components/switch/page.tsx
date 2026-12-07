@@ -4,9 +4,10 @@ import generatedProps from "@/registry/optics/dist/switch.json";
 import componentCode from "@/registry/optics/dist/switch.tsx.txt";
 import { Label } from "@/registry/optics/label";
 import { Switch } from "@/registry/optics/switch";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/switch.tsx",
 		code: componentCode,
@@ -16,7 +17,7 @@ const componentFiles: ManualFile[] = [
 const demoComponent = (
 	<div className="flex items-center space-x-2">
 		<Switch id="airplane-mode" />
-		<Label htmlFor="airplane-mode">Airplane Mode</Label>
+		<Label htmlFor="airplane-mode">Airplane mode</Label>
 	</div>
 );
 

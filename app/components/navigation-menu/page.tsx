@@ -3,7 +3,6 @@ import { CircleCheckIcon, CircleHelpIcon, CircleIcon } from "lucide-react";
 import type { ComponentProps } from "react";
 import type { ManualFile } from "@/components/installation-guide";
 import { ForesightLink as Link } from "@/components/link";
-import { useIsMobile } from "@/hooks/use-mobile";
 import generatedProps from "@/registry/optics/dist/navigation-menu.json";
 import componentCode from "@/registry/optics/dist/navigation-menu.tsx.txt";
 import {
@@ -14,9 +13,10 @@ import {
 	NavigationMenuList,
 	NavigationMenuTrigger,
 } from "@/registry/optics/navigation-menu";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/navigation-menu.tsx",
 		code: componentCode,
@@ -38,7 +38,7 @@ function ListItem({ title, children, href, ...props }: ListItemProps) {
 						className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
 					>
 						<div className="text-sm leading-none font-medium">{title}</div>
-						<p className="text-muted-foreground line-clamp-2 text-sm leading-snug">{children}</p>
+						<p className="text-muted-foreground text-sm leading-snug text-pretty">{children}</p>
 					</Link>
 				}
 			/>
@@ -46,7 +46,7 @@ function ListItem({ title, children, href, ...props }: ListItemProps) {
 	);
 }
 
-const components: { title: string; href: string; description: string }[] = [
+const components: Array<{ title: string; href: string; description: string }> = [
 	{
 		title: "Alert Dialog",
 		href: "/docs/primitives/alert-dialog",
@@ -67,7 +67,8 @@ const components: { title: string; href: string; description: string }[] = [
 	{
 		title: "Scroll-area",
 		href: "/docs/primitives/scroll-area",
-		description: "Visually or semantically separates content.",
+		description:
+			"Adds a styled scrollbar to overflowing content without changing native scrolling.",
 	},
 	{
 		title: "Tabs",
@@ -84,10 +85,8 @@ const components: { title: string; href: string; description: string }[] = [
 ];
 
 export default function Page() {
-	const isMobile = useIsMobile();
-
 	const demoComponent = (
-		<NavigationMenu viewport={isMobile ?? undefined}>
+		<NavigationMenu>
 			<NavigationMenuList className="flex-wrap">
 				<NavigationMenuItem>
 					<NavigationMenuTrigger>Home</NavigationMenuTrigger>
@@ -98,7 +97,7 @@ export default function Page() {
 									render={
 										<Link
 											href="/"
-											className="from-muted/50 to-muted flex h-full w-full flex-col justify-end rounded-md bg-gradient-to-b p-4 no-underline outline-none transition-all duration-200 select-none focus:shadow-md md:p-6"
+											className="from-muted/50 to-muted flex h-full w-full flex-col justify-end rounded-md bg-gradient-to-b p-4 no-underline outline-none transition-shadow duration-200 select-none focus:shadow-md md:p-6"
 										>
 											<div className="mb-2 text-lg font-medium sm:mt-4">shadcn/ui</div>
 											<p className="text-muted-foreground text-sm leading-tight">
@@ -115,7 +114,7 @@ export default function Page() {
 								How to install dependencies and structure your app.
 							</ListItem>
 							<ListItem href="/docs/primitives/typography" title="Typography">
-								Styles for headings, paragraphs, lists...etc
+								Styles for headings, paragraphs, lists and more.
 							</ListItem>
 						</ul>
 					</NavigationMenuContent>
@@ -180,7 +179,7 @@ export default function Page() {
 					</NavigationMenuContent>
 				</NavigationMenuItem>
 				<NavigationMenuItem className="hidden md:block">
-					<NavigationMenuTrigger>With Icon</NavigationMenuTrigger>
+					<NavigationMenuTrigger>With icon</NavigationMenuTrigger>
 					<NavigationMenuContent>
 						<ul className="grid w-[200px] gap-4">
 							<li>
@@ -240,7 +239,7 @@ function ListItem({ title, children, href, ...props }: ComponentProps<"li"> & { 
 						className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
 					>
 						<div className="text-sm leading-none font-medium">{title}</div>
-						<p className="text-muted-foreground line-clamp-2 text-sm leading-snug">
+						<p className="text-muted-foreground text-sm leading-snug text-pretty">
 							{children}
 						</p>
 					</Link>

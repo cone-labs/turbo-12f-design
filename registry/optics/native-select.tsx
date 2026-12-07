@@ -20,11 +20,11 @@ function NativeSelect({ className = "", size = "default", ...props }: NativeSele
 			<select
 				data-slot="native-select"
 				data-size={size}
-				className="min-h-7 w-full min-w-0 appearance-none rounded-md border border-input bg-input/20 py-1 pr-7 pl-2 text-xs/relaxed transition-colors outline-none select-none selection:bg-primary selection:text-primary-foreground placeholder:text-muted-foreground focus-visible:border-ring disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-[2px] aria-invalid:ring-destructive/20 data-[size=sm]:min-h-6 data-[size=sm]:py-0.5 data-[size=sm]:rounded-[min(var(--radius-md),8px)] data-[size=sm]:text-[0.625rem] dark:bg-input/30 dark:hover:bg-input/50 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40"
+				className="min-h-9 w-full min-w-0 appearance-none rounded-md border border-input bg-background py-1.5 pe-7 ps-2 text-base md:text-sm/relaxed transition-colors outline-none select-none selection:bg-primary selection:text-primary-foreground placeholder:text-muted-foreground focus-visible:border-ring aria-invalid:border-destructive aria-invalid:ring-[2px] aria-invalid:ring-destructive/20 data-[size=sm]:min-h-7 data-[size=sm]:py-1 data-[size=sm]:rounded-[min(var(--radius-md),8px)] md:data-[size=sm]:text-xs/relaxed dark:bg-input/30 dark:hover:bg-input/50 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40"
 				{...props}
 			/>
 			<ChevronDownIcon
-				className="pointer-events-none absolute top-1/2 right-2 size-3.5 -translate-y-1/2 text-muted-foreground select-none group-data-[size=sm]/native-select:size-3"
+				className="pointer-events-none absolute top-1/2 inset-e-2 size-3.5 -translate-y-1/2 text-muted-foreground select-none group-data-[size=sm]/native-select:size-3"
 				aria-hidden="true"
 				data-slot="native-select-icon"
 			/>

@@ -73,10 +73,16 @@ export default function RootLayout({
 	return (
 		<html lang="en" suppressHydrationWarning>
 			<body className="font-sans antialiased bg-background grid grid-cols-[1fr_minmax(0,1280px)_1fr] grid-rows-[1fr_auto]">
+				<a
+					href="#main"
+					className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:inset-s-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
+				>
+					Skip to content
+				</a>
 				<script
 					type="application/ld+json"
 					dangerouslySetInnerHTML={{
-						__html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+						__html: JSON.stringify(jsonLd).replaceAll("<", String.raw`\u003c`),
 					}}
 				/>
 				<ThemeProvider
@@ -87,15 +93,15 @@ export default function RootLayout({
 				>
 					<ViewTransition>
 						<SidebarWidthProvider>
-							<div className="col-start-1 row-start-1 lg:border-r lg:border-b border-dashed bg-background sticky top-0 z-20" />
+							<div className="col-start-1 row-start-1 lg:border-e lg:border-b border-dashed bg-background sticky top-0 z-20" />
 							<div className="col-start-2 row-start-1 border-b z-50 bg-background sticky top-0">
 								<Header links={links} />
 							</div>
-							<div className="col-start-3 row-start-1 lg:border-l lg:border-b border-dashed bg-background sticky top-0 z-20" />
+							<div className="col-start-3 row-start-1 lg:border-s lg:border-b border-dashed bg-background sticky top-0 z-20" />
 
-							<div className="col-start-1 row-start-2 lg:border-r" />
+							<div className="col-start-1 row-start-2 lg:border-e" />
 							<LayoutContent>{children}</LayoutContent>
-							<div className="col-start-3 row-start-2 lg:border-l sticky top-0" />
+							<div className="col-start-3 row-start-2 lg:border-s sticky top-0" />
 						</SidebarWidthProvider>
 						<Toaster />
 						{shouldInjectToolbar && <VercelToolbar />}

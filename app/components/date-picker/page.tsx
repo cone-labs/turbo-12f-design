@@ -2,7 +2,8 @@
 import { DatePicker } from "@/registry/optics/date-picker";
 import generatedProps from "@/registry/optics/dist/date-picker.json";
 import componentCode from "@/registry/optics/dist/date-picker.tsx.txt";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
 const componentFiles = [
 	{

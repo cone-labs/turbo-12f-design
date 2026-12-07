@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
-import { ComponentConfig, type ComponentConfigData } from "@/app/components/layout";
+import { ComponentConfig } from "@/app/components/layout";
+import type { ComponentConfigData } from "@/app/components/layout";
 import type { ManualFile } from "@/components/installation-guide";
 import {
 	Context,
@@ -10,13 +11,13 @@ import {
 	ContextContentHeader,
 	ContextTrigger,
 	ContextUsageRow,
-	type ContextUsage,
 } from "@/registry/optics/ai-elements/context";
+import type { ContextUsage } from "@/registry/optics/ai-elements/context";
 import { Button } from "@/registry/optics/button";
 import generatedProps from "@/registry/optics/dist/ai-elements/context.json";
 import componentCode from "@/registry/optics/dist/ai-elements/context.tsx.txt";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/ai-elements/context.tsx",
 		code: componentCode,
@@ -40,16 +41,16 @@ interface ContextPreset {
 
 const MAX_TOKENS = 200_000;
 
-const PRESETS: ContextPreset[] = [
+const PRESETS: Array<ContextPreset> = [
 	{
 		id: "24",
 		label: "24%",
 		usedTokens: 48_000,
 		usage: {
 			inputTokens: 32_400,
-			cachedInputTokens: 8_200,
-			reasoningTokens: 3_800,
-			outputTokens: 3_600,
+			cachedInputTokens: 8200,
+			reasoningTokens: 3800,
+			outputTokens: 3600,
 			totalTokens: 48_000,
 		},
 		costs: {
@@ -128,6 +129,7 @@ function ContextDemo() {
 						type="button"
 						size="sm"
 						variant={selectedId === preset.id ? "default" : "outline"}
+						aria-pressed={selectedId === preset.id}
 						onClick={() => setSelectedId(preset.id)}
 					>
 						{preset.label}
@@ -135,7 +137,7 @@ function ContextDemo() {
 				))}
 			</div>
 			<p className="text-xs text-muted-foreground">
-				Hover the ring gauge to inspect the token breakdown.
+				Hover or focus the ring gauge to inspect the token breakdown.
 			</p>
 		</div>
 	);
@@ -246,6 +248,7 @@ function ContextDemo() {
 						type="button"
 						size="sm"
 						variant={selectedId === preset.id ? "default" : "outline"}
+						aria-pressed={selectedId === preset.id}
 						onClick={() => setSelectedId(preset.id)}
 					>
 						{preset.label}
@@ -253,7 +256,7 @@ function ContextDemo() {
 				))}
 			</div>
 			<p className="text-xs text-muted-foreground">
-				Hover the ring gauge to inspect the token breakdown.
+				Hover or focus the ring gauge to inspect the token breakdown.
 			</p>
 		</div>
 	);

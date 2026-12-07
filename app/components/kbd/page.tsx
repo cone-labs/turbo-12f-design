@@ -3,9 +3,10 @@ import type { ManualFile } from "@/components/installation-guide";
 import generatedProps from "@/registry/optics/dist/kbd.json";
 import componentCode from "@/registry/optics/dist/kbd.tsx.txt";
 import { Kbd, KbdGroup } from "@/registry/optics/kbd";
-import { ComponentConfig, type ComponentConfigData } from "../layout";
+import { ComponentConfig } from "../layout";
+import type { ComponentConfigData } from "../layout";
 
-const componentFiles: ManualFile[] = [
+const componentFiles: Array<ManualFile> = [
 	{
 		path: "@/components/optics/kbd.tsx",
 		code: componentCode,
@@ -24,7 +25,8 @@ const demoComponent = (
 		<div className="flex items-center gap-2">
 			<p className="text-sm">Or use</p>
 			<KbdGroup>
-				<Kbd useHotkey>⌘ + K</Kbd>
+				<Kbd useHotkey>⌘</Kbd>
+				<Kbd useHotkey>K</Kbd>
 			</KbdGroup>
 		</div>
 	</div>
