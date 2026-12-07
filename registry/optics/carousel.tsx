@@ -41,6 +41,11 @@ function useCarousel() {
 	return context;
 }
 
+/** Slides jump instead of scrolling when the person has asked for reduced motion. */
+function prefersReducedMotion() {
+	return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
 function Carousel({
 	orientation = "horizontal",
 	opts = {},
@@ -74,11 +79,11 @@ function Carousel({
 	}, []);
 
 	const scrollPrev = React.useCallback(() => {
-		api?.scrollPrev();
+		api?.scrollPrev(prefersReducedMotion());
 	}, [api]);
 
 	const scrollNext = React.useCallback(() => {
-		api?.scrollNext();
+		api?.scrollNext(prefersReducedMotion());
 	}, [api]);
 
 	const handleKeyDown = React.useCallback(
