@@ -64,10 +64,12 @@ export type SubagentHeaderProps = React.ComponentProps<typeof TraceCollapsibleTr
 	status: SubagentStatus;
 };
 
-function getSubagentTraceStatus(status: SubagentStatus): "running" | "error" | undefined {
+function getSubagentTraceStatus(
+	status: SubagentStatus,
+): React.ComponentProps<typeof TraceLine>["status"] {
 	if (status === "running") return "running";
 	if (status === "error") return "error";
-	return undefined;
+	return "completed";
 }
 
 function SubagentStatusIcon({ status }: { status: SubagentStatus }) {
@@ -90,7 +92,8 @@ function SubagentHeader({
 }: SubagentHeaderProps) {
 	return (
 		<TraceCollapsibleTrigger data-slot="subagent-header" className={className} {...props}>
-			<TraceLine status={getSubagentTraceStatus(status)}>
+			{/* The leading SubagentStatusIcon shows the status; trace adds the screen-reader label. */}
+			<TraceLine status={getSubagentTraceStatus(status)} statusIcon={null}>
 				<TraceIcon>
 					<SubagentStatusIcon status={status} />
 				</TraceIcon>
@@ -139,6 +142,7 @@ function SubagentToolCall({
 		<TraceLine
 			data-slot="subagent-tool-call"
 			status={getSubagentTraceStatus(status)}
+			statusIcon={null}
 			className={className}
 			{...props}
 		>
@@ -147,7 +151,9 @@ function SubagentToolCall({
 			</TraceIcon>
 			<TraceTitle>{name}</TraceTitle>
 			{summary ? (
-				<TraceDescription className="min-w-0 shrink truncate text-xs">{summary}</TraceDescription>
+				<TraceDescription className="min-w-0 shrink text-xs wrap-break-word">
+					{summary}
+				</TraceDescription>
 			) : null}
 			{children}
 		</TraceLine>

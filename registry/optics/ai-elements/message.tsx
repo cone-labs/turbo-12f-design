@@ -272,7 +272,7 @@ function AIMessageBranchPrevious({
 			}}
 			{...props}
 		>
-			{children ?? <ChevronLeftIcon />}
+			{children ?? <ChevronLeftIcon className="rtl:rotate-180" />}
 		</Button>
 	);
 }
@@ -306,7 +306,7 @@ function AIMessageBranchNext({
 			}}
 			{...props}
 		>
-			{children ?? <ChevronRightIcon />}
+			{children ?? <ChevronRightIcon className="rtl:rotate-180" />}
 		</Button>
 	);
 }
@@ -325,6 +325,26 @@ function AIMessageBranchPage({ className = "", children, ...props }: AIMessageBr
 			{children ?? (totalBranches > 0 ? `${currentBranch + 1} of ${totalBranches}` : "0 of 0")}
 		</span>
 	);
+}
+
+// Same copy behaviour as TerminalCopyButton and StackTraceCopyButton: clipboard API, then
+// the execCommand fallback (insecure contexts), then a visible "Unable to copy" message.
+async function copyText(text: string): Promise<void> {
+	try {
+		await navigator.clipboard.writeText(text);
+		return;
+	} catch {
+		// Fall through to the legacy path.
+	}
+	const textarea = document.createElement("textarea");
+	textarea.value = text;
+	textarea.style.position = "fixed";
+	textarea.style.opacity = "0";
+	document.body.appendChild(textarea);
+	textarea.select();
+	const copied = document.execCommand("copy");
+	textarea.remove();
+	if (!copied) throw new Error("Unable to copy");
 }
 
 export interface AIMessageCopyButtonProps extends Omit<
@@ -349,6 +369,7 @@ function AIMessageCopyButton({
 	...props
 }: AIMessageCopyButtonProps) {
 	const [copied, setCopied] = React.useState(false);
+	const [copyFailed, setCopyFailed] = React.useState(false);
 
 	React.useEffect(() => {
 		if (!copied) {
@@ -363,11 +384,14 @@ function AIMessageCopyButton({
 		if (event.defaultPrevented || typeof window === "undefined" || !value) {
 			return;
 		}
+		setCopyFailed(false);
 		try {
-			await navigator.clipboard.writeText(value);
+			await copyText(value);
 			setCopied(true);
 			onCopy?.();
 		} catch (error) {
+			setCopied(false);
+			setCopyFailed(true);
 			onError?.(error instanceof Error ? error : new Error(String(error)));
 		}
 	};
@@ -376,15 +400,21 @@ function AIMessageCopyButton({
 	const resolvedTooltip = copied ? "Copied" : (tooltip ?? label ?? "Copy");
 
 	return (
-		<AIMessageAction
-			data-slot="ai-message-copy-button"
-			tooltip={resolvedTooltip}
-			label={resolvedLabel}
-			onClick={handleClick}
-			{...props}
-		>
-			{children ?? (copied ? <CheckIcon /> : <CopyIcon />)}
-		</AIMessageAction>
+		<>
+			<AIMessageAction
+				data-slot="ai-message-copy-button"
+				tooltip={resolvedTooltip}
+				label={resolvedLabel}
+				onClick={handleClick}
+				{...props}
+			>
+				{children ?? (copied ? <CheckIcon /> : <CopyIcon />)}
+			</AIMessageAction>
+			{/* Stays mounted so the failure is announced; visible only when copying failed. */}
+			<span role="status" className={copyFailed ? "text-xs text-muted-foreground" : "sr-only"}>
+				{copyFailed ? "Unable to copy. Select the text to copy it" : ""}
+			</span>
+		</>
 	);
 }
 

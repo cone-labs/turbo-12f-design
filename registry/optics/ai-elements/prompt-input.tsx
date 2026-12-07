@@ -7,6 +7,7 @@ import {
 	ImageIcon,
 	Loader2Icon,
 	PlusIcon,
+	RotateCcwIcon,
 	SquareIcon,
 	XIcon,
 } from "lucide-react";
@@ -51,14 +52,18 @@ interface PromptInputContextValue {
 const PromptInputContext = React.createContext<PromptInputContextValue | null>(null);
 
 function formatFileSize(bytes: number): string {
-	if (bytes < 1024) {
-		return `${bytes} B`;
-	}
-	const kilobytes = bytes / 1024;
-	if (kilobytes < 1024) {
-		return `${kilobytes.toFixed(1)} KB`;
-	}
-	return `${(kilobytes / 1024).toFixed(1)} MB`;
+	const [value, unit] =
+		bytes < 1024
+			? [bytes, "byte"]
+			: bytes < 1024 * 1024
+				? [bytes / 1024, "kilobyte"]
+				: [bytes / (1024 * 1024), "megabyte"];
+	return new Intl.NumberFormat(undefined, {
+		style: "unit",
+		unit,
+		unitDisplay: "short",
+		maximumFractionDigits: 1,
+	}).format(value);
 }
 
 function createAttachmentId(): string {
@@ -66,6 +71,22 @@ function createAttachmentId(): string {
 		return crypto.randomUUID();
 	}
 	return `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+}
+
+// Announces request lifecycle only, never streamed tokens, so screen readers hear one short update per change.
+function getStatusMessage(status: PromptInputStatus, previousStatus: PromptInputStatus): string {
+	switch (status) {
+		case "submitted":
+			return "Sending";
+		case "streaming":
+			return "Responding";
+		case "error":
+			return "Response failed. Send again to retry";
+		case "ready":
+			return previousStatus === "submitted" || previousStatus === "streaming"
+				? "Response ready"
+				: "";
+	}
 }
 
 export type PromptInputProps = Omit<React.ComponentProps<"form">, "onSubmit"> & {
@@ -105,6 +126,12 @@ function PromptInput({
 		PromptInputAttachmentEntry[]
 	>([]);
 	const fileInputRef = React.useRef<HTMLInputElement>(null);
+	const [announcedStatus, setAnnouncedStatus] = React.useState(status);
+	const [statusMessage, setStatusMessage] = React.useState("");
+	if (status !== announcedStatus) {
+		setAnnouncedStatus(status);
+		setStatusMessage(getStatusMessage(status, announcedStatus));
+	}
 
 	const isTextControlled = value !== undefined;
 	const text = isTextControlled ? value : internalText;
@@ -201,7 +228,8 @@ function PromptInput({
 			return;
 		}
 		event.preventDefault();
-		if (disabled) {
+		// requestSubmit() from Enter ignores the disabled submit button, so block resends here too.
+		if (disabled || status === "submitted" || status === "streaming") {
 			return;
 		}
 
@@ -269,6 +297,10 @@ function PromptInput({
 					className="sr-only"
 					onChange={handleFileInputChange}
 				/>
+				{/* Mounted before any status change so the first announcement isn't dropped. */}
+				<span role="status" className="sr-only">
+					{statusMessage}
+				</span>
 				<InputGroup className={cn("w-full", inputGroupClassName)}>{children}</InputGroup>
 			</form>
 		</PromptInputContext.Provider>
@@ -284,8 +316,10 @@ function PromptInputTextarea({
 	value,
 	onChange,
 	onKeyDown,
+	onPaste,
 	disabled,
 	submitOnEnter = true,
+	"aria-label": ariaLabel = "Message",
 	...props
 }: PromptInputTextareaProps) {
 	const context = React.useContext(PromptInputContext);
@@ -310,13 +344,28 @@ function PromptInputTextarea({
 		}
 	};
 
+	// Pasted screenshots and files join the attachments instead of being dropped.
+	const handlePaste = (event: React.ClipboardEvent<HTMLTextAreaElement>) => {
+		onPaste?.(event);
+		if (event.defaultPrevented || !context || resolvedDisabled) {
+			return;
+		}
+		const pasted = Array.from(event.clipboardData.files);
+		if (pasted.length > 0) {
+			event.preventDefault();
+			context.addFiles(pasted);
+		}
+	};
+
 	return (
 		<InputGroupTextarea
 			data-slot="prompt-input-textarea"
 			value={isControlled ? value : (context?.text ?? undefined)}
 			onChange={handleChange}
 			onKeyDown={handleKeyDown}
+			onPaste={handlePaste}
 			disabled={resolvedDisabled}
+			aria-label={ariaLabel}
 			className={cn("p-3", className)}
 			{...props}
 		/>
@@ -364,6 +413,24 @@ function PromptInputAttachments({
 }: PromptInputAttachmentsProps) {
 	const context = React.useContext(PromptInputContext);
 	const attachments = context?.attachments ?? [];
+	const groupRef = React.useRef<HTMLDivElement | null>(null);
+	const pendingFocusRef = React.useRef<number | null>(null);
+	const formRef = React.useRef<HTMLFormElement | null>(null);
+
+	// The removed button unmounts; move focus to the next remove button, or the textarea when none remain.
+	React.useLayoutEffect(() => {
+		const index = pendingFocusRef.current;
+		if (index === null) return;
+		pendingFocusRef.current = null;
+		const buttons = groupRef.current?.querySelectorAll<HTMLElement>(
+			'[data-slot="prompt-input-attachment-remove"]',
+		);
+		const next = buttons?.[Math.min(index, buttons.length - 1)];
+		const fallback = formRef.current?.querySelector<HTMLElement>(
+			'[data-slot="prompt-input-textarea"]',
+		);
+		(next ?? fallback)?.focus();
+	}, [attachments.length]);
 
 	if (typeof children === "function") {
 		if (attachments.length === 0) {
@@ -407,7 +474,7 @@ function PromptInputAttachments({
 			className={cn("w-full min-w-0", className)}
 			{...props}
 		>
-			<AttachmentGroup className="w-full">
+			<AttachmentGroup ref={groupRef} className="w-full">
 				{attachments.map((entry, index) => (
 					<Attachment key={entry.id} size="sm">
 						<AttachmentMedia>
@@ -420,8 +487,13 @@ function PromptInputAttachments({
 						<AttachmentActions>
 							<AttachmentAction
 								type="button"
+								data-slot="prompt-input-attachment-remove"
 								aria-label={`Remove ${entry.file.name}`}
-								onClick={() => context?.removeFile(index)}
+								onClick={(event) => {
+									pendingFocusRef.current = index;
+									formRef.current = event.currentTarget.closest("form");
+									context?.removeFile(index);
+								}}
 							>
 								<XIcon />
 							</AttachmentAction>
@@ -533,14 +605,20 @@ function PromptInputSubmit({
 }: PromptInputSubmitProps) {
 	const context = React.useContext(PromptInputContext);
 	const resolvedStatus = statusProp ?? context?.status ?? "ready";
-	const resolvedDisabled =
-		disabled ?? ((context?.disabled ?? false) || resolvedStatus === "submitted");
+	const resolvedDisabled = disabled ?? context?.disabled ?? false;
+	// While sending, keep the button focusable (aria-disabled) so focus doesn't drop to <body>.
+	const isSending = resolvedStatus === "submitted";
 
-	const resolvedType = type ?? (resolvedStatus === "streaming" && onStop ? "button" : "submit");
+	// While streaming the button means Stop, so it must never submit the draft.
+	const resolvedType = type ?? (resolvedStatus === "streaming" ? "button" : "submit");
 
 	const handleClick = (
 		event: Parameters<NonNullable<React.ComponentProps<typeof InputGroupButton>["onClick"]>>[0],
 	) => {
+		if (isSending) {
+			event.preventDefault();
+			return;
+		}
 		onClick?.(event);
 		if (event.defaultPrevented) {
 			return;
@@ -560,7 +638,7 @@ function PromptInputSubmit({
 		icon = <SquareIcon className="fill-current" />;
 		defaultAriaLabel = "Stop";
 	} else if (resolvedStatus === "error") {
-		icon = <XIcon />;
+		icon = <RotateCcwIcon />;
 		defaultAriaLabel = "Retry";
 	}
 
@@ -572,6 +650,7 @@ function PromptInputSubmit({
 			size={size}
 			variant={variant}
 			disabled={resolvedDisabled}
+			aria-disabled={isSending || undefined}
 			aria-label={defaultAriaLabel}
 			className={cn("rounded-full", className)}
 			onClick={handleClick}

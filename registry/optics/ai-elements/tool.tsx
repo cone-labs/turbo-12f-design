@@ -71,14 +71,14 @@ function Tool({
 const TOOL_STATE_META: Record<
 	ToolState,
 	{
-		traceStatus: "running" | "error" | "pending" | undefined;
+		traceStatus: React.ComponentProps<typeof TraceLine>["status"];
 		label: string;
 		variant: BadgeProps["variant"];
 	}
 > = {
 	"input-streaming": {
 		traceStatus: "running",
-		label: "Pending",
+		label: "Preparing",
 		variant: "secondary",
 	},
 	"input-available": {
@@ -92,7 +92,7 @@ const TOOL_STATE_META: Record<
 		variant: "outline",
 	},
 	"output-available": {
-		traceStatus: undefined,
+		traceStatus: "completed",
 		label: "Completed",
 		variant: "secondary",
 	},
@@ -143,7 +143,8 @@ function ToolHeader({
 
 	return (
 		<TraceCollapsibleTrigger data-slot="tool-header" className={className} {...props}>
-			<TraceLine status={meta.traceStatus}>
+			{/* The badge shows the state as text, so skip trace's extra status icon and label. */}
+			<TraceLine status={meta.traceStatus} statusIcon={null} statusLabel={null}>
 				<TraceIcon>
 					<WrenchIcon />
 				</TraceIcon>
@@ -196,7 +197,14 @@ function ToolInput({ input, className = "", ...props }: ToolInputProps) {
 	return (
 		<div data-slot="tool-input" className={cn("flex flex-col gap-1.5", className)} {...props}>
 			<span className="text-xs font-medium text-muted-foreground">Parameters</span>
-			<pre className="overflow-x-auto rounded-lg border bg-muted/50 p-3 font-mono text-xs leading-relaxed text-foreground">
+			<pre
+				tabIndex={0}
+				role="region"
+				aria-label="Parameters"
+				dir="ltr"
+				data-focus-inset=""
+				className="scroll-fade-x rounded-lg border bg-muted/50 p-3 font-mono text-xs leading-relaxed text-foreground"
+			>
 				{formatToolData(input)}
 			</pre>
 		</div>
@@ -251,15 +259,35 @@ function ToolOutput({ output, errorText, className = "", ...props }: ToolOutputP
 				{hasError ? "Error" : "Result"}
 			</span>
 			{hasError ? (
-				<pre className="overflow-x-auto rounded-lg border bg-muted/50 p-3 font-mono text-xs leading-relaxed text-destructive">
+				<pre
+					tabIndex={0}
+					role="region"
+					aria-label="Error"
+					dir="ltr"
+					data-focus-inset=""
+					className="scroll-fade-x rounded-lg border bg-muted/50 p-3 font-mono text-xs leading-relaxed text-destructive"
+				>
 					{errorText}
 				</pre>
 			) : outputText !== null ? (
-				<pre className="overflow-x-auto rounded-lg border bg-muted/50 p-3 font-mono text-xs leading-relaxed text-foreground">
+				<pre
+					tabIndex={0}
+					role="region"
+					aria-label="Result"
+					dir="ltr"
+					data-focus-inset=""
+					className="scroll-fade-x rounded-lg border bg-muted/50 p-3 font-mono text-xs leading-relaxed text-foreground"
+				>
 					{outputText}
 				</pre>
 			) : (
-				<div className="overflow-x-auto rounded-lg border bg-muted/50 p-3 text-xs leading-relaxed text-foreground">
+				<div
+					tabIndex={0}
+					role="region"
+					aria-label="Result"
+					data-focus-inset=""
+					className="scroll-fade-x rounded-lg border bg-muted/50 p-3 text-xs leading-relaxed text-foreground"
+				>
 					{output}
 				</div>
 			)}

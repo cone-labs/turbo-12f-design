@@ -36,18 +36,63 @@ export type ConfirmationProps = React.ComponentProps<typeof Trace> & {
 	approval?: ConfirmationApproval;
 };
 
-function Confirmation({ className = "", state, approval, children, ...props }: ConfirmationProps) {
+function Confirmation({
+	className = "",
+	state,
+	approval,
+	children,
+	ref,
+	onFocus,
+	onBlur,
+	...props
+}: ConfirmationProps) {
 	const value = React.useMemo(() => ({ state, approval }), [state, approval]);
+	const rootRef = React.useRef<HTMLDivElement | null>(null);
+	// Removed elements fire no blur, so this stays true when the focused action unmounts.
+	const focusInsideRef = React.useRef(false);
+	const previousStateRef = React.useRef(state);
+
+	const setRef = React.useCallback(
+		(node: HTMLDivElement | null) => {
+			rootRef.current = node;
+			if (typeof ref === "function") ref(node);
+			else if (ref) ref.current = node;
+		},
+		[ref],
+	);
+
+	// The actions unmount once a decision is made; move focus to the card instead of <body>.
+	React.useLayoutEffect(() => {
+		const previous = previousStateRef.current;
+		previousStateRef.current = state;
+		const root = rootRef.current;
+		if (previous !== "approval-requested" || state === "approval-requested" || !root) return;
+		if (focusInsideRef.current && !root.contains(document.activeElement)) {
+			root.focus();
+		}
+	}, [state]);
 
 	return (
 		<ConfirmationContext.Provider value={value}>
 			<Trace
+				ref={setRef}
+				tabIndex={-1}
 				data-slot="confirmation"
 				data-state={state}
 				className={cn(
 					"rounded-lg border p-3 transition-colors data-[state=approval-requested]:border-border data-[state=approval-requested]:bg-card data-[state=approved]:border-border/60 data-[state=approved]:bg-muted/30 data-[state=rejected]:border-destructive/30 data-[state=rejected]:bg-destructive/5",
 					className,
 				)}
+				onFocus={(event) => {
+					focusInsideRef.current = true;
+					onFocus?.(event);
+				}}
+				onBlur={(event) => {
+					if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+						focusInsideRef.current = false;
+					}
+					onBlur?.(event);
+				}}
 				{...props}
 			>
 				{children}
@@ -164,6 +209,11 @@ function ConfirmationActions({ className = "", ...props }: ConfirmationActionsPr
 }
 
 export type ConfirmationActionProps = React.ComponentProps<typeof Button> & {
+	/**
+	 * Defaults the variant: `deny` is outline, `approve` is the primary fill.
+	 * For a destructive tool call, pass `variant="destructive"` on the approve action and
+	 * label both actions verb + object, e.g. "Clear cache" / "Keep cache", not "Approve" / "Deny".
+	 */
 	intent?: "approve" | "deny";
 };
 

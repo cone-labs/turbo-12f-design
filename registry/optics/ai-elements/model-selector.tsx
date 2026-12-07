@@ -306,9 +306,9 @@ function ModelSelectorMenu({
 										closeOnClick
 									>
 										<span className="flex min-w-0 flex-col">
-											<span className="truncate">{item.name}</span>
+											<span className="wrap-break-word">{item.name}</span>
 											{item.description !== undefined && (
-												<span className="truncate text-[0.6875rem] text-muted-foreground">
+												<span className="text-xs wrap-break-word text-muted-foreground">
 													{item.description}
 												</span>
 											)}
@@ -435,9 +435,9 @@ function ModelEffortMenu({
 								closeOnClick
 							>
 								<span className="flex min-w-0 flex-col">
-									<span className="truncate">{item.name}</span>
+									<span className="wrap-break-word">{item.name}</span>
 									{item.description !== undefined && (
-										<span className="truncate text-[0.6875rem] text-muted-foreground">
+										<span className="text-xs wrap-break-word text-muted-foreground">
 											{item.description}
 										</span>
 									)}
@@ -478,6 +478,8 @@ export interface ModelSelectorComposerProps extends Omit<React.ComponentProps<"f
 	disabled?: boolean;
 	isSubmitting?: boolean;
 	textareaClassName?: string;
+	/** Accessible name for the message textarea; the placeholder alone doesn't label it. */
+	textareaLabel?: string;
 }
 
 function ModelSelectorComposer({
@@ -485,7 +487,7 @@ function ModelSelectorComposer({
 	defaultValue = "",
 	onValueChange,
 	onSubmit,
-	placeholder = "Ask the agent to change your code...",
+	placeholder = "Ask the agent to change your code…",
 	providers,
 	models,
 	model,
@@ -501,6 +503,7 @@ function ModelSelectorComposer({
 	disabled = false,
 	isSubmitting = false,
 	textareaClassName = "",
+	textareaLabel = "Message",
 	className = "",
 	...props
 }: ModelSelectorComposerProps) {
@@ -537,6 +540,7 @@ function ModelSelectorComposer({
 			? context.effort
 			: uncontrolledEffort;
 
+	// Same as PromptInput: an empty draft is ignored on submit, not disabled-until-valid.
 	const canSend = text.trim().length > 0 && !disabled && !isSubmitting;
 
 	function handleTextChange(event: React.ChangeEvent<HTMLTextAreaElement>) {
@@ -598,6 +602,7 @@ function ModelSelectorComposer({
 						value={text}
 						onChange={handleTextChange}
 						placeholder={placeholder}
+						aria-label={textareaLabel}
 						disabled={disabled}
 						onKeyDown={(event) => {
 							if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) {
@@ -614,7 +619,7 @@ function ModelSelectorComposer({
 							value={resolvedModel}
 							onValueChange={handleModelChange}
 							disabled={disabled}
-							className="ml-auto"
+							className="ms-auto"
 						/>
 						{showEffort && resolvedEfforts.length > 0 && (
 							<ModelEffortMenu
@@ -629,7 +634,8 @@ function ModelSelectorComposer({
 							size="icon-sm"
 							variant="default"
 							className="rounded-full"
-							disabled={!canSend}
+							disabled={disabled}
+							aria-disabled={isSubmitting || undefined}
 							aria-label={submitLabel}
 						>
 							<ArrowUpIcon />

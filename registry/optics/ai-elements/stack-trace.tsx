@@ -241,6 +241,26 @@ function StackTraceActions({ className = "", ...props }: StackTraceActionsProps)
 	);
 }
 
+// Same copy behaviour as AIMessageCopyButton and TerminalCopyButton: clipboard API, then
+// the execCommand fallback (insecure contexts), then a visible "Unable to copy" message.
+async function copyText(text: string): Promise<void> {
+	try {
+		await navigator.clipboard.writeText(text);
+		return;
+	} catch {
+		// Fall through to the legacy path.
+	}
+	const textarea = document.createElement("textarea");
+	textarea.value = text;
+	textarea.style.position = "fixed";
+	textarea.style.opacity = "0";
+	document.body.appendChild(textarea);
+	textarea.select();
+	const copied = document.execCommand("copy");
+	textarea.remove();
+	if (!copied) throw new Error("Unable to copy");
+}
+
 export type StackTraceCopyButtonProps = Omit<
 	React.ComponentProps<typeof Button>,
 	"value" | "onCopy" | "onError"
@@ -266,6 +286,7 @@ function StackTraceCopyButton({
 }: StackTraceCopyButtonProps) {
 	const context = React.useContext(StackTraceContext);
 	const [copied, setCopied] = React.useState(false);
+	const [copyFailed, setCopyFailed] = React.useState(false);
 	const timeoutRef = React.useRef<number | null>(null);
 	const textToCopy = valueProp ?? context?.trace ?? "";
 
@@ -285,19 +306,9 @@ function StackTraceCopyButton({
 		if (event.defaultPrevented || !textToCopy) {
 			return;
 		}
+		setCopyFailed(false);
 		try {
-			if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
-				await navigator.clipboard.writeText(textToCopy);
-			} else if (typeof document !== "undefined") {
-				const textarea = document.createElement("textarea");
-				textarea.value = textToCopy;
-				textarea.style.position = "fixed";
-				textarea.style.opacity = "0";
-				document.body.appendChild(textarea);
-				textarea.select();
-				document.execCommand("copy");
-				document.body.removeChild(textarea);
-			}
+			await copyText(textToCopy);
 			setCopied(true);
 			onCopy?.();
 			if (timeoutRef.current !== null) {
@@ -308,23 +319,31 @@ function StackTraceCopyButton({
 				timeoutRef.current = null;
 			}, timeout);
 		} catch (error) {
+			setCopied(false);
+			setCopyFailed(true);
 			onError?.(error instanceof Error ? error : new Error(String(error)));
 		}
 	};
 
 	return (
-		<Button
-			data-slot="stack-trace-copy-button"
-			type={type}
-			variant={variant}
-			size={size}
-			aria-label={copied ? "Copied stack trace" : "Copy stack trace"}
-			className={cn("text-muted-foreground hover:text-foreground", className)}
-			onClick={handleCopy}
-			{...props}
-		>
-			{children ?? (copied ? <CheckIcon /> : <CopyIcon />)}
-		</Button>
+		<>
+			<Button
+				data-slot="stack-trace-copy-button"
+				type={type}
+				variant={variant}
+				size={size}
+				aria-label={copied ? "Copied stack trace" : "Copy stack trace"}
+				className={cn("text-muted-foreground hover:text-foreground", className)}
+				onClick={handleCopy}
+				{...props}
+			>
+				{children ?? (copied ? <CheckIcon /> : <CopyIcon />)}
+			</Button>
+			{/* Stays mounted so the failure is announced; visible only when copying failed. */}
+			<span role="status" className={copyFailed ? "text-xs text-muted-foreground" : "sr-only"}>
+				{copyFailed ? "Unable to copy. Select the text to copy it" : ""}
+			</span>
+		</>
 	);
 }
 
@@ -347,7 +366,7 @@ function StackTraceErrorType({
 		<Badge
 			data-slot="stack-trace-error-type"
 			variant={variant}
-			className={cn("mr-1.5 font-mono", className)}
+			className={cn("me-1.5 font-mono", className)}
 			{...props}
 		>
 			{content}
@@ -502,14 +521,14 @@ function StackTraceFrame({
 			data-internal={isInternal ? "true" : undefined}
 			className={cn(
 				"font-mono text-xs whitespace-nowrap",
-				isInternal ? "text-muted-foreground/60" : "text-foreground",
+				isInternal ? "text-muted-foreground" : "text-foreground",
 				className,
 			)}
 			{...props}
 		>
 			{children ?? (
-				<code className="font-mono text-xs">
-					<span className="text-muted-foreground/70">at </span>
+				<code dir="ltr" className="font-mono text-xs">
+					<span className="text-muted-foreground">at </span>
 					{functionName && <span>{functionName} </span>}
 					{isInteractive ? (
 						<Button
@@ -546,10 +565,13 @@ function StackTraceFrames({
 	return (
 		<div
 			data-slot="stack-trace-frames"
-			className={cn(
-				"overflow-x-auto rounded-md border bg-muted/50 p-3 font-mono text-xs",
-				className,
-			)}
+			// Frames don't wrap: keyboard users need a focusable scroller, and paths stay LTR in RTL pages.
+			tabIndex={0}
+			role="region"
+			aria-label="Stack frames"
+			dir="ltr"
+			data-focus-inset=""
+			className={cn("scroll-fade-x rounded-md border bg-muted/50 p-3 font-mono text-xs", className)}
 			{...props}
 		>
 			{children ?? (

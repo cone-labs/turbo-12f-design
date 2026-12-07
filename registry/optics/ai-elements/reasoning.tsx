@@ -104,10 +104,15 @@ function Reasoning({
 
 function getDefaultThinkingLabel(isStreaming: boolean, duration?: number): string {
 	if (isStreaming) {
-		return "Thinking...";
+		return "Thinking…";
 	}
 	if (duration !== undefined && duration > 0) {
-		return `Thought for ${duration}s`;
+		const formatted = new Intl.NumberFormat(undefined, {
+			style: "unit",
+			unit: "second",
+			unitDisplay: "long",
+		}).format(duration);
+		return `Thought for ${formatted}`;
 	}
 	return "Thought for a few seconds";
 }

@@ -4,6 +4,7 @@ import { BookmarkIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/registry/optics/button";
 import { Marker, MarkerContent, MarkerIcon } from "@/registry/optics/marker";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/optics/tooltip";
 
 export type CheckpointProps = React.ComponentProps<typeof Marker>;
 
@@ -34,6 +35,7 @@ function CheckpointLabel({ className = "", ...props }: CheckpointLabelProps) {
 }
 
 export type CheckpointTriggerProps = React.ComponentProps<typeof Button> & {
+	/** Shown in a Tooltip (reachable by keyboard and touch), not a native `title`. */
 	tooltip?: string;
 };
 
@@ -43,22 +45,31 @@ function CheckpointTrigger({
 	variant = "outline",
 	type = "button",
 	tooltip,
-	title,
-	children = "Restore",
+	children = "Restore checkpoint",
 	...props
 }: CheckpointTriggerProps) {
-	return (
+	const button = (
 		<Button
 			data-slot="checkpoint-trigger"
 			type={type}
 			size={size}
 			variant={variant}
-			title={title ?? tooltip}
 			className={cn(className)}
 			{...props}
 		>
 			{children}
 		</Button>
+	);
+
+	if (tooltip === undefined) {
+		return button;
+	}
+
+	return (
+		<Tooltip>
+			<TooltipTrigger render={button} />
+			<TooltipContent>{tooltip}</TooltipContent>
+		</Tooltip>
 	);
 }
 

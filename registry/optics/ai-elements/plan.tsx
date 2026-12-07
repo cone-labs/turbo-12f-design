@@ -4,8 +4,8 @@ import * as React from "react";
 import {
 	CircleAlertIcon,
 	CircleCheckIcon,
-	CircleDotIcon,
 	CircleIcon,
+	LoaderCircleIcon,
 	RouteIcon,
 } from "lucide-react";
 
@@ -94,7 +94,7 @@ function PlanHeader({ icon, badge, className = "", children, ...props }: PlanHea
 				{badge !== undefined
 					? badge
 					: isStreaming && (
-							<Badge variant="secondary" className="ml-1 shrink-0">
+							<Badge variant="secondary" className="ms-1 shrink-0">
 								Streaming
 							</Badge>
 						)}
@@ -199,7 +199,7 @@ function getStepTraceStatus(
 		case "in-progress":
 			return isStreaming !== false ? "running" : undefined;
 		case "completed":
-			return undefined;
+			return "completed";
 		default: {
 			const exhaustive: never = status;
 			return exhaustive;
@@ -212,7 +212,7 @@ function getStepDefaultIcon(status: PlanStepStatus): React.ReactNode {
 		case "completed":
 			return <CircleCheckIcon className="text-success" />;
 		case "in-progress":
-			return <CircleDotIcon className="text-foreground" />;
+			return <LoaderCircleIcon className="animate-spin text-foreground" />;
 		case "pending":
 			return <CircleIcon />;
 		case "error":
@@ -240,6 +240,7 @@ function PlanStep({
 			data-slot="plan-step"
 			data-step-status={status}
 			status={traceStatus}
+			statusIcon={icon === undefined ? null : undefined}
 			className={cn(className)}
 			{...props}
 		>
@@ -248,6 +249,8 @@ function PlanStep({
 				{children}
 			</TraceTitle>
 			{description !== undefined && <TraceDescription>{description}</TraceDescription>}
+			{/* Without streaming an in-progress step skips trace's shimmer, so label it here. */}
+			{traceStatus === undefined && <span className="sr-only"> (In progress)</span>}
 		</TraceLine>
 	);
 }

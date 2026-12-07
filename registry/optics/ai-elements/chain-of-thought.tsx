@@ -5,7 +5,7 @@ import {
 	BrainIcon,
 	CircleAlertIcon,
 	CircleCheckIcon,
-	CircleDotIcon,
+	CircleIcon,
 	LoaderCircleIcon,
 	type LucideIcon,
 } from "lucide-react";
@@ -54,6 +54,7 @@ function mapTraceStatus(
 		case "error":
 			return "error";
 		case "complete":
+			return "completed";
 		case undefined:
 			return undefined;
 	}
@@ -66,7 +67,7 @@ function renderStatusIcon(status?: ChainOfThoughtStatus, fallback?: React.ReactN
 		case "error":
 			return <CircleAlertIcon />;
 		case "pending":
-			return <CircleDotIcon />;
+			return <CircleIcon />;
 		case "complete":
 			return <CircleCheckIcon />;
 		case undefined:
@@ -119,7 +120,7 @@ function ChainOfThoughtHeader({
 	className = "",
 	icon,
 	status,
-	children = "Chain of Thought",
+	children = "Chain of thought",
 	...props
 }: ChainOfThoughtHeaderProps) {
 	const resolvedIcon =
@@ -184,7 +185,13 @@ function ChainOfThoughtStep({
 			: renderStatusIcon(status);
 
 	const line = (
-		<TraceLine status={mapTraceStatus(status)} className={cn(className)} {...props}>
+		<TraceLine
+			status={mapTraceStatus(status)}
+			// The default leading icon already shows the status; a custom icon gets trace's status icon.
+			statusIcon={icon === undefined || status === "complete" ? null : undefined}
+			className={cn(className)}
+			{...props}
+		>
 			<TraceIcon>{resolvedIcon}</TraceIcon>
 			{label !== undefined && label !== null && <TraceTitle>{label}</TraceTitle>}
 			{description !== undefined && description !== null && (

@@ -22,21 +22,23 @@ const FileTreeContext = React.createContext<FileTreeContextValue>({
 
 const FileTreePathContext = React.createContext<string>("");
 
+// Badges sit on an opaque card fill: status text on a tint or on the accent row background drops
+// below 4.5:1 in light mode, on card it stays above.
 const statusMeta: Record<FileTreeStatus, { code: string; label: string; className: string }> = {
 	added: {
 		code: "A",
 		label: "Added",
-		className: "border-success/30 bg-success/10 text-success",
+		className: "border-success/30 bg-card text-success dark:bg-card",
 	},
 	modified: {
 		code: "M",
 		label: "Modified",
-		className: "border-warning/30 bg-warning/10 text-warning",
+		className: "border-warning/30 bg-card text-warning dark:bg-card",
 	},
 	deleted: {
 		code: "D",
 		label: "Deleted",
-		className: "border-destructive/30 bg-destructive/10 text-destructive",
+		className: "border-destructive/30 bg-card text-destructive dark:bg-card",
 	},
 };
 
@@ -59,16 +61,19 @@ function FileTreeStatusBadge({
 			data-slot="file-tree-status-badge"
 			data-status={status}
 			variant={variant}
-			aria-label={meta.label}
-			title={meta.label}
 			className={cn(
-				"ml-auto h-4 shrink-0 px-1.5 font-mono text-[0.625rem] leading-none",
+				"ms-auto h-4 shrink-0 px-1.5 font-mono text-xs leading-none",
 				meta.className,
 				className,
 			)}
 			{...props}
 		>
-			{children ?? meta.code}
+			{children ?? (
+				<>
+					<span aria-hidden="true">{meta.code}</span>
+					<span className="sr-only">{meta.label}</span>
+				</>
+			)}
 		</Badge>
 	);
 }
@@ -107,14 +112,15 @@ function FileTree({
 		<FileTreeContext.Provider value={{ selectedPath: resolvedSelectedPath, selectPath }}>
 			<div
 				data-slot="file-tree"
-				role="tree"
 				className={cn(
-					"flex w-full min-w-0 flex-col gap-0.5 rounded-lg border bg-card p-1.5 text-sm text-card-foreground",
+					"flex w-full min-w-0 flex-col rounded-lg border bg-card p-1.5 text-sm text-card-foreground",
 					className,
 				)}
 				{...props}
 			>
-				{children}
+				{/* Nested disclosure lists: folder triggers expose aria-expanded, files aria-current.
+				    role="tree" would promise treeitems and arrow-key navigation this doesn't implement. */}
+				<ul className="flex min-w-0 flex-col gap-0.5">{children}</ul>
 			</div>
 		</FileTreeContext.Provider>
 	);
@@ -168,6 +174,7 @@ function FileTreeFolder({
 		<FileTreePathContext.Provider value={resolvedPath}>
 			<Collapsible
 				data-slot="file-tree-folder"
+				render={<li />}
 				open={resolvedOpen}
 				defaultOpen={defaultOpen}
 				onOpenChange={handleOpenChange}
@@ -181,14 +188,14 @@ function FileTreeFolder({
 							type="button"
 							variant="ghost"
 							size="sm"
-							className="min-h-7 w-full justify-start gap-1.5 px-2 py-1 font-normal text-foreground aria-expanded:bg-transparent aria-expanded:ring-0 aria-expanded:hover:bg-accent dark:aria-expanded:hover:bg-accent"
+							className="h-auto min-h-7 w-full justify-start gap-1.5 px-2 py-1 text-start font-normal whitespace-normal text-foreground aria-expanded:bg-transparent aria-expanded:ring-0 aria-expanded:hover:bg-accent dark:aria-expanded:hover:bg-accent"
 						/>
 					}
 				>
 					<ChevronRightIcon
 						className={cn(
-							"size-3.5 shrink-0 text-muted-foreground transition-transform duration-200",
-							resolvedOpen && "rotate-90",
+							"size-3.5 shrink-0 text-muted-foreground transition-transform",
+							resolvedOpen ? "rotate-90" : "rtl:rotate-180",
 						)}
 					/>
 					{icon ??
@@ -199,7 +206,7 @@ function FileTreeFolder({
 						))}
 					<span
 						className={cn(
-							"min-w-0 truncate",
+							"min-w-0 wrap-anywhere",
 							status === "deleted" && "text-muted-foreground line-through",
 						)}
 					>
@@ -208,12 +215,9 @@ function FileTreeFolder({
 					{status !== undefined && <FileTreeStatusBadge status={status} />}
 				</CollapsibleTrigger>
 				<CollapsibleContent>
-					<div
-						role="group"
-						className="ml-3 flex flex-col gap-0.5 border-l border-border/60 pl-2 pt-0.5"
-					>
+					<ul className="ms-3 flex flex-col gap-0.5 border-s border-border/60 ps-2 pt-0.5">
 						{children}
-					</div>
+					</ul>
 				</CollapsibleContent>
 			</Collapsible>
 		</FileTreePathContext.Provider>
@@ -254,32 +258,34 @@ function FileTreeFile({
 	};
 
 	return (
-		<Button
-			data-slot="file-tree-file"
-			data-selected={isSelected ? "true" : undefined}
-			type="button"
-			variant={variant}
-			size={size}
-			aria-current={isSelected ? "true" : undefined}
-			onClick={handleClick}
-			className={cn(
-				"h-7 w-full justify-start gap-1.5 px-2 pl-6 font-normal text-foreground",
-				isSelected && "bg-accent text-accent-foreground hover:bg-accent",
-				className,
-			)}
-			{...props}
-		>
-			{icon ?? <FileIcon className="size-3.5 shrink-0 text-muted-foreground" />}
-			<span
+		<li className="min-w-0">
+			<Button
+				data-slot="file-tree-file"
+				data-selected={isSelected ? "true" : undefined}
+				type="button"
+				variant={variant}
+				size={size}
+				aria-current={isSelected ? "true" : undefined}
+				onClick={handleClick}
 				className={cn(
-					"min-w-0 truncate",
-					status === "deleted" && "text-muted-foreground line-through",
+					"h-auto min-h-7 w-full justify-start gap-1.5 px-2 py-1 ps-6 text-start font-normal whitespace-normal text-foreground",
+					isSelected && "bg-accent text-accent-foreground hover:bg-accent",
+					className,
 				)}
+				{...props}
 			>
-				{name}
-			</span>
-			{status !== undefined && <FileTreeStatusBadge status={status} />}
-		</Button>
+				{icon ?? <FileIcon className="size-3.5 shrink-0 text-muted-foreground" />}
+				<span
+					className={cn(
+						"min-w-0 wrap-anywhere",
+						status === "deleted" && "text-muted-foreground line-through",
+					)}
+				>
+					{name}
+				</span>
+				{status !== undefined && <FileTreeStatusBadge status={status} />}
+			</Button>
+		</li>
 	);
 }
 
