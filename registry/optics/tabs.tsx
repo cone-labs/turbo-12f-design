@@ -110,7 +110,8 @@ function PrimitiveTabsPanel({
 }: PrimitiveTabsPanelProps) {
 	// Under reduced motion the panel cross-fades in place: no blur, no layout travel.
 	const reduceMotion = useReducedMotion();
-	const blur = reduceMotion ? {} : { filter: "blur(4px)" };
+	const hidden = reduceMotion ? { opacity: 0 } : { opacity: 0, filter: "blur(4px)" };
+	const shown = reduceMotion ? { opacity: 1 } : { opacity: 1, filter: "blur(0px)" };
 
 	return (
 		<AnimatePresence mode="wait">
@@ -120,9 +121,9 @@ function PrimitiveTabsPanel({
 						data-slot="tabs-panel"
 						layout={!reduceMotion}
 						layoutDependency={value}
-						initial={{ opacity: 0, ...blur }}
-						animate={{ opacity: 1, ...(reduceMotion ? {} : { filter: "blur(0px)" }) }}
-						exit={{ opacity: 0, ...blur }}
+						initial={hidden}
+						animate={shown}
+						exit={hidden}
 						transition={transition}
 						{...props}
 					/>
