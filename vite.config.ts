@@ -71,7 +71,6 @@ export default defineConfig({
 			"typescript/switch-exhaustiveness-check": "off",
 			"typescript/unbound-method": "off",
 			"unicorn/consistent-function-scoping": "off",
-			"unicorn/prefer-import-meta-properties": "off",
 			"unicorn/prefer-set-has": "off",
 		},
 		overrides: [

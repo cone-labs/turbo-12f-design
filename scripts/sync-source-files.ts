@@ -7,7 +7,6 @@
 
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
-import { fileURLToPath } from "node:url";
 
 interface RegistryFile {
 	path: string;
@@ -27,11 +26,9 @@ interface Registry {
 	items: Array<RegistryItem>;
 }
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-const registryPath = join(__dirname, "..", "registry", "optics");
+const registryPath = join(import.meta.dirname, "..", "registry", "optics");
 const distPath = join(registryPath, "dist");
-const registryJsonPath = join(__dirname, "..", "registry.json");
+const registryJsonPath = join(import.meta.dirname, "..", "registry.json");
 
 const EXTENSIONS = [".tsx", ".ts", ".mdc"];
 

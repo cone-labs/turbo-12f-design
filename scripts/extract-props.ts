@@ -8,7 +8,6 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join, relative, sep as pathSeparator } from "node:path";
-import { fileURLToPath } from "node:url";
 import { Node, Project } from "ts-morph";
 import type { ParameterDeclaration, SourceFile, Symbol as TsMorphSymbol, Type } from "ts-morph";
 
@@ -36,9 +35,7 @@ interface BaseUIPackageJson {
 	>;
 }
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-const rootDir = join(__dirname, "..");
+const rootDir = join(import.meta.dirname, "..");
 const require = createRequire(import.meta.url);
 
 const genericPropNames = new Set([
