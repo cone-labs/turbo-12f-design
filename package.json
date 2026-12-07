@@ -17,7 +17,8 @@
 		"sync:sources": "bun scripts/sync-source-files.ts",
 		"extract-props": "bun scripts/extract-props.ts",
 		"precheck-types": "bun run generate",
-		"check-types": "tsc --noEmit"
+		"check-types": "tsc --noEmit",
+		"release": "bun scripts/release.ts"
 	},
 	"dependencies": {
 		"@base-ui/react": "^1.9.0",

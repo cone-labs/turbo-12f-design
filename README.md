@@ -36,6 +36,15 @@ bun run build
 
 Set `NEXT_PUBLIC_SITE_URL` to the deployed origin; it feeds the metadata, the sitemap and the registry URLs shown in the install snippets.
 
+## Branches and releases
+
+Open every pull request against `staging` (the default branch); merging there deploys nothing. `staging` is the only branch that merges into `main`, and a merge into `main` is a release: Vercel deploys production once. `vercel.json` turns off every other branch and every pull request preview, and the project's Ignored Build Step skips any non-production build from a branch that predates that config.
+
+- Feature pull requests add a line under `## Unreleased` in `CHANGELOG.md`.
+- To release, on `staging` run `bun run release <patch|minor|major|x.y.z>`: it bumps `version` in `package.json` and renames `## Unreleased` to `## <version> (YYYY-MM-DD)` under a fresh empty `## Unreleased`. Commit, push, and open the release pull request `staging` into `main`.
+- Never open a pull request into `main` from any other branch; nothing but this rule stops it.
+- Merge `staging` into `main` with a merge commit, so `staging` stays an ancestor of `main`.
+
 ## Using the components
 
 The registry is still named `optics`, so the shadcn CLI install paths do not change: `npx shadcn@latest add @optics/button` with the `@optics` registry pointing at this site's `/r/{name}.json` (see `components.json`).
