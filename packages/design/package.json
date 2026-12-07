@@ -1,6 +1,6 @@
 {
 	"name": "@cone-labs/design",
-	"version": "0.3.0",
+	"version": "0.3.1",
 	"description": "The turbo-12f design system: Base UI components, AI elements and blocks restyled with the turbo-12f tokens.",
 	"homepage": "https://design.turbo-12f.ggff.net",
 	"license": "MIT",

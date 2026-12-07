@@ -11,6 +11,8 @@ date and bumps `version` in `package.json` and `packages/design/package.json` to
 
 ## Unreleased
 
+## 0.3.1 (2026-12-07)
+
 ### Added
 
 - The home page shows both install paths, the `@cone-labs` shadcn registry and the `@cone-labs/design` npm package.
