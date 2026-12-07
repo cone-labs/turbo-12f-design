@@ -11,6 +11,8 @@ date and bumps `version` in `package.json` and `packages/design/package.json` to
 
 ## Unreleased
 
+## 0.3.2 (2026-12-07)
+
 ### Added
 
 - `@cone-labs/design` publishes to npm on its own: the `Publish` workflow runs on every push to `main` and publishes
