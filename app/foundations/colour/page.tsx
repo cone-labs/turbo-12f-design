@@ -180,7 +180,7 @@ function worstRatio(fg: string, grounds: string[]): number | null {
 }
 
 function Measure({ ratio, floor }: { ratio: number | null; floor: number }) {
-	if (ratio === null) return <span className="text-muted-foreground">-</span>;
+	if (ratio === null) return <span className="text-muted-foreground">–</span>;
 	return (
 		<span className="font-mono tabular-nums">
 			{ratio.toFixed(1)}:1{" "}
@@ -192,7 +192,7 @@ function Measure({ ratio, floor }: { ratio: number | null; floor: number }) {
 }
 
 function Ratio({ mode, row }: { mode: Mode; row: Row }) {
-	if (!row.against || !row.floor) return <span className="text-muted-foreground">-</span>;
+	if (!row.against || !row.floor) return <span className="text-muted-foreground">–</span>;
 	const ratio = worstRatio(
 		value(mode, row.key),
 		row.against.map((bg) => value(mode, bg)),
@@ -234,7 +234,7 @@ export default function Page() {
 	return (
 		<DocPage
 			title="Colour"
-			description="Obsidian, plum and electric orchid. Dark is the default, light uses the same plum-tinted neutrals with a deeper orchid so contrast never drops below AA."
+			description="Obsidian, plum and electric orchid. Light is :root and .dark switches to the dark palette; this site follows the system setting. Both use the same plum-tinted neutrals, with a deeper orchid in light, so contrast never drops below AA."
 			eyebrow="Foundations"
 		>
 			<DocSection
@@ -257,7 +257,7 @@ export default function Page() {
 								</a>{" "}
 								before you confirm.
 							</p>
-							<nav aria-label="Example" className="flex gap-5 border-b text-sm">
+							<nav aria-label="Example" className="flex gap-4 border-b text-sm">
 								<span className="border-b-2 border-primary pb-2 font-medium">Overview</span>
 								<span className="pb-2 text-muted-foreground">Evidence</span>
 								<span className="pb-2 text-muted-foreground">Settings</span>
@@ -308,7 +308,13 @@ export default function Page() {
 								<h3 className="font-semibold">{group.title}</h3>
 								<p className="text-sm text-muted-foreground">{group.description}</p>
 							</div>
-							<div className="relative overflow-x-auto">
+							<div
+								role="region"
+								aria-label={`${group.title} colour tokens`}
+								// biome-ignore lint/a11y/noNoninteractiveTabindex: keyboard-scrollable table region
+								tabIndex={0}
+								className="relative scroll-fade-x"
+							>
 								<table className="w-full min-w-[72rem] table-fixed text-sm">
 									<colgroup>
 										<col className="w-[13rem]" />
@@ -318,17 +324,17 @@ export default function Page() {
 										<col />
 									</colgroup>
 									<thead>
-										<tr className="border-y text-left text-muted-foreground">
-											<th scope="col" className="py-2 pr-4 font-medium">
+										<tr className="border-y text-start text-muted-foreground">
+											<th scope="col" className="py-2 pe-4 font-medium">
 												Token
 											</th>
-											<th scope="col" className="py-2 pr-4 font-medium">
-												Dark (default)
+											<th scope="col" className="py-2 pe-4 font-medium">
+												Dark
 											</th>
-											<th scope="col" className="py-2 pr-4 font-medium">
+											<th scope="col" className="py-2 pe-4 font-medium">
 												Light
 											</th>
-											<th scope="col" className="py-2 pr-4 font-medium">
+											<th scope="col" className="py-2 pe-4 font-medium">
 												Worst contrast dark / light
 											</th>
 											<th scope="col" className="py-2 font-medium">
@@ -339,16 +345,16 @@ export default function Page() {
 									<tbody className="divide-y border-b align-middle">
 										{group.rows.map((row) => (
 											<tr key={row.key}>
-												<td className="py-3 pr-4">
+												<td className="py-3 pe-4">
 													<CopyChip value={`var(${row.css})`} label={row.css} />
 												</td>
-												<td className="py-3 pr-4">
+												<td className="py-3 pe-4">
 													<Swatch mode="dark" token={row.key} />
 												</td>
-												<td className="py-3 pr-4">
+												<td className="py-3 pe-4">
 													<Swatch mode="light" token={row.key} />
 												</td>
-												<td className="py-3 pr-4 whitespace-nowrap">
+												<td className="py-3 pe-4 whitespace-nowrap">
 													<Ratio mode="dark" row={row} /> / <Ratio mode="light" row={row} />
 												</td>
 												<td className="py-3 text-muted-foreground text-pretty">{row.role}</td>
@@ -373,7 +379,7 @@ export default function Page() {
 							<li key={name} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-5 py-3">
 								<Icon className={cn("size-4 shrink-0", className)} aria-hidden />
 								<span className={cn("font-medium", className)}>{word}</span>
-								<span className="ml-auto">
+								<span className="ms-auto">
 									<CopyChip value={`var(--${name})`} label={`--${name}`} />
 								</span>
 							</li>
@@ -406,7 +412,7 @@ export default function Page() {
 								{name}
 							</span>
 							<CopyChip value={`var(--role-${key})`} label={`--role-${key}`} />
-							<span className="ml-auto text-sm">
+							<span className="ms-auto text-sm">
 								{(["dark", "light"] as const).map((mode, i) => (
 									<span key={mode}>
 										{i > 0 && " / "}

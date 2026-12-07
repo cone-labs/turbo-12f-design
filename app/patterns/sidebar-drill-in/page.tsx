@@ -46,15 +46,15 @@ export default function Page() {
 							term: "Slide with the depth",
 							detail: (
 								<>
-									The stage moves toward the right when the level grows and back when it shrinks,
-									over 250ms, and not at all with reduced motion. Each panel is a step deeper than
-									its parent: list 0, then 1, 2, 3.
+									The stage moves toward the trailing edge when the level grows and back when it
+									shrinks, over 250ms, and not at all with reduced motion. Each panel is a step
+									deeper than its parent: list 0, then 1, 2, 3.
 								</>
 							),
 						},
 						{
 							term: "Active row",
-							detail: "A 2px orchid edge on the left; the fill stays plum-neutral.",
+							detail: "A 2px orchid edge at the leading side; the fill stays plum-neutral.",
 						},
 						{
 							term: "Needs-you counts",

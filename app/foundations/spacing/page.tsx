@@ -13,6 +13,7 @@ const spacing = [
 	{ rem: "1", tw: "4", use: "Row padding, card padding" },
 	{ rem: "1.5", tw: "6", use: "Page padding on mobile, form field gap" },
 	{ rem: "2", tw: "8", use: "Gap between sections" },
+	{ rem: "2.5", tw: "10", use: "Section breaks in mock templates, footer columns" },
 	{ rem: "3", tw: "12", use: "Page padding on desktop, hero spacing" },
 	{ rem: "4.5", tw: "18", use: "Large breaks in mock templates" },
 ] as const;
@@ -40,7 +41,7 @@ export default function Page() {
 			<DocSection
 				id="spacing"
 				title="Spacing scale"
-				description="0.25, 0.5, 0.75, 1, 1.5, 2, 3 and 4.5rem. Nothing between the steps."
+				description="0.25, 0.5, 0.75, 1, 1.5, 2, 2.5, 3 and 4.5rem. Nothing between the steps."
 			>
 				<Specimen>
 					<ul className="divide-y">

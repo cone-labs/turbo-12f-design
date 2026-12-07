@@ -13,7 +13,7 @@ const cues = [
 		cls: "kerb",
 		meaning: "Needs a person now",
 		detail:
-			"A decision, a sign-off, a question waiting. The striped orchid edge, 3 to 4px, on the left edge of the row.",
+			"A decision, a sign-off, a question waiting. The striped orchid edge, 3 to 4px, on the leading edge of the row.",
 	},
 	{
 		cls: "kerb-danger",
@@ -103,8 +103,8 @@ export default function Page() {
 				<div className="grid gap-8 lg:grid-cols-2">
 					<Specimen caption="Kerb: the row that needs you has the striped edge and its action beside it.">
 						<ul className="divide-y">
-							<li className="relative flex items-center gap-3 py-4 pl-6 pr-4">
-								<span className="kerb absolute inset-y-0 left-0 w-1" aria-hidden />
+							<li className="relative flex items-center gap-3 py-4 ps-6 pe-4">
+								<span className="kerb absolute inset-y-0 inset-s-0 w-1" aria-hidden />
 								<Hand className="size-4 shrink-0" aria-hidden />
 								<div className="min-w-0 flex-1">
 									<p className="font-medium">Sign off the release</p>
@@ -112,15 +112,15 @@ export default function Page() {
 								</div>
 								<Button size="sm">Review and sign off</Button>
 							</li>
-							<li className="flex items-center gap-3 py-4 pl-6 pr-4 text-muted-foreground">
+							<li className="flex items-center gap-3 py-4 ps-6 pe-4 text-muted-foreground">
 								<Flag className="size-4 shrink-0" aria-hidden />
 								<p className="flex-1">Build is running</p>
 							</li>
 						</ul>
 					</Specimen>
 					<Specimen caption="Danger kerb: a failed check someone must act on, with the action beside it.">
-						<div className="relative flex items-center gap-3 py-4 pl-6 pr-4">
-							<span className="kerb-danger absolute inset-y-0 left-0 w-1" aria-hidden />
+						<div className="relative flex items-center gap-3 py-4 ps-6 pe-4">
+							<span className="kerb-danger absolute inset-y-0 inset-s-0 w-1" aria-hidden />
 							<OctagonAlert className="size-4 shrink-0 text-danger" aria-hidden />
 							<div className="min-w-0 flex-1">
 								<p className="font-medium text-danger">Check failed</p>
@@ -137,16 +137,16 @@ export default function Page() {
 					>
 						<div className="flex flex-col gap-3 p-5">
 							<div className="relative h-3" aria-hidden>
-								<span className="racing-line absolute inset-y-[3px] left-0 w-[62.5%] rounded-full" />
-								<span className="track-dots absolute inset-y-1 right-0 left-[62.5%]" />
-								<span className="absolute top-1/2 left-[62.5%] size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-background bg-foreground" />
+								<span className="racing-line absolute inset-y-[3px] inset-s-0 w-[62.5%] rounded-full" />
+								<span className="track-dots absolute inset-y-1 inset-e-0 inset-s-[62.5%]" />
+								<span className="absolute top-1/2 inset-s-[62.5%] size-3 -translate-x-1/2 rtl:translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-background bg-foreground" />
 							</div>
 							<ol
 								className="grid grid-cols-4"
 								aria-label="Progress: Ask done, Confirm done, Run in progress, Release not started"
 							>
 								{sectors.map((name, i) => (
-									<li key={name} className="flex flex-col pr-2">
+									<li key={name} className="flex flex-col pe-2">
 										<span className="font-medium">{name}</span>
 										<span className="flex items-center gap-1 text-sm text-muted-foreground">
 											{i < 2 && (

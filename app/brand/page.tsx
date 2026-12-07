@@ -35,10 +35,11 @@ function FileList({ items }: { items: DownloadItem[] }) {
 						size="sm"
 						nativeButton={false}
 						render={
-							<a href={item.href} download aria-label={`Download ${item.name}, ${item.size}`}>
+							<a href={item.href} download>
 								<Download aria-hidden />
 								PNG
 								<span className="font-mono tabular-nums text-muted-foreground">{item.size}</span>
+								<span className="sr-only">, {item.name}</span>
 							</a>
 						}
 					/>
@@ -130,7 +131,7 @@ export default function Page() {
 					href="/brand/turbo-12f-brand-kit-sheet.png"
 					target="_blank"
 					className="block max-w-3xl overflow-hidden rounded-lg border"
-					aria-label="Open the brand kit sheet"
+					aria-label="Open the brand kit sheet (opens in a new tab)"
 				>
 					{/* eslint-disable-next-line @next/next/no-img-element */}
 					<img

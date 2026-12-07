@@ -1,75 +1,53 @@
-"use client";
-
 import { ArrowUpRight } from "lucide-react";
-import { useState } from "react";
+import type { Metadata } from "next";
+import { DocPage, DocSection } from "@/components/doc";
 import { ForesightLink as Link } from "@/components/link";
 import { PropsTable } from "@/components/props-table";
-import { Button } from "@/registry/optics/button";
 import {
 	Snippet,
 	SnippetCopyButton,
 	SnippetHeader,
 	SnippetTabsContent,
 } from "@/registry/optics/code-snippet";
-import { Separator } from "@/registry/optics/separator";
 
-interface CommandOption {
-	label: string;
-	code: string;
-}
+export const metadata: Metadata = { title: "Iconography" };
 
-const commands: [CommandOption, ...CommandOption[]] = [
-	{
-		label: "bun",
-		code: "bun add lucide-react",
-	},
-];
+const installCommand = "bun add lucide-react";
 
 export default function Page() {
-	const [value] = useState(commands[0].label);
-	const activeCommand = commands.find((command) => command.label === value) ?? commands[0];
-
 	return (
-		<main className="min-h-[calc(100vh-128px)] flex flex-col flex-1 gap-8 bg-background">
-			<div className="flex flex-col gap-4 p-6 lg:p-12 pb-4">
-				<h1 className="text-32 font-semibold">Iconography</h1>
-				<p className="text-muted-foreground text-20 font-normal! text-pretty">
-					Lucide line icons, never emoji. In mock UI templates icons are 1.5px line SVG or absent.
-					An icon supports a word; it does not replace it.
-				</p>
-			</div>
-
-			<Separator decoration />
-
-			<div className="flex flex-col items-start justify-start gap-4 p-6 lg:p-12 pt-4">
-				<h2 className="text-20">Installation</h2>
-				<p className="w-full flex items-center justify-start text-muted-foreground gap-1">
-					This design system loves{" "}
-					<Button
-						variant="link"
-						className="text-muted-foreground hover:text-primary transition-colors text-base font-normal!"
-						nativeButton={false}
-						render={
-							<Link href="https://lucide.dev/" rel="noopener noreferrer" target="blank">
-								Lucide Icons
-								<ArrowUpRight size={16} className="-ml-1" />
-							</Link>
-						}
-					/>
-				</p>
-				<Snippet className="w-auto mt-2">
-					<SnippetHeader className="pl-4 flex gap-4 bg-transparent border-0">
-						<span className="text-xs font-mono">{activeCommand.code}</span>
-
-						<SnippetCopyButton value={activeCommand.code} />
+		<DocPage
+			title="Iconography"
+			description="Lucide line icons, never emoji. In mock UI templates icons are 1.5px line SVG or absent. An icon supports a word; it does not replace it."
+		>
+			<DocSection
+				title="Installation"
+				description={
+					<>
+						This design system uses{" "}
+						<Link
+							href="https://lucide.dev/"
+							rel="noopener noreferrer"
+							target="_blank"
+							className="inline-flex items-center gap-0.5 text-primary underline underline-offset-3"
+						>
+							Lucide icons
+							<ArrowUpRight className="size-4" aria-hidden />
+							<span className="sr-only"> (opens in a new tab)</span>
+						</Link>
+					</>
+				}
+			>
+				<Snippet className="w-auto">
+					<SnippetHeader className="ps-4 flex gap-4 bg-transparent border-0">
+						<span className="text-xs font-mono">{installCommand}</span>
+						<SnippetCopyButton value={installCommand} />
 					</SnippetHeader>
-					<SnippetTabsContent value={activeCommand.label}>{activeCommand.code}</SnippetTabsContent>
+					<SnippetTabsContent>{installCommand}</SnippetTabsContent>
 				</Snippet>
-			</div>
+			</DocSection>
 
-			<div className="flex flex-col items-start justify-start gap-4 p-6 lg:p-12 pt-0">
-				<h2 className="text-20">Props</h2>
-
+			<DocSection title="Props">
 				<PropsTable
 					data={[
 						{
@@ -99,7 +77,7 @@ export default function Page() {
 						},
 					]}
 				/>
-			</div>
-		</main>
+			</DocSection>
+		</DocPage>
 	);
 }

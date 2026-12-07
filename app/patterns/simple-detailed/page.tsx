@@ -3,14 +3,14 @@ import { SimpleDetailedDemo } from "@/components/demos/simple-detailed-demo";
 import { DoDont, DocPage, DocSection, FactList, Specimen, Verdict } from "@/components/doc";
 
 export const metadata: Metadata = {
-	title: "Simple and Detailed",
+	title: "Simple and detailed",
 	description: "Show what a person needs to decide in Simple; keep the rest one switch away.",
 };
 
 export default function Page() {
 	return (
 		<DocPage
-			title="Simple and Detailed"
+			title="Simple and detailed"
 			description="A page answers three questions in order: where am I, what needs me now, what happens next. Simple shows only that. Detailed adds what a builder wants."
 			eyebrow="Patterns"
 		>

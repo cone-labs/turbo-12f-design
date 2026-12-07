@@ -31,17 +31,17 @@ export default function Page() {
 						{
 							term: "Closed",
 							detail:
-								"The chat is 70% of the width, centred, with 15% either side. The observer's eye button docks at the top of the right side.",
+								"The chat is 70% of the width, centred, with 15% either side. The observer's eye button docks at the top of the trailing side.",
 						},
 						{
 							term: "Open",
 							detail:
-								"The chat moves fully left and shrinks. The drawer takes the right side, between 22 and 30rem (28% of the width). Nothing is covered.",
+								"The chat moves fully to the leading side and shrinks. The drawer takes the trailing side, between 22 and 30rem (28% of the width). Nothing is covered.",
 						},
 						{
 							term: "Easing",
 							detail:
-								"The columns ease over 200ms, and not at all with reduced motion. The drawer keeps its width while the chat column reflows.",
+								"The columns ease over 250ms, and not at all with reduced motion. The drawer keeps its width while the chat column reflows.",
 						},
 						{
 							term: "Narrow containers",
