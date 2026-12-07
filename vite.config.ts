@@ -54,9 +54,16 @@ export default defineConfig({
 			"quality/no-object-parameters": "off",
 			"quality/no-unsafe-dictionary-type": "off",
 			"react/no-unescaped-entities": "off",
-			"typescript/no-explicit-any": "off",
 			"typescript/no-unsafe-type-assertion": "off",
 		},
+		overrides: [
+			{
+				// The toast manager wrappers mirror Base UI's `Data extends object = any` default so
+				// consumers keep untyped `toast.data` access; `object` would break existing reads.
+				files: ["registry/optics/toast.tsx"],
+				rules: { "typescript/no-explicit-any": "off" },
+			},
+		],
 	},
 	run: {
 		tasks: {
