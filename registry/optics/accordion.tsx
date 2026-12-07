@@ -67,7 +67,10 @@ function PrimitiveAccordionItem(props: React.ComponentProps<typeof BaseAccordion
 	const open = value?.includes(props.value) ?? false;
 	const [isOpen, setIsOpen] = React.useState(open);
 	// Follow the accordion's value: reset while rendering when it (or this item) changes, not in an effect.
-	const [synced, setSynced] = React.useState({ value, item: props.value });
+	const [synced, setSynced] = React.useState<{ value: unknown; item: unknown }>({
+		value,
+		item: props.value,
+	});
 	if (synced.value !== value || synced.item !== props.value) {
 		setSynced({ value, item: props.value });
 		setIsOpen(open);

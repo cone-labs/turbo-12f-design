@@ -46,7 +46,7 @@ function SliderDemo() {
 					aria-labelledby="price-label"
 					getAriaLabel={(index) => (index === 0 ? "Minimum price" : "Maximum price")}
 					value={range}
-					onValueChange={(next) => setRange(Array.isArray(next) ? [...next] : [next])}
+					onValueChange={(next) => setRange(typeof next === "number" ? [next] : [...next])}
 					max={100}
 					step={1}
 				/>
