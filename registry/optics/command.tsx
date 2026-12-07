@@ -185,7 +185,7 @@ function Command({
 			firstItem?.scrollIntoView({ block: "nearest" });
 		} else if (event.key === "End") {
 			event.preventDefault();
-			const lastItem = items[items.length - 1] ?? null;
+			const lastItem = items.at(-1) ?? null;
 			setActiveElement(lastItem);
 			lastItem?.scrollIntoView({ block: "nearest" });
 		} else if (event.key === "Enter") {

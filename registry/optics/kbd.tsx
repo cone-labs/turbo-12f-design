@@ -112,7 +112,7 @@ function matchesHotkey(hotkey: string, event: KeyboardEvent): boolean {
 	}
 
 	const parts = hotkey.split("+");
-	const lastPart = parts[parts.length - 1].toLowerCase();
+	const lastPart = (parts.at(-1) ?? "").toLowerCase();
 	const isOnlyModifier = parts.length === 1 && isModifierKey(lastPart);
 
 	if (isOnlyModifier) {
@@ -233,7 +233,7 @@ function Kbd({
 		}
 
 		const parts = hotkey.split("+");
-		const lastPart = parts[parts.length - 1].toLowerCase();
+		const lastPart = (parts.at(-1) ?? "").toLowerCase();
 		const isOnlyModifier = parts.length === 1 && isModifierKey(lastPart);
 		const mainKey = isOnlyModifier ? null : lastPart;
 		const modifierKeys = isOnlyModifier ? parts : parts.slice(0, -1);

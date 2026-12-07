@@ -61,7 +61,7 @@ export function DrillDemo() {
 	/** Panels kept mounted so Back can slide out before the deeper one is removed. */
 	const [shown, setShown] = useState<Array<string>>(["root"]);
 	const [active, setActive] = useState("Overview");
-	const current = path[path.length - 1];
+	const current = path.at(-1) ?? "root";
 	const level = path.length - 1;
 	const panelRefs = useRef<Record<string, HTMLDivElement | null>>({});
 	/** The row to refocus after Back; null until the first move so the initial render keeps focus. */
