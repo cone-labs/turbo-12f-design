@@ -7,7 +7,6 @@ import {
 	flexRender,
 	getCoreRowModel,
 	getFilteredRowModel,
-	getPaginationRowModel,
 	getSortedRowModel,
 	type RowSelectionState,
 	type SortingState,
@@ -16,6 +15,7 @@ import {
 	type VisibilityState,
 } from "@tanstack/react-table";
 
+import { Button } from "@/registry/optics/button";
 import {
 	Table,
 	TableBody,
@@ -56,7 +56,6 @@ function DataTable<TData, TValue>({
 		onSortingChange: setSorting,
 		onColumnFiltersChange: setColumnFilters,
 		getCoreRowModel: customGetCoreRowModel ?? getCoreRowModel(),
-		getPaginationRowModel: getPaginationRowModel(),
 		getSortedRowModel: getSortedRowModel(),
 		getFilteredRowModel: getFilteredRowModel(),
 		onColumnVisibilityChange: setColumnVisibility,
@@ -78,8 +77,21 @@ function DataTable<TData, TValue>({
 						{table.getHeaderGroups().map((headerGroup) => (
 							<TableRow key={headerGroup.id}>
 								{headerGroup.headers.map((header) => {
+									const sorted = header.column.getIsSorted();
 									return (
-										<TableHead key={header.id}>
+										<TableHead
+											key={header.id}
+											colSpan={header.colSpan > 1 ? header.colSpan : undefined}
+											aria-sort={
+												sorted === "asc"
+													? "ascending"
+													: sorted === "desc"
+														? "descending"
+														: header.column.getCanSort()
+															? "none"
+															: undefined
+											}
+										>
 											{header.isPlaceholder
 												? null
 												: flexRender(header.column.columnDef.header, header.getContext())}
@@ -102,8 +114,24 @@ function DataTable<TData, TValue>({
 							))
 						) : (
 							<TableRow>
-								<TableCell colSpan={columns.length} className="h-24 text-center">
-									No results.
+								<TableCell
+									colSpan={table.getVisibleLeafColumns().length}
+									className="h-24 text-center"
+								>
+									{table.getState().columnFilters.length > 0 ? (
+										<div className="flex flex-col items-center gap-2">
+											<span>No rows match these filters</span>
+											<Button
+												variant="outline"
+												size="sm"
+												onClick={() => table.resetColumnFilters()}
+											>
+												Clear filters
+											</Button>
+										</div>
+									) : (
+										"No results"
+									)}
 								</TableCell>
 							</TableRow>
 						)}

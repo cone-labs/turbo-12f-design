@@ -9,7 +9,6 @@ import { Separator } from "@/registry/optics/separator";
 function ItemGroup({ className = "", ...props }: React.ComponentProps<"div">) {
 	return (
 		<div
-			role="list"
 			data-slot="item-group"
 			className={cn(
 				"gap-4 has-[[data-size=sm]]:gap-2.5 has-[[data-size=xs]]:gap-2 group/item-group flex w-full flex-col",
@@ -32,12 +31,12 @@ function ItemSeparator({ className = "", ...props }: React.ComponentProps<typeof
 }
 
 const itemVariants = cva(
-	"[a]:hover:bg-muted rounded-md border text-xs/relaxed w-full group/item focus-visible:border-ring flex items-center flex-wrap outline-none transition-colors duration-100 [a]:transition-colors",
+	"[a]:hover:bg-muted rounded-md border text-xs/relaxed w-full group/item focus-visible:border-ring flex items-center flex-wrap outline-none transition-colors duration-150 ease-out [a]:transition-colors",
 	{
 		variants: {
 			variant: {
 				default: "border-transparent",
-				outline: "border-border",
+				outline: "border-border [a]:border-input",
 				muted: "bg-muted/50 border-transparent",
 			},
 			size: {
@@ -133,7 +132,8 @@ function ItemTitle({ className = "", ...props }: React.ComponentProps<"div">) {
 		<div
 			data-slot="item-title"
 			className={cn(
-				"gap-2 text-xs/relaxed leading-snug font-medium underline-offset-4 line-clamp-1 flex w-fit items-center",
+				// Wraps by default: a clamp hides text with no way back. Clamp through className when needed.
+				"gap-2 text-xs/relaxed leading-snug font-medium underline-offset-4 min-w-0 wrap-anywhere flex w-fit items-center",
 				className,
 			)}
 			{...props}
@@ -146,7 +146,7 @@ function ItemDescription({ className = "", ...props }: React.ComponentProps<"p">
 		<p
 			data-slot="item-description"
 			className={cn(
-				"text-muted-foreground text-left text-xs/relaxed [&>a:hover]:text-primary line-clamp-2 font-normal [&>a]:underline [&>a]:underline-offset-4",
+				"text-muted-foreground text-start text-xs/relaxed [&>a:hover]:text-primary wrap-anywhere font-normal [&>a]:underline [&>a]:underline-offset-4",
 				className,
 			)}
 			{...props}

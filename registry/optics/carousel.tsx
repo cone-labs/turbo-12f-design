@@ -4,6 +4,7 @@ import useEmblaCarousel, { type UseEmblaCarouselType } from "embla-carousel-reac
 
 import { cn } from "@/lib/utils";
 import { Button } from "@/registry/optics/button";
+import { useDirection } from "@/registry/optics/direction";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 
 export type CarouselApi = UseEmblaCarouselType[1];
@@ -47,9 +48,14 @@ function Carousel({
 	className = "",
 	children = null,
 	...props
-}: React.ComponentProps<"div"> & CarouselProps) {
+}: React.ComponentProps<"div"> &
+	// Pass `aria-label` or `aria-labelledby`: a region is only exposed as a landmark when it has a name.
+	// Kept optional so existing consumers keep compiling.
+	CarouselProps) {
+	const direction = useDirection();
 	const [carouselRef, api] = useEmblaCarousel(
 		{
+			direction,
 			...opts,
 			axis: orientation === "horizontal" ? "x" : "y",
 		},
@@ -74,15 +80,34 @@ function Carousel({
 
 	const handleKeyDown = React.useCallback(
 		(event: React.KeyboardEvent<HTMLDivElement>) => {
-			if (event.key === "ArrowLeft") {
+			// Leave arrow keys to text fields and sliders inside a slide.
+			const target = event.target as HTMLElement;
+			if (
+				target.closest(
+					"input, textarea, select, [contenteditable=''], [contenteditable='true'], [role=slider]",
+				)
+			) {
+				return;
+			}
+			let prevKey: string;
+			let nextKey: string;
+			if (orientation === "vertical") {
+				prevKey = "ArrowUp";
+				nextKey = "ArrowDown";
+			} else {
+				// In RTL the previous slide sits to the right, so the arrow keys swap.
+				prevKey = direction === "rtl" ? "ArrowRight" : "ArrowLeft";
+				nextKey = direction === "rtl" ? "ArrowLeft" : "ArrowRight";
+			}
+			if (event.key === prevKey) {
 				event.preventDefault();
 				scrollPrev();
-			} else if (event.key === "ArrowRight") {
+			} else if (event.key === nextKey) {
 				event.preventDefault();
 				scrollNext();
 			}
 		},
-		[scrollPrev, scrollNext],
+		[direction, orientation, scrollPrev, scrollNext],
 	);
 
 	React.useEffect(() => {
@@ -106,6 +131,28 @@ function Carousel({
 		};
 	}, [api, onSelect]);
 
+	React.useEffect(() => {
+		if (!api) return;
+		// Give each slide its position ("2 of 5") unless the consumer named it.
+		const labelSlides = (emblaApi: NonNullable<CarouselApi>) => {
+			const nodes = emblaApi.slideNodes();
+			const formatter = new Intl.NumberFormat(undefined);
+			nodes.forEach((node, index) => {
+				if (node.hasAttribute("aria-label") && !node.hasAttribute("data-auto-label")) return;
+				node.setAttribute("data-auto-label", "");
+				node.setAttribute(
+					"aria-label",
+					`${formatter.format(index + 1)} of ${formatter.format(nodes.length)}`,
+				);
+			});
+		};
+		labelSlides(api);
+		api.on("reInit", labelSlides);
+		return () => {
+			api.off("reInit", labelSlides);
+		};
+	}, [api]);
+
 	return (
 		<CarouselContext.Provider
 			value={{
@@ -120,8 +167,12 @@ function Carousel({
 			}}
 		>
 			<div
-				onKeyDownCapture={handleKeyDown}
-				className={cn("relative", className)}
+				onKeyDown={handleKeyDown}
+				// The controls sit in a row under the slides, inside the box, so they stay reachable on narrow screens.
+				className={cn(
+					"relative grid grid-cols-[1fr_auto_auto] gap-2 [&>:not(button)]:col-span-full",
+					className,
+				)}
 				role="region"
 				aria-roledescription="carousel"
 				data-slot="carousel"
@@ -139,7 +190,7 @@ function CarouselContent({ className = "", ...props }: React.ComponentProps<"div
 	return (
 		<div ref={carouselRef} className="overflow-hidden" data-slot="carousel-content">
 			<div
-				className={cn("flex", orientation === "horizontal" ? "-ml-4" : "-mt-4 flex-col", className)}
+				className={cn("flex", orientation === "horizontal" ? "-ms-4" : "-mt-4 flex-col", className)}
 				{...props}
 			/>
 		</div>
@@ -156,7 +207,7 @@ function CarouselItem({ className = "", ...props }: React.ComponentProps<"div">)
 			data-slot="carousel-item"
 			className={cn(
 				"min-w-0 shrink-0 grow-0 basis-full",
-				orientation === "horizontal" ? "pl-4" : "pt-4",
+				orientation === "horizontal" ? "ps-4" : "pt-4",
 				className,
 			)}
 			{...props}
@@ -178,17 +229,17 @@ function CarouselPrevious({
 			variant={variant}
 			size={size}
 			className={cn(
-				"rounded-full squircle-none absolute touch-manipulation",
-				orientation === "horizontal"
-					? "top-1/2 -left-12 -translate-y-1/2"
-					: "-top-12 left-1/2 -translate-x-1/2 rotate-90",
+				"col-start-2 rounded-full squircle-none touch-manipulation",
+				orientation === "vertical" && "rotate-90",
 				className,
 			)}
 			disabled={!canScrollPrev}
+			// Keep focus on the button when it disables at either end.
+			focusableWhenDisabled
 			onClick={scrollPrev}
 			{...props}
 		>
-			<ChevronLeftIcon />
+			<ChevronLeftIcon className={orientation === "horizontal" ? "rtl:rotate-180" : undefined} />
 			<span className="sr-only">Previous slide</span>
 		</Button>
 	);
@@ -208,17 +259,16 @@ function CarouselNext({
 			variant={variant}
 			size={size}
 			className={cn(
-				"rounded-full squircle-none absolute touch-manipulation",
-				orientation === "horizontal"
-					? "top-1/2 -right-12 -translate-y-1/2"
-					: "-bottom-12 left-1/2 -translate-x-1/2 rotate-90",
+				"col-start-3 rounded-full squircle-none touch-manipulation",
+				orientation === "vertical" && "rotate-90",
 				className,
 			)}
 			disabled={!canScrollNext}
+			focusableWhenDisabled
 			onClick={scrollNext}
 			{...props}
 		>
-			<ChevronRightIcon />
+			<ChevronRightIcon className={orientation === "horizontal" ? "rtl:rotate-180" : undefined} />
 			<span className="sr-only">Next slide</span>
 		</Button>
 	);

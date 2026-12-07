@@ -16,7 +16,7 @@ const GridContext = React.createContext<GridContextValue | null>(null);
 const useGridContext = () => {
 	const context = React.useContext(GridContext);
 	if (!context) {
-		throw new Error("GridRow y GridItem deben estar dentro de GridContainer");
+		throw new Error("GridRow and GridItem must be inside GridContainer");
 	}
 	return context;
 };
@@ -87,7 +87,7 @@ export function GridRow({
 	return (
 		<div
 			className={cn(
-				`w-full grid border-t last:border-b -mb-[1px] s`,
+				`w-full grid border-t last:border-b -mb-px`,
 				gap > 0 && "!border-b -mb-0",
 				!border && "!border-0",
 				!borderTop && "!border-t-0",
@@ -112,7 +112,13 @@ export function GridRow({
 
 interface GridItemProps extends React.ComponentProps<"div"> {
 	span?: number;
+	/** Draws the edge on the inline-start side (left in LTR, right in RTL). */
+	borderStart?: boolean;
+	/** Draws the edge on the inline-end side (right in LTR, left in RTL). */
+	borderEnd?: boolean;
+	/** @deprecated Use `borderStart`; the edge follows text direction. */
 	borderLeft?: boolean;
+	/** @deprecated Use `borderEnd`; the edge follows text direction. */
 	borderRight?: boolean;
 	borderTop?: boolean;
 	borderBottom?: boolean;
@@ -126,6 +132,8 @@ export function GridItem({
 	className = "",
 	children = null,
 	span = 1,
+	borderStart = undefined,
+	borderEnd = undefined,
 	borderLeft = true,
 	borderRight = true,
 	borderTop = false,
@@ -143,13 +151,13 @@ export function GridItem({
 	return (
 		<div
 			className={cn(
-				`border-l last:border-r flex items-center justify-center relative`,
+				`border-s last:border-e flex items-center justify-center relative`,
 				// Aspect square solo en desktop para evitar elementos muy pequeños en mobile
 				span === 1 && "md:aspect-square",
 				// En mobile, asegurar altura mínima razonable solo si es aspect-square
 				span === 1 && "min-h-[60px] md:min-h-0",
-				!borderLeft && "!border-l-0",
-				!borderRight && "!border-r-0",
+				!(borderStart ?? borderLeft) && "!border-s-0",
+				!(borderEnd ?? borderRight) && "!border-e-0",
 				borderTop && "!border-t",
 				borderBottom && "!border-b",
 				!border && "!border-0",
@@ -165,19 +173,21 @@ export function GridItem({
 			{children}
 
 			{decorationTopLeft && (
-				<div className={cn("absolute -left-[1px] -top-[1px] z-10", span !== 1 && "")}>
+				<div className={cn("absolute -inset-s-[1px] -top-[1px] z-10", span !== 1 && "")}>
 					<div className="relative">
 						<div className="bg-muted-foreground w-[1px] h-[21px] rounded-full absolute -top-2.5" />
-						<div className="bg-muted-foreground w-[21px] h-[1px] rounded-full absolute -left-2.5" />
+						<div className="bg-muted-foreground w-[21px] h-[1px] rounded-full absolute -inset-s-2.5" />
 					</div>
 				</div>
 			)}
 
 			{decorationTopRight && (
-				<div className={cn("absolute -right-[0px] -top-[1px] z-10", span !== 1 && "-right-[0px]")}>
+				<div
+					className={cn("absolute -inset-e-[0px] -top-[1px] z-10", span !== 1 && "-inset-e-[0px]")}
+				>
 					<div className="relative">
 						<div className="bg-muted-foreground w-[1px] h-[21px] rounded-full absolute -top-2.5" />
-						<div className="bg-muted-foreground w-[21px] h-[1px] rounded-full absolute -left-2.5" />
+						<div className="bg-muted-foreground w-[21px] h-[1px] rounded-full absolute -inset-s-2.5" />
 					</div>
 				</div>
 			)}
@@ -185,24 +195,24 @@ export function GridItem({
 			{decorationBottomLeft && (
 				<div
 					className={cn(
-						"absolute -left-[1px] -bottom-[0px] z-10",
-						span !== 1 && "-left-[1px] bottom-[1px]",
+						"absolute -inset-s-[1px] -bottom-[0px] z-10",
+						span !== 1 && "-inset-s-[1px] bottom-[1px]",
 					)}
 				>
 					<div className="relative">
 						<div className="bg-muted-foreground w-[1px] h-[21px] rounded-full absolute -top-2.5" />
-						<div className="bg-muted-foreground w-[21px] h-[1px] rounded-full absolute -left-2.5" />
+						<div className="bg-muted-foreground w-[21px] h-[1px] rounded-full absolute -inset-s-2.5" />
 					</div>
 				</div>
 			)}
 
 			{decorationBottomRight && (
 				<div
-					className={cn("absolute -right-[0px] -bottom-[0px] z-10", span !== 1 && "bottom-[1px]")}
+					className={cn("absolute -inset-e-[0px] -bottom-[0px] z-10", span !== 1 && "bottom-[1px]")}
 				>
 					<div className="relative">
 						<div className="bg-muted-foreground w-[1px] h-[21px] rounded-full absolute -top-2.5" />
-						<div className="bg-muted-foreground w-[21px] h-[1px] rounded-full absolute -left-2.5" />
+						<div className="bg-muted-foreground w-[21px] h-[1px] rounded-full absolute -inset-s-2.5" />
 					</div>
 				</div>
 			)}

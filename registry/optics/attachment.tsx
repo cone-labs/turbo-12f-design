@@ -44,6 +44,7 @@ function Attachment({
 		<div
 			data-slot="attachment"
 			data-state={state}
+			aria-busy={state === "uploading" || state === "processing"}
 			data-size={size}
 			data-orientation={orientation}
 			className={cn(attachmentVariants({ size, orientation }), className)}
@@ -100,7 +101,8 @@ function AttachmentTitle({ className = "", ...props }: React.ComponentProps<"spa
 		<span
 			data-slot="attachment-title"
 			className={cn(
-				"block max-w-full min-w-0 truncate font-medium group-data-[state=processing]/attachment:shimmer group-data-[state=uploading]/attachment:shimmer",
+				// Wraps instead of truncating: there is no other way to read a long file name.
+				"block max-w-full min-w-0 wrap-anywhere font-medium",
 				className,
 			)}
 			{...props}
@@ -113,7 +115,7 @@ function AttachmentDescription({ className = "", ...props }: React.ComponentProp
 		<span
 			data-slot="attachment-description"
 			className={cn(
-				"mt-0.5 block max-w-full min-w-0 truncate text-xs text-muted-foreground group-data-[state=error]/attachment:text-destructive/80",
+				"mt-0.5 block max-w-full min-w-0 wrap-anywhere text-xs text-muted-foreground group-data-[state=error]/attachment:text-destructive",
 				className,
 			)}
 			{...props}
@@ -126,7 +128,7 @@ function AttachmentActions({ className = "", ...props }: React.ComponentProps<"d
 		<div
 			data-slot="attachment-actions"
 			className={cn(
-				"relative z-20 flex shrink-0 items-center group-data-[orientation=vertical]/attachment:absolute group-data-[orientation=vertical]/attachment:top-3 group-data-[orientation=vertical]/attachment:right-3 group-data-[orientation=vertical]/attachment:gap-1",
+				"relative z-20 flex shrink-0 items-center gap-1 group-data-[orientation=vertical]/attachment:absolute group-data-[orientation=vertical]/attachment:top-3 group-data-[orientation=vertical]/attachment:inset-e-3 group-data-[orientation=vertical]/attachment:gap-1",
 				className,
 			)}
 			{...props}

@@ -29,7 +29,7 @@ const bubbleVariants = cva(
 				tinted:
 					"*:data-[slot=bubble-content]:bg-accent *:data-[slot=bubble-content]:text-foreground [&>[data-slot=bubble-content]:is(button,a):hover]:bg-accent/70",
 				outline:
-					"*:data-[slot=bubble-content]:border-border *:data-[slot=bubble-content]:bg-background [&>[data-slot=bubble-content]:is(button,a):hover]:bg-muted [&>[data-slot=bubble-content]:is(button,a):hover]:text-foreground dark:[&>[data-slot=bubble-content]:is(button,a):hover]:bg-input/30",
+					"*:data-[slot=bubble-content]:border-border [&>[data-slot=bubble-content]:is(button,a)]:border-input *:data-[slot=bubble-content]:bg-background [&>[data-slot=bubble-content]:is(button,a):hover]:bg-muted [&>[data-slot=bubble-content]:is(button,a):hover]:text-foreground dark:[&>[data-slot=bubble-content]:is(button,a):hover]:bg-input/30",
 				ghost:
 					"border-none *:data-[slot=bubble-content]:rounded-none *:data-[slot=bubble-content]:bg-transparent *:data-[slot=bubble-content]:p-0 [&>[data-slot=bubble-content]:is(button,a):hover]:bg-muted [&>[data-slot=bubble-content]:is(button,a):hover]:text-foreground dark:[&>[data-slot=bubble-content]:is(button,a):hover]:bg-muted/50",
 				destructive:
@@ -74,7 +74,7 @@ function BubbleContent({ className = "", render = undefined, ...props }: BubbleC
 		props: mergeProps<"div">(
 			{
 				className: cn(
-					"w-fit max-w-full min-w-0 overflow-hidden rounded-xl border border-transparent px-3 py-2 text-sm leading-relaxed wrap-break-word group-data-[align=end]/bubble:self-end [button]:text-left [button,a]:transition-colors [button,a]:outline-none [button,a]:focus-visible:border-ring",
+					"w-fit max-w-full min-w-0 overflow-hidden rounded-xl border border-transparent px-3 py-2 text-sm leading-relaxed wrap-break-word group-data-[align=end]/bubble:self-end [button]:text-start [button,a]:transition-colors [button,a]:outline-none [button,a]:focus-visible:border-ring",
 					className,
 				),
 			},
@@ -96,8 +96,8 @@ const bubbleReactionsVariants = cva(
 				bottom: "bottom-0 translate-y-3/4",
 			},
 			align: {
-				start: "left-3",
-				end: "right-3",
+				start: "inset-s-3",
+				end: "inset-e-3",
 			},
 		},
 		defaultVariants: {
